@@ -1,0 +1,26 @@
+synthesize_logic_inside_sg_shellfoptionsynthesize_logic_inside_sv_interface(1)
+
+
+
+NAME
+       synthesize_logic_inside_sv_interface    -    Enables synthesis of logic
+       inside SV interface.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option synthesize_logic_inside_sv_interface yes
+
+DESCRIPTION
+       This option is used to enable synthesis of logic inside interfaces.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-synthesize_logic_inside_sv_interface(1)

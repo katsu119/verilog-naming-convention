@@ -1,0 +1,26 @@
+clock_pin(1)            sg_shell commands documentation           clock_pin(1)
+
+
+
+NAME
+       clock_pin
+           specifies clock_pin constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The clock_pin constraint is used to specify blackbox pins that should be
+         assumed to be clock pins.
+         All the rules based on clock source analysis will be affected as they
+         would treat all the defined clock pins as clock fed to a flip-flop.
+
+         Used by : Clock_11
+         Example : clock_pin -name <du-name>.<port-name>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      clock_pin(1)

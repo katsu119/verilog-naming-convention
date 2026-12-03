@@ -1,0 +1,39 @@
+treat_lib2rtl_as_bbox(1)sg_shell options documentationtreat_lib2rtl_as_bbox(1)
+
+
+
+NAME
+       treat_lib2rtl_as_bbox    -    lib2rtl cell definition is treated as
+       BBOX even if its .lib definition is missing
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option treat_lib2rtl_as_bbox yes
+
+DESCRIPTION
+       This option is to treat lib2rtl cell definition as BBOX even if its
+       corresponding .lib/.sglib model hasn't been supplied by the user.
+
+       If a module is treated as BBOX then there is no reference to objects
+       inside it in violations, and backref also doesn't refer to file/lines
+       containing these module(s) definition. We used to treat lib2rtl cell
+       definition as BBOX even if its corresponding .lib/.sglib model was not
+       specified. This behavior has been changed to -
+
+       >> Treat cell definition as BBOX iff its .lib/.sglib model has been
+       specified <<
+
+       This option has been added for backward compatibility to get the old
+       behavior, and would be deprecated soon.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          treat_lib2rtl_as_bbox(1)

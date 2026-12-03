@@ -1,0 +1,151 @@
+   
+C-PRIMITIVE NAME     :  vnNamedControl
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Function to check whether a named list of control 
+                        signals propagates to all the flip-flops.
+
+DESIGN VIEW          :  FLATDU (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  control signal to flop 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive checks whether a named list of control signals propagates
+    to all flip-flops. The list of names in the argument specifies a list of 
+    signals which are defined to be control signals (clocks, sets or resets).
+    Any hierarchical signal-name may be specified in the list, according to the
+    standard SpyGlass hierarchical name convention: instance-names, separated 
+    by periods, ending in the net-name (eg. top.u_blocka.signal1). The first 
+    component of the name is the name of the top-level module.
+        
+    If "infertop" is specified, the top-level name should be omitted in each
+    name. For example, to specify signals top.reset and top.u_1.clock with 
+    "infertop", one should list reset and u_1.clock. If there is only one
+    top-level design, one can use "infertop" without ambiguity. If there are
+    multiple top-level designs and "infertop" is passed, the rule will look
+    for the named control signals in each top-level. If any control signal is 
+    not found, a warning will be issued and analysis will continue.
+    
+    If there are multiple top-level designs and "infertop" is not used, the full 
+    path-name, including top-level, must be specified for each control signal 
+    and each such signal will be found unambiguously.
+    
+    The rule traces forward from each named control signal and marks all 
+    flip-flops found in the input logic cones of those signals according to the
+    first two "C-PRIMITIVE ARGUMENTS".
+    
+    If the first argument is "not", the action is inverted (i.e. mark only
+    those flops for which ... DOES NOT ...). "not" inverts the whole list,
+    irrespective of where it appears in the argument list. "not" does not
+    affect "infertop".
+
+    The list may contain multiple types, for example:
+                -not -sync SyncReset -async AsyncReset -infertop
+    be tested as an asynchronous set/reset. Similarly,
+                -not -sync reset -async reset -infertop
+    will report any flops which are neither synchronously reset or 
+    asynchronously reset by "reset".
+
+    Tracing will only go through the functions: and, or, nand, nor, buf, not,
+    mux. All other functions will stop tracing along a path on the grounds that
+    the output of any other gate is not uniquely controllable by the input 
+    signal.
+
+    Tracing will only go through the following functions: and, or, nand, nor, 
+    buf, not, mux. All other functions will stop tracing along a path on the 
+    grounds that the output of any other gate is not uniquely controllable by 
+    the input signal.
+
+    Any flip-flop which is marked is considered in violation of the rule.
+
+    This rule is somewhat more general for synchronous sets/resets than are the
+    corresponding ve/vh set/reset rules, because:
+    (1) Identification of set/reset signals by name allows SpyGlass to ignore
+        signals which look like (but are not) synchronous sets/resets
+    (2) This algorithm allows recognition of sets/resets which are implemented
+        in non-standard ways, eg always @(posedge clk) q = d && reset;
+        However the rule is less general in that it does not check that the 
+        signal does actually set/reset the flop (or input to the flop).
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        [-not] -sync|-async|-bsync| -clock <name-list> [-infertop]
+    
+    Argument Description:
+        -infertop:
+            If "infertop" is specified, the top-level name should be omitted
+            in each name. For example, to specify signals top.reset and 
+            top.u_1.clock with "infertop", one should list reset and u_1.clock.
+            If there is only one top-level design, one can use "infertop" 
+            without ambiguity. If there are multiple top-level designs and
+            "infertop" is passed, the rule will look for the named control 
+            signals in each top-level. If any control signal is not found, a
+            warning will be issued and analysis will continue. 
+
+            If the second argument is:
+            -sync  :  mark flops for which the signal is in a logic cone
+                      entering the D port of the flop
+  
+            -async :  mark flops for which the signal is in a logic cone 
+                      entering the preset or clear port of the flop
+             
+            -bsync :  mark flops for which the signal is in a logic cone
+                      entering at least one flop through D port and at least
+                      one flop through preset or clear ports
+    
+            -clock :  mark flops for which the signal is in a logic cone 
+                      entering the clock port of the flop
+        
+        -not :
+            If "not" is specified, the action is inverted (ie. mark only those
+            flops for which ... DOES NOT ...). "not" inverts the whole list,
+            irrespective  of where it appears in the argument list. "not" does
+            not affect "infertop".
+     
+        <name-list>:
+            This is a space-separated list of signal names.The list of names in
+            the argument specifies a list of signals which are defined to be 
+            control signals (clocks, sets or resets). Any hierarchical signal 
+            name may be specified in the list, according to the standard 
+            SpyGlass hierarchical name convention: instance-names, separated by
+            periods, ending in the net-name (eg. top.u_blocka.signal1). The 
+            first component of the name is the name of the top-level module.        
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the registered signal.
+      
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the place where the registered signal is written
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check whether a registered signal
+        is resettable or not
+        $msg = "Registered signal '%s' does not appear to be resettable";
+        spyRegisterRule(
+                "Verilog", "MustReset", "", 
+                "vnNamedControlInit", "vnNamedControl","Warning",
+                $msg, 10, "-not -sync clock -infertop" , 1);
+
+       The following Verilog code will give violation in this case:
+  
+       always@(posedge clock)
+        out1 <= inp1;
+
+REVISION HISTORY :
+    Jan-29-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+

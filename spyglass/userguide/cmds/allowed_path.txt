@@ -1,0 +1,25 @@
+allowed_path(1)         sg_shell commands documentation        allowed_path(1)
+
+
+
+NAME
+       allowed_path
+           specifies allowed_path constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The allowed_path constraint is used to define a connectivity check for a
+         path from a pin specified with the -from argument to a pin specified with
+         the -to argument.
+
+         Used by : ConnRule_02
+         Example : allowed_path -tag <condname> -from <fromPinList> -to <toPinList>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   allowed_path(1)

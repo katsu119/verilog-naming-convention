@@ -1,0 +1,90 @@
+signal_in_domain(1)     sg_shell commands documentation    signal_in_domain(1)
+
+
+
+NAME
+       signal_in_domain
+           specifies signal_in_domain constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       By default, the schemes Synchronized Enable Synchronization Scheme,
+       Recirculation MUX Synchronization Scheme, and MUX-Select Sync (Without
+       Recirculation) Synchronization Scheme, fail if a blackbox is hit while
+       traversing back from a flip-flop enable pin or a MUX select pin,
+       respectively. The signal_in_domain constraint is used in case a
+       blackbox instance where more than one clock is reaching is encountered
+       while marking clock domains. By default, all the input/output pins of
+       such blackboxes are considered in the domains of all the clocks
+       reaching to the blackbox as it is not possible to ascertain the exact
+       clock domain of blackbox input/output pins.
+
+       NOTE: Use this constraint if you want to associate or specify a clock
+       on an input or output port, whereas, use the assume_path constraint if
+       you want SpyGlass rules to consider combinational path from an input to
+       output ports of a black box.
+
+Policy
+       Clock-Reset
+
+Syntax
+       Use the signal_in_domain constraint to specify that the blackbox
+       input/output pins are in the same clock domain as the specified
+       blackbox clock input pin or to specify that the blackbox output pin is
+       synchronized with respect to the specified blackbox clock input pin:
+
+           signal_in_domain -name <bb-name>
+           -domain <pin-name>
+           -signal <sig-list>
+           -synchronized
+
+Arguments
+       <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs).
+
+       <bb-name>
+           The name of the black box module. You can use wildcard characters
+           while specifying the black box module name.
+
+       <pin-name>
+           The name of the blackbox clock input or output pin.
+
+       <sig-list>
+           A list of blackbox input/output pin names. You can use wildcard
+           characters while specifying pin names.
+
+       -synchronized
+           The -synchronized argument indicates that black box output pins in
+           the signal list <sig-list> are synchronized in the domain of a
+           clock specified through the <pin-name> argument. This information
+           can be useful where the specified black-box output is used as a
+           synchronized enable controlling a data crossing. In such a case,
+           the data crossing is considered synchronized.
+
+           NOTE: The Ac_sync_group rules do not support this feature. Use the
+           abstract_port constraint to specify synchronized ports.
+
+Examples
+           sg_shell> current_design <du-name>
+           sg_shell> signal_in_domain -name BBOX -domain ck_pin -signal bbox_out_pin1 bbox_out_pin2
+
+Rules
+       The signal_in_domain constraint is used by the following rules of the
+       SpyGlass CDC product:
+
+               Clock_sync01 Clock_sync02 Clock_sync08 Clock_sync03a
+               Clock_sync03b Ac_handshake01 Clock_sync08a Clock_sync09
+               Ac_handshake02 Ac_cdc01a Ac_cdc01b Ac_cdc01c
+               Ac_cdc04a Ac_cdc04b Ac_cdc08 Propagate_clocks
+               Ac_conv01 Ac_conv02 Ac_conv03 Ac_sync02
+               Ac_sync01 Ac_unsync02 Ac_unsync01
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29               signal_in_domain(1)

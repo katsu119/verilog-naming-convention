@@ -1,0 +1,65 @@
+
+C-PRIMITIVE NAME     :  vhClockControl
+
+SUPPORT              :  Obsolete 
+                        New alternative Primitive is vnCheckGatedClock
+                        and vnCheckClockType.
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive checks for gated or internally generated
+                        clocks in the design.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    Report violation, if Gated/Internally generated Clocks are used in design 
+    and they are not in the module at the top level.This primitive now replaced
+    by the 2 primitives vnCheckGatedClock and vnCheckClockType.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        No argument or one argument ("openmore")
+      
+    Argument Description:
+       "openmore" : Gated/Internally generated Clock should be in separate 
+                    module at the top-level of the design else violation is to 
+                    be reported. 
+        no any argument : Violation is to be reported if gated/Internally
+                    generated clock is not generated in the design unit 
+                    instanciated at the top-level design.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Type of Clock Signal, "Gated" or "Internally generated"
+    (%s) Name of the Gated/Internally generated Clock Signal 
+
+OUTPUT MESSAGE LOCATION:
+    Line on which the clock was defined.
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check gated or internally generated
+        clock.
+
+          $msg = "Clock generation circuitry for %s Clock '%s' must be in a separate module at the top level";
+
+          spyRegisterRule(
+                   "vhdl", "ClockControl",  "(OpenMORE 5.4.5.1)",
+                   "", "vhClockControl", "Guideline",
+                   $msg, 2, "openmore", 1);
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

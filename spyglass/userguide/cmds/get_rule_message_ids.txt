@@ -1,0 +1,38 @@
+get_rule_message_ids(1) sg_shell commands documentationget_rule_message_ids(1)
+
+
+
+NAME
+       get_rule_message_ids
+           returns string list of ruleID::messageID for a rule or rule
+       object(s) collection
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_rule_message_ids [rule_collection] =head1 DESCRIPTION
+
+       The "get_rule_message_ids" command returns a string list of
+       ruleID::messageID for  multimessage rule object(s) collection.
+       Ifcertain rule in the collection is not multimessage then the command
+       would return rule and messageID field will be NULL for that rule.  If
+       no rule collection is found an error is returned
+       "-get_rule_message_ids: error: Design query result not found"
+
+       Following inputs can be provided to this command
+
+       1.  <rule collection> Input collection of rule object(s).
+
+RETURN VALUE
+       Returns an string list of ruleID::messageID for a rule or rule
+       object(s) c collection in case of successful execution.. If the
+       MessageID is NULL for a particular rule then just ruleID would be
+       returned.
+
+EXAMPLES
+           sg_shell> get_rule_message_ids [get_rules]
+
+
+
+sg_shell 5.6                      2025-05-29           get_rule_message_ids(1)

@@ -1,0 +1,24 @@
+dont_touch(1)           sg_shell commands documentation          dont_touch(1)
+
+
+
+NAME
+       dont_touch
+           specifies dont_touch constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The dont_touch constraint is used to define a module/net to prevent
+         autofix.
+
+         Example1:    dont_touch -module <module_name> -auto_fix
+         Example2:    dont_touch -net <hierarchical_net_name> -auto_fix
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     dont_touch(1)

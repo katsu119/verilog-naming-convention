@@ -1,0 +1,25 @@
+configure_lint_multidim_sg_shell(options doconfigure_lint_multidim_busmerge(1)
+
+
+
+NAME
+       configure_lint_multidim_busmerge    -     Specify the compatible
+       options
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option configure_lint_multidim_busmerge <value>
+
+DESCRIPTION This option is provided to support backwarward compatibility of
+       various features.
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-2configure_lint_multidim_busmerge(1)

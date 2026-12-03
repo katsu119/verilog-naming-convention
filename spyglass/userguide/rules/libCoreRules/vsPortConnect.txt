@@ -1,0 +1,86 @@
+
+C-PRIMITIVE NAME     :  vsPortConnect
+ 
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  This primitive reports if there exist a path from input
+                        port to output port which only contains instances of 
+                        the modules named in the argument list.
+
+DESIGN VIEW          :  VSDU (Hierarchical netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  path from input port to output port, through buffers, 
+                        through invertors
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive reports if there exist a path from input port to output port
+    which only contains instances of the modules named in the argument list.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <arg-list>
+         
+    Argument Description:
+        <arg-list> : list of names which can appear in the path. e.g. RTL_BUF,
+                     RTL_NOT etc.
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the input port
+    (%s) Name of the output port
+   
+OUTPUT MESSAGE LOCATION :
+    At the first place the input port is used
+   
+OUTPUT SCHEMATIC :
+    Complete path from input to output through allowed instances of modules 
+    given as arguments.
+     
+EXAMPLES :
+   
+    1. This example illustrates how to check for path from input to output port
+       through buffers.   
+       $msg = "There is a path from input %s to output %s with specified instances";
+       spyRegisterRule(
+            "Verilog", "ExampleRule", "myalias",
+            "vsPortConnectInit", "vsPortConnect",
+            "error", $msg, 10, "RTL_BUF", 1);
+
+       The following Verilog code will violation in this case: 
+       
+       module test(a, z3,z4,z5);
+          input a;
+          output   z3;
+          output   z4;
+          output   z5;
+    
+          wire z3_tmp;
+          wire z4_tmp;
+          wire z5_tmp;
+          wire z5_tmp1;
+    
+          assign z3_tmp = a;
+          assign z3 = z3_tmp;   -- violation
+    
+          assign z4_tmp = a;
+          assign z4 = z4_tmp;   -- violation
+    
+          assign z5_tmp = a;
+          assign z5_tmp1 = z5_tmp;
+          assign z5 = z5_tmp1;  -- violation
+    
+       endmodule
+      
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+   

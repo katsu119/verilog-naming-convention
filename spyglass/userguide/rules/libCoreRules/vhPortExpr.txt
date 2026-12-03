@@ -1,0 +1,60 @@
+
+C-PRIMITIVE NAME     :  vhPortExpr
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function checks that port connections do not have any
+                        expressions containing operators.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  port expression
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION :
+    Function checks that port connections do not have any expressions
+    containing operators when ports are mapped.
+
+C-PRIMITIVE ARGUMENTS :
+    None
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+
+OUTPUT MESSAGE LOCATION :
+    Line on which expression is used in port map.
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    (1) This example illustrates that port connections have expressions
+        containing operators.
+
+        $PortExpr_msg = "Port connections have expressions containing operators";
+        spyRegisterRule(
+              "vhdl", "PortExpr", "", "","vhPortExpr",
+              "Guideline", $PortExpr_msg, 2, "", 1);
+
+        The following VHDL code will give violation in this case:
+           Blk_comp2 : mycomp2
+           PORT MAP(
+                    clock => clk1 & clk2,
+                    sig2 => !sig2,
+                    sigout => my_temp_sig2 + 2;
+                   );
+
+
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+

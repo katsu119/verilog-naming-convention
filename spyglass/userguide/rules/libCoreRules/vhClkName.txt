@@ -1,0 +1,73 @@
+
+C-PRIMITIVE NAME     :  vhClkName
+
+SUPPORT              :  Obsolete 
+                        New alternative Primitive is vnClkNameInit/vnClkName
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive reports if clock name does not follow
+                        the naming convention.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks on names of clocks present in the design.
+    It checks the naming conventions for clock signal by passing clock name
+    to the perl function and depending upon the return value of perl callback,
+    it flags violation.This same functionality can be achieved by the 
+    primitive vnClkName with one argument.  (For more detail refer to SPYDOC 
+    of vnClkName)
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        <perl-fn> <type>
+      
+    Argument Description:
+        <perl-fn>   : A user-defined Perl callback. Name of perl call-back
+                      sub-routine.(see section 'PERL CALLBACK SUBROUTINE 
+                      CUSTOMIZATION' for more detail) 
+        <type>      : String 'clock'
+        
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Arguments passed to perl callback:
+    i    Name of the clock 
+    ii   <type> , Which is coming from C-primitive arguments
+
+    The Perl function should return 0 for violation case, 1 for no
+    violation.
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the violating clock
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which the clock was defined.
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustartes how to check naming convention of
+        clock.
+        sub vhClockName {
+           my $name = shift;
+           return 0 if $name !~ /^clk$/ and $name !~ /^clk_/;
+           return 1;
+        }
+
+        $msg = "Clock '%s' should follow allowed naming convention.
+                Name should be clk or start with clk_";
+        spyRegisterRule(
+               "vhdl", "ClkName", "",  "vhClkName_Init",
+               "vhClkName", "Guideline", $msg, 2, 'vhClockName clock', 1);
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

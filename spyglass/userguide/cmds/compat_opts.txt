@@ -1,0 +1,24 @@
+compat_opts(1)          sg_shell options documentation          compat_opts(1)
+
+
+
+NAME
+       compat_opts    -     Specify the compatible options
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option compat_opts <value>
+
+DESCRIPTION This option is provided to support backwarward compatibility of
+       various features.
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                    compat_opts(1)

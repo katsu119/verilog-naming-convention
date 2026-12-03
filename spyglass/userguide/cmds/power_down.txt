@@ -1,0 +1,49 @@
+power_down(1)           sg_shell commands documentation          power_down(1)
+
+
+
+NAME
+       power_down
+           specifies power_down constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         power_down constraint is used to specify the signal values under power
+         down.
+
+Policy
+       Low Power
+
+Syntax
+       power_down [ -domain <pd-name> ] -signame <sig-name-list> -value
+       <value-list>
+
+Arguments
+       -domain
+           Use this argument to specify the Power domain name.
+
+       -signame
+           Use this argument to specify a space separated list of pin/net
+           names that are to be checked.  Wildcard character (*) while
+           specifying the pin/net names can be used.
+
+       -value
+           Use this argument to specify a space separated list of expected
+           values..
+
+Rules
+       LPSVM28.
+
+Example
+       1)  The power_down constraint can be used as follows:
+
+             power_down -name PD1 -domain V3 -signame obct_cs  -value 0.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     power_down(1)

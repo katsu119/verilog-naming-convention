@@ -1,0 +1,134 @@
+# Google Verilog Style Guide —— 完整 lint 规则集（Verible）
+# 参考：https://google.github.io/styleguide/verilogguide.html
+#
+# 用法：
+#   verible-verilog-lint --ruleset=none --rules_config=.rules.verible_lint <file...>
+#
+# 说明：
+#   * 行内 # 之后为注释，空行会被忽略。
+#   * 规则参数写法：rule-name=param:value;param2:value
+#   * --ruleset=none 表示只启用本文件列出的规则。
+#   * 文件末尾列出了与 Google 指南不兼容或不属于 Google 风格的规则及原因。
+
+# ---------------------------------------------------------------------------
+# 文件与设计元素（Style: file-names）
+# ---------------------------------------------------------------------------
+module-filename
+package-filename
+one-module-per-file
+
+# ---------------------------------------------------------------------------
+# 命名（Style: naming-overview, signal-conventions, defines,
+# interface-conventions, enumerations, struct-union-conventions,
+# constraints, binary-parameters, uvm-naming）
+# ---------------------------------------------------------------------------
+signal-name-style=style_regex:[a-z_0-9]+
+parameter-name-style=parameter_style:CamelCase;parameter_style_regex:([A-Z][a-z0-9]*)+(_[0-9]+)*;localparam_style:CamelCase;localparam_style_regex:([A-Z][a-z0-9]*)+(_[0-9]+)*
+parameter-type-name-style
+enum-name-style=style_regex:[a-z_0-9]+(_t|_e)
+struct-union-name-style
+interface-name-style=style_regex:[a-z_0-9]+(_if)
+macro-name-style=style_regex:[A-Z_0-9]+
+constraint-name-style=pattern:([a-z0-9]+_)+c
+create-object-name-match
+positive-meaning-parameter-name
+
+# ---------------------------------------------------------------------------
+# 类型与常量（Style: enumerations, structs-unions, constants,
+# constant-data-type, parametrized-objects）
+# ---------------------------------------------------------------------------
+typedef-enums
+typedef-structs-unions
+explicit-parameter-storage-type
+# Google：包内用 parameter，模块/类内用 localparam。
+proper-parameter-declaration=package_allow_parameter:true;package_allow_localparam:true
+
+# ---------------------------------------------------------------------------
+# 模块与实例化（Style: module-instantiation, file-names）
+# ---------------------------------------------------------------------------
+forbid-defparam
+module-parameter
+module-port
+
+# ---------------------------------------------------------------------------
+# generate 结构（Style: generate-constructs, generate-statements,
+# floating-begin-end-blocks）
+# ---------------------------------------------------------------------------
+generate-label
+generate-label-prefix=style_regex:gen_.*
+v2001-generate-begin
+legacy-generate-region
+legacy-genvar-declaration
+module-begin-block
+
+# ---------------------------------------------------------------------------
+# 组合/时序逻辑与 case（Style: combinational-logic, sequential-logic,
+# case-statements, disable-invalid-in-non-sequential）
+# ---------------------------------------------------------------------------
+always-comb
+always-comb-blocking
+always-ff-non-blocking
+case-missing-default
+
+# ---------------------------------------------------------------------------
+# 函数与任务（Style: function-task-explicit-lifetime,
+# function-task-argument-types）
+# ---------------------------------------------------------------------------
+explicit-function-lifetime
+explicit-task-lifetime
+explicit-function-task-parameter-type
+
+# ---------------------------------------------------------------------------
+# 位宽、数组与数值字面量（Style: packed-ordering, unpacked-ordering,
+# positive-array-bounds, number-literals, number-formatting）
+# ---------------------------------------------------------------------------
+packed-dimensions-range-ordering
+unpacked-dimensions-range-ordering
+forbid-negative-array-dim
+truncated-numeric-literal
+undersized-binary-literal=bin:true;oct:false;hex:false;lint_zero:false;autofix:true
+numeric-format-string-style
+
+# ---------------------------------------------------------------------------
+# 括号、类型转换、系统函数与 plusargs（Style: parentheses, void-casts,
+# forbidden-system-functions, plusarg-value-assignment）
+# ---------------------------------------------------------------------------
+suggest-parentheses
+void-cast
+invalid-system-task-function
+plusarg-assignment
+
+# ---------------------------------------------------------------------------
+# 宏与 UVM（Style: defines, uvm-logging,
+# uvm-macro-semicolon-convention）
+# ---------------------------------------------------------------------------
+macro-string-concatenation
+forbidden-macro
+uvm-macro-semicolon
+
+# ---------------------------------------------------------------------------
+# 基础格式与结构（Style: line-length, tabs, trailing-spaces,
+# posix-file-endings, redundant-semicolons, line-continuation,
+# mismatched-labels）
+# ---------------------------------------------------------------------------
+line-length=length:100
+no-tabs
+no-trailing-spaces
+posix-eof
+forbid-consecutive-null-statements
+forbid-line-continuations
+mismatched-labels
+suspicious-semicolon
+
+# ---------------------------------------------------------------------------
+# 不启用的规则（与 Google 指南冲突或不属于 Google 风格）
+# ---------------------------------------------------------------------------
+# explicit-begin：Google 允许单行语句省略 begin/end，该规则会误报单行 always/if。
+# port-name-suffix：要求 _i/_o 方向后缀，不属于 Google 风格。
+# dff-name-style：要求 _q 寄存器后缀，Google 使用 foo / foo_next 写法。
+# banned-declared-name-patterns：当前只硬编码拦截 ILLEGALNAME，无法配置。
+# instance-shadowing：不是 Google 指南要求。
+# endif-comment：Google 示例使用 `endif // MACRO，但未列为强制规则；如需强制可取消注释。
+# endif-comment
+# disable-statement：Google 指南没有对应章节（该规则来自其他风格指南）。
+# disable-statement

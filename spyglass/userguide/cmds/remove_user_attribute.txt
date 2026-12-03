@@ -1,0 +1,54 @@
+remove_user_attribute(1)sg_shell commands documentatioremove_user_attribute(1)
+
+
+
+NAME
+       remove_user_attribute
+           Used to remove attributes set with set_user_attribute command.
+
+SCOPE
+       PROJECT
+
+USAGE
+       remove_user_attribute -class class_name object attr_name
+
+DESCRIPTION
+       The "remove_user_attribute" command removes attributes set with
+       set_user_attribute command . Application attributes cannot be removed
+       with this command. Only the value of the attribute is removed by this
+       command but the attribute doesnXt get deleted from the attribute list.
+
+       Following inputs can be provided to this command
+
+       1. object   Specifies the object from which to remove the attribute
+          value. Object must be either a collection or a named object with its
+          class_name. If name (string) is used only single string is allowed
+          but the string may be a pattern (wildcards is the only way to
+          specify more than one strings).
+
+       2. [ -class class_name ] Specifies the class name of object, if object
+          is a name. Valid classes are lib, lib_cell, lib_pin, design,
+          du_cell, du_port, du_net, du_pin, flat_pin, flat_port, flat_cell,
+          flat_net.
+
+       3. attr_name   Provides the name of the attribute.
+
+RETURN VALUE
+       Returns an empty string when the attribute is removed from the objects
+       successfully. In case of an unsuccessful execution an error is returned
+       which can be trapped using the catch command.
+
+EXAMPLES
+           sg_shell> remove_user_attribute -class lib_cell mylib_20c.AO12P cellAttr
+           remove_user_attribute: info: removing attribute `cellAttr' from object `mylib_20c.AO12P'
+           sg_shell> remove_user_attribute [get_lib_cells mylib_20c.AN2*] cellAttr
+           remove_user_attribute: info: removing attribute `cellAttr' from object `mylib_20c.AN2'
+           remove_user_attribute: info: removing attribute `cellAttr' from object `mylib_20c.AN2P'
+
+SEE ALSO
+       get_attribute(1), set_user_attribute(1), define_user_attribute(1),
+       destroy_user_attribute(1), list_attributes(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29          remove_user_attribute(1)

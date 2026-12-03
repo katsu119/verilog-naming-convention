@@ -1,0 +1,27 @@
+dont_migrate_file(1)    sg_shell options documentation    dont_migrate_file(1)
+
+
+
+NAME
+       dont_migrate_file    -    dont_migrate_file option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option dont_migrate_file 1
+
+DESCRIPTION
+       When this option is set SpyGlass will not migrate file field in block
+       level waivers to top level. The block level file name will be remained
+       as it is.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29              dont_migrate_file(1)

@@ -1,0 +1,23 @@
+vt_mix_percentage(1)    sg_shell commands documentation   vt_mix_percentage(1)
+
+
+
+NAME
+       vt_mix_percentage
+           specifies vt_mix_percentage constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The vt_mix_percentage constraint is used to specify the
+         percentage number of cells of a threshold voltage group in a library or a
+         complete library to be processed by the PEPWR01 and PEPWR02
+         rules.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              vt_mix_percentage(1)

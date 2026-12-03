@@ -1,0 +1,96 @@
+assume_path(1)          sg_shell commands documentation         assume_path(1)
+
+
+
+NAME
+       assume_path
+           specifies assume_path constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The assume_path constraint is used to specify the paths that exist
+       between the input pins and the output pins of blackboxes.
+
+Policy
+       Clock-Reset, Constraints, Latch, Power Estimation
+
+   Syntax
+       The syntax of using the assume_path keyword in a SpyGlass Design
+       Constraints file is as follows:
+
+           current_design <du-name>
+           assume_path
+           -name <bbdu-name>
+           -input <input-pin-name>
+               -output <output-pin-name-list>
+
+   Arguments
+        <bbdu-name>
+           The blackbox module name (for Verilog designs) or the blackbox
+           entity name (for VHDL designs). For VHDL designs, the constraint is
+           applied to all architectures of the specified entity.
+
+        <input-pin-name>
+           The name of an input pin of the blackbox design unit <bbdu-name>
+
+        <output-pin-name>
+           A list of output pin names of the blackbox design unit <bbdu-name>.
+
+   Examples
+       Consider the following example:
+
+         sg_shell> current_design top
+         sg_shell> assume_path -name BBOX -input d -output q qbar
+
+       This constraint directive indicates that paths exist between input pin
+       d and output pins q and qbar of blackbox design unit BBOX.
+
+       This constraint indicates that paths exist between input pin d and
+       output pins q and qbar of blackbox design unit BBOX.
+
+For Clock-reset Policy
+       For the Clock-Reset policy, clock domain propagation through blackboxes
+       is normally limited as the exact relationship between the input pins
+       and output pins is not known. If only one clock signal is propagated to
+       a blackbox instance, it is assumed that all pins of the blackbox
+       instance are in the domain of that clock signal and further clock
+       domain propagation is performed. However, if more than one clock signal
+       propagates to the instance, it is not possible to assume any clock
+       domain information.
+
+       One way to extend the clock domain propagation through a blackbox
+       instance is to specify which output pins belong to the same clock
+       domain as a particular input pin.
+
+       The Clock_sync01 and Clock_sync02 rules allow you to specify that paths
+       exist between input pins and output pins of blackboxes and thus, clock
+       domain propagation can traverse through these blackboxes.  These paths
+       can be specified using the assume_path keyword in a SpyGlass Design
+       Constraints file.
+
+   Rules
+       The assume_path constraint is used by the all rules of the Clock-Reset
+       policy.
+
+For Constraints Policy
+       For the Constraints policy, assume_path constraint helps in determining
+       different paths available, for a blackbox module, between the specified
+       list of input pins and output pins.
+
+   Rules
+       The assume_path constraint is used by all rules of the Constraints
+       policy.
+
+For Latch policy
+   Rules
+       The assume_path constraint is used by the LatchFeedback rule of the
+       Latch policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    assume_path(1)

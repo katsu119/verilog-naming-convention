@@ -1,0 +1,51 @@
+define_illegal_input_valsg_shell commands documedefine_illegal_input_values(1)
+
+
+
+NAME
+       define_illegal_input_values
+           specifies define_illegal_input_values constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       define_illegal_input_values constraint is used to select the set of
+       illegal input simulation values. If illegal input values are specified
+       for a set of inputs, all input values, not specified for that set of
+       inputs, are considered legal.
+
+Policy dft, dft_dsm
+   Syntax
+       The syntax of the define_illegal_input_values constraint is as follows:
+           define_illegal_input_values
+               -name  <node_names>
+               -value <values>
+
+   Arguments
+        -name <node_names>
+           Specifies the list of node names. The names may refer to internal
+           nodes or top-level ports.
+
+        -value <values>
+           Specifies the list of illegal value combinations. It is the set of
+           valid simulation sequence.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> define_illegal_input_values -name {{I1} {I2}} -values {{00} {11}}
+               In the above example, for nodes, I1 and I2, the invalid set of value
+               combination is 00 and 11. All the values except 00 and 11 are considered
+               valid.
+
+   Rules
+        The define_illegal_input_values constraint is used by Async_06 of dft policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29    define_illegal_input_values(1)

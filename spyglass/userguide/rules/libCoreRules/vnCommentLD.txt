@@ -1,0 +1,82 @@
+C-PRIMITIVE NAME     :  vnCommentLD
+ 
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog+VHDL
+ 
+PURPOSE              :  Checks that various constructs are properly commented.
+ 
+DESIGN VIEW          :  ALLVIEWS
+ 
+LIBRARY NAME         :  libCoreRules
+ 
+SEARCH KEYWORD LIST  :  comment
+ 
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+ 
+DETAILED DESCRIPTION :
+    Checks for a comment on the same line as, or immediately preceeding the 
+    specified construct. The construct on which the rule checking is done will
+    depend on the argument passed.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <perl-fn> <type> <n>
+ 
+    Argument Description:
+        <perl-fn> : A user-defined Perl callback. Name of perl call-back
+            sub-routine. (see the next section for more detail)
+ 
+        <type> : This argument specifies the construct on which the rule
+            checking will be done and can have the following value:
+        gatedclk
+            Require a comment on (or preceeding) a gated clock
+ 
+        <n> : If <n> is 0, require the comment on the same line. If n >0, the
+              comment is required on the same or immediately preceding line.
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Arguments passed to perl callback:
+    i   the comment (if any)
+    ii  the specified type
+    iii the name of the module
+ 
+    The Perl function should return 0 for violation case, 1 for no violation.
+    The global variable $fail_reason can be set to a string value to indicate
+    the reason for a mismatch. This reason will be passed as the first argument
+    of the message.
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) value of $fail_reason, if set
+ 
+OUTPUT MESSAGE LOCATION :
+    On the line the gated clock is deteced
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check that each gated clock has a
+        comment on the same or preceding line.
+        sub commentExists {
+          my @lines = split("\n",shift);
+          return 0 if !defined $lines[0] ;
+          return 1 if $lines[0] =~ m@/@;
+          return 0;
+        }
+        $msg = "Each gated clock listing should have a comment on same or preceding line";
+        spyRegisterRule("Verilog", "GatedClkComment", "",  "",
+                        "vnCommentLD", "Rule", $msg, 10, 
+                        "commentExists gatedclk 1", 1);
+
+        The following Verilog code will give violation in this case:
+        always@( in[2] or in[5] )
+         begin
+             net2 = in[2] ? in[3] : in[4];
+             clock3 = net2 & in[5];        // Gated
+         end 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

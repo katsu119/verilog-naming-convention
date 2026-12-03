@@ -1,0 +1,57 @@
+get_master(1)           sg_shell commands documentation          get_master(1)
+
+
+
+NAME
+       get_master
+           returns the master module of the instance specified
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_master < objects >
+
+DESCRIPTION
+       The "get_master" command creates a collection of master modules of
+       instance object specified. Objects could be named instance or instance
+       collection.
+
+       Following input can be provided to this command
+
+       1. <objects> Create collection of master modules of specified instance
+          objects
+
+RETURN VALUE
+       get_master returns a collection of master nodes of specified object. In
+       case nothing matches specified object an error is returned which can be
+       trapped using catch command.
+
+EXAMPLES
+           sg_shell> get_master inst_X
+           {Xmaster_inst_XX}
+           sg_shell> get_cells
+           {Xinst_XX, Xinst_YX, Xinst_ZX, Xinst_WX}
+           sg_shell> get_master [get_cells]
+           {Xmaster_inst_XX, Xmaster_inst_YX, Xmaster_inst_ZX, Xmaster_inst_WX}
+           sg_shell> current_design [get_master inst_X]
+           {Xmaster_inst_XX}
+           sg_shell> foreach_in_collection i [get_pins -of_objects [get_cells U*]] {
+               puts "pin_name = [get_attribute $i base_name] (cell_name = [get_attribute [get_parent $i] full_name], direction = [get_attribute $i direction])"
+           }
+           pin_name = A (cell_name = U0, direction = input)
+           pin_name = B (cell_name = U0, direction = input)
+           pin_name = Z (cell_name = U0, direction = output)
+           pin_name = A (cell_name = U1, direction = input)
+           pin_name = B (cell_name = U1, direction = input)
+           pin_name = Z (cell_name = U1, direction = output)
+           pin_name = A (cell_name = U2, direction = input)
+           pin_name = B (cell_name = U2, direction = input)
+           pin_name = Z (cell_name = U2, direction = output)
+
+SEE ALSO
+       get_parent(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     get_master(1)

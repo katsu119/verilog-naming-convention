@@ -1,0 +1,29 @@
+rtl_result_dir(1)       sg_shell options documentation       rtl_result_dir(1)
+
+
+
+NAME
+       rtl_result_dir    -    The option will take the RTL run result path
+       from the user and mdb will be loaded for that RTL run result.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GLOBAL
+
+SYNOPSIS
+       sg_shell> set_option rtl_result_dir RTL_results/spyglass_spysch
+
+       sg_shell> set_goal_option rtl_result_dir RTL_results/spyglass_spysch
+
+DESCRIPTION
+       The option will take the RTL run result path from the user and mdb will
+       be loaded for that RTL run result.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                 rtl_result_dir(1)

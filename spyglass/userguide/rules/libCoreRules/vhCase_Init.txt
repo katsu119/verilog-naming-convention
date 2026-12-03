@@ -1,0 +1,67 @@
+
+C-PRIMITIVE NAME     :  vhCase_Init
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive checks miscellaneous checks related to 
+                        case operation based on parameters.
+
+DESIGN VIEW          :  SETUP
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  case construct checks
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks several kind of case statement related 
+    checks based on arguments.These checks are done by analyzer and
+    Spyglass flags violation based on it. 
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        (String)
+      
+    Argument Description:
+        "others"    Check that the others clause is the last in a case statement
+        "range"     Check if case expression is within valid range
+        "type"      Check if case expression denotes a discrete type
+        "overlap"   Check if a case choice is used more than once
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    None
+ 
+OUTPUT MESSAGE LOCATION:
+    Line number of the case statement. 
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example if a 'case' statement does not have 'default' clause as
+        last clause.  
+        
+        $msg = "Default clause should be last clause of Case statement"; 
+
+           spyRegisterRule(
+                    "vhdl", "DefaultClauseInLast", "",  "vhCase_Init", "",
+                    "Guideline", $msg, 2, "others", 1);
+
+        For following VHDL code the rule violates:
+
+           case A is 
+              when "000001" => y<="000";
+              when others => y <="XXX";
+              when "000011"=> y <="111";
+           end case;
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

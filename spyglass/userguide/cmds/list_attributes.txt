@@ -1,0 +1,150 @@
+list_attributes(1)      sg_shell commands documentation     list_attributes(1)
+
+
+
+NAME
+       list_attributes
+           Used to display a list of currently defined attributes.
+
+SCOPE
+       ANY
+
+USAGE
+       list_attributes [-application] [-class class_name | -product
+       product_name | attr_pattern ]  [-verbose]
+
+DESCRIPTION
+       The "list_attributes" command displays a list of currently defined
+       attributes. sg_shell attributes divide into two categories:
+       application-defined and user-defined. By default, list_attributes lists
+       all user-defined attributes. Using the -application option adds all
+       application attributes to the listing. Note that there are many
+       application attributes. It is often useful to limit the listing to a
+       specific
+            - object class using the class_name.
+            - attribute name using attr_pattern.
+            - product using the product_name.
+
+       Following inputs can be provided to this command
+
+       1. [ -application ]  Lists application attributes as well as user-
+          defined attributes.
+
+       2. [ -class class_name ]  Limit the listing to attributes of a single
+          class. Valid classes are adc_node, cdc_conv_node, cdc_glitch_node,
+          cdc_node, clock, clock_domain, design, du_cell, du_net, du_pin,
+          du_port, flat_cell, flat_net, flat_pin, flat_port, lib, lib_cell,
+          lib_pin, lib_timing_arcs, message, pwr_intent_node,
+          pwr_retention_node, pwr_isolation_node, pwr_level_shift_node,
+          pwr_psw_node, pwr_supply_node, reset_flop_node, reset_sync_node,
+          reset, paths_node, cdc_source_node, cdc_conv_signal_node,
+          cdc_glitch_source_node, rule, sdc_node.
+
+       3. [ attr_pattern ]  Limit the listing to attributes matching
+          (wildcards only) attr_pattern (positional argument). attr_pattern
+          and class_name are mutually exclusive.
+
+       4. [ -product product_name ]  Limit the listing to attributes of a
+          single product. Valid products are builtin, cdc, constraints, dft,
+          erc, lowpower, latch, lintom, morelint, power, starc. product_name
+          can be used with attr_pattern which limits the listing to attributes
+          matching attr_pattern for given product.
+
+       5. [ -verbose ]  Display short help on the application attributes as
+          well. This option has no significance if -application is not
+          specified.
+
+RETURN VALUE
+       None.
+
+EXAMPLES
+           sg_shell> list_attributes Xclass lib -application
+
+           ****************************************
+           Report : List of Attribute Definitions
+           ****************************************
+
+           Attribute Name                   Object          Type          Product
+           ----------------------------------------------------------------------
+           full_name                        lib             string        builtin
+           base_name                        lib             string        builtin
+           default_cell_leakage_power       lib             float         builtin
+           default_fanout_load              lib             float         builtin
+           default_inout_pin_cap            lib             float         builtin
+           default_input_pin_cap            lib             float         builtin
+           default_leakage_power_density    lib             float         builtin
+           default_max_capacitance          lib             float         builtin
+           default_max_fanout               lib             float         builtin
+           default_max_transition           lib             float         builtin
+           default_output_pin_cap           lib             float         builtin
+           default_wire_load_area           lib             float         builtin
+           default_wire_load_capacitance    lib             float         builtin
+           default_wire_load_resistance     lib             float         builtin
+           nom_process                      lib             float         builtin
+           nom_temperature                  lib             float         builtin
+           nom_voltage                      lib             float         builtin
+           voltage_unit                     lib             string        builtin
+           time_unit                        lib             string        builtin
+           current_unit                     lib             string        builtin
+           capacitive_load_unit             lib             string        builtin
+           pulling_resistance_unit          lib             string        builtin
+           leakage_power_unit               lib             string        builtin
+           default_connection_class         lib             string        builtin
+           default_operating_conditions     lib             string        builtin
+           default_power_rail               lib             string        builtin
+           default_threshold_voltage_group  lib             string        builtin
+           default_wire_load                lib             string        builtin
+           default_wire_load_mode           lib             string        builtin
+           default_wire_load_selection      lib             string        builtin
+           define_cell_area                 lib             string        builtin
+           delay_model                      lib             string        builtin
+           technology                       lib             string        builtin
+
+           sg_shell> list_attributes -verbose -application default_m*
+
+           ****************************************
+           Report : List of Attribute Definitions
+           ****************************************
+
+             default_max_capacitance
+             -----------------------
+               Object(s) : lib
+               Type      : float
+               Product   : builtin
+               Help      : Default maximum capacitance as defined in the library
+
+             default_max_fanout
+             ------------------
+               Object(s) : lib
+               Type      : float
+               Product   : builtin
+               Help      : Default maximum fan-out as defined in the library
+
+             default_max_transition
+             ----------------------
+               Object(s) : lib
+               Type      : float
+               Product   : builtin
+               Help      : Default maximum transition as defined in the library
+
+           sg_shell> list_attributes -application -product power virtual_*
+
+           ****************************************
+           Report : List of Attribute Definitions
+           ****************************************
+
+             Attribute Name                   Object          Type               Product
+             ---------------------------------------------------------------------------
+             virtual_buffer_info              flat_net        string               power
+             virtual_internal_power           flat_net        float                power
+             virtual_leakage_power            flat_net        float                power
+             virtual_switching_power          flat_net        float                power
+
+SEE ALSO
+       get_attribute(1), set_user_attribute(1), define_user_attribute(1),
+       remove_user_attribute(1), destroy_user_attribute(1),
+       filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29                list_attributes(1)

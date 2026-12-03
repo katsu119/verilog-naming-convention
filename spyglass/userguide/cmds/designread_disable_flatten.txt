@@ -1,0 +1,25 @@
+designread_disable_flattsg_shell options documentdesignread_disable_flatten(1)
+
+
+
+NAME
+       designread_disable_flatten    -    To disable flattening during
+       compile_design command in sg_shell.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option designread_disable_flatten yes
+
+DESCRIPTION
+       This option when specified disables flattening during compile_design
+       command in sg_shell that is by default otherwise ON. If set, flattening
+       is also disabled while opening a project that was last closed on
+       flattened view.
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29     designread_disable_flatten(1)

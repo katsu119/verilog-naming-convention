@@ -1,0 +1,21 @@
+// ===========================================================================
+// waive_legacy.sgdc -- 约束的另一个用途: 免检 (waive)
+// ---------------------------------------------------------------------------
+// 老代码里已经定型的命名，用 waive 白名单挡住，避免一次几千条违规刷屏，
+// 让新代码先干净起来。waive 可以放在 .sgdc 里随 read_file -type sgdc 一起读。
+//
+// 实测：加载本文件后 GNV_SignalName 的 3 条违规消失（26 error -> 23 error），
+// 其它规则不受影响。
+// ===========================================================================
+
+// 按规则免检（全设计）
+waive -rule GNV_SignalName
+
+// 按规则 + 文件免检（只豁免某个老文件）
+// waive -rule GNV_PortName -file legacy/uart.sv
+
+// 按严重度免检（所有 Guideline 级都不报）
+// waive -severity Guideline
+
+// 按规则 + 文件 + 行号区间免检
+// waive -rule GNV_ModuleName -file_lineblock legacy/dma.sv 10 40

@@ -1,0 +1,56 @@
+get_value(1)            sg_shell commands documentation           get_value(1)
+
+
+
+NAME
+       get_value
+           Used to get simulation value of specified design object
+       (port/pin/net) in last cycle
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_value <design_objects>
+
+DESCRIPTION
+       The "get_value" command is used to get simulation value of specified
+       design object (port/pin/net) in last simulation cycle.
+
+       Following input can be provided to this command -
+
+       1.
+        <design_objects> Design object for which simulation value is to be
+        found. It can be specified as a collection of nets/ports/pins matching
+        some user defined criteria; as returned from
+        get_nets,get_ports/get_pins command executed on flat design view.  It
+        can also specified as space separated hierarchical path names of
+        net/port/terminal for which simulation value is to be known.
+
+   Return Values
+       Returns a list of simulation value(s) of design object(s) specified.
+
+       get_value command fails in case of following situations if
+
+           -Design query view type selected is not flat.
+           -Flattened view of design is not present.
+           -A collection of objects has been provided as input to get_value, and those objects are not of flat_net/flat_port/flat_term type.
+           -Design object specified is not found in current design
+
+EXAMPLES
+           sg_shell> set_pref dq_design_view_type flat
+
+           sg_shell> get_value top.clk     #Prints simulation value on top.clk
+
+           sg_shell> get_value [get_nets top.CDC04b.*.*]   #Prints simulation value of all flat nets matching this criteria
+
+           sg_shell> get_value [get_ports top.*]   #Prints simulation value of all flat ports matching this criteria
+
+           sg_shell> get_value [get_pins top.CDC0b.inst.*.*]   #Prints simulation value of all flat terms matching this criteria
+
+SEE ALSO
+       get_ports(1), get_pins(1), get_nets(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      get_value(1)

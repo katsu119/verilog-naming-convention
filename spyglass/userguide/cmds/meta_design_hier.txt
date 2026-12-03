@@ -1,0 +1,46 @@
+meta_design_hier(1)     sg_shell commands documentation    meta_design_hier(1)
+
+
+
+NAME
+       meta_design_hier
+           specifies meta_design_hier constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The meta_design_hier constraint is used to specify the top-level design
+       name and the hierarchical name of the design with respect to the
+       simulation testbench to be used by the Ac_meta01 rule.
+
+Policy
+       Clock-Reset
+
+Syntax
+       meta_design_hier -name <top-design-name>
+           -inst <hier-instance-name>
+
+Arguments
+       <top-design-name>
+           The name of the top-level module for a Verilog design or top-level
+           entity name for a VHDL design.
+
+       <hier-instance-name>
+           The name of the hierarchical instance of the top-level design with
+           respect to the simulation testbench.
+
+Example
+       Consider an example in which the name of the top-level design is FSM,
+       which is instantiated in the testbench top, tb, as I1. In this case,
+       the meta_design_hier constraint should be specified in the following
+       manner:
+
+       sg_shell> meta_design_hier -name FSM -inst tb.I1
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29               meta_design_hier(1)

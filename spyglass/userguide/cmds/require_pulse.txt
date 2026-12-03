@@ -1,0 +1,31 @@
+require_pulse(1)        sg_shell commands documentation       require_pulse(1)
+
+
+
+NAME
+       require_pulse
+           specifies require_pulse constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The require_pulse constraint defines a check that requires a pulse sequence
+         to be established on a certain node when the circuit has been simulated
+         using the condition specified by the -tag argument.
+
+         Used by : Atspeed_21, Info_Atspeed_21
+         Example : require_pulse -tag <condition_name>
+                   -name       <pin/net heir name>
+                   -count      <No of pulses>
+                   -after      <observe_after_bit_number>
+                   -before     <observe_before_bit_number>
+                   -high_width <number_of_bits_during_high_phase>
+                   -low_width  <number_of_bits_during_low_phase>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  require_pulse(1)

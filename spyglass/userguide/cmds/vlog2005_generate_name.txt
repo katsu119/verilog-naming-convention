@@ -1,0 +1,41 @@
+vlog2005_generate_name(1sg_shell options documentatiovlog2005_generate_name(1)
+
+
+
+NAME
+       -vlog2005_generate_name - For Verilog2005 SpyGlass attaches the name to
+       unnamed generate blocks. SpyGlass attaches the name as per the guidance
+       by LRM.
+
+       Any unnamed generate block is attached with N genblk, where N is the
+       number generated in a way that in a given scope every unnamed generate
+       block have different name attach to it. Currently in SpyGlass this
+       naming is enabled only through XenableSV switch. Through this support,
+       we are enabling it under a switch without XenableSV.
+
+       If this switch is passed to SpyGlass in absence of  XenableSV then also
+       Verilog 2005 naming will be enabled.  SpyGlass also has another switch
+       named X-vlog2001_generate_nameX which exactly does the opposite.  I.e.
+       even though the XenableSV switch is passed, it doesnXt enable the
+       Verilog 2005 naming.
+
+       In case both the switches are given on command line then preferences
+       will be given to X-vlog2001_generate_nameX and Verilog 2005 naming will
+       not be enabled.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option vlog2005_generate_name 1
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         vlog2005_generate_name(1)

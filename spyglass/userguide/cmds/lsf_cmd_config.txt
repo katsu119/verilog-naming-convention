@@ -1,0 +1,19 @@
+lsf_cmd_config(1)       sg_shell options documentation       lsf_cmd_config(1)
+
+
+
+NAME
+       lsf_cmd_config    -    to specify the configuration of lsf command
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_goal_option lsf_cmd_config <configuration>
+
+DESCRIPTION
+SEE ALSO
+sg_shell 5.6                      2025-05-29                 lsf_cmd_config(1)

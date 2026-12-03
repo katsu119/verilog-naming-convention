@@ -1,0 +1,66 @@
+C-PRIMITIVE NAME     :  vhResetStorage
+ 
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL
+ 
+PURPOSE              :  Report violation, if storage element is not reset 
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+ 
+SEARCH KEYWORD LIST  :  reset storage
+ 
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive reports violations for all storage elements that can not be 
+    reset i.e the storage element has no reset condition. Depending on the
+    argument passed the primitive will flag violation for storage elements that 
+    are reset with non constant value.       
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        [flag_int_reset]
+
+    Argument Description:
+        flag_int_reset : This is a optional argument. If this argument is passed 
+            the violation will not be flagged if the reset target is driven by
+            non-constant source. If no argument is passed to the primitive the
+            rule will flag a violation if the storage element is reset with a 
+            non-constant value.
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the storage element signal. 
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which process containing the storage element signal, is defined
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check that storage element has not
+        been reset by a constant value.
+        $msg = "Storage element Signal '%s' has not been reset";
+        spyRegisterRule("VHDL", "ResetStorage", "",  "",
+                "vhResetStorage", "Warning", $msg, 5, "", 1); 
+
+        The following VHDL code will give violation in this case:
+        
+        process(clk,reset)
+        begin
+          if reset = '0' then q <= s1 ;     --violation (reset by non-constant)
+          elsif clk'event and clk = '0' then
+             q <= d ;
+          end if ;
+        end process ;  
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

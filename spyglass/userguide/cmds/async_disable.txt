@@ -1,0 +1,25 @@
+async_disable(1)        sg_shell commands documentation       async_disable(1)
+
+
+
+NAME
+       async_disable
+           specifies async_disable constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         async_disable defines pins and values to drive flip-flops set and reset
+         pins
+         to inactive state.
+
+         Used by : ADC, IOT
+         Example : async_disable -name <net-name> -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  async_disable(1)

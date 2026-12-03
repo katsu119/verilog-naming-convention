@@ -1,0 +1,99 @@
+
+C-PRIMITIVE NAME     :  vhIntReset
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Report violation, if internal reset signal are used in
+                        design
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  internal reset 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks for internally generated or conditional 
+    resets signals in the design.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+     Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the reset Signal
+    (%s) Name of the process where reset Signal is used
+    (%d) Line number where process is defined
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which the reset was defined 
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for internal reset signals in the
+        design.
+        
+           $msg = "%s Reset '%s' (%s) not permitted in design";
+           spyRegisterRule(
+                   "vhdl", "InternalReset",  "(OpenMORE 5.4.6.1)",  
+                   "vhIntReset_Init", "vhIntReset", "Guideline", $msg, 2, 
+                   "", 1);
+
+        For following VHDL code the rule violates:
+
+            library ieee;
+            use ieee.std_logic_1164.all;
+ 
+            entity ent is
+            port(
+                 ck                : in std_logic;
+                 asynReset,data    : in std_logic;
+                 output            : out std_logic
+                );
+            end ent;
+
+ 
+            architecture ent of ent is
+ 
+                signal asynReset1_temp , asynReset1: std_logic;
+            begin
+ 
+            -- Asyncronous reset signal derived from inferred DFF followed by 
+            -- AND gate
+                process( ck )
+                begin
+                   if( ck'event and ck = '1' ) then
+                       asynReset1_temp <= asynReset;
+                   end if;
+                end process;
+ 
+                asynReset1 <= asynReset1_temp and '1';
+ 
+            --Asyncronous reset signal driving  sequential element
+                process( ck , asynReset1 )
+                begin
+                    if( not asynReset1='1' ) then
+                         output<='0';
+                    elsif rising_edge(ck) then
+                         output<=data;
+                    end if;
+                end process;
+ 
+             end ent;
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

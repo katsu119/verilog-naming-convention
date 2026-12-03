@@ -1,0 +1,24 @@
+disable_libhdl_lang_infesg_shell options documdisable_libhdl_lang_inference(1)
+
+
+
+NAME
+       disable_libhdl_lang_inference    -    Disable lang inference for source
+       files.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option disable_libhdl_lang_inference yes
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29  disable_libhdl_lang_inference(1)

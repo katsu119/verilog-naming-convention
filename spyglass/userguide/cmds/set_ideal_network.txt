@@ -1,0 +1,49 @@
+set_ideal_network(1)    sg_shell commands documentation   set_ideal_network(1)
+
+
+
+NAME
+       set_ideal_network
+                        Marks a set of ports or pins in the current design as
+       sources of an ideal network.  This disables timing update and
+       optimization of  cells  and  nets  in  the transitive fanout of the
+       specified objects.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This command marks a set of ports or pins  in  the  current  design  as
+       sources  of an ideal network.
+
+Syntax
+       integer set_ideal_network
+                     object_list
+                     [-dont_care_placement]
+                     [-no_propagate]
+
+Arguments
+       object_list
+           Specifies a list of objects (ports, pins, or nets)  to  mark  as
+           the  sources  of an ideal network.
+
+       -dont_care_placement
+           Indicates that the ideal network is not considered in placement.
+
+       -no_propagate
+           Indicates that the ideal network is not propagated through logic
+           gates, but it still propagates through hierarchies.
+
+Examples
+       The following example creates an ideal network on objects in  a  design
+       named CLOCK_GEN.
+
+                sg_shell> current_design CLOCK_GEN
+                sg_shell> set_ideal_network {port1 port2}
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              set_ideal_network(1)

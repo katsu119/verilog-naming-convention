@@ -1,0 +1,30 @@
+ignore_undefined_rules(1sg_shell options documentatioignore_undefined_rules(1)
+
+
+
+NAME
+       ignore_undefined_rules    -    Continue after issuing a warning message
+       if an undefined rule is specified.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       GOAL
+
+SYNOPSIS
+       sg_shell> set_goal_option ignore_undefined_rules yes
+
+DESCRIPTION
+       Allows SpyGlass to continue after issuing a warning message if an
+       undefined rule is specified in the spyglass run.
+
+       By default, SpyGlass exits with an error if you specify a rule that
+       does not exist in any of the specified policies.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         ignore_undefined_rules(1)

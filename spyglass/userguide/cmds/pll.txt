@@ -1,0 +1,27 @@
+pll(1)                  sg_shell commands documentation                 pll(1)
+
+
+
+NAME
+       pll
+           specifies pll constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The pll constraint is used to specify the PLL (Phase Lock Loops)
+         modules.
+
+         Note: The pll constraint will be deprecated in a future SpyGlass release.
+         Please make use of clock_shaper constraint in place of this constraint.
+
+         Note: Any module declared as a pll will automatically be blackboxed in
+         DFT_DSM.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                            pll(1)

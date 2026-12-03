@@ -1,0 +1,69 @@
+C-PRIMITIVE NAME     :  vsInferLatch
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Check for and report inferred latches and runs 
+                        post-synthesis
+
+DESIGN VIEW          :  VSDU (Hierarchical netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  Infer latches post synthesis
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    Check for and report inferred latches and runs post-synthesis. 
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        [noliblatch] | [ignoremodule <list_of_modues>]
+           
+    Argument Description:
+        If no argument is given then violation is flagged for both the inferred
+        latches from behavioural code and explicitly instantiated latch cells
+        from .lib.
+        
+        [noliblatch]  - If passed, primitive will not flag latch cells instantiated
+            from .lib
+        [alllatch]    - If passed, primitive will check for all latches rather than 
+                        just explicit latch.
+        
+        [ignoremodule <list_of_modues>]
+            This is an optional argument. If passed along with list of modules
+            then no rule checking will be done for those modules which starts 
+            with these names.  List passed will be 'comma' seperated list of 
+            modules e.g.
+            "ignoremodule a,b,c,d"
+                no rule checking for modules starting with names a,b,c,d
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s)  Name of the latch output signal
+
+OUTPUT MESSAGE LOCATION :
+    At the first place the latch output signal is assigned
+   
+OUTPUT SCHEMATIC :
+    The latch inferred will be highlighted.
+   
+EXAMPLES :
+    1. This example illustrates how to register a rule that flags the latches
+       in the design
+       
+       $msg = "Latch inferred for signal '%s'";
+       spyRegisterRule("vhdl", "Example",  "",  
+               "vsInferLatchInit", "vsInferLatch", 
+                "Warning", $msg, 5, "", !($fast));
+
+    2. Refer Atrenta Policy : lint, rule W18
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft

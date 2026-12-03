@@ -1,0 +1,63 @@
+    
+C-PRIMITIVE NAME     :  veNoImplicit
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General Purpose Function to check for the presence
+                        of implicit net declarations
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  implicit net 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks for the presence of implicit net declarations.
+    It disallows implicitly declared nets. While implicit net declarations
+    may be convenient for handling unconnected (don't care) outputs, 
+    they can also result through mis-spelling of net names which are intended
+    to be connected. Running this check ensures at minimum that all implicit
+    declarations are flagged. If you require all nets to be declared,
+    this primitive effectively becomes a spell-check for net connections -
+    any violation found will represent a true error.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        None 
+      
+    Argument Description:
+        Not Applicable
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the implicit net
+
+OUTPUT MESSAGE LOCATION :
+    At the statement at which net is implicitly declared
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for the presence of implicit
+        net declarations
+        $msg = "Net '%s' declared implicitly";
+        spyRegisterRule(
+              "Verilog", "noImplicitNet", "",
+              "veNoImplicitInit", "veNoImplicit",
+              "Guideline",$msg, 2, "", 1);
+        
+    2.  Refer Atrenta Policy : lint, rule W154
+
+REVISION HISTORY :
+    Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

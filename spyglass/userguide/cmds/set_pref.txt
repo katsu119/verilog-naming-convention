@@ -1,0 +1,58 @@
+set_pref(1)             sg_shell commands documentation            set_pref(1)
+
+
+
+NAME
+       set_pref
+           Used to set the specified preference variable to its specified
+       value
+
+SCOPE
+       ANY
+
+USAGE
+       set_pref  <variable_name> <value>
+
+SYNOPSIS
+           <variable_name>                    string
+           <value>                            string or list
+
+           Both are mandatory options.
+
+   Return Values
+           returns preference value being set
+
+DESCRIPTION
+       The "set_pref" command is used to set the specified preference variable
+       to the specified value. The effect of the setting done is usually
+       visible immediately after setting the variable. Though this command can
+       be specified anywhere, but the usual location is sg_shell's startup
+       file (i.e., $HOME/.sg_shell.startup or $CWD/.sg_shell.startup).
+       Usually, the settings done through "set_pref" commands will be expected
+       to remain for the entire session of sg_shell, and that's why they make
+       more sense in the startup files.
+
+       The list of recognized preference variables can be viewed by using
+       "help -preferences" command. Further, help for any particular
+       preference variable can be seen by using "help -preferences
+       <variable_name>". Alternatively, "man <variable_name>" can also be used
+       to see the details of a particular preference variable.
+
+EXAMPLES
+       To set the command log file name to a unique file name,
+
+           sg_shell> set_pref sh_command_log_file "sg_shell_command_[clock seconds].log"
+           set_pref: info: command log file is now at `sg_shell_command_1255369133.log'
+                           (Previously, it was at `./sg_shell_command.log')
+
+       Note: The above informational message is going to be specific to each
+       preference variable.
+
+SEE ALSO
+       get_pref(1), help(1), sh_command_log_file(1),
+       goal_enforce_prerequisite(1), goal_show_hidden(1),
+       dq_design_view_type(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       set_pref(1)

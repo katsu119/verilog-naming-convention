@@ -1,0 +1,33 @@
+inferblackbox_iterationssg_shell options documentatinferblackbox_iterations(1)
+
+
+
+NAME
+       inferblackbox_iterations    -    Infer direction of blackbox ports
+       through multiple iterations.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option  inferblackbox_iterations 3
+
+DESCRIPTION
+       The cmdline option is used to infer direction of blackbox ports through
+       multiple iterations. While inferring blackbox directions it is always
+       not possible to assign a definite port direction based on the
+       connectivity with non blackbox instances in a single iteration. This
+       option takes an integer argument which specifies the number of
+       iterations (effort) the tool's black box port direction algorithm will
+       run before finalizing the port directions. Typically 3 to 4 iterations
+       are enough to converge on a good estimate of port direction.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29       inferblackbox_iterations(1)

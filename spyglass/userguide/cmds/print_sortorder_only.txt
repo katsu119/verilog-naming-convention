@@ -1,0 +1,30 @@
+print_sortorder_only(1) sg_shell options documentation print_sortorder_only(1)
+
+
+
+NAME
+       print_sortorder_only    -    Prints the list of sorted VHDL files and
+       exits.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option print_sortorder_only yes
+
+DESCRIPTION
+       This debugging option is used to print the list of sorted VHDL files.
+
+       NOTE: The print option is used only with the sort option.
+
+       NOTE: Spyglass exits after printing the sorted VHDL files.
+
+SEE ALSO
+       sort
+
+
+
+sg_shell 5.6                      2025-05-29           print_sortorder_only(1)

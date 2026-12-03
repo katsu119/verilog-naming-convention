@@ -1,0 +1,66 @@
+C-PRIMITIVE NAME     :  vhArrayIndex
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This is a function for checking range direction of
+                        multibit signals and ports,and flags violation if 
+                        it not according to convention specified by user.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  array index
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks range direction of multibit signals and 
+    ports present in the design.By-default if range direction is ascending the 
+    rule flags violation. But user can change this behaviour by passing 
+    argument 'to' so that decending range will flag insted of ascending range.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        [to] [ignoremem]
+      
+    Argument Description:
+        [to]        : String 'to'. If specified, rule will check that multibit 
+                      signals and ports to be defined as (x to y) instead of 
+                      (y downto x).
+                      The default is to check that multibit signals and ports 
+                      to be defined as (y downto x) instead of (x to y).
+        [ignoremem] : String 'ignoremem'. Handle multi-dimensional arrays if 
+                      this argument "ignoremem" is passed else ignore.
+        
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Signal/Port Name
+    (%s) Correct order
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which Signal/Port was defined 
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1   This example illustrates how to check that range direction of signals
+        or ports are in the correct order.
+   
+        $ArrayIndex_msg = "Declare multibit signal '%s' as (%s)"; 
+        spyRegisterRule(
+                "vhdl", "ArrayIndex", "(OpenMORE 5.2.1.10)", "",
+                "vhArrayIndex", "Rule", $ArrayIndex_msg, 5, "ignoremem", 1);
+
+    2.  Refer Atrenta Policy : openmore, rule ArrayIndex
+
+       
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

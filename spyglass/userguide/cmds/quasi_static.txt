@@ -1,0 +1,35 @@
+quasi_static(1)         sg_shell commands documentation        quasi_static(1)
+
+
+
+NAME
+       quasi_static
+           specifies quasi_static constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         This constraint is used to specify signals whose value is predominantly
+         static(e.g. configuration signals). Crossings involving such signals
+         are suppressed while checking for unsynchronized crossings.
+
+         Syntax: quasi_static -name <sig-name-list>
+         Where,
+             <sig-name-list>: Space separated list of hierarchical net names of
+                            predominantly-static signals. Bit-selects,
+                            part-selects and wild-card names can also be
+                            specified.
+
+         This constraint is used by all clock synchronization rules except
+         Clock_sync05 and Clock_sync06.
+
+         Example:
+             quasi_static -name "top.I1.NetA2B[0]"
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   quasi_static(1)

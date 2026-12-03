@@ -1,0 +1,39 @@
+show_error(1)           sg_shell commands documentation          show_error(1)
+
+
+
+NAME
+       show_error
+           Displays the last error that occurred during a particular command
+       invocation along with its trace
+
+SCOPE
+       ANY
+
+USAGE
+       show_error
+
+SYNOPSIS
+   Invocations
+           show_error
+
+   Return Values
+           None
+
+DESCRIPTION
+       "show_error" command displays the last error that occurred during a
+       particular command execution along with its trace.
+
+EXAMPLES
+           sg_shell> this_is_an_erroneous_command
+           invalid command name "this_is_an_erroneous_command"
+           sg_shell> show_error
+           Detailed Error Trace
+           --------------------
+
+             invalid command name "this_is_an_erroneous_command"
+                 while executing
+             "this_is_an_erroneous_command"
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29                     show_error(1)

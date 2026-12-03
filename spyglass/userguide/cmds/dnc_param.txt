@@ -1,0 +1,55 @@
+dnc_param(1)            sg_shell options documentation            dnc_param(1)
+
+
+
+NAME
+       dnc_param    -    Sets the specified VHDL generics and Verilog
+       parameters as do not care during abstract model generation.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option dnc_param <val_list>
+
+DESCRIPTION
+       Sets the specified VHDL generics and Verilog parameters as do not care
+       during abstract model generation.
+
+       You can specify the key name in entity-name.generic-name format for
+       VHDL or in module-name.parameter-name format for Verilog. The names are
+       case-insensitive for VHDL generics and case-sensitive for Verilog
+       parameters.
+
+       In a normal design hierarchy, it is possible to define parameterizable
+       design units, where the value of the parameter (in Verilog) or generic
+       (in VHDL) is defined when the design unit is instantiated in the
+       hierarchy. In order to be able to define a value for a parameter or
+       generici as do not care during abstract model generation, you can use
+       the dnc_ param option.
+
+   To define a dnc_param for a generic/parameter
+       To set dnc_param for a parameter, you must specify the instance of the
+       parameter you wish to define. In VHDL, this means the
+       entity_name.generic_name, while in Verilog it means the
+       module_name.parameter_name.
+
+       For example, to set the VHDL generic width in entity control as do not
+       care, enter the following as part of the SpyGlass invocation:
+
+       sg_shell> set_option dnc_param "control.width"
+
+       To set the Verilog parameter limit in module block1 as do not care,
+       enter the following as part of the SpyGlass invocation:
+
+       sg_shell> set_option dnc_param "block1.limit"
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                      dnc_param(1)

@@ -1,0 +1,61 @@
+set_load(1)             sg_shell commands documentation            set_load(1)
+
+
+
+NAME
+       set_load
+               Sets  the load attribute to a specified value on specified
+       ports and nets.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This command sets the load attribute on ports and nets in  the  current
+       design.
+
+Syntax
+       status set_load
+                     value
+                     objects
+                     [-subtract_pin_load]
+                     [-min]
+                     [-max]
+                     [[-pin_load] [-wire_load]]
+
+Arguments
+       value
+           pecifies the value with which to set the load attribute on  the
+           ports  and  nets  contained  in  objects.
+
+       objects
+           Specifies  a  list of ports and nets in the current design whose
+           loads are to be set.
+
+       -subtract_pin_load
+           Indicates that the current pin capacitances of the net are to be
+           subtracted  from  value before the net load value is set.
+
+       -min
+           Indicates  that  the  load value is to be used for minimum delay
+           analysis.
+
+       -max
+           Indicates  that  the  load value is to be used for maximum delay
+           analysis.
+
+       [-pin_load] [-wire_load]
+           Indicates  whether  the  specified  value  on  the port is to be
+           treated as a pin load, as  a  wire  load,  or  as  both
+
+Examples
+       The following example sets  a  load  of  2  units  to  the  port  named
+       the_answer:
+                                sg_shell> set_load 2 the_answer
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       set_load(1)

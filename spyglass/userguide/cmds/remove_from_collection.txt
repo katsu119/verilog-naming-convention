@@ -1,0 +1,105 @@
+remove_from_collection(1sg_shell commands documentatiremove_from_collection(1)
+
+
+
+NAME
+       remove_from_collection
+           Remove object(s) from a base collection and form a new collection
+
+SCOPE
+       PROJECT
+
+USAGE
+       remove_from_collection  [-intersect] <base_collection> <objects>
+
+DESCRIPTION
+       The "remove_from_collection" command is used to remove elements from a
+       collection, creating a new collection.
+
+       If the -intersect option is specified then all elements in <"objects">
+       which are also present in <"base_collection"> are retained while others
+       are removed. By default, all elements in <objects> which are also
+       present in <base_collection> are removed in the result collection.
+
+       Depending on the nature of the <"base_collection"> following actions
+       are taken on the <"objects">.
+
+       If the <"base_collection"> is homogeneous i.e. all objects in the
+       collection are of same object class
+           o <"objects"> is a collection - simply removes/retains the objects
+       in <"objects"> from <base_collection> in the result collection.
+           o <"objects"> is a pattern - searches for the design objects name
+       patterns using the object class of the base collection and then
+       removes/retains all the matched objects in the resulting collection
+
+       If the <"base_collection"> is heterogeneous i.e. not all objects in the
+       collection are of same object class
+           o <"objects"> is a collection - simply removes/retains the objects
+       in <"objects"> in the result collection.
+           o <"objects"> is a pattern - all these implicit object patterns are
+       ignored
+
+       If the <"objects"> is empty ""
+           o -intersect is provided - the result is also empty.
+           o -intersect is not provided - the result is a copy of the
+       <"base_collection">.
+
+       Following inputs can be provided to this command
+
+       1. [-intersect]  Indicates that objects in <"objects"> also present in
+          <"base_collection"> are to be retained in the result collection. By
+          default, these objects are removed from the result collection.
+
+       2. <base_collection>  Specifies the base collection from which objects
+          are to be removed/retained.
+
+       3. <objects>  Specifies a list of named objects or collections to be
+          removed/retained from the <"base_collection"> in the result.
+
+RETURN VALUE
+       Returns a new collection with the objects in <"objects">
+       removed/retained from <"base_collection">. In case of unsuccessful
+       execution an error is returned which can be trapped using catch
+       command.
+
+EXAMPLES
+           sg_shell> set cells [get_cells U*]
+           {"U0", "U1", "U2"}
+
+           sg_shell> set nets [get_nets N*]
+           {"N0", "N1", "N2"}
+
+           sg_shell> remove_from_collection $cells U1
+           {"U0", "U2"}
+
+           sg_shell> remove_from_collection $nets [get_nets N1]
+           {"N0", "N2"}
+
+           sg_shell> set mix [add_to_collection $cells $nets]
+           {"U0", "U1", "U2", "N0", "N1", "N2"}
+
+           sg_shell> remove_from_collection $mix N*
+           remove_from_collection: warning: nothing implicitly matched `N*'
+           {"U0", "U1", "U2", "N0", "N1", "N2"}
+
+           sg_shell> remove_from_collection $mix [get_nets N2]
+           {"U0", "U1", "U2", "N0", "N1"}
+
+           sg_shell> remove_from_collection $cells ""
+           {"U0", "U1", "U2"}
+
+           sg_shell> remove_from_collection $cells "" -intersect
+
+           sg_shell> remove_from_collection $mix [get_cells]
+           {"N0", "N1", "N2"}
+
+           sg_shell> remove_from_collection $mix [get_nets] -intersect
+           {"N0", "N1", "N2"}
+
+SEE ALSO
+       append_to_collection(1), add_to_collection(1), sizeof_collection(1),
+       filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29         remove_from_collection(1)

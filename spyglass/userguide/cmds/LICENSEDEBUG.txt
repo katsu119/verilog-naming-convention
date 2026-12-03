@@ -1,0 +1,65 @@
+LICENSEDEBUG(1)         sg_shell options documentation         LICENSEDEBUG(1)
+
+
+
+NAME
+       LICENSEDEBUG    -    Prints license debug information on the screen.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option LICENSEDEBUG 1
+
+DESCRIPTION
+       Prints the following license debug information on the screen and in the
+       SpyGlass log file, spyglass.log, in the given order:
+
+       X Values of ATRENTA_LICENSE_FILE and LM_LICENSE_FILE The host IP(s) set
+       in these variables is used to search for licenses.
+
+       NOTE: ATRENTA_LICENSE_FILE is given preference overLM_LICENSE_FILE.
+
+       X License checkout start message followed by end message for each
+       license checked out Here, the time elapsed during the checkout process
+       is also printed.  This information is useful if the license checkout
+       time needs to be benchmarked.  In addition, the checkout server name
+       (and server host id) is also printed. This information helps in
+       identifying the servers from where various features have been checked
+       out. On reviewing this data, you may want to rearrange the settings in
+       the ATRENTA_LICENSE_FILE/LM_LICENSE_FILE variable to get the features
+       checkout from the nearest server(s), if the license servers are
+       geographically distributed, for quick turnaround time.
+
+       X Summary for the licenses that are checked out when policies are being
+       loaded in the initial stages of SpyGlass run. This information is
+       printed in the following order:
+
+       -->Total number of features successfully checked out
+
+       -->Total number of denied licensing calls
+
+       -->Total time between first and last licensing call
+
+       -->Total time elapsed in successful licensing calls
+
+       -->Total time elapsed in failed licensing calls
+
+       -->Total time elapsed in licensing calls
+
+       Here, some rules also checkout few licenses when they run. The summary
+       for such license checkouts will not be printed. However, license
+       checkout start and end messages are printed for these licenses.
+
+       All the license debug information starts with ##LICENSEDEBUG: to aid in
+       quick scanning of license related debugging information.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                   LICENSEDEBUG(1)

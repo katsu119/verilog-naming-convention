@@ -1,0 +1,69 @@
+    
+C-PRIMITIVE NAME     :  vnOneClockDomain
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Function to check if the design contains more 
+                        than one clock.
+
+DESIGN VIEW          :  FLATDU (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  clock domain  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive checks if the design contains more than one clock.
+    Many designs require multiple clock domains, but interaction between
+    those domains requires careful management for many reasons - correct
+    synchronization, DFT support emulation support and others. This primitive
+    simply displays the source of each clock driving a domain, if there is
+    more than one domain.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        None
+        
+    Argument Description:
+        Not Applicable  
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s)  Name of the first clock
+    (%s)  Name of the current clock
+      
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the the first place where the
+    'current' clock is used
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check whether a design contains
+        more than one clock.
+        $msg = "Multiple clock domains detected in design. First: '%1', current: '%2'";
+        spyRegisterRule(
+                "Verilog", "clockdomain",  "",
+                "vnOneClockDomainInit","vnOneClockDomain",
+                "Warning", $msg, 5, "", 1);
+
+       The following Verilog code will give violation in this case:
+  
+       always @(negedge clk1) // first clock domain
+       out1 <= in1 & in2;
+
+       always @(posedge clk2) // second clock domain
+       out2 <= in2 | in3;
+
+REVISION HISTORY :
+    Jan-29-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+

@@ -1,0 +1,51 @@
+force_compile(1)        sg_shell options documentation        force_compile(1)
+
+
+
+NAME
+       force_compile    -    Forces compilation of libhdlfiles.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option force_compile true
+
+DESCRIPTION
+       This option forces compilation of libhdlfiles, ignoring the Makefile
+       support.
+
+       When you compile the RTL libraries by using single step precompilation
+       (with elab_precompile command), SpyGlass incrementally compiles these
+       libraries. However, it may happen that the libraries, which have
+       already been compiled earlier are again specified for compilation
+       through the libhdlfiles option. In such cases, the makefile based
+       support in SpyGlass would enable a recompilation of the library only if
+       any of the following conditions hold true:
+
+        X If any of the dependent libraries have changed. The list of dependent libraries is recorded at the time of library compilation.
+        X If the file set in current compilation is different from the one contained inside the existing precompile dump Recompilation occurs if you add a file from the current set.
+        X If the checksum of the current file is different from its corresponding file precompiled earlier.
+
+       If you have compiled certain design files at a particular physical
+       location by using the work option then you should not compile the
+       design files at the same physical path by using the libhdlfile switch.
+       This is required to ensure that precompile runs performed with the work
+       switch are separate from precompile runs performed with the libhdlfile
+       switch. This would make option work compilation free from the criteria
+       of deciding whether a recompilation should be performed.
+
+       However, if you mix these two modes of precompilation then SpyGlass
+       might generate an error (Out of date error) in the libhdlfile run. To
+       avoid this error, you can swich off the makefile support by specifying
+       the force_compile option.
+
+SEE ALSO
+        elab_precompile
+
+
+
+sg_shell 5.6                      2025-05-29                  force_compile(1)

@@ -1,0 +1,59 @@
+clock_group(1)          sg_shell commands documentation         clock_group(1)
+
+
+
+NAME
+       clock_group
+           specifies clock_group constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         To define clock_group relation between clocks, clock_group constraint is
+         used. clock_group constraint can
+         be specified in terms of SDC clock names or SDC clock_pin names.
+
+         Syntax of clock_group command :
+
+         current_design <du-name>
+
+         clock_group -name <clock_group-name>
+               [ -clock_pin <clk-pin-name-list> ]
+               [ -clock <SDC-clk-name-list> ]
+         Where :
+         <du-name> : The top-level module name (for verlog designs) or the top-level
+         entity name (for VHDL designs) or
+                   a synthesis partition name specified using the block keyword.
+         -name <clock_group-name> : (Mandatory) Specifies the clock_group name. The
+         clock_group name can be any valid string.
+         -clock_pin <clk-pin-name-list> : (Optional) Specifies the design clock pin
+         names as a space-separated list.
+         -clock <SDC-clk-name-list> : (Optional) Specifies the SDC clock names as a
+         space-separated list.
+
+         If more than one clocks are defined in the same clock_group then all these
+         clocks will be assumed as synchronous.
+         Clocks specified in different clock_group will be assumed as asynchronous.
+
+         Example :
+             current_design top
+             clock_group -name d1 -clock { C1 C2 }
+             clock_group -name d2 -clock { C3 }
+
+             Here clocks C1 & C2 are synchronous, and clocks C3 & C1 and C3 & C2 are
+         asynchronous.
+
+         Same clock can't be specified in two different clock_group. Otherwise,
+         DomainSanityCheck rule will report FATAL
+         error.
+
+         Used By:Clk_Gen05, Clk_Lat03, Clk_Uncert03, False_Path07, False_Path08,
+         Domain_SGDC_Consis.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    clock_group(1)

@@ -1,0 +1,64 @@
+overloadpolicy(1)       sg_shell options documentation       overloadpolicy(1)
+
+
+
+NAME
+       overloadpolicy    -     Runs the specified policies with the overloaded
+       components.
+
+TYPE
+       LIST
+
+SCOPE
+       GOAL
+
+SYNOPSIS
+       sg_shell> set_goal_option overloadpolicy <policy_name>
+
+DESCRIPTION
+       Runs the specified policies with the overloaded components, if any.
+
+       NOTE: The rule-checking results with overloaded policies may be
+       different from results from normal policies.
+
+       If you do not specify this option, overloaded policy components, if any
+       are ignored and normal policies are run.  SpyGlass provides the feature
+       to overload a policy to meet local preferences of user base. This
+       feature is typically required when you want to use Atrenta-standard
+       policy but with certain customizations such as different severity-
+       labels, pod-cut description, alias name, etc.
+
+       Under this feature, you need to create another file named
+       <policy-name>- policy-overload.pl where <policy-name> is the name of
+       the original policy you want to overload. Thus, to overload the Lint
+       policy, you need to create a file named lint-policy-overload.pl file.
+
+       To learn about creating policy overload files, see the SpyGlass Policy
+       Customization Guide.
+
+       The policy overload files are searched using the same I option
+       mechanism as used for custom policies.
+
+       Use of policy overload feature is controlled by the overloadpolicy
+       option as follows:
+
+           Command                                 Effect
+           Specification
+
+           set_goal_option overloadpolicy none          Disables search and loading of overload files.
+           or not specified
+
+           set_goal_option overloadpolicy a,b           Apply policy overload to policy named 'a' and 'b' only
+                                                   (assuming one or more of these policy are selected to run.
+
+           set_goal_option overloadpolicy all           Apply policy overload on all policy selected to run. If
+                                                   policy overload file is not found for any policy, it is
+                                                   considered as an error condition, and (frequently) may
+                                                   be because of incorrect or no X-IX specification.
+
+SEE ALSO
+       overloadpolicies, overload
+
+
+
+sg_shell 5.6                      2025-05-29                 overloadpolicy(1)

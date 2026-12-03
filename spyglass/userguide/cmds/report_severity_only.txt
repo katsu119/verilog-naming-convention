@@ -1,0 +1,25 @@
+report_severity_only(1) sg_shell options documentation report_severity_only(1)
+
+
+
+NAME
+       report_severity_only    -    for executing only specified severity
+       rules.
+
+TYPE
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option report_severity_only severity
+
+DESCRIPTION
+       report_severity_only    -    for executing only specified severity
+       rules.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           report_severity_only(1)

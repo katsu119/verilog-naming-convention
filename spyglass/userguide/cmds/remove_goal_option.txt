@@ -1,0 +1,44 @@
+remove_goal_option(1)   sg_shell commands documentation  remove_goal_option(1)
+
+
+
+NAME
+       remove_goal_option
+           Used to remove or unset specified option in goal scope.
+
+SCOPE
+       GOAL
+
+USAGE
+       remove_goal_option  <option_name>
+
+SYNOPSIS
+   Return Values
+           returns option_value set before unsetting
+
+DESCRIPTION
+       The "remove_goal_option" sg_shell command is used to remove or unset an
+       option from goal scope. To remove an option for project scope
+       "remove_option" command is used.
+
+       There is no sanity check done on <option_name>, and if wrong
+       <option_name> is specified, then nothing is printed on screen, and
+       control comes back to sg_shell prompt.
+
+EXAMPLES
+       For example to remove report goal option set earlier:
+
+           sg_shell> set_goal_option report { drag inline }
+           sg_shell> get_goal_option report
+           drag inline
+           sg_shell> remove_goal_option report
+           sg_shell> get_goal_option report
+           sg_shell>
+
+SEE ALSO
+       set_option(1), set_goal_option(1), get_option(1), get_goal_option(1),
+       get_run_option(1), remove_option(1)
+
+
+
+sg_shell 5.6                      2025-05-29             remove_goal_option(1)

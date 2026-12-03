@@ -1,0 +1,184 @@
+cdc_false_path(1)       sg_shell commands documentation      cdc_false_path(1)
+
+
+
+NAME
+       cdc_false_path
+           specifies cdc_false_path constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The cdc_false_path constraint is used to specify false paths so that
+       clock-domain crossings along these paths are ignored for rule-checking.
+
+       Clock-domain crossings that are ignored as cdc_false_path constraint
+       was set on these paths are listed in Section C of The Clock-Reset-
+       Detail Report of the Clock-Reset policy.
+
+       The internal rule FalsePathSetup checks for valid cdc_false_path
+       constraints.
+
+       NOTE: See the application note Using the cdc_false_path Constraints for
+       detailed usage information.
+
+       If you want to suppress rule-checking on crossings that contain static
+       signals, you can also use the quasi_static constraint.
+
+Policy
+       Clock-Reset
+
+Syntax
+       Use the cdc_false_path constraint as follows to specify the false
+       paths:
+           current_design <du-name>
+           cdc_false_path
+           [ -from <obj1-name> ]
+           [ -to <obj2-name> ]
+           [ -through <obj3-name> ]
+
+Arguments
+       <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs)
+
+       <obj1-name>
+           The name of a clock, a clock tag (specified by the -tag argument of
+           the clock constraint), a master design unit, a flip-flop output
+           net, a port of a master design unit of the source.
+
+           NOTE: Wild card expressions are matched to clock tag names only if
+           no nets are present in the design with the same name. If a net is
+           found in the design, clock tag name will not be inferred.
+
+       <obj2-name>
+           The name of a clock, a clock tag (specified by the -tag argument of
+           the clock constraint), a master design unit, a flip-flop input net,
+           a flip-flop output nets, or a port of a master design unit of the
+           destination.
+
+       <obj3-name>
+           The name of an internal net, a master design unit, or a port of a
+           master design unit.
+
+       You can use C-type regular expressions while specifying names.
+
+       You can also use a combination of wildcard characters (X*X and X?X)
+       when specifying names.
+
+       NOTE: Set the hier_wild_card parameter to no to explicitly specify
+       wildcard for each hierarchy. For example, by default, the top.*.n1
+       expression is matched with the hierarchies, top.u1.n1 and top.u1.u2.n1.
+       However, if this parameter is set to no, the cdc_false_path constraint
+       matches only top.u1.n1.
+
+       Setting the value of the hier_wild_card parameter to no improves
+       runtime performance of the cdc_false_path constraint.
+
+Advantages of Using cdc_false_path Constraint
+       For CDC checks, use the cdc_false_path constraint instead of waivers.
+       Some of the advantages of using the cdc_false_path constraint are as
+       follows:
+
+       * Targets CDC violations with Xto, -through, -from that accommodate
+         various schemes of filtering for crossings, for example, Xfrom clk1
+         will take out all crossings initiated at flipflops clocked by clk1.
+
+       * The constraint is understood by rules (waivers are applied post
+         process), and as a result crossings as well as convergence issues may
+         get filtered based on the cdc_false_path specification.
+
+       * More portable as it does not refer to rule names or messages.
+
+       * Reduces the size of the *.vdb file.
+
+       * As compared to the quasi_static constraint, the cdc_false_path
+         constraint provides more flexibility in specifying the type of
+         crossing through various options (-from, -to, and -through).
+
+       If one_cross_per_dest parameter set to yes and if a crossing (s1->d1)
+       is waived off using cdc_false_path constraint (source s1 for a
+       destination d1), the other crossing (s2->d1) of the same destination
+       having another source s2 is reported. In case of waivers specified for
+       one source (s1->d1), none of the crossings (s1->d1, s2->d1) will be
+       reported for the destination.
+
+Specifying Arguments of the cdc_false_path Constraint Please note the
+       following points:
+       •   You must specify at least one of the -from, -to, and -through
+           arguments.
+
+       •   When you specify a clock name (hierarchical net name) with the
+           -from or -to argument should be a hierarchical net name. Then the
+           applicable paths are paths originating from or terminating at
+           flipflops triggered by the specified clock.
+
+       •   When a master design unit is specified with the -from or -to
+           arguments, then the applicable paths are paths originating from or
+           terminating at all flip-flops in all instances of the specified
+           design unit. When you specify a master design unit name with the
+           -through argument, then the applicable paths are all paths passing
+           through all instances of the specified design unit.
+
+       •   When you specify a flip-flop output net (hierarchical net name)
+           with the -from or -to arguments, then the applicable paths are
+           paths originating from or terminating at the corresponding flip-
+           flop.
+
+       •   When you specify a pin name (of a master design unit) (in
+           <du-name>/<pin-name> format) with the -from or -to arguments, then
+           the applicable paths are paths originating from or terminating at
+           all flip-flops connected to the specified pin in all instances of
+           the corresponding master design unit. When you specify a pin name
+           (of a master design unit) with the -through argument, then the
+           applicable paths are all paths passing through the specified pin in
+           all instances of the corresponding master design unit.
+
+       •   When you specify an internal net (hierarchical net name) with the
+           -through argument, then the applicable paths are paths containing
+           the specified net.
+
+       •   When you specify a clock net with the -from or -to arguments, only
+           those flip-flops that are exclusively triggered by the clock net
+           are considered. Flip-flops where this clock net and some other
+           clock net(s) are converging are not considered.
+
+       •   To waive a clock crossing involving a flip-flop or a latch
+           triggered by merged clocks, you should specify each clock pair.
+           NOTE: When more than one clock is reaching a clock pin of a flip-
+           flop or a latch, such clocks are called merged clocks.
+
+       The crossing is reported if you do not specify all the combinations of
+       clock pairs. The violation message reports the clock pair that is not
+       specified by using the cdc_false_path constraint is reported.
+
+       NOTE: This is not supported for crossings that involve black boxes or
+       primary ports.
+
+Example
+       Some examples of the cdc_false_path constraint are as follows:
+           cdc_false_path -from clk1 -to top.lower.q The above specification
+       suppresses all paths originating from flip-flops triggered by clock
+       clk1 and terminating at flip-flop top.lower.q.
+
+            cdc_false_path -through LOWER/out1
+
+       The above specification suppresses all paths passing through pin out1
+       of all instances of master design unit LOWER.
+
+Rules
+       The cdc_false_path constraint is used by the following rules of the
+       Clock-Reset policy:
+           Clock_sync01 Clock_sync02 Clock_sync03a Clock_sync03b
+           Clock_sync08 Clock_sync08a Clock_sync09 Ac_cdc01a
+           Ac_cdc01b Ac_cdc01c Ac_cdc04a Ac_cdc04b
+           Ac_cdc08 Ac_handshake01 Ac_handshake02 Ac_conv01
+           Ac_conv02 Ac_conv03
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 cdc_false_path(1)

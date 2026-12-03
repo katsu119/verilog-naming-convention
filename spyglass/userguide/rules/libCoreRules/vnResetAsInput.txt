@@ -1,0 +1,66 @@
+
+   C-PRIMITIVE NAME     :  vnResetAsInput
+
+SUPPORT              :  Obsolete
+New alternative Primitive is vnAsyncRstAsInput/
+veSyncRstAsInput
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to report a violation if a reset signal is not
+an input to a module.
+
+DESIGN VIEW          :  ALLVIEWS
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :    
+
+SPYGLASS CONSTRAINT INFORMATION :
+None
+
+DETAILED DESCRIPTION : 
+This primitive checks that reset signal is an input to a module.
+
+C-PRIMITIVE ARGUMENTS : 
+Argument Format:
+<type-list>
+
+Argument Description:                  
+areset   : checks for asynchronous reset signals whether they are 
+input to a module or not. 
+sreset   : checks for synchronous reset signals whether they are
+input to a module or not. 
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+Not Applicable 
+
+OUTPUT MESSAGE ARGUMENTS :
+(%s) Name of the offending module.
+(%s) Full path name of the reset source.
+
+OUTPUT MESSAGE LOCATION :
+The first place the output net of the flipflop is set.
+
+OUTPUT SCHEMATIC :
+Not Applicable
+
+EXAMPLES :
+(1) This example illustrates that reset signal should be input to a module.
+
+$msg = "Module %s doesnot have a reset signal";
+spyRegisterRule(
+"verilog", "ResetAsInput", "",
+"vnResetAsInput", "areset",
+"Rule", $msg, 10, "", 1);   
+
+The following Verilog code will give violation in this case:
+module Top(in, clk, out);
+.....
+end module
+
+
+REVISION HISTORY :
+Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+Initial Draft
+

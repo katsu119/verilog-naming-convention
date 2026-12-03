@@ -1,0 +1,29 @@
+diamond_operator(1)     sg_shell options documentation     diamond_operator(1)
+
+
+
+NAME
+       enableSV    -    Enables diamond operator support in instances in
+       Verilog parser.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option -diamond_operator 1
+
+DESCRIPTION
+       This option enables diamond operator support in instances in Verilog
+       parser that are not a standard in lrm
+
+       By default, SpyGlass flags these constructs as syntax errors.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29               diamond_operator(1)

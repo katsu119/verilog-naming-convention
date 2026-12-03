@@ -1,0 +1,23 @@
+dump_instances_with_namesg_shelluoptionsdump_instances_with_name_dont_touch(1)
+
+
+
+NAME
+       dump_instances_with_name_dont_touch    -    for dumping non-leaf
+       instances which have names with dont_touch.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       dump_instances_with_name_dont_touch    -    for dumping non-leaf
+       instances which have names with dont_touch.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-0dump_instances_with_name_dont_touch(1)

@@ -1,0 +1,49 @@
+remove_waiver(1)        sg_shell commands documentation       remove_waiver(1)
+
+
+
+NAME
+       remove_waiver
+           Used for removing waive command(s)
+
+SCOPE
+       PROJECT
+
+USAGE
+       remove_waiver [-id <idNum>] [<collection>]
+
+SYNOPSIS
+   Invocations
+           remove_waiver -id <idNum> <collection>
+
+           <idNum>                         integer(s) specifying id(s) of waive command(s) or list of waive command id(s)
+           <collection>                    output of get_waiver command
+
+   Return Values
+           None
+
+DESCRIPTION
+       The "remove_waiver" command is used to remove waive command(s)
+       specified on the shell or provided in the awl files.  It will not
+       remove the waivers provided in the 'swl' files.
+
+OPTIONS
+EXAMPLES
+           sg_shell> remove_waiver -id 3
+
+           The above command will remove waive command having id as 3.
+
+           sg_shell> remove_waiver -id { 1 2 }
+
+           The above command will remove waive commands having ids as 1 and 2.
+
+           sg_shell> remove_waiver [get_waiver]
+
+           The above command will remove waive command(s) get from get_waiver command
+
+SEE ALSO
+       report_waiver(1), waive(1), get_waiver(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  remove_waiver(1)

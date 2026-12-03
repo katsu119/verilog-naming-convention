@@ -1,0 +1,27 @@
+define_runflow(1)       sg_shell commands documentation      define_runflow(1)
+
+
+
+NAME
+       define_runflow
+           specifies define_runflow constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         This constraint is use to specify  a simulation condition under which rule
+         checking should be done for a list of rules. The simulation condition name
+         is specified using -tag field of define_runflow constraint and the list of
+         rules is specified in -rulelist field.
+
+         Used by : All the rules.
+         Syntax        : define_runflow -name <run-flow-name>  -tag <simulation-name> \
+                 -rulelist <rule list  or a rule group name>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 define_runflow(1)

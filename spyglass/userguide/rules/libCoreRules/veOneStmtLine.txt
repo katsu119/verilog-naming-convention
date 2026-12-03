@@ -1,0 +1,83 @@
+    
+C-PRIMITIVE NAME     :  veOneStmtLine
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General Purpose Function to check that only one 
+                        statement is specified per line of code.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  one statement per line
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks that only one statement is specified per line of code.
+    Multiple declarations per port, wire, register or variable declaration are 
+    considered more than one statement per line. A second statement on a line 
+    can easily be overlooked and can lead to seemingly mysterious behavior in
+    debug.
+    No violations will be reported if begin is used in the same line as always,
+    initial,if,while,for,forever and repeat loops. 
+    
+    Violation will be reported for ports if there data type is defined with
+    othere signals declaration. For example:
+       module top(in,out);
+       input in;
+       output out;
+       .
+       .
+       reg out, bus;       // Violation 
+       reg data1,data2;    // Violation
+    
+       .
+       endmodule
+   
+    
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        ["ignorelocal"] ["ignoredecl"] ["reportall"]
+        
+    Argument Description:
+        ignorelocal: 
+            do not report on local wire/reg declarations
+        ignoredecl :
+            do not report on input, output, reg, wire, parameter, integer 
+            declarations
+        reportall :
+            reports on multiple reg/wire declarations in single line if they 
+            are already defined as port.
+         
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+    
+OUTPUT MESSAGE LOCATION :
+    At lines containing more than one line of code
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check that only one statement is 
+        specified per line of code
+        $msg = "Use a separate line for each HDL statement";
+        spyRegisterRule(
+                "Verilog", "NoMultiStmtLine", "", 
+                "veOneStmtLineInit","veOneStmtLine",
+                "Rule", $msg, 5, "", 1);
+
+    2.  Refer Atrenta Policy : openmore, rule OneStmtLine
+
+REVISION HISTORY :
+    Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

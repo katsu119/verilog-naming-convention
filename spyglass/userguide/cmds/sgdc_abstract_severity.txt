@@ -1,0 +1,18 @@
+sgdc_abstract_severity(1sg_shell options documentatiosgdc_abstract_severity(1)
+
+
+
+NAME
+       sgdc_abstract_severity    -    Under this option for SGDC_Abstract11
+       tool will throw error only if abstract model has error otherwise it
+       will throw warning.
+
+TYPE
+       BOOLEAN
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         sgdc_abstract_severity(1)

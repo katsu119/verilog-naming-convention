@@ -1,0 +1,62 @@
+    
+C-PRIMITIVE NAME     :  vnCheckPortOrder
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Function to report violation if the ports of a module
+                        are not defined in the order specified in the perl 
+                        argument.
+
+DESIGN VIEW          :  ALLVIEWS
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  ports order
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This primitive will report violation if the ports of a module
+    are not defined in the order specified in the perl argument.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        <order-of-ports>
+        
+    Argument Description:
+        <order-of-ports>:
+            Allowed values are:
+            For VHDL    : "in out inout buffer linkage ; clocks resets others" 
+            For Verilog : "in out inout ; clocks resets others" 
+       
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the port
+    (%s) Correct Port Order - the C-Primitive argument
+
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the line on which the port was defined
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check if ports are not defined 
+        in the order specified by the argument
+        $msg = "Port '%s' not defined in correct order. Correct order is '%s'";
+        spyRegisterRule( 
+               "Verilog", "portorder",  "",
+               "vnCheckPortOrderInit","vnCheckPortOrder",
+               "Rule", $msg, 2, "in out inout; clocks resets others", 1);
+        
+    2.  Refer Atrenta Policy : openmore, rule PortOrder
+
+REVISION HISTORY :
+    Jan-29-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+        

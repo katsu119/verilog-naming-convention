@@ -1,0 +1,84 @@
+disable_timing(1)       sg_shell commands documentation      disable_timing(1)
+
+
+
+NAME
+       disable_timing
+           specifies disable_timing constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The disable timing constraint can be used to disable timing arc between
+       specified pins of a library cell or a library cell instance
+
+Policy
+        all
+
+   Syntax
+       The syntax of the disable_timin constraint is as follows:
+           disable_timing
+               -name <cell_or_inst_name>
+               -from <from_pin>
+               -to <to_pin>
+
+           NOTE: The disable_timing constraint supports wildcard characters in -name field.
+
+   Arguments
+        -name <cell_or_inst_name>
+          Specifies library cell name or hierarchical instance name of a
+          library cell for which timing needs to be disabled The following
+          example shows that the disable_timing constraint is specified on
+          library cell MYAND and another library cell instance top.m1.or_inst
+              sg_shell> current_design top
+              sg_shell> disable_timing -name MYAND -from A -to Z
+              sg_shell> disable_timing -name top.m1.or_inst -from A -to Z
+
+        -from <from_pin>
+          From pin of library cell from which timing is to be disabled
+
+        -to <to_pin>
+          Destination pin of library cell from which timing is to be disabled
+
+              Notes
+
+              1. All the fields in disable_timing command are mandatory
+
+              2. Commands are additive in nature when specified on same
+              library cell or on same instance again
+
+              3. If a disable timing is specified on a library cell and then
+              again on one of its instance, both would be applied to before
+              mentioned instance, but only that specified on cell would be
+              applied to other instances.
+
+   Examples
+       Consider the following example:
+
+       Top design unit is top with an instance m1 of module mid. top has an
+       instance and_inst1 of library cell MYAND, and an instance or_inst1 of
+       library cell MYOR. mid has an instance or_inst2 of library cell MYOR,
+       and an instance and_inst2 of library cell MYAND. Following disable
+       timing commands are specified
+
+           sg_shell> current_design top
+           sg_shell> disable_timing -name MYAND -from A -to Z
+           sg_shell> disable_timing -name top.m1.or_inst2 -from A -to Z
+           sg_shell> disable_timing -name top.m1.and_inst2 -from B -to Z
+
+       Above would result in timing to be disabled for top.and_inst1 (due to
+       first constraint) from pin A to Z timing not disabled for top.or_inst1
+       timing to be disabled for top.m1.and_inst2 (due to first and third
+       constraint) from pin A to Z , and from pin B to Z timing to be disabled
+       for top.m1.or_inst2 (due to second constraint) from pin A to Z
+
+   Rules
+        The disable_timing constraint is used by all SpyGlass rules that perfrom timing based traversal on flat netlist
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 disable_timing(1)

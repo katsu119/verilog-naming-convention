@@ -1,0 +1,23 @@
+sgsyn_enable_signed_floasg_shelltoptions dsgsyn_enable_signed_float_support(1)
+
+
+
+NAME
+       sgsyn_enable_signed_float_support    -    for supporting float in
+       typetree
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       sgsyn_enable_signed_float_support    -    for supporting float in
+       typetree
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-sgsyn_enable_signed_float_support(1)

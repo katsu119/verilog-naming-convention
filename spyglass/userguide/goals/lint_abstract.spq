@@ -1,0 +1,46 @@
+// ----------------------------------------------------------------------------
+// SpyGlass GuideWare2.0 Goal File
+// 
+// Goal Name :  lint_abstract
+// Version: 2.0.0
+// 
+// Revision History:
+// Ver		Date		Comments 
+// 1.0.0     18-Feb-2013     Initial version
+// 2.0.0     30-May-2014	5.3     Guidware 2.0 Content Consistency
+// 
+// Copyright Atrenta Inc, 2015.  All rights reserved.
+// ----------------------------------------------------------------------------
+
+=template++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+lint_abstract
+*
+Generates relevant base policy(lint) constraints for block abstraction
+*
+This goal helps in generating an abstracted model of a block. The abstracted
+model will be used during SoC-level validation and verification.
+ 
+=cut+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+//------------------------------------------------
+// Policy Registration
+//------------------------------------------------
+
+-policy=lint
+
+//------------------------------------------------
+// General Setup commands
+//------------------------------------------------
+
+//------------------------------------------------
+// Policy Specific Parameter Setting
+//------------------------------------------------
+
+
+//------------------------------------------------
+// Rule Registration
+//------------------------------------------------
+
+-block_abstract
+-rules LINT_abstract01 // Generates relevant base policy constraints for block abstraction

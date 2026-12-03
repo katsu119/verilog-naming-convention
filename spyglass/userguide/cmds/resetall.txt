@@ -1,0 +1,36 @@
+resetall(1)             sg_shell options documentation             resetall(1)
+
+
+
+NAME
+       resetall    -    Resets the Verilog compiler directive default_nettype
+       to language default which is wire.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option resetall yes
+
+DESCRIPTION
+       NOTE: This option is used in Verilog and Mixed mode and is ignored when
+       used in VHDL mode.
+
+       Resets the Verilog compiler directive default_nettype to language
+       default which is wire.
+
+       Currently, other Verilog compiler directives are not reset by this
+       option.
+
+       It is useful while analyzing multiple design files where the user does
+       not want to specify this default in each of these files.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                       resetall(1)

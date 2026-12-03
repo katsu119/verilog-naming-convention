@@ -1,0 +1,45 @@
+set_dont_touch_network(1sg_shell commands documentatiset_dont_touch_network(1)
+
+
+
+NAME
+       set_dont_touch_network
+                     Sets  the dont_touch_network attribute on clocks, pins,
+       or ports
+                     in the current design to prevent cells and nets in  the
+       transi-
+                     tive  fanout  of  the  set_dont_touch_network objects
+       from being
+                     modified or replaced during optimization.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This command sets the dont_touch_network attribute on clocks, pins,  or
+       ports  in  the current design.
+
+Syntax
+       status set_dont_touch_network
+                     object_list
+                     [-no_propagate]
+
+Arguments
+       object_list
+            Specifies a list of clocks, pins, or ports in the current design on  which  to  set  the  dont_touch_network  attribute.
+
+       -no_propagate Indicates  that the dont_touch network is not propagated
+       through logic gates.
+
+Examples
+       The  following  command  adds  a dont_touch_network attribute to a port
+       named clock_in:
+
+                sg_shell> set_dont_touch_network clock_in
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29         set_dont_touch_network(1)

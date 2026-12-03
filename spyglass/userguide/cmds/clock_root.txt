@@ -1,0 +1,37 @@
+clock_root(1)           sg_shell commands documentation          clock_root(1)
+
+
+
+NAME
+       clock_root
+           specifies clock_root constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The clock_root constraint is used to specify the starting node of a
+       clock tree for checking whether clock tree is balanced.
+
+Policy
+       DFT_DSM
+
+Syntax
+       clock_root -name <lst_signal_names>
+
+Arguments
+       The clock_root constraint has the following arguments:
+
+       <lst_signal_names>
+           List of signal names
+
+Rules
+       The clock_root constraint is used by the Atspeed_08 rule of the DFT_DSM
+       policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     clock_root(1)

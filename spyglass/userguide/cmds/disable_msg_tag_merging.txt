@@ -1,0 +1,23 @@
+disable_msg_tag_merging(sg_shell options documentatidisable_msg_tag_merging(1)
+
+
+
+NAME
+       disable_msg_tag_merging -    Disables message tag merging support.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option disable_msg_tag_merging yes
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29        disable_msg_tag_merging(1)

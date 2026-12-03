@@ -1,0 +1,1 @@
+CPRIM bpSampleRule T=FLATDU  EF=bpExampleRule

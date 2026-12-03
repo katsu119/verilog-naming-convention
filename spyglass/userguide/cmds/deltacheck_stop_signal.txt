@@ -1,0 +1,62 @@
+deltacheck_stop_signal(1sg_shell commands documentatideltacheck_stop_signal(1)
+
+
+
+NAME
+       deltacheck_stop_signal
+           specifies deltacheck_stop_signal constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the design points (ports, pins, or nets) where the
+       DeltaDelay01 rule should stop further traversal along the clock tree.
+
+Policy
+       Clock-Reset
+
+Syntax
+               current_design <du-name>
+               deltacheck_stop_signal -name <sig-name>
+
+Arguments
+       <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs) under which you
+           are specifying the stop point.
+
+       <sig-name>
+           The hierarchical name of the end point port, pin, or net. You can
+           specify multiple stop points using multiple deltacheck_stop_signal
+           constraints.
+
+           NOTE: For VHDL design units, signal name is case-insensitive.
+
+Example
+       The following example specifies pin d1 of instance I31 in design unit
+       top as the stop point:
+
+               current_design top
+               deltacheck_stop_signal -name top.I31.d1
+
+       Here, the DeltaDelay01 rule stops further traversal along the clock
+       tree when the pin top.I1.d1 is hit.
+
+       The clock traversal automatically stops at the design points (ports,
+       pins, or nets) that belong to instances of a stopped design unit
+       (stopped using the set_option stop <du-name> command in the project
+       file or the equivalent option in Atrenta Console GUI). Therefore, you
+       need not specify such design points with the deltacheck_stop_signal
+       constraint.
+
+Rules
+       The deltacheck_stop_signal constraint is used by the DeltaDelay01 rule
+       of the SpyGlass CDC product.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29         deltacheck_stop_signal(1)

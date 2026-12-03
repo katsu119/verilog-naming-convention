@@ -1,0 +1,27 @@
+no_fault(1)             sg_shell commands documentation            no_fault(1)
+
+
+
+NAME
+       no_fault
+           specifies no_fault constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         When a design contains a synthesizable module that will be tested by some
+         not yet implemented means, then faults within each instance of that module
+         will be included in the fault count total thereby decreasing the fault
+         coverage estimate. Use of the no_fault constraint removes such faults from
+         consideration.
+
+         Used by : Info_coverage
+         Example : no_fault -name <du-name> | <inst-name>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       no_fault(1)

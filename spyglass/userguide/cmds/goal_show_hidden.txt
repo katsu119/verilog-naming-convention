@@ -1,0 +1,57 @@
+goal_show_hidden(1)   sg_shell preferences documentation   goal_show_hidden(1)
+
+
+
+NAME
+       goal_show_hidden  -   Enables visibility of hidden goals of
+       methodology.
+
+TYPE
+       STRING
+
+SCOPE
+       ANY
+
+SYNOPSIS
+       sg_shell> set_pref goal_show_hidden yes
+
+DESCRIPTION
+       This preference variable is used to make hidden goals of methodology
+       visible. The hidden goals after enabling this preference variable will
+       be shown like normal goals and will get visible in goal summary report
+       & available goal list (using 'help -goal' command).
+
+       Software's default value for this preference variable is "false".
+
+           e.g.
+
+           ...
+           sg_shell> current_goal initial_rtl/audit -alltop
+                   ERROR [158]    'initial_rtl/audit-mixed.spq' : Unable to locate template file in following search paths -
+                                $(SPYGLASS_HOME)/GuideWare/New_RTL
+
+                     Trying to find best-matches for given template specification ...
+                     Following best-matches found for this template specification:
+                         initial_rtl/audit/block_profile
+
+                   ERROR [38]    Failed loading goal as one or more templates specified could not be found or do(es) not have read permissions
+                   current_goal: error: loading of goal `initial_rtl/audit' failed
+
+           sg_shell> set_pref goal_show_hidden true
+           sg_shell> current_goal initial_rtl/audit -alltop
+                   ERROR [158]    'initial_rtl/audit-mixed.spq' : Unable to locate template file in following search paths -
+                                $(SPYGLASS_HOME)/GuideWare/New_RTL
+
+                     Trying to find best-matches for given template specification ...
+                     Following best-matches found for this template specification:
+                         initial_rtl/audit/block_profile
+                         initial_rtl/audit/rtl_audit                                ## hidden goal
+                         initial_rtl/audit/structure_audit                          ## hidden goal
+                         initial_rtl/audit/datasheet_io_audit                       ## hidden goal
+
+SEE ALSO
+       set_pref(1), get_pref(1), help(1)
+
+
+
+sg_shell 5.6                      2025-05-29               goal_show_hidden(1)

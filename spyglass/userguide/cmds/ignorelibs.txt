@@ -1,0 +1,33 @@
+ignorelibs(1)           sg_shell options documentation           ignorelibs(1)
+
+
+
+NAME
+       ignorelibs    -    Skips the rule-checking for modules in the library
+       files specified through v/y option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option ignorelibs yes
+
+       sg_shell> set_goal_option ignorelibs yes
+
+DESCRIPTION
+       Causes SpyGlass to skip the rule-checking for modules in the library
+       files (specified through 'v' or 'y' option). Hence, no violations
+       (except for ELAB/ SYNTH errors) would be flagged on these modules.
+       However, the functional model of these modules would be
+       synthesized/flattened and would be available during any checks
+       performed on other modules.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                     ignorelibs(1)

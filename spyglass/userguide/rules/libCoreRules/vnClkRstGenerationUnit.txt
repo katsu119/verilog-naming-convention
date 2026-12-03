@@ -1,0 +1,91 @@
+    
+C-PRIMITIVE NAME     : vnClkRstGenerationUnit 
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  a. Function to check if all the gated clocks are
+                        present in a single top level module
+
+                        b. Function to check if all the asynchronous resets
+                        are present in a single top level module
+
+DESIGN VIEW          :  FLATDU (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  gated clock/reset at top
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This primitive checks if all the gated clocks are present in a 
+    single top level module. Following will make this rule report
+    violation:
+        1. Top-level module has clocks and they are not ports
+        2. Clocks are generated in more than one instance
+        3. All clocks are generated in a instance, but all output 
+           port of that instance are not clock port.
+
+    This primitive checks if all the asynchronous resets are present in
+    a single top level module. Following will make this rule report 
+    violation:
+        1. Top-level module has asynchronous resets and they are not ports
+        2. Async resets are generated in more than one instance
+        3. All asynchronous resets are generated in a instance, but all 
+           output port of that instance are not reset port.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        None
+    
+    Argument Description:
+        Not Applicable
+       
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    IF (offending net is inside ILM, celldefine or library cells)
+        (%s) internal to module <ILM, celldefine or library cell name>
+    ELSE         
+        (%s) Hierarchial path-name of the clock violating the rule
+      
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the RTL statement where the violating
+    net is used or read for the first time.
+   
+OUTPUT SCHEMATIC:
+    In schematic path from the internally generated clock signal to
+    one of the instance pin which is triggered by the clock signal
+    will be highlighted.
+   
+EXAMPLES :
+
+    1.  This example illustrates how to check if all the asynchronous
+        resets are generated in a single top level module
+    
+        $msg = "Reset '%s' is not generated in a separate module instantiated at top-level";
+        spyRegisterRule(
+        "Verilog+vhdl", "STARC-1.3.3.4","GateResetAtTop",
+        "vnClkRstGenerationUnitInit", "vnClkRstGenerationUnit", 
+        "Mandatory", $msg, 10, "reset ignore_clkrst_gen $rstGeneratorName", $::fullpolicy);
+
+    2.  This example illustrates how to check if all gated 
+        are generated in a single top level module.
+
+        $msg = "Clock '%s' is not generated in a separate module instantiated at top-level";
+        spyRegisterRule(
+        "Verilog+vhdl", "STARC-1.4.1.1", "GatedClkAtTop", 
+        "vnClkRstGenerationUnitInit", "vnClkRstGenerationUnit", 
+        "Recommended", $msg, 10, "clock ignore_clkrst_gen $clkGeneratorName", 1);
+
+
+    3.  Refer Atrenta Policy : openmore, rule GateClockAtTop,GateResetAtTop
+    
+REVISION HISTORY :
+    Oct-9-2013/SPYSO 5.2/Spyglass 5.2 : 
+                Initial Draft
+

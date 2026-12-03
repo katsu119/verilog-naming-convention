@@ -1,0 +1,43 @@
+ram_instance(1)         sg_shell commands documentation        ram_instance(1)
+
+
+
+NAME
+       ram_instance
+           specifies ram_instance constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         ram_instance constraint is used to specify the switch and ram instances in
+         powerdomain.
+
+Policy
+       Low Power
+
+Syntax
+       ram_instance -switch_instance <swt-inst-name> -ram_instance
+       <ram-inst-name>
+
+Arguments
+       -switch_instance
+           Use this argument to specify the name of the RAM switch instance.
+
+       -ram_instance
+           Use this argument to specify the name of the RAM instance.
+
+Rules
+       LPPLIB12
+
+Example
+       1)  The ram_instance constraint can be used as follows:
+
+                   ram_instance -switch_instance sw-inst -ram_instance ram-inst
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   ram_instance(1)

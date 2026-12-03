@@ -1,0 +1,25 @@
+use_escape_for_literal_wsg_shell1options docuse_escape_for_literal_wildcard(1)
+
+
+
+NAME
+       use_escape_for_literal_wildcard    -    for treating * and ? as literal
+       and not as wildcard when given inside escape name.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+       use_escape_for_literal_wildcard    -    for treating * and ? as literal
+       and not as wildcard when given inside escape name.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29use_escape_for_literal_wildcard(1)

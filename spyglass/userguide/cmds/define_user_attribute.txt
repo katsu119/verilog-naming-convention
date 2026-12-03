@@ -1,0 +1,63 @@
+define_user_attribute(1)sg_shell commands documentatiodefine_user_attribute(1)
+
+
+
+NAME
+       define_user_attribute
+           Used to define a new user-defined attribute.
+
+SCOPE
+       ANY
+
+USAGE
+       define_user_attribute -type data_type -classes class_list attr_name
+
+DESCRIPTION
+       The "define_user_attribute" command is used to define a new user-
+       defined attribute. A user-defined attribute is any attribute which
+       SpyGlass does not understand by default. The list_attributes command
+       will show all attributes which SpyGlass understands or has been defined
+       by the user.  User defined attributes can be applied to most object
+       classes in SpyGlass. SpyGlass cannot use these attributes, but user can
+       use them in scripts, procedures, and so on. One can list the user-
+       defined attributes using the list_attributes command.
+
+       Following inputs can be provided to this command
+
+       1. -type data_type  Specifies the data type of the attribute. The
+          supported data types are string, int, float and boolean.
+
+       2. -classes class_list  Defines the attribute for one or more of the
+          classes. The valid object classes are lib, lib_cell, lib_pin,
+          lib_timing_arcs, design, du_cell, du_port, du_net, du_pin, flat_pin,
+          flat_port, flat_cell, flat_net. While providing multiple class names
+          it should be specified within braces or quotes and using space as
+          delimiter.
+
+       3. attr_name  Specifies the name of the attribute.
+
+RETURN VALUE
+       Returns an empty string when the attribute is defined successfully. In
+       case of an unsuccessful execution an error is returned which can be
+       trapped using the catch command.
+
+EXAMPLES
+           sg_shell> define_user_attribute -class lib_cell -type string cellAttr
+           define_user_attribute: info: defining new attribute `cellAttr' of type `string'
+           sg_shell> set_user_attribute [get_lib_cells mylib_20c.AN*] cellAttr attr1
+           set_user_attribute: info: setting attribute `cellAttr' on object `mylib_20c.AN2' with value `attr1'
+           set_user_attribute: info: setting attribute `cellAttr' on object `mylib_20c.AN3' with value `attr1'
+           set_user_attribute: info: setting attribute `cellAttr' on object `mylib_20c.AN2P' with value `attr1'
+           set_user_attribute: info: setting attribute `cellAttr' on object `mylib_20c.AN3P' with value `attr1'
+           set_user_attribute: info: setting attribute `cellAttr' on object `mylib_20c.AN4' with value `attr1'
+           set_user_attribute: info: setting attribute `cellAttr' on object `mylib_20c.AN4P' with value `attr1'
+           sg_shell> get_lib_cells mylib_20c.A* -filter { cellAttr == attr1 }
+           {"mylib_20c.AN2", "mylib_20c.AN3", "mylib_20c.AN2P", "mylib_20c.AN3P", "mylib_20c.AN4", "mylib_20c.AN4P"}
+
+SEE ALSO
+       get_attribute(1), set_user_attribute(1), remove_user_attribute(1),
+       destroy_user_attribute(1), list_attributes(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29          define_user_attribute(1)

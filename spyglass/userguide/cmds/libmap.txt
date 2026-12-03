@@ -1,0 +1,84 @@
+libmap(1)               sg_shell options documentation               libmap(1)
+
+
+
+NAME
+       libmap    -    Defines the logical to intermediate library mapping for
+       referenced libraries.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option libmap L1 IP1
+
+DESCRIPTION
+       This option is used to define the logical to intermediate library
+       mapping for referenced libraries.
+
+       NOTE: 1) There must be intermediate to physical mapping through 'lib'
+       option.
+
+
+       Option libmap allows several logical libraries to be mapped to a single
+       Intermediate Library, and, the XphysicalX location is expressed in
+       terms of an Intermediate Library. All these in turn allow a user to
+       change the library-bindings at runtime from what is given within the
+       HDL files.
+
+       To use this option in the SpyGlass environment, you must tell SpyGlass
+       the names of the logical library name and intermediate library name for
+       mapping of logical library to the intermediate library. Also you have
+       to give intermediate to physical mapping through 'lib' option.
+
+       For example, to map logical library named L1 with intermediate library
+       named IP1, enter:
+
+       sg_shell> set_option libmap L1 IP1
+
+       Once compiled, the library can then be used in a normal SpyGlass run.
+
+   Mapping VHDL libraries
+       To tell SpyGlass where to find a VHDL library, you must map the
+       libraryXs intermediate name to its physical location . You can do so
+       using the 'lib' option.
+
+       In case of incorrect specifications in the mapping, SpyGlass behavior
+       is as follows:
+
+       1. If logical library name and intermediate library name specified
+       through 'libmap' option are not valid verilog/vhdl names, then SpyGlass
+       generates an error message and abort.
+       2. If for intermediate library specified through 'libmap' option,
+       corresponding physical mapping is not specified through 'lib' option,
+       then SpyGlass generates an error message and abort.
+
+   To map a single logical library name to single intermediate library name
+       To map a single logical library name to single intermediate library
+       name, enter the libmap option followed by the logical library name
+       (suppose L1) and intermediate library name (suppose IP1).
+
+       sg_shell> set_option libmap L1 IP1
+
+   To map multiple logical library names to single intermediate library name
+       You can map multiple logical libraries to single intermediate library
+       name by entering more than one libmap option in a single SpyGlass run.
+
+       For example, to map the L1, L2 and L3 libraries to intermediate library
+       IP1, enter:
+
+       sg_shell> set_option libmap L1 IP1
+
+       sg_shell> set_option libmap L2 IP1
+
+       sg_shell> set_option libmap L3 IP1
+
+SEE ALSO
+       lib
+
+
+
+sg_shell 5.6                      2025-05-29                         libmap(1)

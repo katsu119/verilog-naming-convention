@@ -1,0 +1,63 @@
+    
+C-PRIMITIVE NAME     :  veBothEdges
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is vnBothEdges
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks for the presence of both edges of a clock 
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks for the use of both edges of a clock signal the 
+    design. The check can be made over each module or across the whole design.
+    In the first case, the use of one edge is limited to a module level, so 
+    different modules can use different edges of the clock. If the check is at
+    the design level, only one edge of the clock is permitted throughout the
+    design. By default, the check is performed on each clock signal on a module
+    level.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        ["module"] ["design"]
+
+    Argument Description:
+        module  :
+            allow use of only one edge-type within a module
+        design  :
+            allow use of only one edge-type across the design
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the clock 
+
+OUTPUT MESSAGE LOCATION :
+    At the line where the second edge is detected 
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for the usage of both edges 
+        of a clock in a module.
+        $msg = "Both edges of clock '%s' used";
+        spyRegisterRule(
+            "Verilog", "nobothedges", "",
+            "veBothEdgesInit", "veBothEdges",
+            "Guideline",$msg, 2, "", 1);
+    
+REVISION HISTORY :
+    Jan-21-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

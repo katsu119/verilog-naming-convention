@@ -1,0 +1,7 @@
+# 仅 CLI/CI 使用的 formatter 参数
+# 语言服务器不识别这些 flag，因此不要和 .verible-format.flags 一起传给 LS。
+# 用法：--flagfile=.verible-format.flags,.verible-format-cli.flags
+
+--max_search_states=100000
+--failsafe_success=false
+--verify_convergence=true

@@ -1,0 +1,61 @@
+set_user_attribute(1)   sg_shell commands documentation  set_user_attribute(1)
+
+
+
+NAME
+       set_user_attribute
+           Used to set a user attribute to a specified value on an object.
+
+SCOPE
+       PROJECT
+
+USAGE
+       set_user_attribute [-class class_name] object attr_name value
+
+DESCRIPTION
+       The "set_user_attribute" command is used to set a user attribute to a
+       specified value on an object.
+
+       Following inputs can be provided to this command
+
+       1. object   Specifies the object from which to set the attribute value.
+          Object must either be a collection or a named object with its
+          class_name. If name (string) is used only single string is allowed
+          but the string may be a pattern (wildcards is the only way to
+          specify more than one strings).
+
+       2. [ -class class_name ] Specifies the class name of object, if object
+          is a name. Valid classes are lib, lib_cell, lib_pin, design,
+          du_cell, du_port, du_net, du_pin, flat_pin, flat_port, flat_cell,
+          flat_net.
+
+       3. attr_name   Name of the attribute whose value is to be set on the
+          given object.
+
+       4. value    The value of the attribute to set on the object. The value
+          should conform to the type of the attribute (i.e. int, float, string
+          etc).
+
+RETURN VALUE
+       Returns an empty string when the attribute is set successfully. In case
+       of an unsuccessful execution an error is returned which can be trapped
+       using the catch command.
+
+EXAMPLES
+           sg_shell> define_user_attribute -class lib_cell -type string cellAttr
+           define_user_attribute: info: defining new attribute `cellAttr' of type `string'
+           sg_shell> set_user_attribute -class lib_cell mylib_20c.AN2 cellAttr attr1
+           set_user_attribute: info: setting attribute `cellAttr' on object `mylib_20c.AN2' with value `attr1'
+           sg_shell> set_user_attribute [get_lib_cells mylib_20c.AO4*] cellAttr attr6
+           set_user_attribute: info: setting attribute `cellAttr' on object `mylib_20c.AO4' with value `attr6'
+           set_user_attribute: info: setting attribute `cellAttr' on object `mylib_20c.AO4P' with value `attr6'
+           sg_shell> get_lib_cells mylib_20c.A* -filter "cellAttr == attr1"
+           {"mylib_20c.AN2"}
+
+SEE ALSO
+       get_attribute(1), define_user_attribute(1), remove_user_attribute(1),
+       destroy_user_attribute(1), list_attributes(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29             set_user_attribute(1)

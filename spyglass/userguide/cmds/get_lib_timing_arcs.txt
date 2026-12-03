@@ -1,0 +1,157 @@
+get_lib_timing_arcs(1)  sg_shell commands documentation get_lib_timing_arcs(1)
+
+
+
+NAME
+       get_lib_timing_arcs
+           Used to get list of library timing arcs from the libraries
+       currently loaded in sg_shell
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_lib_timing_arcs [-filter expression] [-regexp | -exact ]  <
+       -of_objects objects | -from from_pin | -to to_pin >
+
+DESCRIPTION
+       The "get_lib_timing_arcs" command is used to get list of library timing
+       arcs from libraries currently loaded in sg_shell and matches certain
+       criteria. The command returns a collection of timing arcs related to
+       given pins or cells and pass the filtering criterion (if specified).
+
+       Following inputs can be provided to this command
+
+       1. <-of_objects objects> Specifies library cells. All library cell arcs
+          of that cell are considered.
+
+       2. <-from from_pin> Specifies the "from" library pins or netlist
+          terminals. All forward library arcs from the specified library pins
+          or corresponding netlist terminals are considered.
+
+       3. <-to to_pin> Specifies the "to" library pins or netlist terminals.
+          All backward library arcs from the specified library pins or
+          corresponding netlist terminals are considered.
+
+       4. [-regexp | -exact] If '-regexp' switch is given then patterns are
+          seen as real regular expressions rather than simple wildcard
+          patterns. If '-exact' switch is given then simple pattern matching
+          is disabled. This is used when searching for objects that contain
+          the * and ? wildcard characters. '-exact' and '-regexp' are mutually
+          exclusive.You can use only one at a time.
+
+       5. [ -filter expression ] Filters collection with expression. For any
+          library timing arc that match patterns (or objects), the expression
+          is evaluated based on the library timing arcXs attributes. If the
+          expression evaluates to true, the library timing arc is included in
+          the result.
+
+RETURN VALUE
+       Returns an empty string or a collection of library timing arcs in case
+       of successful execution. The empty string is returned if nothing
+       matched the filtering criterion. In case of an unsuccessful execution
+       an error is returned which can be trapped using the catch command.
+
+EXAMPLES
+       get_lib_timing_arcs returns only a collection. You have to write a proc
+       in tcl to see the result data included in the collection. The proc may
+       be like following one :-
+
+           proc report_lib_timing_arcs {args} {
+               set lib_arcs [eval [concat get_lib_timing_arcs $args]]
+                   puts [format "%15s %-15s %18s %18s" "from_lib_pin" "to_lib_pin" \
+                                                       "timing_type" "timing_sense"]
+                   puts [format "%15s %-15s %15s %18s" "------------" "----------" \
+                                                       "-----------" "------------"]
+                   foreach_in_collection lib_arc $lib_arcs {
+                       set fpin [get_attribute $lib_arc from_lib_pin]
+                       set fname [get_attribute $fpin base_name]
+                       set tpin [get_attribute $lib_arc to_lib_pin]
+                       set tname [get_attribute $tpin base_name]
+                       set type [get_attribute $lib_arc timing_type]
+                       set sense [get_attribute $lib_arc timing_sense]
+                       puts [format "%15s -> %-15s %15s %18s" $fname $tname $type $sense]
+                   }
+           }
+
+
+           sg_shell> report_lib_timing_arcs -from mylib_20c.AN2.A
+          from_lib_pin to_lib_pin             timing_type       timing_sense
+          ------------ ----------          -----------       ------------
+                     A -> Z               timing_type_undef timing_sense_undef
+
+           sg_shell> report_lib_timing_arcs -regexp -to {mylib.*\.AN[0-9]\.Z}
+          from_lib_pin to_lib_pin             timing_type       timing_sense
+          ------------ ----------          -----------       ------------
+                     A -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+                     C -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+                     C -> Z               timing_type_undef timing_sense_undef
+                     D -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+                     C -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+                     C -> Z               timing_type_undef timing_sense_undef
+                     D -> Z               timing_type_undef timing_sense_undef
+
+           sg_shell> report_lib_timing_arcs -exact -from t*ypical.ACHCI~NX2.B%B
+          from_lib_pin to_lib_pin             timing_type       timing_sense
+          ------------ ----------          -----------       ------------
+                   B%B -> CO              timing_type_undef     positive_unate
+                   B%B -> CO              timing_type_undef     positive_unate
+                   B%B -> CO              timing_type_undef     positive_unate
+
+           sg_shell> report_lib_timing_arcs -from [get_pins U*.A]
+          from_lib_pin to_lib_pin             timing_type       timing_sense
+          ------------ ----------          -----------       ------------
+                     A -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+
+           sg_shell> report_lib_timing_arcs -of_objects mylib_20c.AN2
+          from_lib_pin to_lib_pin             timing_type       timing_sense
+          ------------ ----------          -----------       ------------
+                     A -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+
+           sg_shell> define_user_attribute -class lib_timing_arcs -type int timingAttr
+           Defining new attribute `timingAttr' of type `int'
+           sg_shell> set_user_attribute -class lib_timing_arcs [get_lib_timing_arcs -from mylib_20c.AN*.A] timingAttr 67
+           sg_shell> set_user_attribute -class lib_timing_arcs [get_lib_timing_arcs -to mylib_20c.OR*.Z] timingAttr 11
+           sg_shell> report_lib_timing_arcs mylib_20c.A* -filter "timingAttr == 11"
+          from_lib_pin to_lib_pin             timing_type       timing_sense
+          ------------ ----------          -----------       ------------
+                     A -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+                     C -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+                     C -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     C -> Z               timing_type_undef timing_sense_undef
+                     D -> Z               timing_type_undef timing_sense_undef
+                     A -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+                     C -> Z               timing_type_undef timing_sense_undef
+                     D -> Z               timing_type_undef timing_sense_undef
+                     B -> Z               timing_type_undef timing_sense_undef
+
+SEE ALSO
+       get_libs(1), get_lib_cells(1), get_lib_pins(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29            get_lib_timing_arcs(1)

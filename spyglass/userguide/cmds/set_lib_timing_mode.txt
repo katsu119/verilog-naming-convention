@@ -1,0 +1,22 @@
+set_lib_timing_mode(1)  sg_shell commands documentation set_lib_timing_mode(1)
+
+
+
+NAME
+       set_lib_timing_mode
+        Selects  the  active  mode  of  cell  mode groups
+
+USAGE
+        set_lib_timing_mode -modes <mode-list> -instances <instance-list>
+
+DESCRIPTION
+       The "set_lib_timing_mode" selects active mode of cell mode groups,
+       hence helps in specifying a timing arc.  It has two fields namely,
+
+       -modes : specifies the modes to be set -instances: specifies the
+       instances on which the specified modes have to be set, hence specifying
+       a timing arc.
+
+
+
+sg_shell 5.6                      2025-05-29            set_lib_timing_mode(1)

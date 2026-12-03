@@ -1,0 +1,38 @@
+dump_precompile_builtin(sg_shell options documentatidump_precompile_builtin(1)
+
+
+
+NAME
+       dump_precompile_builtin    -    Saves design parsing builtin messages
+       in precompile dump
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option dump_precompile_builtin yes
+
+       sg_shell> set_goal_option dump_precompile_builtin yes
+
+DESCRIPTION
+       This option when specified asks SpyGlass to save builtin messages
+       flagged during design parsing to precompile dump. User can restore
+       messages saved for a particular design unit while loading it by
+       specifying option 'hdllibdu' during restore run. Messages for only
+       those rules can be restored that were enabled during precompilation
+       run. Messages flagged on verilog files would be saved only if options
+       'enable_precompile_vlog' or 'enable_hdl_encryption' are specified.
+       Messages saved on encrypted design units would not be restored in
+       restore run in case option 'disable_encrypted_hdl_checks' is specified
+       during restore run.
+
+SEE ALSO
+       hdllibu <enable_precompile_vlog> <enable_hdl_encryption>
+       <disable_encrypted_hdl_checks>
+
+
+
+sg_shell 5.6                      2025-05-29        dump_precompile_builtin(1)

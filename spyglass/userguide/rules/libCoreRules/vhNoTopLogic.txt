@@ -1,0 +1,64 @@
+
+C-PRIMITIVE NAME     :  vhNoTopLogic
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function to check that there is no logic inferred at
+                        top of hierarchy.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  no top logic  
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks if logic is inferred directly at the top level of the
+    hierarchical design. If the design has no hierarchy then no violation will
+    be flagged. 
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        <argument> 
+        
+    Argument Description:
+        <argument> :  This is not mandatory. This can be only following argument:
+            
+            ignore_buffer_inv : If this is passed then the inverter and buffers 
+                                at top level will be ignored and wont be flagged
+                                as logic at top level.
+    Note: If no argument is passed then the signals connected through the inverters 
+          or buffers will be flagged.
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+
+OUTPUT MESSAGE LOCATION :
+    At the line where logic is inferred.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check if logic is inferred at top
+        level.
+
+        $NoTopLogic_msg = "Logic inferred at the top level";
+        spyRegisterRule(
+              "vhdl", "NoTopLogic", "(OpenMORE 5.6.8.1)",
+              "", "vhNoTopLogic", "Guideline",
+              $NoTopLogic_msg, 5, "", 1);
+                  
+                             
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+

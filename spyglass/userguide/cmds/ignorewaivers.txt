@@ -1,0 +1,29 @@
+ignorewaivers(1)        sg_shell options documentation        ignorewaivers(1)
+
+
+
+NAME
+       ignorewaivers    -    Causes SpyGlass to ignore waivers supplied as
+       embedded SpyGlass Waiver pragmas.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option ignorewaivers yes
+
+       sg_shell> set_goal_option ignorewaivers yes
+
+DESCRIPTION
+       This option tells SpyGlass to ignore waivers supplied as embedded
+       SpyGlass Waiver pragmas.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                  ignorewaivers(1)

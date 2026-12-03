@@ -1,0 +1,65 @@
+define_report(1)        sg_shell commands documentation       define_report(1)
+
+
+
+NAME
+       define_report
+           Used to define a new report with given name
+
+SCOPE
+       ANY
+
+USAGE
+       define_report -name <report_name> -view <view_list> [-helpfile
+       <help_file>]
+
+DESCRIPTION
+       The "define_report" command is used to define a new report with a given
+       name. This report is basically an aggregation of specified views. You
+       can define your custom report as follows:
+
+       1.  Define filter commands to isolate message set that you want to
+           capture in the final report. There can be multiple "define_filter"
+           commands which achieve the final objective.
+
+       2.  Once the filtered set is defined, you can create a layout for it
+           using "define_view" command.
+
+       3.  Finally, you can hook-up various views in a single report using
+           "define_report" command.
+
+       The user can optionally pass the path of the help file using -helpfile
+       option which is displayed via the "help -report <report_name>" command.
+
+       The invocation of "define_report" does not return anything.
+
+       It is recommended that you have complete report specification including
+       "define_filter", "define_view" and "define_report" in a separate tcl
+       file, which can be sourced as desired to define the report schema, and
+       then generate this report for different projects.
+
+OPTIONS
+       -name <report_name>
+                   specify the report name. If the report with same name is
+                   already defined, it is overwritten with the current
+                   definition.
+
+       -view <view_list>
+                   specify list of view names as defined by "define_view"
+                   command. The view names listed here should be previously
+                   defined using "define_view" commands.
+
+       -helpfile <help_file>
+                   attach the name of the help file.
+
+EXAMPLES
+           sg_shell> define_report -name my_report -view v1  # defines report 'my_report' using 'v1' view
+
+           sg_shell> define_report -name onlyFiltered -view v2 -helpfile ./helpOnlyFiltered
+
+SEE ALSO
+       define_filter(1), define_view(1), write_report(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  define_report(1)

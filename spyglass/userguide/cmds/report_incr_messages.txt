@@ -1,0 +1,43 @@
+report_incr_messages(1) sg_shell options documentation report_incr_messages(1)
+
+
+
+NAME
+       report_incr_messages    -    Enables reporting of incremental messages.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option report_incr_messages true
+
+       sg_shell> set_goal_option report_incr_messages true
+
+DESCRIPTION
+       This option enables reporting of incremental messages with respect to
+       Old Violation Database file provided via old_vdbfile option. To use
+       sg_shell result comparison feature user should supply old_vdbfile &
+       report_incr_messages options.
+
+       For example to compare current run results with last run done in work
+       directory run1 :
+
+           ...
+           sg_shell> set_option report_incr_messages true
+           sg_shell> current_goal G1
+           sg_shell> set_goal_option old_vdbfile run1/spyglass.vdb
+           sg_shell> run_goal
+           sg_shell> current_goal G2
+           sg_shell> set_goal_option report_incr_messages false
+           sg_shell> run_goal
+           .....
+
+SEE ALSO
+       old_vdbfile
+
+
+
+sg_shell 5.6                      2025-05-29           report_incr_messages(1)

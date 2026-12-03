@@ -1,0 +1,56 @@
+ram_switch(1)           sg_shell commands documentation          ram_switch(1)
+
+
+
+NAME
+       ram_switch
+           specifies ram_switch constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         ram_switch constraint is used to specify the ram switches in powerdomain.
+
+Policy
+       Low Power
+
+Syntax
+       ram_switch -switch_name <swt-name> -switch_enable_pin <swt-en-pin-name>
+        [ -switch_vss_outpin <swt-vss-outpin-name> ] -memory_cellnames
+       <mem-cell-name-list>
+        [ -memory_vss_pin <mem-vss-pin-name> ]
+
+Arguments
+       -switch_name
+           Use this argument to specify the name of the RAM switch.
+
+       -switch_enable_pin
+           Use this argument to specify the name of the enable pin of the RAM
+           switch.
+
+       -switch_vss_outpin
+           Use this argument to specify the name of the VSS pin of the RAM
+           switch .
+
+       -memory_cellnames
+           Use this argument to specify a space separated cell name list of
+           memory cells.
+
+       -memory_vss_pin
+           Use this argument to specify the name of the memory cell VSS pin.
+
+Rules
+       LPSVM46 LPPLIB12
+
+Example
+       1)  The ram_switch constraint can be used as follows:
+
+                   ram_switch -switch_name R120_ASLSIL120X160 -switch_enable_pin top.en -memory_cellnames M1 M2
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     ram_switch(1)

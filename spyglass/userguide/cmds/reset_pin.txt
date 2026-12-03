@@ -1,0 +1,27 @@
+reset_pin(1)            sg_shell commands documentation           reset_pin(1)
+
+
+
+NAME
+       reset_pin
+           specifies reset_pin constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The reset_pin constraint is used to specify blackbox pins that should be
+         assumed to be reset pins. Async source analysis, will treat a pin specified
+
+         with the reset_pin constraints just like it does the reset pins on
+         flip-flops.
+
+         Used by : Async_07
+         Example : reset_pin -name <du-name>.<port-name> -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      reset_pin(1)

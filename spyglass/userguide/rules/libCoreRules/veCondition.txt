@@ -1,0 +1,59 @@
+C-PRIMITIVE NAME     :  veCondition
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Check condition values. 
+ 
+DESIGN VIEW          :  ELABDU
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  constant condition expression, static condition, 
+                        multibit condition expression  
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive checks condition values (values appearing in if, while and 
+    ? condition expression). Depending upon the argument the primitive will
+    check that the condition expression must evaluate to one bit and the 
+    condition expression should not be constant expression.     
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <check-type>
+ 
+    Argument Description:
+        <check-type> : This can have one of the two values:
+        onebit
+            Condition expression should not evaluate to a multiple-bit value 
+        nonstatic
+            Condition should not be a constant expression
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Condition expression 
+ 
+OUTPUT MESSAGE LOCATION :
+    On the line containing the condition expression.
+  
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check that condition expression must not
+        evaluate to multi-bit value. 
+        $msg = "Multi-bit expression `%s' found when one-bit expression expected";
+        spyRegisterRule("Verilog", "MltBitCondExpr", "",  "", "veCondition", 
+                        "Warning", $msg, 5, "onebit", 1);
+    
+    (b) Refer Atrenta Policy : lint, rules W224 W159
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

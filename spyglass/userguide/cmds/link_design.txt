@@ -1,0 +1,104 @@
+link_design(1)          sg_shell commands documentation         link_design(1)
+
+
+
+NAME
+       link_design
+           Used for reading the design to check design read errors
+
+SCOPE
+       PROJECT
+
+USAGE
+       link_design [-top <top_name>] [-alltop]
+
+SYNOPSIS
+   Invocations
+           1. link_design -top <top_name>
+
+           <top_name>                           string specifying top of the design
+
+           2. link_design -alltop
+
+           3. link_design
+
+   Return Values
+           returns 'exit_code {error string}' pair
+
+DESCRIPTION
+       The "link_design" command reads the complete user design as per design
+       files and options settings. This includes analyzing RTL files and doing
+       elaboration of the design. This command can not be executed in scope of
+       a goal, and user needs to select "current_goal none" before executing
+       this command.  "link_design" internally invokes goal "Design_Read" and
+       runs it.
+
+       User can configure the design hierarchy to be analyzed by "link_design"
+       command as follows:
+
+       1.  If you want to analyzed a specific top hierarchy, then specify that
+           top with -top option
+
+       2.  If design has multiple tops, and you want to analyze all of them,
+           then -alltop can be specified
+
+       3.  If you want to focus on a specific top during the current Tcl
+           session, then best would be to set that top using "set_option top
+           <top_name>" command. Once top is set using this command, then
+           "link_design" or "current_goal/run_goal" automatically work on this
+           top only, and you need not have to explicitly specify this top in
+           each of these commands
+
+       4.  In case you do not know your design top and a session top is not
+           set by  "set_option top <top_name>" command, link_design command
+           would tell you the tops in the design on its completion so that one
+           of the tops can be set for subsequent current_goal commands. In
+           case there is a single top in the design, it would be automatically
+           set as session top once link_design command completes. Subsequent
+           "link_design" or "current_goal/run_goal" automatically work on this
+           top only, and you need not have to explicitly specify this top in
+           each of these commands
+
+       Further, with an implicit top defined using "set_option top <top_name>"
+       command, if you wish to alter top settings during a specific
+       "link_design" operation, then -top/-alltop can be specified as desired,
+       to work on a top different from the implicit top or all tops in the
+       design respectively. Options -top and -alltop can't be specified
+       together.
+
+       Please note that you can either analyze a specific top or all the tops
+       in the design, but not anything in between like 2 tops if there are 10
+       tops in the design.
+
+       You can generate a report after "link_design" command to view the
+       design read messages, and fix them before proceeding ahead with the
+       detailed analysis of your design. It is recommended that you analyze
+       all black-boxes, and provide appropriate models/constraints for them to
+       have more meaningful goal runs.
+
+OPTIONS
+       -top <top_name>
+                   specifies top design unit with which design needs to be
+                   run.
+
+       -alltop     specifies that link_design should be done with all tops in
+                   the design. Options -top and -alltop can't be specified
+                   together.
+
+EXAMPLES
+           sg_shell> read_file test1.v test2.v   # test1.v has top test1 and test2.v has top test2
+
+           sg_shell> link_design -top test1      # run with top test1
+
+           sg_shell> set_option top test2        # set test2 as top for link_design done without -top/-alltop
+
+           sg_shell> link_design -alltop         # run with both top test1 and test2
+
+           sg_shell> link_design                 # run with top test2
+
+SEE ALSO
+       write_report(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    link_design(1)

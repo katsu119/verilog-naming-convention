@@ -1,0 +1,25 @@
+cdpl_logdir(1)          sg_shell options documentation          cdpl_logdir(1)
+
+
+
+NAME
+       cdpl_logdir    -    for specifying directory where CDPL log files will
+       be created.
+
+TYPE
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option cdpl_logdir dirName
+
+DESCRIPTION
+       cdpl_logdir    -    for specifying directory where CDPL log files will
+       be created.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                    cdpl_logdir(1)

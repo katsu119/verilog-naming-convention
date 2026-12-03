@@ -1,0 +1,27 @@
+gen_block_options(1)    sg_shell options documentation    gen_block_options(1)
+
+
+
+NAME
+       gen_block_options -    Specifies list of blocks/design units for which
+       user wants to create dependency reports.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option gen_block_options <DU>
+
+DESCRIPTION
+       This options can be used to create dependency reports for specified
+       design units. Dependency reports are generated in
+       spyglass_reports/<DU>/std_opts.f and spyglass_reports/<DU>/sg_opts.f.
+       Former contains all the standard options which can be used across
+       different tools such as spyglass whereas latter contains only spyglass
+       specific options
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29              gen_block_options(1)

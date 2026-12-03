@@ -1,0 +1,38 @@
+{
+  // 使用本目录 verible/ 下的语言服务器（macOS arm64）
+  "verible.path": "/Users/katsu/Nutstore Files/Nutstore/workbench/verilog-naming-convention/verible/verible-verilog-ls",
+  "verible.arguments": [
+    // 只使用 .rules.verible_lint 中的规则；若想叠加默认规则集，去掉这一行
+    "--ruleset=none",
+    "--rules_config=/Users/katsu/Nutstore Files/Nutstore/workbench/verilog-naming-convention/.rules.verible_lint",
+    // 使用 Google 风格 formatter 配置
+    "--flagfile=/Users/katsu/Nutstore Files/Nutstore/workbench/verilog-naming-convention/.verible-format.flags"
+    // 有真实 RTL 工程后，建议再加：
+    // "--file_list_path=/Users/katsu/Nutstore Files/Nutstore/workbench/verilog-naming-convention/verible.filelist"
+    // 实验性 hover，可按需开启：
+    // "--lsp_enable_hover"
+  ],
+
+  // .svh/.vh 也按 SystemVerilog 处理
+  "files.associations": {
+    "*.svh": "systemverilog",
+    "*.vh": "systemverilog"
+  },
+
+  // Google 规范：2 空格缩进、100 字符行宽
+  "[systemverilog]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.rulers": [100],
+    "editor.defaultFormatter": "CHIPSAlliance.verible",
+    // 示例文件里有故意超长的 BAD 行，默认不自动格式化
+    "editor.formatOnSave": false
+  },
+  "[verilog]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "editor.rulers": [100],
+    "editor.defaultFormatter": "CHIPSAlliance.verible",
+    "editor.formatOnSave": false
+  }
+}

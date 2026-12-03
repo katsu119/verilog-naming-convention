@@ -1,0 +1,29 @@
+sdc2sgdc_mode(1)        sg_shell options documentation        sdc2sgdc_mode(1)
+
+
+
+NAME
+       sdc2sgdc_mode    -    Specifies the mode of the SDC file to be
+       translated to SGDC.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option sdc2sgdc_mode <mode_name>
+
+       sg_shell> set_goal_option sdc2sgdc_mode <mode_name>
+
+DESCRIPTION
+       This option specifies the mode of the SDC file to be translated to
+       SGDC.
+
+SEE ALSO
+       sdc2sgdc
+
+
+
+sg_shell 5.6                      2025-05-29                  sdc2sgdc_mode(1)

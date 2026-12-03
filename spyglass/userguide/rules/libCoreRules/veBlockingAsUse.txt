@@ -1,0 +1,65 @@
+    
+C-PRIMITIVE NAME     :  veBlockingAsUse
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks assignments which are used to generate
+                        a latch or combinational logic.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  blocking assignment, non-blocking assignment, latch,
+                        combinational logic
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive checks for assignment statements which are used to
+    generate latches or combinational logic in the design. It does not
+    flag blocking assignment statements, while it reports violations
+    for all non-blocking assignment used to generate latch or
+    combinational logic.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+
+OUTPUT MESSAGE LOCATION :
+    At the line of the non-blocking assignment
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for non-blocking assignments,
+        which generate latch or combinational logic. 
+        $msg = "Latch or combinational logic inferred"; 
+        spyRegisterRule(
+            "Verilog", "nonblockComb", "",
+            "veBlockingAsUseInit", "veBlockingAsUse",
+            "Guideline",$msg, 2, "", 1);
+
+        The following Verilog code will flag a violation :
+         always@(i2 or sel) begin         
+           if(sel ==1'b1)
+             o2 <= i2;
+         end
+    
+REVISION HISTORY :
+    Jan-28-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

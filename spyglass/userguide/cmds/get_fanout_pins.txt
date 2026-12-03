@@ -1,0 +1,118 @@
+get_fanout_pins(1)      sg_shell commands documentation     get_fanout_pins(1)
+
+
+
+NAME
+       get_fanout_pins
+           creates a list of fanout pins in the design that match certain
+       criteria
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_fanout_pins [-timing_type <timing_type>] [-boundary_type btype] <
+       objects >
+
+DESCRIPTION
+       The "get_fanout_pins" command creates a collection of pins in the
+       flattened design that match certain criteria. The command returns a
+       collection of pins found in fanout cone of the net, pin or port
+       specified.  If no objects match the criteria, the empty collection is
+       returned.
+
+       Following inputs can be provided to this command
+
+       1. [ -timing_type ] Pins in the fan-out cone of a flat pin, port or net
+          which have Xtiming_typeX as the timing arc type are included in
+          final result. Timing type could be combinational,
+          combinational_rise, combinational_fall, three_state_disable,
+          three_state_disable_rise, three_state_disable_fall,
+          three_state_enable, three_state_enable_rise,
+          three_state_enable_fall, rising_edge, falling_edge, preset, clear,
+          hold_rising, hold_falling, setup_rising, setup_falling,
+          recovery_rising, recovery_falling, skew_rising, skew_falling,
+          removal_rising, removal_falling, min_pulse_width, minimum_period,
+          max_clock_tree_path, min_clock_tree_path, non_seq_setup_rising,
+          non_seq_setup_falling, non_seq_hold_rising, non_seq_hold_falling,
+          nochange_high_high, nochange_high_low, nochange_low_high or
+          nochange_low_low.
+
+       2. [-boundary_type btype] When <objects> is an inout hierarchical pin,
+          it is essential to mention this option. Depending on its value
+          (upper or lower), the command returns fanout inside or outside the
+          hierarchy of <objects>
+
+       3. <object> Object specified could be flattened pin, port or net
+
+RETURN VALUE
+       get_fanout_pins returns a collection of fanout pins of specified net,
+       pin or port object. In case nothing matches specified object an error
+       is returned which can be trapped using catch command.
+
+EXAMPLES
+           sg_shell> set_pref dq_design_view_type flat
+           flat
+           sg_shell> get_fanout_pins top.inst_mid.AN2.A
+           {Xtop.inst_mid.AN2.ZX}
+           sg_shell> set_pref dq_design_view_type flat
+           flat
+           sg_shell> foreach_in_collection i [get_pins -of_objects [get_cells top.u_ctrl.U_CT.U*] -filter {direction==output}] {
+               if [catch {set var [get_fanout_pins $i]} msg] {
+               puts "pin_name = [get_attribute $i full_name]  fanout_pins = (no fanout pin)"
+               } else {
+               puts "pin_name = [get_attribute $i full_name]  fanout_pins = ([get_attribute $var full_name])" }
+           }
+           pin_name = top.u_ctrl.U_CT.U12.Z  fanout_pins = (top.u_ctrl.out_dvl1_reg.D)
+           pin_name = top.u_ctrl.U_CT.U11.Z  fanout_pins = (top.u_ctrl.U_CT.U6.C)
+           pin_name = top.u_ctrl.U_CT.U10.Z  fanout_pins = (top.u_ctrl.U_CT.U4.B top.u_ctrl.U_CT.U12.A)
+           pin_name = top.u_ctrl.U_CT.U9.Q  fanout_pins = (top.u_ctrl.U_CT.U5.B)
+           pin_name = top.u_ctrl.U_CT.U9.QN  fanout_pins = (no fanout pin)
+           pin_name = top.u_ctrl.U_CT.U8.Z  fanout_pins = (top.u_ctrl.U_CT.U5.A top.u_ctrl.U_CT.U6.B)
+           pin_name = top.u_ctrl.U_CT.U7.Z  fanout_pins = (top.u_ctrl.U_CT.U8.C)
+           pin_name = top.u_ctrl.U_CT.U6.Z  fanout_pins = ({top.u_ctrl.U_CT.\cstate_r_reg[0] .D})
+           pin_name = top.u_ctrl.U_CT.U5.Z  fanout_pins = ({top.u_ctrl.U_CT.\cstate_r_reg[1] .D})
+
+           sg_shell> set_pref dq_design_view_type hier_flat
+           hier_flat
+           sg_shell> set point [get_ports SISO.DATA_IN]
+           {"SISO.DATA_IN"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.comb_cloud_inst_1.A"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.comb_cloud_inst_1.Z"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.sf_inst_1.D"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.sf_inst_1.mux_inst_sf.A"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.sf_inst_1.mux_inst_sf.leaf_mux_inst.A"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.sf_inst_1.mux_inst_sf.leaf_mux_inst.Z"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.sf_inst_1.mux_inst_sf.Z"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.sf_inst_1.flop_inst_sf.D"}
+
+           sg_shell> set_pref dq_design_view_type flat
+           flat
+           sg_shell> set point [get_ports SISO.DATA_IN]
+           {"SISO.DATA_IN"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.comb_cloud_inst_1.A"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.comb_cloud_inst_1.Z"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.sf_inst_1.mux_inst_sf.leaf_mux_inst.A"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.sf_inst_1.mux_inst_sf.leaf_mux_inst.Z"}
+           sg_shell> set point [get_fanout_pins $point]
+           {"SISO.sf_inst_1.flop_inst_sf.D"}
+
+SEE ALSO
+       get_fanin_pins(1), get_fanin_ports(1), get_fanout_ports(1),
+       get_nets(1), get_cells(1), get_pins(1), get_ports(1)
+
+
+
+sg_shell 5.6                      2025-05-29                get_fanout_pins(1)

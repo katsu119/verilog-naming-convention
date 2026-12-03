@@ -1,0 +1,23 @@
+abstract_port_clk_backresg_shell options documabstract_port_clk_backref_off(1)
+
+
+
+NAME
+       abstract_port_clk_backref_off    -    for not showing cross probe data
+       for from/to/clock field of abstract_port constraint.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       abstract_port_clk_backref_off    -    for not showing cross probe data
+       for from/to/clock field of abstract_port constraint.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29  abstract_port_clk_backref_off(1)

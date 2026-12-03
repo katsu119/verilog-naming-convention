@@ -1,0 +1,254 @@
+SpyGlass(R) Predictive Analyzer - Version 3.8.2
+Last compiled on Oct 11 2006
+
+All Rights Reserved. Use, disclosure or duplication
+without prior written permission of Atrenta Inc. is prohibited.
+Technical support: email support@atrenta.com.
+
+RULE-CHECKING IN VERILOG MODE
+INFO: Higher Capacity Mode enabled
+ Analyzing source file "test.v" ....
+ Elaborating Top Verilog Design Unit 'top' ..... done
+ Generating SGDC file "./spyglass_spysch/constraint/pragma2Constraint.sgdc" from pragmas in HDL source files ....
+ Reading SGDC file "./spyglass_spysch/constraint/pragma2Constraint.sgdc" ...
+ Detected 1 top level design units:
+     top
+ Synthesizing module: my_FF (elaborated name: my_FF) ... (Module 1 of total 4)  done 
+ Synthesizing module: my_cell_1 (elaborated name: my_cell_1) ... (Module 2 of total 4)  done 
+ Synthesizing module: my_cell_2 (elaborated name: my_cell_2) ... (Module 3 of total 4)  done 
+ Synthesizing module: top (elaborated name: top) ... (Module 4 of total 4)  done 
+ Synthesis completed.
+ Flattening top ....
+ Flattening completed
+
+ TOP_MODULE: "top" , FileName: "test.v" , LineNo: "21"
+ PortList: ( q,cp,rst,e2,e1,s1,s0,d1,d0,in )
+-------------------------------------------------------------------
+
+1. INSTANCE: "temp_reg" (Master: "RTL_FDPC" )
+   FileName: "mylib.v" , LineNo: "12"
+
+      Additional data for FLOP:
+          DATA Terminal Info
+              FileName: "mylib.v" , LineNo: "12"
+          CLOCK Terminal Info
+              FileName: "mylib.v" , LineNo: "7"
+          RESET Terminal Info
+              FileName: "mylib.v" , LineNo: "10"
+          OUTPUT Terminal Info
+              FileName: "mylib.v" , LineNo: "12"
+
+      TERMINAL: "D" , FileName: "mylib.v" , LineNo: "12"
+          CONNENCTED NET: "d1"
+              Net_ConnPointName: "top.F3.in"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "21"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "29"
+      TERMINAL: "CP" , FileName: "mylib.v" , LineNo: "7"
+          CONNENCTED NET: "cp"
+              Net_ConnPointName: "top.F3.clk"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "21"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "39"
+      TERMINAL: "PRE" , FileName: "mylib.v" , LineNo: "10"
+          CONNENCTED NET: "VSS"
+              Net_ConnPointName: "top.F3.VSS"
+              Net_set_FileName: " " , Net_set_LineNo: "0"
+              Net_use_FileName: "mylib.v" , Net_use_LineNo: "10"
+      TERMINAL: "CLR" , FileName: "mylib.v" , LineNo: "10"
+          CONNENCTED NET: "rst"
+              Net_ConnPointName: "top.F3.rst"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "21"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "33"
+     TERMINAL: "Q" , FileName: "mylib.v" , LineNo: "12"
+          CONNENCTED NET: "temp"
+              Net_ConnPointName: "top.F3.temp"
+              Net_set_FileName: "mylib.v" , Net_set_LineNo: "12"
+              Net_use_FileName: "mylib.v" , Net_use_LineNo: "14"
+-------------------------------------------------------------------
+
+2. INSTANCE: "temp_reg" (Master: "RTL_FDPC" )
+   FileName: "mylib.v" , LineNo: "12"
+
+      Additional data for FLOP:
+          DATA Terminal Info
+              FileName: "mylib.v" , LineNo: "12"
+          CLOCK Terminal Info
+              FileName: "mylib.v" , LineNo: "7"
+          RESET Terminal Info
+              FileName: "mylib.v" , LineNo: "10"
+          OUTPUT Terminal Info
+              FileName: "mylib.v" , LineNo: "12"
+
+      TERMINAL: "D" , FileName: "mylib.v" , LineNo: "12"
+          CONNENCTED NET: "n0"
+              Net_ConnPointName: "top.I1.FF.in"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "27"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "31"
+      TERMINAL: "CP" , FileName: "mylib.v" , LineNo: "7"
+          CONNENCTED NET: "cp"
+              Net_ConnPointName: "top.I1.FF.clk"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "21"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "39"
+      TERMINAL: "PRE" , FileName: "mylib.v" , LineNo: "10"
+          CONNENCTED NET: "VSS"
+              Net_ConnPointName: "top.I1.FF.VSS"
+              Net_set_FileName: " " , Net_set_LineNo: "0"
+              Net_use_FileName: "mylib.v" , Net_use_LineNo: "10"
+      TERMINAL: "CLR" , FileName: "mylib.v" , LineNo: "10"
+          CONNENCTED NET: "rst"
+              Net_ConnPointName: "top.I1.FF.rst"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "21"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "33"
+     TERMINAL: "Q" , FileName: "mylib.v" , LineNo: "12"
+          CONNENCTED NET: "temp"
+              Net_ConnPointName: "top.I1.FF.temp"
+              Net_set_FileName: "mylib.v" , Net_set_LineNo: "12"
+              Net_use_FileName: "mylib.v" , Net_use_LineNo: "14"
+-------------------------------------------------------------------
+
+3. INSTANCE: "temp_reg" (Master: "RTL_FDPC" )
+   FileName: "mylib.v" , LineNo: "12"
+
+      Additional data for FLOP:
+          DATA Terminal Info
+              FileName: "mylib.v" , LineNo: "12"
+          CLOCK Terminal Info
+              FileName: "mylib.v" , LineNo: "7"
+          RESET Terminal Info
+              FileName: "mylib.v" , LineNo: "10"
+          OUTPUT Terminal Info
+              FileName: "mylib.v" , LineNo: "12"
+
+      TERMINAL: "D" , FileName: "mylib.v" , LineNo: "12"
+          CONNENCTED NET: "d0"
+              Net_ConnPointName: "top.I2.FF.in"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "21"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "33"
+      TERMINAL: "CP" , FileName: "mylib.v" , LineNo: "7"
+          CONNENCTED NET: "cp"
+              Net_ConnPointName: "top.I2.FF.clk"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "21"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "39"
+      TERMINAL: "PRE" , FileName: "mylib.v" , LineNo: "10"
+          CONNENCTED NET: "VSS"
+              Net_ConnPointName: "top.I2.FF.VSS"
+              Net_set_FileName: " " , Net_set_LineNo: "0"
+              Net_use_FileName: "mylib.v" , Net_use_LineNo: "10"
+      TERMINAL: "CLR" , FileName: "mylib.v" , LineNo: "10"
+          CONNENCTED NET: "rst"
+              Net_ConnPointName: "top.I2.FF.rst"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "21"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "33"
+     TERMINAL: "Q" , FileName: "mylib.v" , LineNo: "12"
+          CONNENCTED NET: "temp"
+              Net_ConnPointName: "top.I2.FF.temp"
+              Net_set_FileName: "mylib.v" , Net_set_LineNo: "12"
+              Net_use_FileName: "mylib.v" , Net_use_LineNo: "14"
+-------------------------------------------------------------------
+
+4. INSTANCE: "temp_reg" (Master: "RTL_FDPC" )
+   FileName: "mylib.v" , LineNo: "12"
+
+      Additional data for FLOP:
+          DATA Terminal Info
+              FileName: "mylib.v" , LineNo: "12"
+          CLOCK Terminal Info
+              FileName: "mylib.v" , LineNo: "7"
+          RESET Terminal Info
+              FileName: "mylib.v" , LineNo: "10"
+          OUTPUT Terminal Info
+              FileName: "mylib.v" , LineNo: "12"
+
+      TERMINAL: "D" , FileName: "mylib.v" , LineNo: "12"
+          CONNENCTED NET: "n21"
+              Net_ConnPointName: "top.I3.cell_1.FF.in"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "15"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "16"
+      TERMINAL: "CP" , FileName: "mylib.v" , LineNo: "7"
+          CONNENCTED NET: "cp"
+              Net_ConnPointName: "top.I3.cell_1.FF.clk"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "21"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "39"
+      TERMINAL: "PRE" , FileName: "mylib.v" , LineNo: "10"
+          CONNENCTED NET: "VSS"
+              Net_ConnPointName: "top.I3.cell_1.FF.VSS"
+              Net_set_FileName: " " , Net_set_LineNo: "0"
+              Net_use_FileName: "mylib.v" , Net_use_LineNo: "10"
+      TERMINAL: "CLR" , FileName: "mylib.v" , LineNo: "10"
+          CONNENCTED NET: "n1"
+              Net_ConnPointName: "top.I3.cell_1.FF.rst"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "29"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "39"
+     TERMINAL: "Q" , FileName: "mylib.v" , LineNo: "12"
+          CONNENCTED NET: "temp"
+              Net_ConnPointName: "top.I3.cell_1.FF.temp"
+              Net_set_FileName: "mylib.v" , Net_set_LineNo: "12"
+              Net_use_FileName: "mylib.v" , Net_use_LineNo: "14"
+-------------------------------------------------------------------
+
+5. INSTANCE: "rtlc_I15" (Master: "RTL_BUFIZ" )
+   FileName: "test.v" , LineNo: "35"
+
+      Additional data for TRISTATE :
+          ENABLE Terminal Info
+              FileName: "test.v" , LineNo: "35"
+
+      TERMINAL: "A" , FileName: "test.v" , LineNo: "35"
+          CONNENCTED NET: "n3"
+              Net_ConnPointName: "top.n3"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "31"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "35"
+      TERMINAL: "E" , FileName: "test.v" , LineNo: "35"
+          CONNENCTED NET: "e1"
+              Net_ConnPointName: "top.e1"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "21"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "35"
+     TERMINAL: "Z" , FileName: "test.v" , LineNo: "35"
+          CONNENCTED NET: "n5"
+              Net_ConnPointName: "top.n5"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "35"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "37"
+-------------------------------------------------------------------
+
+6. INSTANCE: "rtlc_I19" (Master: "RTL_BUFIZ" )
+   FileName: "test.v" , LineNo: "36"
+
+      Additional data for TRISTATE :
+          ENABLE Terminal Info
+              FileName: "test.v" , LineNo: "36"
+
+      TERMINAL: "A" , FileName: "test.v" , LineNo: "36"
+          CONNENCTED NET: "n4"
+              Net_ConnPointName: "top.n4"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "33"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "36"
+      TERMINAL: "E" , FileName: "test.v" , LineNo: "36"
+          CONNENCTED NET: "e2"
+              Net_ConnPointName: "top.e2"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "21"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "36"
+     TERMINAL: "Z" , FileName: "test.v" , LineNo: "36"
+          CONNENCTED NET: "n6"
+              Net_ConnPointName: "top.n6"
+              Net_set_FileName: "test.v" , Net_set_LineNo: "36"
+              Net_use_FileName: "test.v" , Net_use_LineNo: "37"
+------------------------------------------------------------------
+
+SpyGlass Rule Checking Complete.
+
+------------------------------------------------------------------
+Results Summary:
+------------------------------------------------------------------
+    0 FATAL Severity Messages
+
+    1 WARNING Severity Messages
+              1 SpyGlass Warning
+
+    2 INFO Severity Messages
+              2 SpyGlass Info
+
+Note: 1. For Rule messages:     Count 'Policy' [Severity Label]
+      2. For SpyGlass messages: Count SpyGlass Message-Type
+------------------------------------------------------------------
+
+
+SpyGlass Exit Code 0 (Rule-checking completed with warnings)

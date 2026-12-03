@@ -1,0 +1,98 @@
+   
+C-PRIMITIVE NAME     :  vnResetLD
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to check the reset signals in a design,
+                        as specified by the "C-PRIMITIVE ARGUMENTS"
+
+DESIGN VIEW          :  FLATDU (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  reset consistency
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks the reset signals in a design, as specified
+    by the "C-PRIMITIVE ARGUMENTS". 
+    If "samesynch" is specified, it reports a violation if the reset
+    is not used consistently as synch or asynch within a module.
+    If "samepolarity" is specified, it reports a violation if the reset
+    is not used with same polarity within a module.
+    If "globalsynch" is specified, it reports a violation if an asynch
+    reset does not come directly from top-level port.
+
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        <type_list>
+        
+    Argument Description:
+        <type_list>: One or more of the following:
+            samesynch 
+                require reset be used consistently as synch or as asynch
+                within a module
+            samepolarity 
+                require reset be used with same polarity within a module
+            globalasynch 
+                require asynch reset if any come directly from top-level
+                port
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    For Option 'globalasynch':
+        (%s) Name of signal that is not reset as specified
+        (%s) Name of the corresponding module
+
+    For Options 'samepolarity' and 'samesynch':
+        (%s) Name of the reset source
+        (%s) Name of the violating module
+        (%s) Name of file previously used.
+        (%d) Line number previously used.
+        
+OUTPUT MESSAGE LOCATION :
+    At the assignment statement within edge-triggered block for which signal
+    appears on left-hand side of assignment (ie. location which causes
+    signal to be registered).
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check that all storage elements
+        are reset as specified
+
+        $msg = "Use Reset '%s' with same polarity in module '%s'";
+        spyRegisterRule(
+              "verilog", "checkReset", "",  
+              "vnResetLDInit","vnResetLD", 
+              "Guideline", $msg, 5, "samepolarity", 1);
+        
+        The following Verilog code will give violation in this case:
+        
+        module mod(d,clk,reset,q,r);
+        input d,clk,reset;
+        output q, r;
+        reg  q, r;
+
+        always @(posedge clk or posedge reset)
+        if ( reset ) q <= 0;
+        else          q <= d;
+
+        always @(posedge clk )
+        if ( ~reset ) r <= 1;
+        else          r <= d;
+        endmodule
+
+
+REVISION HISTORY :
+    Jan-22-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+     

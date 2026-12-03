@@ -1,0 +1,64 @@
+C-PRIMITIVE NAME     :  vhUnUsedOutput
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL 
+ 
+PURPOSE              :  Checks if instantiation has unused output signals
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  unused output, unconnected output
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive will report a violation if the output signal in an
+    instantiation is left open or the output signal is unconnected.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+        
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Type of the output - "Port" or "Signal"
+    (%s) Name of the signal
+    (%s) Whether "open" or "not connected"
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which signal is instantiated 
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check blank line between connections
+        to input ports and output ports.
+        $msg = "Output %s '%s' is %s";
+        spyRegisterRule("VHDL", "UnUsedOutput", "",  "", 
+                        "vhUnUsedOutput", "Warning", $msg, 10, "", 1);
+ 
+        The following VHDL code will give violation in this case:
+          ...
+        component test
+           port ( in1: bit_vector( 3 downto 0);
+                  out1: out bit_vector( 3 downto 0) ;
+                 );
+        end component;
+          ...
+         out3(0) <=   SIGNALchecked1(0);
+         t: test port map(in1, SIGNALchecked1); --only SIGNALchecked1(0) is
+          ...                                      connected 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft 

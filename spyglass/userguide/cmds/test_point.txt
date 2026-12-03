@@ -1,0 +1,28 @@
+test_point(1)           sg_shell commands documentation          test_point(1)
+
+
+
+NAME
+       test_point
+           specifies test_point constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The test_point constraint specifies where a test point should be added in
+         a design without the necessity of changing the source RTL. The test_point
+         constraint is used as seeding information for testability analysis. This
+         seeding then influences coverage calculations just as if it was directly
+         controllable, observable or both   depending on the value of the -type
+         argument.
+
+         Used by : TA_01, TA_02, TA_06
+         Example : test_point -name <net-name> -type <control/observe>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     test_point(1)

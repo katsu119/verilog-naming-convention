@@ -1,0 +1,30 @@
+define_sgdc_severity_clasg_shell commands documendefine_sgdc_severity_class(1)
+
+
+
+NAME
+       define_sgdc_severity_class
+           Marks the begin of set of constraints with specified severity
+
+SCOPE
+       SGDC/ADC Files
+
+USAGE
+       define_sgdc_severity_class -value { "error" }
+           constr 1
+           constr 2 end_sgdc_severity_class
+
+DESCRIPTION
+       The "define_sgdc_severity_class" marks the begin of set of constraints
+       with specified severity.  In the above usage example SGDC existence
+       checks for constr 1 and constr 2 are flagged as error severity.
+
+RETURN VALUE
+       None
+
+SEE ALSO
+       end_sgdc_severity_class(1)
+
+
+
+sg_shell 5.6                      2025-05-29     define_sgdc_severity_class(1)

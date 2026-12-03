@@ -1,0 +1,31 @@
+sdc_xprobe_domain_matrixsg_shell options documentatsdc_xprobe_domain_matrix(1)
+
+
+
+NAME
+       sdc_xprobe_domain_matrix -    This parameter is used control cross
+       probing to sdc file from the domain matrix spreadsheet.
+
+TYPE
+       SGCL_STR
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option sdc_xprobe_domain_matrix yes
+
+DESCRIPTION
+       Domain_Matrix01 rule dumps domain matrix spreadsheet to show the clocks
+       relationship and the inferred domain depending upon the mode specified
+       in 'sdc_domain_mode' parameter.  In the domain matrix,  where both rows
+       and columns represent clocks, by default, clock domains are shown only
+       on column's side.  This parameter is used to enable/disable the cross-
+       prbing to sdc files.
+
+SEE ALSO
+       sdc_generated_clocks.dat
+
+
+
+sg_shell 5.6                      2025-05-29       sdc_xprobe_domain_matrix(1)

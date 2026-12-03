@@ -1,0 +1,25 @@
+enhance_pragma_comments(sg_shell options documentatienhance_pragma_comments(1)
+
+
+
+NAME
+       enhance_pragma_comments    -    enhance_pragma_comments option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enhance_pragma_comments 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29        enhance_pragma_comments(1)

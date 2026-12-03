@@ -1,0 +1,27 @@
+enable_non_sgdc_naming(1sg_shell options documentatioenable_non_sgdc_naming(1)
+
+
+
+NAME
+       enable_non_sgdc_naming    -    Extends searching and tries to search
+       name(s) which are written in non-SGDC style.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_non_sgdc_naming 1
+
+DESCRIPTION
+       enable_non_sgdc_naming    -    Extends searching and tries to search
+       name(s) which are written in non-SGDC style.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         enable_non_sgdc_naming(1)

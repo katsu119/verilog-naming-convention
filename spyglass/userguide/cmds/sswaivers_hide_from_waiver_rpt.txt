@@ -1,0 +1,24 @@
+sswaivers_hide_from_waivsg_shell)options docusswaivers_hide_from_waiver_rpt(1)
+
+
+
+NAME
+       sswaivers_hide_from_waiver_rpt    -    sswaivers_hide_from_waiver_rpt
+       option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sswaivers_hide_from_waiver_rpt 1
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29 sswaivers_hide_from_waiver_rpt(1)

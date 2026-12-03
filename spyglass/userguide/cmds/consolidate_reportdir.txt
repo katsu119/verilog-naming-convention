@@ -1,0 +1,27 @@
+consolidate_reportdir(1)sg_shell options documentationconsolidate_reportdir(1)
+
+
+
+NAME
+       consolidate_reportdir    -    This option may be used to specify a
+       directory where consolidated reports (links) are to be created.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option consolidate_reportdir <directory_path>
+
+DESCRIPTION
+       This option is used to specify a directory where consolidated reports
+       (links) are to be created.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          consolidate_reportdir(1)

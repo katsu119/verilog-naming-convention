@@ -1,0 +1,30 @@
+allow_celldefine_as_top(sg_shell options documentatiallow_celldefine_as_top(1)
+
+
+
+NAME
+       allow_celldefine_as_top    -    Specifies to perform rule-checking on
+       'celldefine module top's hierarchy.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option allow_celldefine_as_top yes
+
+DESCRIPTION
+       Specifies to perform rule-checking on 'celldefine module top's
+       hierarchy.
+
+       By default, a top that is inside a 'celldefine module is ignored for
+       rulechecking.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29        allow_celldefine_as_top(1)

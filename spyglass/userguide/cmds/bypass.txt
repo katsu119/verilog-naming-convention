@@ -1,0 +1,28 @@
+bypass(1)               sg_shell commands documentation              bypass(1)
+
+
+
+NAME
+       bypass
+           specifies bypass constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The bypass constraint is used to specify the design units (blackboxes) that
+
+         must be bypassed. The intention is to declare design units that will not
+         contain internal scan wrappers and therefore, must have external scan
+         registers connected to all its pins. All inputs must be driven by scan
+         registers and all outputs must only drive scan registers.
+
+         Used by : Scan_20
+         Example : bypass -name <du-name(black-box)>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                         bypass(1)

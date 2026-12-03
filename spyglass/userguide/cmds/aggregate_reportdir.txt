@@ -1,0 +1,52 @@
+aggregate_reportdir(1)  sg_shell options documentation  aggregate_reportdir(1)
+
+
+
+NAME
+       aggregate_reportdir    -    Specifies the directory aggregate report to
+       be used.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option aggregate_reportdir { <report_directory_path> }
+
+DESCRIPTION
+       This option is used to specify directory path where data for aggregate
+       report will get generated.
+
+       This option also specifies the default -reportdir option for
+       'write_aggregate_report' command in sg_shell.
+
+       NOTE: If this option is not specified, then by default, aggregate
+       report is generated inside
+       "<projectwdir>/<prj_name>/<top_name>/aggregated_report".
+
+       For example:
+
+           sg_shell> set_option aggregate_report { project_summary dashboard }
+           sg_shell> set_option aggregate_report_config_file { config_file }
+           sg_shell> set_option aggregate_reportdir  { ./aggregate_output_dir }
+
+       If the above settings is given in some project file then after running
+       goals on the project in batch console mode it will generate
+       project_summary and dashboard report(s) (using the project/dump
+       directory name specified in file named 'config_file') in the directory
+       specified with aggregate_reportdir option.
+
+           sg_shell> set_option aggregate_reportdir { default_dir }
+           #Following command will generate dashboard report in directory specifed with aggregate_reportdir option.
+           sg_shell> write_aggregate_report dashboard
+           #This will overide default directory name specified with aggregate_reportdir option and the report will be generated inside 'mydir'.
+           sg_shell> write_aggregate_report dashboard -reportdir { mydir }
+
+SEE ALSO
+       aggregate_report, aggregate_report_config_file
+
+
+
+sg_shell 5.6                      2025-05-29            aggregate_reportdir(1)

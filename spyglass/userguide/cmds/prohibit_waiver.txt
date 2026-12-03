@@ -1,0 +1,28 @@
+prohibit_waiver(1)      sg_shell options documentation      prohibit_waiver(1)
+
+
+
+NAME
+       prohibit_waiver    -  It accepts a list of rules. It prohibit waiver
+       for waiving the violation of specified rules without any need to edit
+       the waive commands in pre-existing waiver files .
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option prohibit_waiver <rule_names>
+
+DESCRIPTION
+       Specifies the space-separated list of rules.
+
+       It provides a systematic way to prohibit waiver for waiving the
+       violation of specified rules without any need to edit the waive
+       commands in pre-existing waiver files =head1 SEE ALSO L<>
+
+
+
+sg_shell 5.6                      2025-05-29                prohibit_waiver(1)

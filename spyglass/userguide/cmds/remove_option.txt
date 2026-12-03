@@ -1,0 +1,42 @@
+remove_option(1)        sg_shell commands documentation       remove_option(1)
+
+
+
+NAME
+       remove_option
+           Used to remove or unset specified option at project scope
+
+SCOPE
+       PROJECT
+
+USAGE
+       remove_option  <option_name>
+
+SYNOPSIS
+   Return Values
+           returns option_value set before unsetting
+
+DESCRIPTION
+       The "remove_option" sg_shell command is used to remove or unset an
+       option from project scope. To remove an option for a particular goal
+       scope "remove_goal_option" command is used.
+
+       There is no sanity check done on <option_name>, and if wrong
+       <option_name> is specified, then nothing is printed on screen, and
+       control comes back to sg_shell prompt.
+
+EXAMPLES
+        For example, if mthresh value is wrongly set, to unset it use the following command:
+
+           sg_shell> set_option mthresh "abcd"
+           sg_shell> remove_option mthresh
+           sg_shell> get_option mthresh
+           4096
+
+SEE ALSO
+       set_option(1), set_goal_option(1), get_option(1), get_goal_option(1),
+       get_run_option(1), remove_goal_option(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  remove_option(1)

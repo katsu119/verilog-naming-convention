@@ -1,0 +1,62 @@
+get_parent(1)           sg_shell commands documentation          get_parent(1)
+
+
+
+NAME
+       get_parent
+           returns the parent node of the object specified
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_parent < objects >
+
+DESCRIPTION
+       The "get_parent" command creates a collection of parent nodes of object
+       specified. Objects could be instance, pin, port, net names or
+       collection comprising of either of these.
+
+       Following input can be provided to this command
+
+       1. <objects> Create collection of parent modules of specified instance,
+          port or net.
+
+RETURN VALUE
+       get_parent returns a collection of parent nodes of specified object. In
+       case nothing matches specified object an error is returned which can be
+       trapped using catch command.
+
+EXAMPLES
+           sg_shell> current_design
+           {XtopX}
+           sg_shell> get_cells
+           {Xinst_XX, Xinst_YX, Xinst_ZX, Xinst_WX}
+           sg_shell> get_parent inst_X
+           {XtopX}
+
+           sg_shell> get_pins inst_X
+           {Xinst_X.AX, Xinst_X.BX, Xinst_X.ZX}
+           sg_shell> get_parent inst_X.B
+           {Xinst_XX}
+           sg_shell> current_design [get_master inst_X]
+           {Xmaster_inst_XX}
+           sg_shell> foreach_in_collection i [get_pins -of_objects [get_cells U*]] {
+               puts "pin_name = [get_attribute $i base_name] (cell_name = [get_attribute [get_parent $i] full_name], direction = [get_attribute $i direction])"
+           }
+           pin_name = A (cell_name = U0, direction = input)
+           pin_name = B (cell_name = U0, direction = input)
+           pin_name = Z (cell_name = U0, direction = output)
+           pin_name = A (cell_name = U1, direction = input)
+           pin_name = B (cell_name = U1, direction = input)
+           pin_name = Z (cell_name = U1, direction = output)
+           pin_name = A (cell_name = U2, direction = input)
+           pin_name = B (cell_name = U2, direction = input)
+           pin_name = Z (cell_name = U2, direction = output)
+
+SEE ALSO
+       get_master(1), get_nets(1), get_pins(1), get_cells(1), get_ports(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     get_parent(1)

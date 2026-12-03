@@ -1,0 +1,108 @@
+ip_block(1)             sg_shell commands documentation            ip_block(1)
+
+
+
+NAME
+       ip_block
+           specifies ip_block constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This constraint is used to specify IP blocks in the design.
+
+       The design may have IP blocks instantiated where the clock domain
+       synchronization status is to be checked at the interface and ignore the
+       clock crossings within the IP block
+
+Policy
+       Clock-Reset, DFT_DSM
+
+For Clock-Reset Policy
+   Syntax
+       ip_block -name <du-name>
+
+   Arguments
+        <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs). You can
+           specify more than one IP Block design units as a space-separated
+           list.
+
+           Then, the clock synchronization checking rules will check for
+           synchronization status of the clock crossing at the interface and
+           ignore the clock crossings within the IP block.
+
+   Rules
+       The ip_block constraint is used by the following rules of the Clock-
+       Reset policy:
+           Clock_sync01 Clock_sync02 Clock_sync08 Clock_sync03a
+           Clock_sync03b Ac_handshake01 Clock_sync08a Clock_sync09
+           Ac_handshake02 Ac_cdc01a Ac_cdc01b Ac_cdc01c
+           Ac_cdc04a Ac_cdc04b Ac_cdc08 Propagate_Clocks
+           Ac_conv01 Ac_conv02 Ac_conv03 Ac_fifo01
+           Ac_sync02 Ac_sync01 Ac_unsync02 Ac_unsync01
+
+   Example
+             In Verilog,
+             ip_block -name foo
+             In VHDL,
+             ip_block -name foo.rtl
+
+For DFT_DSM Policy
+       Specifies the design units for which you want to generate the boundary
+       information.
+
+   Syntax
+       Use the ip_block constraint to specify the IP blocks in your design in
+       the following format:
+           ip_block -name <du-name>
+           [-create_constraints]
+           [-create_report]
+           [-clock]
+           [-mode]
+           [-control]
+           [-observe]
+
+   Arguments
+        <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs). You can
+           specify more than one IP Block design units as a space-separated
+           list.
+
+        -create_constraints
+           Generates the boundary information for a constraint file in an SGDC
+           format.
+
+        -create_report
+           Generates the boundary information for a report file in a textual
+           format.
+
+        -clock
+           Lists the clock specific boundary information for Shift mode,
+           Capture mode and Atspeed mode in the generated report.
+
+        -mode
+           Lists the testmode specific boundary information for Shift mode,
+           Capture mode and Atspeed mode in the generated report.
+
+        -control
+           Generates the controllability specific boundary information for the
+           IP block in Capture mode.
+
+        -observe
+           Generates the observability specific boundary information for the
+           IP block in Capture mode.
+
+   Rules
+       The ip_block constraint is also used by Info_IP_Report rule of the
+       DFT_DSM policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       ip_block(1)

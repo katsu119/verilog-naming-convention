@@ -1,0 +1,34 @@
+event_count_per_chunk(1)sg_shell options documentationevent_count_per_chunk(1)
+
+
+
+NAME
+       event_count_per_chunk    -    overrides the event count per chunk in
+       event memory manager
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option event_count_per_chunk 8192
+
+DESCRIPTION
+       This option is used to override the events to be stored in per chunk of
+       event memory manager. The default event count is 4K, and these many
+       events are stored in single chunk.
+
+       Each flat engine 'event' has a size of 24bytes, and single chunk
+       allocated is (value of this option) * 24 bytes. The purpose of adding
+       this internal option is to benchmark designs, and come up with an
+       optimal value of this option which can be then hardcoded in the
+       software.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          event_count_per_chunk(1)

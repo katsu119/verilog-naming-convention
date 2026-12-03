@@ -1,0 +1,57 @@
+C-PRIMITIVE NAME     :  vhReserveName_Init
+ 
+SUPPORT              :  Production 
+ 
+LANGUAGE             :  VHDL
+ 
+PURPOSE              :  Report violation if verilog reserved keywords are used 
+                        in VHDL design.
+ 
+DESIGN VIEW          :  SETUP (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+ 
+SEARCH KEYWORD LIST  :  reserved keyword used
+ 
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive reports violation if any verilog keyword that is passed as 
+    argument to the primitive is used in the VHDL design. 
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <list of verilog keywords>
+  
+    Argument Description:
+        <list of verilog keywords>  : A space separated list of verilog reserved
+               keywords. The primitive will flag violation for only those verilog
+               reserved keywords that are in this list.    
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the word in violation
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the verilog reserved keyword was detected.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for two verilog reserved keywords 
+        (always,assign) in the design.
+         
+        $ReserveName_msg = "Reserved word '%s' used";
+        spyRegisterRule("vhdl", "ReserveName", "(OpenMORE 5.2.9.1)",
+                "vhReserveName_Init",
+                "", "Rule", $ReserveName_msg, 10, "always assign", 1);
+   
+    (b) Refer Atrenta Policy : openmore, rule ReserveName
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

@@ -1,0 +1,25 @@
+non_default_abstract(1) sg_shell options documentation non_default_abstract(1)
+
+
+
+NAME
+       non_default_abstract    -    generate and consume abstract model in
+       non-defaualt style, without def_param.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+       non_default_abstract    -    generate and consume abstract model in
+       non-defaualt style, without def_param.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           non_default_abstract(1)

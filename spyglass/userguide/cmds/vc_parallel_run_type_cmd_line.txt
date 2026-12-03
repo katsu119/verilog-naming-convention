@@ -1,0 +1,21 @@
+vc_parallel_run_type_cmdsg_shell options documvc_parallel_run_type_cmd_line(1)
+
+
+
+NAME
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option vc_parallel_run_type_cmd_line <mode_name>
+
+DESCRIPTION
+SEE ALSO
+       sdc2sgdc
+
+
+
+sg_shell 5.6                      2025-05-29  vc_parallel_run_type_cmd_line(1)

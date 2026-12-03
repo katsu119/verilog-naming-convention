@@ -1,0 +1,18 @@
+allow_recursion_limit(1)sg_shell options documentationallow_recursion_limit(1)
+
+
+
+NAME
+       allow_recursion_limit    -    Specifies a limit set in jaguar for
+       maximum feature recursion
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option allow_recursion_limit 25000
+
+sg_shell 5.6                      2025-05-29          allow_recursion_limit(1)

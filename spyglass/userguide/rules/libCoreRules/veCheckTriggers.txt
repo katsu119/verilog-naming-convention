@@ -1,0 +1,65 @@
+C-PRIMITIVE NAME     :  veCheckTriggers
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Performs checks on the triggers for an always block. 
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  event control, multiple clock
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive performs multiple checks related to event control statements
+    depending upon the argument passed.   
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <check-type>
+ 
+    Argument Description:
+        <check-type> : This argument can have either of the following values:
+        notriggers 
+            Require that an always block have at least one event control
+        multiclockalways
+            Require that an always block contain no more than one clock
+        multiclockmodule
+            Require that a module contain no more than one clock
+        multiclockdesign
+            Require that a design contain no more than one clock
+        mixedtypes
+            Disallow mixture of edge triggered and combination types in a 
+            sensitivity list
+        oneclock
+            This argument is same as multiclockalways
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+ 
+OUTPUT MESSAGE LOCATION :
+    Offending line
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to flag violation if the always block does
+        not have a event control.  
+        $msg = "No event control (@) in always block";
+        spyRegisterRule("Verilog", "NoEventCtrl", "",  "", 
+                        "veCheckTriggers", "Warning", $msg, 5, "notriggers", 1); 
+
+    (b) Refer Atrenta Policy : lint, rules W421 W422
+  
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

@@ -1,0 +1,78 @@
+
+C-PRIMITIVE NAME     :  vhPartAsynch
+
+SUPPORT              :  Production   
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function reports violation if asynchronous and
+                        synchronous logic appear in the same architecture.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  asynchronous and synchronous logic 
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None  
+
+DETAILED DESCRIPTION :
+    Primitive requires asynchronous and synchronous logic donot appear in the
+    same architecture.
+
+C-PRIMITIVE ARGUMENTS :
+    None
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which process is defined.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates that asynchronous and synchronous logic
+        donot appear in the same architecture.
+
+        $msg = "Asynchronous and synchronous logic appear in the same architecture."
+        spyRegisterRule(
+              "vhdl", "PartAsynch", "(OpenMORE 5.2.10.3)",
+              "", "vhPartAsynch", "Guideline", msg, 2,
+              "", 1);
+ 
+        The following VHDL code will give violation in this case:
+           entity top1 is
+             port (d1, d2, clk1, clk2, rst1, rst2 : in std_logic;
+                   q1, q2 : out std_logic;
+                  );
+           end top1;
+
+           architecture top1 of top1 is
+            begin
+               process (clk2, rst1)
+                begin
+                 if (rst1 = '1') then
+                   q2 <= '0';
+                 elsif (clk2'event and clk2 = '1') then
+                   q2 <= d2;
+                 end if;
+               end process;
+              process (clk1)
+               begin
+                if (clk1'event and clk1 = '1') then
+                   q1 <= d1;
+                end if;
+              end process;
+           end top1;        
+                     
+                                     
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+   

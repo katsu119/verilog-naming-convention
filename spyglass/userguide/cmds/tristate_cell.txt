@@ -1,0 +1,62 @@
+tristate_cell(1)        sg_shell commands documentation       tristate_cell(1)
+
+
+
+NAME
+       tristate_cell
+           specifies tristate_cell constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The tristate_cell constraint is used to define the tristate cells.
+
+Policy
+       DFT
+
+Syntax
+       The syntax of the tristate_cell constraint is as follows:
+
+           tristate_cell
+           name <mod-name>
+           -zpin <inout-port>
+           -enpin <input-port>
+           [-envalue <tri-buf-val>]
+           -dpin <input-data-pin>
+           -oppin <output-port>
+
+       NOTE: The tristate_cell constraint supports wildcard characters.
+
+Arguments
+       The tristate_cell constraint has the following arguments:
+
+       <mod-name>
+           Tristate buffer module name. Names may refer to the modules where
+           pins are generating X.
+
+       <inout-port>
+           Inout port driving the tristate buffer
+
+       <input-port>
+           Input port driving the tristate buffer
+
+       <tri-buf-val>
+           Value to make tristate cell act as a buffer. This value can be set
+           as 1 or 0.
+
+       <input-data-pin>
+           Input data pin
+
+       <output-port>
+           Output port
+
+Rules
+       Tristate_16
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  tristate_cell(1)

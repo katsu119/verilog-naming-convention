@@ -1,0 +1,35 @@
+disable_bp_cache(1)     sg_shell options documentation     disable_bp_cache(1)
+
+
+
+NAME
+       disable_bp_cache    -    disables caching of blocked path value for
+       .lib terminals
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option disable_bp_cache yes
+
+DESCRIPTION
+       This option disables caching of blocked path value as done by BP
+       engine.  Blocked path value on input terminals are cached during BP
+       evaluation for all terminals including .lib terminals. Earlier, the
+       caching was done for terminals other than .lib terminals, but now it is
+       done for all terminals. This option reverts the caching behavior as
+       used to be earlier.
+
+       This option has been added to benchmark improvement seen due to this
+       caching in performance benchmark runs. It can be removed once this
+       performance statistics have been collected.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29               disable_bp_cache(1)

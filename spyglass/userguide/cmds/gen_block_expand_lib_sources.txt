@@ -1,0 +1,19 @@
+gen_block_expand_lib_sousg_shell options documegen_block_expand_lib_sources(1)
+
+
+
+NAME
+       gen_block_expand_lib_sources       -       (Optional) Enables dumping
+       of all source files from -y directories and precompiled directories.
+
+TYPE
+       BOOL
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option gen_block_expand_lib_sources 1
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29   gen_block_expand_lib_sources(1)

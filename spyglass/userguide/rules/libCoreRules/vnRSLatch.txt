@@ -1,0 +1,52 @@
+   
+C-PRIMITIVE NAME     :  vnRSLatch
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  This primitive checks for RS Latches whether 
+                        they are inferrred using primitive cells(such as
+                        AND or OR) or not
+                        
+DESIGN VIEW          :  FLATDU2_WL (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :    
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+                        This primitive checks RS latches whether they are 
+                        inferred using primitive cells or not.
+                        
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+      None 
+    Argument Description:
+      None 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+      None 
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the RS latch(output signal) 
+
+OUTPUT MESSAGE LOCATION :
+     line where that latch is inferred. 
+       
+OUTPUT SCHEMATIC :
+    None
+   
+EXAMPLES :
+    1.  This example illustrates how to check for RS Latches.
+        $msg = "RS Latch '%s' inferred using primitive cells";
+            spyRegisterRule(
+                 "Verilog+vhdl", "STARC02-1.2.1.2",  "NoPrimCellsForLatch",  
+                 "", "vnRSLatch", "Mandatory", $msg, 10, "", 1);
+        
+REVISION HISTORY :
+    March-31-2004/SPYSO 3.4/Spyglass 3.4 : 
+            Initial Draft
+

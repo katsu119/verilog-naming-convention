@@ -1,0 +1,53 @@
+enable_pass_exit_codes(1sg_shell options documentatioenable_pass_exit_codes(1)
+
+
+
+NAME
+       enable_pass_exit_codes       -       (Optional) Causes SpyGlass to
+       print more detailed exit status codes and messages.
+
+TYPE
+       BOOL
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option enable_pass_exit_codes 1
+
+       sg_shell> set_goal_option enable_pass_exit_codes 1
+
+DESCRIPTION
+       By default, SpyGlass reports an exit code of 0 for a successful run and
+       prints one of the following messages:
+
+           X SpyGlass Exit Code 0 (Rule-checking completed without errors or warnings)
+           X SpyGlass Exit Code 0 (Rule-checking completed with warnings)
+           X SpyGlass Exit Code 0 (Rule-checking completed with errors)
+           X SpyGlass Exit Code 0 (Informational command executed, rule-checking not done)
+
+       You can use the enable_pass_exit_codes option to report different exit
+       codes for each of the above cases depending on the type of message
+       generated in the current run.
+
+       NOTE: Waived messages are not considered while deciding the exit
+       status.  Only reported messages are considered.
+
+           X When the SpyGlass run has been completed without any error or warning messages, the following SpyGlass Exit Status message is printed:
+           SpyGlass Exit Code 0 (Rule-checking completed without errors or warnings)
+           Typically, this situation indicates that your design is clean with respect to the rules run.
+
+           X When the SpyGlass run has been completed without any error messages but with warning messages, the following SpyGlass Exit Status message is printed:
+           SpyGlass Exit Code 11 (Rule-checking completed with warnings)
+           This status indicates that some rules of severity warning have been violated. See WARNING Rule Severity-Class for understanding and handling warning messages.
+
+           X When the SpyGlass run has been completed with error messages (and possibly warning messages), the following SpyGlass Exit Status message is printed:
+           SpyGlass Exit Code 12 (Rule-checking completed with errors)
+           This status indicates that some rules of severity error have been violated. See ERROR Rule Severity-Class for understanding and handling error messages. In case, there are warning messages also, see WARNING Rule Severity-Class for understanding and handling warning messages.
+
+           X If you have executed an informational option of SpyGlass, the following SpyGlass Exit Status message is printed:
+           SpyGlass Exit Code 20 (Informational command executed, rule-checking not done)
+           Typically, no further action is required for this exit status.
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29         enable_pass_exit_codes(1)

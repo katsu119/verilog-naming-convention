@@ -1,0 +1,118 @@
+C-PRIMITIVE NAME     :  veCase 
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Check miscellaneous rules relating to case statements
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  case construct related checks
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    Depending upon the argument passed to the primitive the rule will
+    flag for various violations relating to case statement. In caseitem 
+    expression width of integers will be taken as natural width. 
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <check-type> [strict]
+ 
+    Argument Description:
+        <check-type> : This argument can have either of the following values:
+        defaultalways
+            Require a default statement in every case statement.
+        defaultlast
+            Require that default statement, if any, always be the last statement
+        missingnodefault
+            Report if there are missing cases and there is no default. It will 
+            ignore cases which have pragma 'full_case'.
+        missingwithdefault
+            Report if there are missing cases and there is a default. It will 
+            ignore cases which have pragma 'full_case'. 
+        missingcases
+            Report if there are missing cases (whether or not there is a default)
+        staticlabels
+            Require all case labels evaluate to constants.
+            If the case label is not constant but is assigned a constant value some
+            where in the design ( before it is used) then no violation willl be 
+            reported .
+        constselector
+            Require case selector be a variable
+        duplicatecase
+            Require there be no duplicate cases
+        duplicatecaselabel
+            Require there be no duplicate cases but but it will be checked only when pragma parallel_case is
+            given 
+        casewidth
+            Require the width of each label match the case selector width. The
+            primitive, by default, it will not report violations for constant
+            integer used in case-select expression, but if argument 'strict'
+            is given as last arguments then it will check for integers also.
+        badlabel
+            Require labels not be real, time, event or X, Z or ?.
+        nofullcase
+            Do not allow full_case pragmas
+        fsmfullcase
+            Do not allow full_case pragmas on FSMs
+        notfsmfullcase
+            Only allow full_case pragmas on FSMs
+        noparallelcase
+            Do not allow parallel_case pragmas
+        reqfullcase
+            Require full_case pragmas
+        reqparallelcase
+            Require parallel_case pragmas
+        fullcasedefault
+            Require a default if full_case is specified
+
+        [strict] : This is a optional argument and can have the 
+            following values:
+        strict
+            This argument will have any meaning only when the first argument is
+            'casewidth'. If this argument is passed as last arguments then it 
+            will check for integers used in case-select expression.
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    If argument is 'casewidth':
+    (%d) width of label
+    (%d) width of selector
+
+    If the argument is 'duplicatecase':
+    (%s) value of the duplicate label
+    (%s) value of the alternate label
+ 
+    For all other arguments:
+    None
+ 
+OUTPUT MESSAGE LOCATION :
+    On the appropriate line in the case construct. On the case statement
+    itself otherwise.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for case statements that do not
+        specify all cases and do not have a default clause
+        $msg = "Case statement is missing cases and has no default";
+        spyRegisterRule("Verilog", "missingdefault", "",  "", "veCase", "Warning",
+                        $msg, 5, "missingnodefault", 1); 
+ 
+    (b) Refer Atrenta Policy : lint, rules W171 W226 W332 W337 W526 
+        W551 W187 W398
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+    Feb-14-2003/SPYSO 3.3/Spyglass 3.3 :
+                Optional argument "largecase" removed    

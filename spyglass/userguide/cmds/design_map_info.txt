@@ -1,0 +1,48 @@
+design_map_info(1)      sg_shell commands documentation     design_map_info(1)
+
+
+
+NAME
+       design_map_info
+
+           The design_map_info constraint is used to specify a mapping
+           between the RTL net names and gate-level net names.
+
+           NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was
+           set_design_map_info.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         When RTL level simulation files are used to estimate the power of a gate
+         level design, the tool applies various heuristics to determine the mapping
+         of the registers in the netlist to the signals in the RTL simulation file.
+         However in complex cases, the user can specify the mapping between RTL and
+         netlist signals using the constraint.
+
+         The -rtlnet field takes the hierarchical RTL net name and the -gatenet
+         field takes the corresponding net name in the gate level design.
+
+Syntax
+           The syntax to specify the design_map_info constraint is as
+           follows:
+               current_design <du-name>
+               design_map_info
+               -rtlnet <rtl-netname>
+               -gatenet <gate-netname>
+
+Arguments
+       rtl-netname
+                   Specifies the hierarchical RTL net name.
+
+       gate-netname
+                   Specifies the gate-level net name corresponding to the RTL net name
+                   specified in the <rtl-netname> field.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                design_map_info(1)

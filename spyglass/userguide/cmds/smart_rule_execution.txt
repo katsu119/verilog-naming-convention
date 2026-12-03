@@ -1,0 +1,29 @@
+smart_rule_execution(1) sg_shell options documentation smart_rule_execution(1)
+
+
+
+NAME
+       smart_rule_execution    -    Enables smart execution of overlapping
+       rules
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option smart_rule_execution yes/no
+
+DESCRIPTION
+       This option is used to enanble smart execution of overlapping rules by
+       providing a registration mechanism (perl API spyRegisterSubsetOfRules)
+       for products to identify which rules are superset rules and while
+       running only show the violations of superset rules.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           smart_rule_execution(1)

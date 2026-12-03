@@ -1,0 +1,65 @@
+define(1)               sg_shell options documentation               define(1)
+
+
+
+NAME
+       define    -    Adds the specified macro definitions.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option define <macro_def=value>
+
+DESCRIPTION
+       Adds the specified macro definitions.
+
+       In your Verilog design, you can have source code that should be
+       compiled if certain conditions are met. An example would be as follows:
+
+        'ifdef MacroName ...
+        'else ...
+        'endif
+
+       Alternatively, you may have created text macros (using 'define) that
+       must be substituted with actual values at compile time. In such cases,
+       you need to tell SpyGlass what values to use. You can do so using the
+       define option.
+
+   To define a macro value
+       To set the value of a `define macro, enter the define option followed
+       by the macro name and a value
+
+       For example, to set the macro State0 equal to 3, enter:
+
+       sg_shell> set_option define "State0=3"
+
+       For example, to set the value of macros, State0 and State1, to 3 and 5,
+       respectively, specify the following command:
+
+       sg_shell> set_option define { "State0=3" "State1=5" }
+
+       The Xdefine macros can also be included in the *.v files. However,
+       these files must be analyzed by SpyGlass first before analysing the
+       remainder design files. Hence, such files must be provided to the run
+       first.
+
+       For example, consider a define.v file that has the following format:
+        // comment
+        `define State0 3
+        `define State1 5
+        etc.
+
+       In this case, define.v file must be provided first, as shown below:
+
+       sg_shell> read_file -type hdl define.v design.v
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                         define(1)

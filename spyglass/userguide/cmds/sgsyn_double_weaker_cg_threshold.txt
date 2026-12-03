@@ -1,0 +1,21 @@
+sgsyn_double_weaker_cg_tsg_shell(options dosgsyn_double_weaker_cg_threshold(1)
+
+
+
+NAME
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sgsyn_double_weaker_cg_threshold true
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-2sgsyn_double_weaker_cg_threshold(1)

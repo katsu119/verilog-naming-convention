@@ -1,0 +1,56 @@
+v(1)                    sg_shell options documentation                    v(1)
+
+
+
+NAME
+       v    -    Specifies the library file used in the source design.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option v <file_name>
+
+DESCRIPTION
+       Specifies the library file used in the source design.  SpyGlass offers
+       several options for naming and mapping Verilog libraries, supplying
+       your own library file name extensions, and ignoring messages in third-
+       party libraries.
+
+       NOTE: If your filename includes wildcard characters (*, or ?), the name
+       should be enclosed in curly braces, and the wildcard characters should
+       be preceded by a backslash (\) to treate them as literal. For example,
+       if your filename is "abc*d", you need to refer to it as {{abc\*d}}.
+       However, if you want to refer to two files, for example "abc1d" and
+       "abc2d", you can specify them using SpyGlass pattern matching support,
+       that is, you can specify {{abc*d}} in this case.
+
+       Modules or User-Defined Primitives (UDPs) missing from your Verilog
+       source code are normally found either in a single library file or in
+       files stored in a library directory. You need to tell SpyGlass where to
+       find the library (using the v option) or directory (using the y option)
+       so it can compile your Verilog design correctly. SpyGlass checks the
+       current directory for such libraries first, then, if it cannot find
+       them, searches the path you specify with these options.
+
+       NOTE: By default, SpyGlass performs rule-checking on all the cells
+       specified by the v option. To disable rule-checking on such cells,
+       specify the ignorelibs option.
+
+   To name and map a single library file
+       To specify the name of a Verilog library, enter the v option followed
+       by the path to the library.
+
+       For example, to specify the library "/mypath/libfile.v", enter:
+
+       sg_shell> set_option v /mypath/libfile.v
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                              v(1)

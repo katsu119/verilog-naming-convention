@@ -1,0 +1,36 @@
+perflog(1)              sg_shell options documentation              perflog(1)
+
+
+
+NAME
+       perflog    -    Specifies to generate the SpyGlass performance log.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option perflog 1
+
+       sg_shell> set_goal_option perflog 1
+
+DESCRIPTION
+       Use this option to generate the SpyGlass performance log.
+
+       You can generate a performance log when you specify the perflog option.
+       This performance log is written to a file named spyglass.perflog in the
+       current working directory and has the memory/runtime details of each
+       rule run.
+
+       In addition, the performance log also reports benchmark data for
+       various stages of SpyGlass run, like analysis, synthesis, flattening,
+       etc.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                        perflog(1)

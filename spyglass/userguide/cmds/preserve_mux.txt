@@ -1,0 +1,37 @@
+preserve_mux(1)         sg_shell options documentation         preserve_mux(1)
+
+
+
+NAME
+       preserve_mux    -    Enables SpyGlass to pick mux cells from the
+       technology library.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option preserve_mux yes
+
+       sg_shell> set_goal_option preserve_mux yes
+
+DESCRIPTION
+       Enables SpyGlass to pick mux cells from the technology library for
+       mapping muxes in a user design.  When this switch is specified,
+       SpyGlass gives priority to the mux cells present in the technology
+       library rather than a mux implementation in terms of more basic cells
+       from the technology library. If mux cells are not present in the
+       technology library, SpyGlass selects the mux implementation in terms of
+       more basic cells from the technology library.
+
+       NOTE: The preserve_mux option can be specified only when the est_mode
+       option is set or EST mode compatible rules are specified.
+
+SEE ALSO
+       est_mode, use_scan_flops
+
+
+
+sg_shell 5.6                      2025-05-29                   preserve_mux(1)

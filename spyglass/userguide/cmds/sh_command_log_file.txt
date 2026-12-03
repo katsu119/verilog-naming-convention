@@ -1,0 +1,106 @@
+sh_command_log_file(1)sg_shell preferences documentationsh_command_log_file(1)
+
+
+
+NAME
+       sh_command_log_file  -   Specifies the path name for sg_shell's command
+       log file
+
+TYPE
+       STRING
+
+SCOPE
+       ANY
+
+SYNOPSIS
+       sg_shell> set_pref sh_command_log_file "./mycommands.log"
+
+DESCRIPTION
+       This preference variable is used to set the path name of the command
+       log file. Software's default value for this preference variable is
+       "./sg_shell_command.log". That means, if sg_shell is being run in
+       interactive mode, then all the commands being entered on sg_shell's
+       prompt will be logged into a file called "sg_shell_command.log" in the
+       current directory. If this log file already exists, then it gets
+       truncated.
+
+       If you wish to preserve the commands log for each run of sg_shell, then
+       you may wish to have a unique name for the commands log file for each
+       interactive run of sg_shell. This preference variable
+       sh_command_log_file helps you achieve this. You can put the following
+       command in your .sg_shell.startup file (either $HOME/.sg_shell.startup
+       or $CWD/.sg_shell.startup or through "-tcl $MYPATH/startup.tcl"):
+
+           set_pref sh_command_log_file "./sg_shell_command_[clock seconds].log"
+
+       This variable "sh_command_log_file" can be set any stage of sg_shell's
+       interactive run, and its effect will be visible immediately after it's
+       been set. The commands entered before setting this variable (including
+       the set_pref command to set the new log file) will get logged into the
+       previously set command log file. All the commands entered after setting
+       the new log file will go into the new log file.
+
+           e.g., we start the sg_shell as:
+
+           unix_shell> sg_shell
+
+           sg_shell banner ....
+
+           sg_shell> help
+           ...
+           ...
+           sg_shell> open_project xyz.prj
+           ...
+           sg_shell> run_goal
+           ...
+           sg_shell> set_pref sh_command_log_file "new_log_file.log"
+           set_pref: info: command log file is now at `new_log_file.log'
+                           (Previously, it was at `./sg_shell_command.log')
+
+           sg_shell> close_project
+           ...
+           sg_shell> exit
+
+
+           So, in the above sequence:
+
+               contents of default log file (that is, "./sg_shell_command.log") will be:
+
+               ------------------------------------------------
+               help
+               open_project xyz
+               run_goal
+               set_pref sh_command_log_file "new_log_file.log"
+               ------------------------------------------------
+
+               and, the contents of new log file (that is, "new_log_file.log") will be:
+
+               ------------------------------------------------
+               close_project
+               exit
+               ------------------------------------------------
+
+       Note: If you specify a path name for "sh_command_log_file", then please
+       ensure that intermediate directories in the path name already exist. If
+       they don't exist, then an error message will come and this variable
+       specification will be ignored. E.g.,
+
+           sg_shell> pwd
+           /u/sam/prj
+           sg_shell> exec ls ./logs/
+           other_cmds.log
+           sg_shell_command.log
+           sg_shell> set_pref sh_command_log_file "/u/sam/prj/logs/today/sg_shell_command_[clock seconds].log"
+           set_pref: error: could not open `/u/sam/prj/logs/today/sg_shell_command_1255417358.log' for writing
+                            (Please re-check the value of `sh_command_log_file' variable)
+
+           sg_shell> get_pref
+           sh_command_log_file ./sg_shell_command.log
+           sg_shell>
+
+SEE ALSO
+       set_pref(1), get_pref(1), help(1)
+
+
+
+sg_shell 5.6                      2025-05-29            sh_command_log_file(1)

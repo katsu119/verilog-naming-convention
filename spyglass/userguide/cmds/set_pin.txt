@@ -1,0 +1,25 @@
+set_pin(1)              sg_shell commands documentation             set_pin(1)
+
+
+
+NAME
+       set_pin
+           specifies set_pin constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The set_pin constraint is used to specify blackbox pins that should be
+         assumed to be set pins. Async source analysis, will treat a pin specified
+         with the set_pin constraints just like it does the set pins on flip-flops.
+
+         Used by : Async_07
+         Example : set_pin -name <du-name>.<port-name> -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                        set_pin(1)

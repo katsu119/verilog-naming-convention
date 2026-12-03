@@ -1,0 +1,26 @@
+generate_reports_in_parasg_shell options documegenerate_reports_in_parallel(1)
+
+
+
+NAME
+       turbo    -    generate_reports_in_parallel option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option generate_reports_in_parallel 1
+
+DESCRIPTION
+       Enable multi-threading for perl based report generators. Each perl
+       report generator will be executed in a single thread.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29   generate_reports_in_parallel(1)

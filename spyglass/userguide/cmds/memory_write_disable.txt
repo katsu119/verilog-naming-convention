@@ -1,0 +1,26 @@
+memory_write_disable(1) sg_shell commands documentationmemory_write_disable(1)
+
+
+
+NAME
+       memory_write_disable
+           specifies memory_write_disable constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The memory_write_disable constraint is used to specify the toplevel primary
+
+         ports and values that, when simulated, will disable all write enables to
+         memories.
+
+         Used by : Info_memorywritedisable, RAM_05
+         Example : memory_write_disable -name <port-name> -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29           memory_write_disable(1)

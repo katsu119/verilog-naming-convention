@@ -1,0 +1,63 @@
+C-PRIMITIVE NAME     :  veNoTabsInit
+ 
+SUPPORT              :  Production 
+ 
+LANGUAGE             :  Verilog
+ 
+PURPOSE              :  Reports violation if tabs are used in the file.
+ 
+DESIGN VIEW          :  SETUP (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+ 
+SEARCH KEYWORD LIST  :  tabs
+ 
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+ 
+DETAILED DESCRIPTION :
+    Check for tabs. This reports violation if tabs are found in the file.
+    If once is specified in C-primitive argument, then it reports no more than 
+    one violation per file. If all is specified, then reports all violations in 
+    each file (reports only once per line) 
+    
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <argument>
+  
+    Argument Description:
+        <argument> : This is mandatory and has to be one of the following
+            all  : All the tabs in the file are reported. But reports only
+                   one tab per line.
+            once : Only one violation per file is reported in this case.      
+            
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None
+       
+OUTPUT MESSAGE LOCATION :
+    Line on which the tab(s) is detected.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    1.  This example illustrates how to check for all the tabs in design
+         
+        $msg = "Tab found";
+        spyRegisterRule(
+                "Verilog", "Example", "",  
+                "", "veNoTabsInit", "Warning",
+                $msg, 5, "all", 1);
+
+        The following Verilog code will give violation in this case:
+        
+        always@(i1 or i2)
+                o1 = i1 ^ i2;
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

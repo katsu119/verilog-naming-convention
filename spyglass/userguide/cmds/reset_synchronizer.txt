@@ -1,0 +1,72 @@
+reset_synchronizer(1)   sg_shell commands documentation  reset_synchronizer(1)
+
+
+
+NAME
+       reset_synchronizer
+           specifies reset_synchronizerc constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The reset_synchronizer constraint is used to specify a reset
+       synchronizer signal along with its asserted reset value.  During
+       SpyGlass analysis, the tool uses this signal as a synchronizing point
+       as if a multi-flop reset synchronizer is present with its initial state
+       value.
+
+Policy
+       Clock-Reset
+
+Syntax
+       The syntax of the reset_synchronizer constraint is as follows:
+
+           reset_synchronizer
+           -name <synchronizer-name>
+           -reset <source-reset>
+           -clock <synchronizer-clock> | <tag-name>
+           -value <synchronizer-reset-active-value>
+
+Arguments
+       <synchronizer-name>
+           Specifies the name of the synchronizer output.  You can specify a
+           hierarchical net name, pin name, or top port name to this argument.
+
+           NOTE: You can use a combination of wildcard characters, such as *
+           and ? while specifying the name of a synchronizer output.
+
+       <source-reset>
+           Specifies the name of the source reset for which
+           <synchronizer-name> is acting as a synchronizer. You can specify a
+           hierarchical net name, pin name, or top port name to this argument.
+
+           NOTE: You can use a combination of wildcard characters, such as *
+           and ? while specifying the name of a reset source.
+
+       <synchronizer-clock>
+           Specifies the clock of the synchronizer.  You can specify a
+           hierarchical net name, pin name, or top port name to this argument.
+           NOTE: You can use a combination of wildcard characters, such as *
+           and ? while specifying the clock of a synchronizer.
+
+       <tag-name>
+           Specifies the tag name specified by the -tag argument of the clock
+           constraint.
+
+       <synchronizer-reset-active-value>
+           Specifies 0 or 1 to indicate the active assertion value of the
+           reset synchronizer provided by the user by using this constraint.
+           SpyGlass uses this value for de-assertion verification purposes.
+           This value does not have any impact on the Ar_sync01 and
+           Ar_unsync01 rules.
+
+Rules
+       The reset_synchronizer constraint is used by the following rules of the
+       SpyGlass CDC product:
+
+           Ar_sync01 Ar_unsync01 Ar_syncdeassert01 Ar_asyncdeassert01
+
+
+
+sg_shell 5.6                      2025-05-29             reset_synchronizer(1)

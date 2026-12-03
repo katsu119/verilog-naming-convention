@@ -1,0 +1,26 @@
+honor_spq_parameter_withsg_shell)options docuhonor_spq_parameter_with_turbo(1)
+
+
+
+NAME
+       honor_spq_parameter_with_turbo    -    To enable reading of parameters
+       from spq files
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option honor_spq_parameter_with_turbo yes
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29 honor_spq_parameter_with_turbo(1)

@@ -1,0 +1,25 @@
+run_pre_synth_rules_onlysg_shell options documentatrun_pre_synth_rules_only(1)
+
+
+
+NAME
+       run_pre_synth_rules_only    -    run_pre_synth_rules_only option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option run_pre_synth_rules_only 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29       run_pre_synth_rules_only(1)

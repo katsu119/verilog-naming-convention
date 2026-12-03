@@ -1,0 +1,29 @@
+show_lib(1)             sg_shell options documentation             show_lib(1)
+
+
+
+NAME
+       show_lib    -    Enables generation of messages for each library
+       module.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option show_lib yes
+
+DESCRIPTION
+       Enables generation of messages for each library module (from libraries
+       specified using the v and y options) as it is loaded.
+
+       By default, these messages are not generated.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                       show_lib(1)

@@ -1,0 +1,63 @@
+get_fanin_ports(1)      sg_shell commands documentation     get_fanin_ports(1)
+
+
+
+NAME
+       get_fanin_ports
+           creates a list of fanin ports in the design that match certain
+       criteria
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_fanin_ports < objects >
+
+DESCRIPTION
+       The "get_fanin_ports" command creates a collection of ports found in
+       fanin cone of the net, pin or port specified.  If no objects match the
+       criteria, an empty collection is returned.
+
+       Following input can be provided to this command
+
+       1. <object> Object specified could be flattened pin, port or net
+
+RETURN VALUE
+       get_fanin_ports returns a collection of fanin ports of specified net,
+       pin or port object. In case nothing matches specified object an error
+       is returned which can be trapped using catch command.
+
+EXAMPLES
+           sg_shell> set_pref dq_design_view_type flat
+           sg_shell> get_nets
+           {Xtop.AX, Xtop.BX, Xtop.CX, Xtop.ZX}
+           sg_shell> get_fanin_ports top.C
+           {Xtop.CX}
+           sg_shell> set_pref dq_design_view_type flat
+           flat
+           sg_shell> foreach_in_collection i [get_nets -filter {direction==input}] {
+               if [catch {set var [get_fanin_ports $i]} msg] {
+               puts "net_name = [get_attribute $i full_name]  fanin_ports = (no fanin port)"
+               } else {
+               puts "net_name = [get_attribute $i full_name]  fanin_ports = ([get_attribute $var full_name])" }
+           }
+           net_name = top.clk_1  fanin_ports = (top.clk_1)
+           net_name = top.clk_2  fanin_ports = (top.clk_2)
+           net_name = top.rst_n  fanin_ports = (top.rst_n)
+           net_name = {top.data_in[0]}  fanin_ports = ({top.data_in[0]})
+           net_name = {top.data_in[1]}  fanin_ports = ({top.data_in[1]})
+           net_name = {top.data_in[2]}  fanin_ports = ({top.data_in[2]})
+           net_name = {top.data_in[3]}  fanin_ports = ({top.data_in[3]})
+           net_name = {top.data_in[4]}  fanin_ports = ({top.data_in[4]})
+           net_name = {top.data_in[5]}  fanin_ports = ({top.data_in[5]})
+           net_name = {top.data_in[6]}  fanin_ports = ({top.data_in[6]})
+           net_name = {top.data_in[7]}  fanin_ports = ({top.data_in[7]})
+           net_name = top.write_n  fanin_ports = (top.write_n)
+
+SEE ALSO
+       get_fanin_pins(1), get_fanout_pins(1), get_fanout_ports(1),
+       get_nets(1), get_cells(1), get_pins(1), get_ports(1)
+
+
+
+sg_shell 5.6                      2025-05-29                get_fanin_ports(1)

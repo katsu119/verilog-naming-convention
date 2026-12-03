@@ -1,0 +1,26 @@
+enable_hier_flattening(1sg_shell options documentatioenable_hier_flattening(1)
+
+
+
+NAME
+       enable_hier_flattening    -    To enable hierarchical flattening during
+       compile_design/run_goal command in sg_shell.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option enable_hier_flattening yes
+
+DESCRIPTION
+       This option when specified enables hierarchichal flattening during
+       compile_design/run_goal command in sg_shell. By default hierarchical
+       flattening is off. If you want to use design query commands on ther
+       hierarchical netlist the design must be compiled using this option.
+       Using this will have a time and memory hit during the flattening stage.
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29         enable_hier_flattening(1)

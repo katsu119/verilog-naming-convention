@@ -1,0 +1,42 @@
+power_data(1)           sg_shell commands documentation          power_data(1)
+
+
+
+NAME
+       power_data
+
+           specifies power_data constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+           Specifies the details of files from which power data is to be taken.
+
+Policy
+           power_est
+           Low Power
+
+Syntax
+           The syntax to specify the power_data constraint is as follows:
+
+           sg_shell> power_data
+                     -format <CPF | UPF> ]
+                     -file <file-name>
+
+Arguments
+       -format
+               format of power data to be used.
+
+       file-name-list
+               List of files that contain power data.
+
+   Example
+           sg_shell> power_data -format CPF -file <file_name>.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     power_data(1)

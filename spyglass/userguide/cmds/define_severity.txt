@@ -1,0 +1,48 @@
+define_severity(1)      sg_shell options documentation      define_severity(1)
+
+
+
+NAME
+       define_severity    -    Defines a user-specified severity label.
+
+TYPE
+       LIST
+
+SCOPE
+       GOAL
+
+SYNOPSIS
+       sg_shell> set_goal_option define_severity <label>
+
+DESCRIPTION
+       Defines a user-specified severity label for the current SpyGlass run.
+
+       The define_severity option is normally used in conjunction with the
+       'overloadrules' option.
+
+       The format of specifying <lable> in the define_severity option is as
+       follows:
+
+   <policy-name>+<severity-label>+<severity-class>
+       Where <policy-name> is the policy mnemonic for the policy for which you
+       are specifying the new severity label, <severity-label> is the new
+       severity label being defined, and <severity-class> is one of the
+       Predefined Rule Severity-Classes.
+
+       You cannot use spaces in the new severity label.
+
+       NOTE: All values and the intervening + characters must be specified
+       without any spaces.
+
+       The following example defines a new severity label named myFATAL under
+       the pre-defined severity class FATAL for the SpyGlass Lint policy
+       (policy mnemonic is lint):
+
+       sg_shell> set_goal_option define_severity lint+myFATAL+FATAL
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                define_severity(1)

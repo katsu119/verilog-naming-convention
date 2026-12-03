@@ -1,0 +1,66 @@
+C-PRIMITIVE NAME     :  vhExitOrNext
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive reports violation if Exit or Next is used
+                        in looping statements 
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  exit or next statement
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs if in the loop statement Exit or Next statement
+    is used. For this case it flags violation.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Type of statement : 'Exit' or 'Next'
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which statement is used
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.This example illustrates how to check for Exit or Next statement in the 
+      design .
+
+      $msg = "%s statement is used";
+
+      spyRegisterRule(
+            "vhdl", "ExitOrNext", "",
+            "", "vhExitOrNext", "Guideline",
+            $msg, 2, "", 1);
+
+      The following vhdl file will give violation in this case:
+              
+             for I in 0 to 7 loop
+               if( GLOBAL_VAR(I) = 'Z') then
+                 exit;
+               end if;
+
+               tmp := tmp nand GLOBAL_VAR(I);
+
+             end loop;
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

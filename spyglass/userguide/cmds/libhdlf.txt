@@ -1,0 +1,53 @@
+libhdlf(1)              sg_shell options documentation              libhdlf(1)
+
+
+
+NAME
+       libhdlf    -    Specifies mapping between specified logical library and
+       source-files for precompiled library use.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option libhdlf <logical_library_name> "<source_file1
+       source_file2 >"
+
+DESCRIPTION
+       This option is similar to libhdlfiles option, instead of specifying
+       list of hdlfiles being mapped to logical library list of sourcefiles is
+       given as input. A typical source-file contains list of hdl files
+       belonging to some design. This support is given to reduce length of
+       command line in case large number of hdl files need to be specified.
+
+       You can specify various ptions which can be effect compilation process
+       in the source file specified by the libhdlf specification.
+
+       Following are supported options in libhdlf file:
+
+           1. Language standard directive options like: -disablev2k, -enablev2k, -enableSV, -93 or -87.
+
+           2. Other options, like: +incdir, -param, -pragma, -top, -allow_celldefine_as_top, -allow_module_override,
+                               _translate_off_skip_text, -hdlin_synthesis_off_skip_text, -nodefparam, -sort, -sfcu,
+                               -enable_hdl_encryption, +define, -relax_hdl_parsing, +resetall, -macro_synthesis_off.
+
+           3. Option to disable multi-compile feature: -disable_libhdl_lang_inference, this option can be specified to disable libray compilation using extention map provided by LIBHDL_EXTMAP configuration keys when LIBHDL_LANG_INFERENCE configuration key is set to yes.
+
+       For example if S1.f file contains "rtl_1.v rtl_2.v" and S2.f file
+       contains "rtl_3.vhd rtl_4.v" then command
+
+           sg_shell> set_option libhdlf L1 "S1.f S2.f"
+
+       is equivalent to the command
+
+           sg_shell> set_option libhdlfiles L1 "rtl_1.v rtl_2.v rtl_3.vhd rtl_4.v"
+
+SEE ALSO
+        libhdlfiles, enable_precompile_vlog, elab_precompile
+
+
+
+sg_shell 5.6                      2025-05-29                        libhdlf(1)

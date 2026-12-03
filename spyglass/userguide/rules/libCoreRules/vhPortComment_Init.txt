@@ -1,0 +1,61 @@
+
+C-PRIMITIVE NAME     :  vhPortComment_Init
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function reports violation if each port does not have
+                        a comment describing it.
+
+DESIGN VIEW          :  SETUP
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  port comment 
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None 
+
+DETAILED DESCRIPTION :
+    Each port definition should have a comment describing it.
+
+C-PRIMITIVE ARGUMENTS :
+    None
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+
+OUTPUT MESSAGE LOCATION :
+    Line on which port was defined.
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    (1) This example illustrates that each port definition should have a 
+        comment describing its purpose.
+
+        $PortComment_msg = "Port declared should have a comment";
+        spyRegisterRule(
+              "vhdl", "PortComment", "",
+              "vhPortComment_Init", "",
+              "Guideline", $PortComment_msg,
+              2, "", 1);
+
+        The following VHDL code will give violation in this case:
+          entity test is
+           port(
+                in1 : in integer;
+                out1: out integer
+               );
+           end;
+          
+   
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+    

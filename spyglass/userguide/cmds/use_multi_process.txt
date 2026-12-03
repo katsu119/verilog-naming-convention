@@ -1,0 +1,18 @@
+use_multi_process(1)    sg_shell options documentation    use_multi_process(1)
+
+
+
+NAME
+       use_multi_process - Triggers multi processing for rtlc in base
+       synthesis flow.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option use_multi_process { synthesis }
+
+sg_shell 5.6                      2025-05-29              use_multi_process(1)

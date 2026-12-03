@@ -1,0 +1,77 @@
+alias(1)                sg_shell commands documentation               alias(1)
+
+
+
+NAME
+       alias
+           Creates an alias for a group of word(s)
+
+SCOPE
+       ANY
+
+USAGE
+       alias  <alias_name> [expansion...]
+
+SYNOPSIS
+   Invocations
+           alias command can be used in the following three ways:
+
+           1. alias
+
+              o Shows a list of current aliases
+              o Returns nothing
+
+           2. alias <alias_name>
+
+              o Shows the value of alias "alias_name"
+              o Returns nothing
+
+           3. alias <alias_name> [expansion...]
+
+              o Creates a new alias with the name "alias_name", which expands to the words
+                as present in "expansion" (that is, all the words given after "<alias_name>")
+              o Returns the string "<alias_name>"
+
+
+           <alias_name>                         string
+           expansion                            one or more strings
+
+   Return Values
+           Invocation #1                        returns nothing
+           Invocation #2                        returns nothing
+           Invocation #3                        returns the "<alias_name>" string
+
+DESCRIPTION
+       "alias" is like usual unix shell's "alias" command. It is used to
+       create an alias for a group of words, the first of which should be an
+       existing command. This command can be used in three flavors:
+
+       1.  To show the list of existing aliases
+
+       2.  To show the value of a particular alias
+
+       3.  To create a new alias
+
+EXAMPLES
+           sg_shell> alias np { new_project start.prj -projectwdir ./start }
+           new_project start.prj -projectwdir ./start
+           sg_shell> np
+
+           sg_shell> alias ho { help -option }
+           help -option
+           sg_shell> ho
+
+           sg_shell> alias
+           [ho] -> help -option
+           [np] -> new_project start.prj -projectwdir ./start
+           [quit] -> exit
+
+           sg_shell> alias np
+           [np] -> new_project start.prj -projectwdir ./start
+
+SEE ALSO
+       unalias(1)
+
+
+
+sg_shell 5.6                      2025-05-29                          alias(1)

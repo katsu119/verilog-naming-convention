@@ -1,0 +1,26 @@
+lint_lang_randomization(sg_shell options documentatilint_lang_randomization(1)
+
+
+
+NAME
+       gen_nglint_tcl    -    lint_lang_randomization option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option lint_lang_randomization true
+
+DESCRIPTION
+       Enable randomization in bifurcation of language checks in multi process
+       mode.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29        lint_lang_randomization(1)

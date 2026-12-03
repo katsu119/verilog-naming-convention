@@ -1,0 +1,23 @@
+dump_outside_design_infosg_shell options documentatdump_outside_design_info(1)
+
+
+
+NAME
+       dump_outside_design_info    -    for dumping extra information  of
+       outside design modules which were stopped earlier.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       dump_outside_design_info    -    for dumping extra information  of
+       outside design modules which were stopped earlier.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29       dump_outside_design_info(1)

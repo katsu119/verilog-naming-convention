@@ -1,0 +1,117 @@
+sync_reset_style(1)     sg_shell commands documentation    sync_reset_style(1)
+
+
+
+NAME
+       sync_reset_style
+           specifies sync_reset_style constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The sync_reset_style constraint is used by SpyGlass CDC product during
+       detection and validation of a synchronous reset in a design.
+
+Policy
+       Clock-Reset
+
+Syntax
+       Following is the syntax of the sync_reset_style constraint:
+
+           sync_reset_style
+           [ -max_load <max-sequential-elements> ]
+           [ -min_load <min-sequential-elements> ]
+           [ -combo <yes | no | buf_inv> ]
+           [ -active <low | high | both> ]
+           [ -pragma <yes | no | mixed> ]
+           [ -first_if <yes | no> ]
+
+Arguments
+       -max_load <max-sequential-elements>
+           Specifies the maximum load allowed on a synchronous reset.  This
+           load is specified in terms of the total number of the following
+           type of terminals driven by a synchronous reset:
+
+               sequential element terminals        tristate terminals
+               mux instance control terminals      black-box terminals
+
+           The default value of this argument is -1, which means that any load
+           is allowed on a synchronous reset. You can specify the load ranging
+           from 0 to any positive integer value.
+
+       -min_load <min-sequential-elements>
+           Specifies the minimum load allowed on a synchronous reset.  The
+           default value of this argument is 0, which means that no load is
+           allowed on a synchronous reset. You can specify the load ranging
+           from 0 to any positive integer value.
+
+       -combo <yes | no | buf_inv>
+           Specifies if combo logic is allowed between the reset source and
+           data pin of a flip-flop.  You can specify any of the following
+           values for this argument:
+
+              Value            Description
+               yes             (Default) Specifies that all combinational logic is allowed
+
+               no              Specifies that no combo logic, except SpyGlass-generated buffer, is
+                               allowed in the reset path
+
+               buf_inv         Specifies that any number of buffers, inverters, or combinational
+                               logic equivalent to buffer
+
+       -active <low | high | both>
+           Specifies the polarity of the usage path of a synchronous reset
+           signal.  You can specify any of the following values for this
+           argument:
+
+               Value           Description
+               low             Specifies that the reset is active-low
+               high            Specifies that the reset is active high
+               both            (Default) Specifies that the reset can be used as active-high or active-low
+
+           NOTE: SpyGlass ignores the -active argument when flip-flops are
+           created by using a library cell instance.
+
+       -pragma <yes | no | mixed>
+           Specifies if the synopsys_set_reset pragma should be present in the
+           RTL. You can specify any of the following values for this argument:
+
+               Value           Description
+               yes             Specifies that pragma should be present in all usage of RTL
+               no (Default)    Specifies that pragma may or may not be present in the synchronous usage of RTL.
+                               SpyGlass CDC product does not check the presence of pragma in such cases.
+               mixed           Specifies that pragma should be present in at least one usage of synchronous reset at RTL
+
+           NOTE: Please note the following points:
+
+           X As VHDL does not have any pragmas, therefore, all flip-flops
+           created using VHDL RTL are considered with presence of pragmas to
+           avoid reporting for pragma mismatch in VHDL code.
+
+           X SpyGlass CDC product this argument in case of netlist design.t
+
+       -first_if <yes | no>
+           Specifies the modeling of synchronous reset usage in the first if
+           condition of a synchronous block.
+
+           If you set this argument to yes, synchronous reset should be used
+           in the first if condition.
+
+           By default, this argument is set to no, which means that no rule-
+           checking is done. In this case, synchronous reset may or may not be
+           used in the first if block in the RTL design.
+
+Rules
+       The sync_reset_style constraint is used by the following rules:
+
+           Reset_info01 Ar_syncrstactive01 Ar_syncrstcombo01
+           Ar_syncrstload01 Ar_syncrstload02 Ar_syncrstpragma01
+           Ar_syncrstrtl01t
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29               sync_reset_style(1)

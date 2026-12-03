@@ -1,0 +1,4 @@
+CPRIM isRegisteredOutput T=FLATDU  EF=isRegisteredOutput 
+CPRIM  isoutPortBuffered  T=FLATDU  EF=isoutPortBuffered
+CPRIM isInstanceAflop  T=FLATDU  EF=isInstanceAflop
+

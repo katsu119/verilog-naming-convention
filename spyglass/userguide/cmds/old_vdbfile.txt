@@ -1,0 +1,30 @@
+old_vdbfile(1)          sg_shell options documentation          old_vdbfile(1)
+
+
+
+NAME
+       old_vdbfile    -    Specifies path of previous Violation Database file
+       for consideration in Incremental Mode.
+
+TYPE
+       STRING
+
+SCOPE
+       GOAL
+
+SYNOPSIS
+       sg_shell> set_goal_option old_vdbfile <file>
+
+DESCRIPTION
+       Using this option, you can specify the path for a previous Violation
+       Database file that will be considered as the reference file while
+       running SpyGlass in Incremental Mode. The incremental mode is useful
+       for comparison of the results (messages) of two different sg_shell goal
+       runs.
+
+SEE ALSO
+       report_incr_messages
+
+
+
+sg_shell 5.6                      2025-05-29                    old_vdbfile(1)

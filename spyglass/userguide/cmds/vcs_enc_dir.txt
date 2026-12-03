@@ -1,0 +1,18 @@
+vcs_enc_dir(1)          sg_shell options documentation          vcs_enc_dir(1)
+
+
+
+NAME
+       vcs_enc_dir    -    Specifies the directory in which vcs encrypted
+       files will be created.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+SEE ALSO
+sg_shell 5.6                      2025-05-29                    vcs_enc_dir(1)

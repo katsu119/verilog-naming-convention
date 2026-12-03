@@ -1,0 +1,70 @@
+    
+C-PRIMITIVE NAME     :  vsUseNonBlockForLatch
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks blocking assignments which are used to generate
+                        a latch.
+
+DESIGN VIEW          :  ALLVIEWS
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  blocking assignment, non-blocking assignment, latch
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive checks if there is a latch inferred (we shall not 
+    check whether the design is a mixed FF/Latch design though) and the 
+    corresponding assignment statement is blocking. It is recommended to use 
+    non-blocking for latch inference. It will not check for mux or any other 
+    combinational logic. It does not flag non-blocking assignment statements,
+    while it reports violations for all blocking assignment statements used to
+    generate a latch.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+
+OUTPUT MESSAGE LOCATION :
+    At the line of the blocking assignment statements used to infer a latch.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for blocking assignments,
+        which generate a latch. 
+        $msg = "Latch '%s' inferred using a blocking assignment statement"; 
+        spyRegisterRule(
+            "Verilog", "UseNonBlockForLatch", "",
+            "vsUseNonBlockForLatchInit", "vsUseNonBlockForLatch",
+            "Guideline",$msg, 2, "", 1);
+
+        The following Verilog code will flag a violation :
+         always @( clk or res  or d )
+         begin
+           if ( res )
+             q = 1'b0;
+           else
+             if (clk)
+               q = d ;
+         end
+    
+REVISION HISTORY :
+    Jun-18-2003/SPYSO 3.3/Spyglass 3.3 :
+             Initial Draft
+

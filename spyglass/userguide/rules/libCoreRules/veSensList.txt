@@ -1,0 +1,290 @@
+    
+C-PRIMITIVE NAME     :  veSensList
+    
+SUPPORT              :  Production
+
+LANGUAGE             :  Verilog
+
+PURPOSE              :  This Primitive checks specified properties of
+                        sensitivity lists. It has three different methods 
+                        of checks related to sensitivity lists.
+                      
+DESIGN VIEW          :  ELABDU (Elaborated RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  sensitivity list related check
+
+DETAILED DESCRIPTION   :
+    This C-Primitive check for specified properties of sensitivity lists, as
+    per the  "C-PRIMITIVE ARGUMENTS" specified.It has three different methods
+    of checks related to sensitivity lists.
+    
+    If "underspecified" is specified then, it will check all potential cases 
+    where a signal is read inside a block but not present in the sensitivity 
+    list. However, if a signal is assigned some value through blocking 
+    assignment and later on read in same block will not cause any violation.
+    
+    This will also ignore 'for' loop variable used afterward. In case of 'for'
+    loop if any signal bit-select index is loop variable then it will treat the
+    range read for that signal in that 'for' loop as 'for' loop range, ignoring
+    step condition i.e 'for' loop step conditions will not be considered.
+    Nested 'for' loop will not be expanded, in that case last 'for' loop will
+    be considered. Only simple 'for' loop cases will be expanded
+    e.g. 
+              for (i = 0; i < n2; i = i + 1)
+                  out[i] = in[i];
+
+    here value of `n2' should be some constant value. If 'n2' is 4 then signal 
+    'in' with bit range 0-3 will be considered read.
+
+    Also in case of usage of 'for' loop variable only arithmetic expression
+    with some constant value will be computed. Rest cases will be treated as
+    variable bit index and for that whole bus should be present in sensitivity
+    list. 
+    e.g
+               for (i = 0; i < n2; i = i + 1)
+                  out[i] = in[i + n3];
+                  
+    here value of `n3' should be some constant value. If n3 is not a constant
+    then signal 'in' as whole should be in sensitivity list. If 'n2' is 4 and
+    'n3' is 1 then signal 'in' with bit range 1-4 will be considered read
+    (ignoring the step condition.)
+
+    Also if any signals bit select is a variable then that signal as whole 
+    should be present in the sensitivity list. 
+    e.g
+               always @(in or i)
+                  out = in[i];
+    
+    since bit index is a variable so signal `in' as a whole should be present
+    in the sense list.    
+               
+    In case of memory if word select is a variable then whole bus should be
+    in sensitivity list.
+    
+    - ignore_memory :
+        If option "ignore_memory" is supplied along with "underspecified"
+        then it will ignore violations for memory elements. i.e when any
+        memory element is read in a block but not present in the sensitivity
+        list then there will be no violations.
+
+    If "overspecified" is specified then, it will check all potential cases
+    where a signal is in the sensitivity list but not read inside that block.
+    In case of 'for' loop if any signal bit-select index is loop variable then
+    it will treat the range read for that signal in that 'for' loop as 'for'
+    loop range, ignoring step condition i.e 'for' loop step conditions will
+    not be considered. Nested 'for' loop will not be expanded in that case
+    last 'for' loop will be considered. Only simple 'for' loop cases will be
+    expanded
+    e.g. 
+               for (i = 0; i < n2; i = i + 1)
+                  out[i] = in[i];
+    
+    here value of `n2' should be some constant value. If 'n2' is 4 then
+    signal 'in' with bit range 0-3 will be considered read.
+    
+    Also in case of usage of 'for' loop variable only arithmetic expression
+    with some constant value will be computed. Rest cases will be treated as
+    variable bit index 
+    e.g.
+               for (i = 0; i < n2; i = i + 1)
+                  out[i] = in[i + n3];
+    
+    here value of `n3' should be some constant value. If 'n2' is 4 and
+    'n3' is 1 then signal 'in' with bit range 1-4  will be considered
+    read. ignoring the step condition.
+    
+    Also if any signals bit select is a variable then if any bit is
+    present in the sensitivity list that will be treated as read and
+    will not flag violation.
+    e.g.
+               case (1).
+                  always @(in or i)
+                     out = in[i];
+               case (2).
+                  always @(in[0] or i)
+                     out = in[i];
+
+    Since bit index is a variable and also it is present in the sensitivity 
+    list so no violation will be reported.
+              
+    In case of memory if word select is a variable then if any word is in
+    the sensitivity list that will be treated as read.
+
+    - bus_memory :
+        If "bus_memory" option is given with it then it will check for
+        bus/memory in the block whether they are read on not. For this
+        it will checks in all always block.It will consider all signals
+        present in sensitivity list whose bitwidth is greater than one
+        and are net type or are of memory type.
+            
+    - dccompat :   
+        If "dccompat" option is given with it then it will give violation
+        only for those signals which not at all are read in the block. i.e
+        it will not give violation for signals which are either fully or
+        partially read in the block.
+        
+    If "completerange" is specified then, it requires bus variables in
+    the sensitivity list to be specified completely (ie. disallows
+    part-selects).
+    
+    If "signalmodified" is passed then, it will reports signal which
+    are modified inside always block and present inside sensitivity 
+    list. If bit-select of a signal is a variable then it will flags
+    only if the bit-select expression is same in both sensitivity
+    list and contained block.
+    
+
+    
+Method 1:
+
+
+C-PRIMITIVE ARGUMENTS  :
+Argument Format:
+    overspecified <list> 
+
+    Argument Description:
+        overspecified :
+            check for overspecified sensitivity list.
+        
+        <list>        : A list of one or more of the following:
+            dccompat
+                if given along with `overspecified` then it will run
+                in dccompatible mode.
+            bus_memory  
+                if given along with `overspecified` then it will check
+                violations for bus and memory type signals only.
+            constants   
+                if passed then it will report violations for constants 
+                also which are specified in sensitivity list.                  
+
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of signal in violation
+    (%s) Full hierarchical path to the module
+
+OUTPUT MESSAGE LOCATION:
+    Violation is reported on the offending always block.
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+    
+EXAMPLES :
+    1.  This example illustrates how to detect a signal that is included
+        in the sensitivity list of a combinational always block but not
+        all of its bits are read in that block
+  
+        $msg = "The signal/variable '%s' is not required in sensitivity list[Hierarchy %s]";
+        $args = "overspecified dccompat constants";
+        spyRegisterRule(
+                "Verilog", "checksenslist", "",
+                "veSensListInit", "veSensList", 
+                "Warning",$msg, 5, "$args", 1);
+
+    2.  Refer Atrenta Policy : lint, rule W456
+
+    
+
+Method 2:
+
+
+C-PRIMITIVE ARGUMENTS  :
+Argument Format:
+    underspecified [ignore_memory] 
+
+    Argument Description:
+        underspecified :
+            check for underspecified sensitivity list
+           
+        ignore_memory  :
+            if given along with "underspecified" then it will ignore
+            violations for memory element.
+
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of signal in violation
+    (%s) Full hierarchical path to the module
+
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the line at which the signal missing in the 
+    sensitivity list is read inside the always block.
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+    
+EXAMPLES :
+    1.  This example illustrates how to detect a signal that is read
+        inside a block but not present in the sensitivity list.
+        
+        [Violation will not be reported for variables which are assigned some value inside
+         task (variables which are connected to output of task) and then read inside always 
+         block]
+     
+        $args = "underspecified ignore_memory";
+        $msg = "Not all bits of signal/variable '%s', that are read in this block, are present in the sensitivity list[Hier: %s]";
+        spyRegisterRule(
+               "Verilog", "senselist", "", 
+               "veSensListInit", "veSensList", 
+               "Warning",$msg, 10, $args, 1);
+
+    2.  Refer Atrenta Policy : lint, rule W122
+
+
+    
+Method 3:
+
+
+C-PRIMITIVE ARGUMENTS  :
+Argument Format:
+    completerange | signalmodified
+
+    Argument Description:
+        completerange  :
+            check that the complete range of any bus variable is
+            specified in the sensitivity list
+        signalmodified :
+            check that the signal present in sensitivity list is
+            modified inside always block.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of signal in violation
+    (%s) Full hierarchical path to the module
+
+OUTPUT MESSAGE LOCATION:
+    Violation is reported on the offending always block.
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+    
+EXAMPLES :
+    1.  This example illustrates how to check that the signal present
+        in sensitivity list is modified inside always block.
+
+        $msg = "The signal/variable '%s' is modified inside always block [Hierarchy %s]";
+        spyRegisterRule(
+               "Verilog", "W502", "", 
+               "veSensListInit", "veSensList", 
+               "Warning",$msg, 5, "signalmodified", 1);
+
+    2.  Refer Atrenta Policy : lint, rule W17
+
+REVISION HISTORY :
+    Jan-23-2003/SPYSO 3.3/Spyglass 3.3 : 
+             Initial Draft        
+    Mar-07-2003/SPYSO 3.3/Spyglass 3.3 : 
+        Modified for argument 'underspecified'. Violation will now be  
+        reported at the line at which the signal missing in the sensitivity
+        list is read inside the always block and not at the offending 
+        always block.
+
+                

@@ -1,0 +1,70 @@
+
+C-PRIMITIVE NAME     :  vhPortOrder
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function to report a violation if ports are not defined
+                        in the order specified by the argument.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :    
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION : 
+    This primitive checks that ports are declared in order in, out, inout,
+    buffer, linkage. Declaring ports in a consistent order aids understanding
+    and reduces the likelihood of misconnects.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        <type-list>
+
+    Argument Description:
+        <type-list>: Order of Ports. Allowed values are 
+                     "in out inout buffer linkage."
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Port Name
+    (%s) Correct Port Order - the argument
+
+OUTPUT MESSAGE LOCATION :
+    Line on which port was defined.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check correct port order.
+
+        $PortOrder_msg = "Port '%s' not defined in correct order. Correct order is '%s'";
+        spyRegisterRule(
+              "vhdl", "PortOrder", "(OpenMORE 5.2.10.1)",
+              "", "vhPortOrder", "Rule", $PortOrder_msg,
+              10, "in out inout buffer linkage", 1);
+ 
+        The following VHDL code will give violation in this case:
+            
+            entity top is
+              port(inout1: inout std_logic;
+                   t1: linkage std_logic;
+                   in1: std_logic ;
+                   out1: out std_logic;
+                   t2: buffer std_logic;
+                  );
+            end top;
+                     
+                             
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+  

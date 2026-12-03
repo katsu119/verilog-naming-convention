@@ -1,0 +1,149 @@
+
+C-PRIMITIVE NAME     :  vhNames
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This is a general function for checking the names of 
+                        various objects in the design.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  naming convention
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks on names of the various object present in 
+    the design.It checks the naming conventions for particular type by passing 
+    actual name and that type name to the perl function and depending upon the 
+    return value of perl callback, it flags violation.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        <perl-fn> <type-list> <-limitviol>
+      
+    Argument Description:
+        <perl-fn>   : A user-defined Perl callback. Name of perl call-back
+                      sub-routine. (see section 'PERL CALLBACK SUBROUTINE 
+                      CUSTOMIZATION' for more detail)
+        <type-list> : <type-list> is a space-separated list of any of the 
+                      following types:
+
+                      signal - all signal names 
+                      port - all port names
+                      use_clause - all use_clause names (like a.b.c etc.)
+                      attr_name - all attr. names (all predefined and 
+                                  userdefined attr. ,at the place of usage.)
+                      attr_decl - all user-defined attr. names, shows violation
+                                  at the place of definition.
+                      generic - all generic names
+                      instance - all instance labels
+                      variable - all variable names
+                      constant - all constant names
+                            ignore_implicit_constant_function_inputs: (Optional)
+                                If this argument is used next to 'constant' type name,
+                                then the function input without explicit 'constant' object
+                                class will not be treated as constant.
+                            Usage Example:
+                                spyRegisterRule("vhdl", "ConstName", "",  "", "vhNames", "Guideline", $msg, 2, 
+                                "openmore::vhConstName constant ignore_implicit_constant_function_inputs", 1);
+                      types - all type and subtype defn names
+                      typeonly - all type defn names only
+                      subtype  - all subtype defn names
+                      process - all process labels
+                      entity - all entity names
+                      architecture - all architecture names
+                      configuration - all configuration names
+                      package - all package names (including pack decl and pack body)
+                      packageDeclaration - only package declarations
+                      library - all library names
+                      subprogram - all subprogram names (procedure or function)
+                      func_body - all function names
+                      proc_body - all procedure names
+                      component - all component names
+                      clock - all clock names
+                      reset - all reset names
+                      areset - all asynchronous signal names
+                      sreset - all synchronous signal names
+                      activelow - all active low signal names
+                      topentity - all the top level entity names
+                      topport - names of all the ports of top level entity
+                      nontopport - names of all the ports of all entities other than
+                                   the top level entity
+                      topinport - names of all the input ports of top level 
+                                  entity
+                      topoutport - names of all the output ports of top level 
+                                   entity
+                      topinoutport - names of all the inout ports of top level 
+                                     entity
+                      blockport - names of all the ports of a block statement
+                      label - all the labels used in the source file
+
+         -limitviol - this requires one argument to follow it, and 
+                      can be used to limit the no. of violations reported.
+                      If the next argument is "all", all violations 
+                      are reported.
+                      If it is an integer N, only N violations for the
+                      corresponding rule are flagged.
+
+        NOTE :
+             For option 'process' if process is unnamed i.e. there is no label
+             to process, then no perl call-back will be called and violation
+             will be reported with string "<NULL>" passed to violation message.
+             Refer Primitive vhNames_NonNull to check only for labeled processes.
+                      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Arguments passed to perl callback:
+    i    Name of the type 
+    ii   <type> , Which is coming from C-primitive arguments
+    iii  Name of the master module of the violating instance (Applicable only 
+         for "instance" type)
+
+    The Perl function should return 0 for violation case, 1 for no violation.
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the violating object name
+    (%s) Name of the master module of the violating object (Applicable only 
+         for "instance" type)
+ 
+OUTPUT MESSAGE LOCATION:
+     Line on which object was defined
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustartes how to check naming convention of 'Type' or 
+        'Subtype'.
+
+         my $regExp_TypeName = getActualRegExp($typename, "name", "match", 
+                                               "typename");
+
+         sub vhTypeName {
+            my $name = shift;
+            return 1 if ($regExp_TypeName eq "");
+            eval ($regExp_TypeName);
+            return 0 if !$match;
+            return 1;
+         }
+ 
+         $TypeName_msg = "Type/subtype name '%s' does not follow naming 
+                          convention";
+         spyRegisterRule(
+                  "vhdl", "TypeName", "(OpenMORE 5.2.1.3)",  "", 
+                  "vhNames", "Guideline", $TypeName_msg, 2, 
+                  "vhTypeName types", 1);
+   
+    2.  Refer Atrenta Policy : openmore, rule TypeName
+
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+    Apr-22-2003/SPYSO 3.3.2/Spyglass 3.3.2 :
+                Arguments (typeonly,subtype,nontopport) added to  type-list

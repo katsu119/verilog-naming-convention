@@ -1,0 +1,66 @@
+
+C-PRIMITIVE NAME     :  vhBuiltInInit_nargs
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive checks miscellaneous rule checks related
+                        to built-in rules and supports argument format parsing.
+
+DESIGN VIEW          :  SETUP
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  vhdl built-in rule
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks several kind of checks based on arguments.
+    These checks are done by analyzer and Spyglass flags violation based on it.
+    Basically it allows specified built-in rule-warnings to be renamed.
+    See BuiltInMessages.pdf in doc for a list of built-in rules. 
+    Primitive vhBuiltInInit_nargs supports argument format passed by policy file,
+    which is not supported in primitive vhBuiltInInit.  
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        <space-separated list of numbers> <argument format>
+
+    Argument Description:
+        space-separated list of numbers: These numbers denotes Syntax or 
+              Synthesis Error messages number of built-in rules.See 
+              BuiltInMessages.pdf for get list of this numbers.
+        argument format: string formed using characters [s,d,f,e,c,l] only to 
+              specify the argument format.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    Whatever args the built-in provides
+
+OUTPUT MESSAGE LOCATION:
+    At the point the rules are violated
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+
+EXAMPLES :
+    1.  This example shows how we check non-integer type used in the declaration
+        of a generic
+
+          $msg = "Non-integer type '%1' used in declaration of generic '%2' may
+                  be unsynthesizable";
+          spyRegisterRule(
+                     "vhdl", "IntGeneric", "", "vhBuiltInInit_nargs", "",
+                     "Warning", $msg, 5, "1005 ss", 1);
+
+    2. Refer Atrenta Policy : lint, rule IntGeneric
+
+REVISION HISTORY :
+    Dec-03-2004/SPYSO 3.5.2/Spyglass 3.5.2 :
+            Initial Draft
+

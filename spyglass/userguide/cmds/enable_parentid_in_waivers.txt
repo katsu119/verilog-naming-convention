@@ -1,0 +1,25 @@
+enable_parentid_in_waivesg_shell options documentenable_parentid_in_waivers(1)
+
+
+
+NAME
+       enable_parentid_in_waivers    -    enable_parentid_in_waivers option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_parentid_in_waivers 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29     enable_parentid_in_waivers(1)

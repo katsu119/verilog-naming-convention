@@ -1,0 +1,27 @@
+enableSV12(1)           sg_shell options documentation           enableSV12(1)
+
+
+
+NAME
+       enableSV12    -    Enables parsing of SystemVerilog constructs.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enableSV12 1
+
+DESCRIPTION
+       This option enables parsing of SystemVerilog constructs.
+
+       By default, SpyGlass flags SystemVerilog constructs as syntax errors.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                     enableSV12(1)

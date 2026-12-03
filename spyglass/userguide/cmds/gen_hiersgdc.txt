@@ -1,0 +1,28 @@
+gen_hiersgdc(1)         sg_shell options documentation         gen_hiersgdc(1)
+
+
+
+NAME
+       gen_hiersgdc -  Enables hierarchical migration of sgdc commands from
+       block to chip level in console or batch console.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option  gen_hiersgdc true
+
+DESCRIPTION
+       User can migrate his block level sgdc commands to chip level by turning
+       ON gen_hiersgdc feature. When specified, this option tells spyglass to
+       generate a chip level SGDC file from block level SGDC.
+
+SEE ALSO
+       validate_hiersgdc
+
+
+
+sg_shell 5.6                      2025-05-29                   gen_hiersgdc(1)

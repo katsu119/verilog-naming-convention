@@ -1,0 +1,66 @@
+  
+C-PRIMITIVE NAME     :  vhNoWait_Init
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function checks miscellaneous rules related wait
+                        statements based on C-Primitive Argument.
+
+DESIGN VIEW          :  SETUP
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  wait statement  
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks use of wait statements based on C-Primitive Argument- 
+    1)"whileloop" Checks if at least one wait statement is used in while loop.
+    2)"forloop"   Checks that wait statement is used in for loop.
+    3)"timeout"   Checks if a timeout expression is used.
+      
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <constant>
+
+    Argument Description:
+        whileloop : Check if at least one wait statement is used in while
+                    loop.
+
+        forloop : Check that wait statement is not used in for loop.
+     
+        timeout : Check if a timeout expression is used.
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+
+OUTPUT MESSAGE LOCATION :
+    Line number of the wait statement.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check for wait statement in while loop.
+
+        $msg = "While loop has no wait statement";
+        spyRegisterRule(
+              "vhdl", "NoWait", "", "vhNoWait_Init",
+              "", "Rule", $msg, 10, "", 1);   
+
+        The following VHDL code will give violation in this case:
+         while (count < 128) loop
+               count <= count +1;
+             end loop;
+ 
+REVISION HISTORY :
+    Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+  

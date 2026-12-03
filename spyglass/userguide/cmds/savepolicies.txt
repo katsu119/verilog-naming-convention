@@ -1,0 +1,46 @@
+savepolicies(1)         sg_shell options documentation         savepolicies(1)
+
+
+
+NAME
+       savepolicies    -   Specifies the policy/policies that run during
+       design restore.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option savepolicies <policies list>
+
+DESCRIPTION
+       Specifies the policy (savepolicy) or a list of policies (savepolicies)
+       that are not run during design save but can be run during design
+       restore.  Under Design Save-Restore feature, you specify the required
+       policies during the design save and then run any subset of these
+       policies during design restore. All the base polices and the four
+       advanced policies, that is, constraints, DFT, LowPower, and Txv, are
+       saved by default. In addition, the design view related to the policies
+       being used, which are specified directly by using the policy/policies
+       option or indirectly through templates, is also saved. You can further
+       specify additional policies to be saved during the design save by using
+       the savepolicy/savepolicies option so that these policies are not run
+       during design save but can be run during design restore.
+
+       NOTE: To save all the base policies, specify the value of this option
+       as basepolicy.
+
+       NOTE: The savepolicies option works only when the enable_save_restore
+       option is also specified.
+
+       NOTE: The savepolicies option is ignored during the design restore
+       mode.
+
+SEE ALSO
+       savepolicy
+
+
+
+sg_shell 5.6                      2025-05-29                   savepolicies(1)

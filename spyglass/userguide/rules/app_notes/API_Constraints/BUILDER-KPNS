@@ -1,0 +1,9 @@
+A. Known Problems and Solutions
+===============================
+Release 3.8.2
+ ---------------
+ None
+Release 3.8.1
+ ---------------
+ Report tc_unparsed_commands will not be shown in SDE
+

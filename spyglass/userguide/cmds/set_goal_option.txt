@@ -1,0 +1,105 @@
+set_goal_option(1)      sg_shell commands documentation     set_goal_option(1)
+
+
+
+NAME
+       set_goal_option
+           Used to set specified goal option to specified value
+
+SCOPE
+       GOAL
+
+USAGE
+       set_goal_option <option_name> <value(s)>
+
+SYNOPSIS
+   Return Values
+           returns value being set
+
+DESCRIPTION
+       The "set_goal_option" command is used to set an option & its value to
+       be used for current goal. Before using this command some goal must be
+       selected first. To set an option which is not bounded to goal,
+       "set_option" sg_shell command should be used.
+
+       The option value can be of following type:
+
+       BOOLEAN
+           If the option is of type boolean then the values for the option can
+           be <true|on|yes|1> will get evaluated to 'true', similarly value
+           <false|off|no|0> will get evaluated to 'false'. If more then one
+           value is specified for boolean option, then last value would be
+           considered as final value and user would be warned about multiple
+           values specified in a boolean option.
+
+       LIST
+           If the option is of type list the values will be appended in form
+           of string list. The option value should be specified in curly
+           braces { }.
+
+       STRING
+           If the option is of type, string, and you specify more than one
+           values for the given string option, then last value would be
+           considered as final value and user would be warned about multiple
+           values specified in a scalar option.
+
+       If the option specified by the "set_goal_option" command already exists
+       and the option is of list type then sg_shell appends the value
+       specified in the option's value-list, otherwise it overwrites the
+       existing option value.
+
+       You can get the list of options which can be set using this command by
+       "help -option" command. It provides a list of options which can bet set
+       by "set_option" and "set_goal_option" commands respectively. There are
+       few options such as "sdc2sgdc" that can be set by both "set_option" and
+       "set_goal_option", as these options can be both set for the entire
+       project or for a particular goal only. These options are listed twice
+       by "help -option" command, once with list of option that can be set by
+       "set_option" and again with list of options that can be set by
+       "set_goal_option". You can additionally get man pages for each option
+       in sg_shell by just doing "man <option_name>".
+
+       Following sanity checks are performed on value(s) passed before an
+       option is set :
+
+           1. Invalid value specified in a boolean option
+           2. More than 1 value specified for boolean/scalar option
+           3. Invalid enum value specified for an enum type of option
+           4. String type of value specified for integer/float type of option
+           5. Out of range value specified for options that accept range of values
+           6. More than 2 values specified for options that accept a pair of values (such as lib and define_incr_dirmap)
+           7. Following File/Directory checks are performed for file/directory type of options:
+               o File/Directory does not exist
+               o Read/Write Permission are not there on File/Directory
+               o File given for Directory or vice-versa
+               o Directory specified for directory type of option is empty
+               o File/directory that has been already added or duplicate entries in value list are ignored
+                 for list type of options
+               o Wildcard pattern used to specify file/directory does not match any file/directory
+
+       Above checks can be either of Error or Warning severity. If check is
+       flagged with error severity, current "set_goal_option" is ignored, else
+       option would be set as per values passed in the command.
+
+       Remaining sanity checks as that are performed in SpyGlass as of today
+       would be performed at the time of run_goal.  If set_goal_option is
+       successful then it will return the value being set.
+
+EXAMPLES
+       To generate summary report for the currently selected goal, report
+       option can be set using the following command:
+
+           sg_shell> set_goal_option report { "summary" }
+
+       To ignore rules W19, W467 in the currently selected goal, ignorerules
+       option can be set as follows:
+
+           sg_shell> set_goal_option ignorerules { "W19" "W467" }
+
+SEE ALSO
+       set_option(1), get_option(1), get_goal_option(1), get_run_option(1),
+       remove_option(1), remove_goal_option(1)
+
+
+
+sg_shell 5.6                      2025-05-29                set_goal_option(1)

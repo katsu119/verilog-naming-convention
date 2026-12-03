@@ -1,0 +1,60 @@
+get_resets(1)           sg_shell commands documentation          get_resets(1)
+
+
+
+NAME
+       get_resets
+           creates a list of user defined resets in current design
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_resets [<rstName>] [-filter <filter_expression>] [-of_objects
+       <obj>]
+
+DESCRIPTION
+       The "get_resets" command creates a collection of user defined resets in
+       current design matching specified criteria.
+
+       Following inputs can be provided to this command
+
+       1.
+         [ <rstName> ] It may be specified as name of resets. Collection of
+         all resets having name as specified along with this option are
+         returned.
+
+         [-of_objects <obj>] It can be specified as collection of flat
+         instances or flat nets or flat pins . Collection of resets driving
+         specified flat objects are returned.
+
+         [-filter <filter_expression>] Filter expression can be specified over
+         named attributes of resets e.g. as 'rst_name' (name of reset),'type'
+         (type of the reset)
+
+         e.g. report_resets [get_resets -filter type=Asynchronous]
+
+RETURN VALUE
+       get_resets returns a collection of user defined resets in
+       current_design. This collection may be used as input to other commands
+       like report_resets/get_registers. In case no user defined resets are
+       found then an empty collection would be returned.
+
+       get_resets command fails in case of following situations if
+
+           -Design query view type selected is not flat.
+           -Flattened view of design is not present.
+
+EXAMPLES
+           sg_shell> set_pref dq_design_view_type flat
+
+           sg_shell> get_resets             # returns collection of all user defined resets in current design
+
+           sg_shell> get_resets -of_objects [get_pins expr] # returns collection of user defined resets which are driving flat pins which match expr
+
+SEE ALSO
+       report_resets(1), propagate_resets(1),get_registers(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     get_resets(1)

@@ -1,0 +1,27 @@
+logically_exclusive_clocsg_shellyoptionslogically_exclusive_clocks_as_async(1)
+
+
+
+NAME
+       logically_exclusive_clocks_as_async    -    This parameter is used to
+       translate all logically exclusive clocks as async.
+
+TYPE
+       SGCL_STR
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option logically_exclusive_clocks_as_async yes
+
+DESCRIPTION
+       This parameter is used to translate all logically exclusive clocks as
+       async.
+
+SEE ALSO
+       sdc_generated_clocks.dat
+
+
+
+sg_shell 5.6                      2025-0logically_exclusive_clocks_as_async(1)

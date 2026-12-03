@@ -1,0 +1,53 @@
+aon_buffered_signals(1) sg_shell commands documentationaon_buffered_signals(1)
+
+
+
+NAME
+       aon_buffered_signals
+           specifies aon_buffered_signals constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This constraint is used to specify list of signals that should be
+       connected to always-on buffers.This ADC command corresponds to the
+       'aon_buffered_signals' SGDC command.
+
+Policy
+       Low Power
+
+Syntax
+       aon_buffered_signals -names <sig-name-list> [ -terminatingcells
+       <cell-pin-name-list> ] [ -ignorecells <ignorecell-name-list> ]
+
+Arguments
+       -names
+           Use this argument to specify the space separated list of signals
+           which should be driven by an always-on buffer. This argument is
+           mandatory.
+
+       -terminatingcells
+           Use this argument to specify the space separated list of cell-pin
+           pair names of terminating cells and their terminating pins.
+           Wildcard is also supported.
+
+       -ignorecells
+           Use this argument to specify the space separated list of cells to
+           be ignored while traversing out the fan-out of specified signals.
+           Wildcard is also supported.
+
+Rules
+       LPSVM40, LPPLIB11
+
+Examples
+       1)  The aon_buffered_signals command can be used as follows:
+
+              sg_shell> aon_buffered_signals -name vdd -terminatingcells FD1P CP -ignorecells FD1
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29           aon_buffered_signals(1)

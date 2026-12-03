@@ -1,0 +1,44 @@
+report_per_policy(1)    sg_shell options documentation    report_per_policy(1)
+
+
+
+NAME
+       report_per_policy    -    Create standard SpyGlass reports policy wise
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option report_per_policy true
+
+       sg_shell> set_goal_option report_per_policy true
+
+DESCRIPTION
+       This option can be specified to create Standard SpyGlass reports for
+       policy wise. A report is created for each policy run that containts
+       messages for that particular policy. This is applicable for SpyGlass
+       standard reports only such as moresimple, simple, waiver, summary etc
+       and not for policy specific reports. Policy reports for a report
+       "<report_name>" are named as "<report_name>_<policy_name>.rpt". A file
+       with "<report_name>.rpt" is also created that lists policy specific
+       reports created for report "<report_name>". For example, when user
+       specifies this option and creates moresimpe report while running
+       policies dft and openmore, following files are created -
+
+       moresimple_dft.rpt - Contains all the messages for 'dft' policy.
+
+       moresimple_openmore.rpt - Contains all the messages for 'openmore'
+       policy
+
+       moresimple.rpt - Contains list of policy specific reports created,
+       i.e., moresimple_dft.rpt and moresimple_openmore.rpt
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29              report_per_policy(1)

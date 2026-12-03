@@ -1,0 +1,23 @@
+dump_nested_import_contesg_shell options documentdump_nested_import_content(1)
+
+
+
+NAME
+       dump_nested_import_content      -    Specify to dump BFDS section of
+       abstract model into parent abstract model.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       dump_nested_import_content      -    Specify to dump BFDS section of
+       abstract model into parent abstract model.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29     dump_nested_import_content(1)

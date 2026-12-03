@@ -1,0 +1,40 @@
+get_message_labels(1)   sg_shell commands documentation  get_message_labels(1)
+
+
+
+NAME
+       get_message_labels
+           returns string list of logical labels for message arguments of a
+       message object(s) collection
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_message_labels [message_collection] =head1 DESCRIPTION
+
+       The "get_message_labels" command returns a string list of logical
+       labels for message arguments of a message object(s) collection. If no
+       messages are found an empty tcl string list is returned.
+
+       Following inputs can be provided to this command
+
+       1.  <message collection> Input collection of message object(s) retuned
+           by get_messages command.
+
+RETURN VALUE
+       Returns an string list of logical labels for message arguments of a
+       message object(s) collection in case of successful execution. The empty
+       string list is returned if no message labels are present for the
+       specified message collection object.
+
+EXAMPLES
+           sg_shell> get_message_labels [get_messages -of_rule [get_rules] ]
+
+           sg_shell> set rule_col [get_rules <RULE_NAME> ]
+
+           sg_shell> get_message_labels [get_messages -of_rule $rule_col -filter {is_waived == true} ]
+
+
+
+sg_shell 5.6                      2025-05-29             get_message_labels(1)

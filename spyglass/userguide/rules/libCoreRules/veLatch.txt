@@ -1,0 +1,81 @@
+    
+C-PRIMITIVE NAME     :  veLatch
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General purpose function to perform assorted checks
+                        for latches
+
+DESIGN VIEW          :  VSDU (Hierarchical netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  latch  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs assorted checks for latches, as per the
+    "C-PRIMITIVE ARGUMENTS" specified. 
+    If "masterslaveclock" is specified,it reports violation for
+    master-slave latches.
+    If "testenable" is  specified, it checks that each latch has an enable
+    gated by a specified test signal, generated at the top-level of the design,
+    such that the latch is transparent when the test signal is either high or
+    low. This argument must be followed by a second argument which is the name 
+    of the top-level test-mode signal.
+
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        (masterslaveclock) | (testenable <testsignal>)
+      
+    Argument Description:
+        masterslaveclock :
+            report a violation for master-slave latches
+           
+        testenable :
+            require that each latch has an enable gated by a specified
+            test signal, generated at the top-level of the design, such
+            that the latch is transparent when the test signal is either
+            high or low. 
+            Should be followed by name of top-level test-mode signal.
+
+            <testsignal>  :
+                Name of the top-level test-mode signal
+    
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the latch output signal
+  
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the first place the latch output signal
+    is assigned
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to detect that each latch has an 
+        enable gated by a specified test signal
+        $msg = "Latch '%s' does not have an enable";
+        spyRegisterRule(
+                "Verilog", "TestEnable",  "", 
+                "veLatchInit",  "veLatch",
+                "Guideline",$msg, 2, "testenable enable", 1);
+
+        The following Verilog code will report violation in this case:
+
+        always@(posedge clk or negedge rst)
+           if(~rst) 
+             out1 <= in1;
+
+REVISION HISTORY :
+    Jan-23-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+  

@@ -1,0 +1,29 @@
+allow_non_lrm(1)        sg_shell options documentation        allow_non_lrm(1)
+
+
+
+NAME
+       enableSV    -    Enables certain non standard features in Verilog
+       parser.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option allow_non_lrm 1
+
+DESCRIPTION
+       This option enables parsing of certain features in Verilog parser that
+       are not a standard in lrm
+
+       By default, SpyGlass flags these constructs as syntax errors.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                  allow_non_lrm(1)

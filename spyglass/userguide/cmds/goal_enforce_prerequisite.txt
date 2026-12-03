@@ -1,0 +1,44 @@
+goal_enforce_prerequissg_shell preferences documengoal_enforce_prerequisite(1)
+
+
+
+NAME
+       goal_enforce_prerequisite  -   Enforces pre-requisite goal run before
+       goal run.
+
+TYPE
+       STRING
+
+SCOPE
+       ANY
+
+SYNOPSIS
+       sg_shell> set_pref goal_enforce_prerequisite yes
+
+DESCRIPTION
+       This preference variable is used to enforce running of pre-requisite
+       goals before running some goal. If you try running a goal without first
+       running its prerequisite goal(s), sg_shell will report error and would
+       list pre-requisite goal(s) which need to be run before proceeding with
+       this goal run.
+
+       Software's default value for this preference variable is "false".
+
+           e.g.
+
+           ...
+           sg_shell> set_pref goal_enforce_prerequisite yes
+           sg_shell> current_goal detailed_rtl/constraint_generation/gen_sdc -alltop
+           ...
+                     #assuming 'detailed_rtl/constraint/sdc_quick_check' is pre-requisite goal of this goal and was not run yet
+           ...
+           sg_shell> run_goal
+           run_goal: error: pre-requisite goal for detailed_rtl/constraint_generation/gen_sdc was not run
+                        please run detailed_rtl/constraint/sdc_quick_check goal before running this goal
+
+SEE ALSO
+       set_pref(1), get_pref(1), help(1)
+
+
+
+sg_shell 5.6                      2025-05-29      goal_enforce_prerequisite(1)

@@ -1,0 +1,24 @@
+pulldown(1)             sg_shell commands documentation            pulldown(1)
+
+
+
+NAME
+       pulldown
+           specifies pulldown constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The pulldown constraint is used to specify the pulldown design units so
+         that various rules can take appropriate actions.
+
+         Used by : Scan_21, Tristate_09, Topology_12
+         Example : pulldown -name <du-name> -pin <pin-name> -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       pulldown(1)

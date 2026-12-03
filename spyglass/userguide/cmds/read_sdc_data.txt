@@ -1,0 +1,69 @@
+read_sdc_data(1)        sg_shell commands documentation       read_sdc_data(1)
+
+
+
+NAME
+       read_sdc_data
+           Used for providing SDC files
+
+SCOPE
+       PROJECT
+
+USAGE
+       read_sdc_data <-top <top_name> > [-mode <mode_name>] [-corner
+       corner_name] [-level level_value] <file_list>
+
+SYNOPSIS
+   Invocations
+           read_sdc_data -top <top_name> -mode mode_name -corner corner_name -level level_value <file_list>
+
+           <top_name>                           association of sdc file with design top, analogues to current_design in SGDC
+           <mode>                               association of sdc file with a mode
+           <corner>                             association of sdc file with a corner
+           <level>                              association of sdc file with a level value
+           <file_list>                          files to be read
+
+   Return Values
+           Boolean
+
+DESCRIPTION
+       The "read_sdc_data" command is used to provide sdc files to be read by
+       sg_shell. These files are read when user runs some goal.
+
+       If "read_sdc_data" is specified after "current_goal" command, then the
+       given sdc file is added to the currently selected goal only, and not to
+       other goals. On the other hand, "read_sdc_data" command specified
+       outside "current_goal" command adds sdc files to the complete project,
+       and these sdc files would be applicable to any goal in the current
+       project.
+
+       The file path in <file> can be relative or absolute. In case these are
+       relative, then the current sg_shell working directory should match with
+       the project current working directory at the time of opening the
+       project. The idea is - all relative paths should be relative to a
+       single base working directory which is the project current working
+       directory.
+
+       Following sanity checks are performed on files specified in
+       "read_sdc_data" command:
+           1. File should exist
+           2. -top is a mandatory field, it associates
+           3. Validation of top specified in the command
+
+       In case any of the above checks fails, an error would be flagged.
+
+       Spyglass internally generates SGDC commands for these TCL commands.
+
+EXAMPLES
+           sg_shell> read_sdc -files a.sdc -top TOP -mode A -corner worst
+           sg_shell> read_sdc -files a.sdc -top top
+           sg_shell> read_sdc -files a.sdc -top top -mode A
+           sg_shell> read_sdc -files a.sdc -top top -corner worst
+           sg_shell> read_sdc -files a.sdc b.sdc -top top -corner worst
+
+SEE ALSO
+       read_activity_data(1), read_power_data(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  read_sdc_data(1)

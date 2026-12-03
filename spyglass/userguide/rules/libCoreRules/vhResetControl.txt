@@ -1,0 +1,63 @@
+C-PRIMITIVE NAME     :  vhResetControl 
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL 
+ 
+PURPOSE              :  Report violation if internally generated or gated resets
+                        are not generated in a separate module at the top level.
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  gated reset at top, generated reset at top
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    Report violation, if internally generated or gated resets are not generated
+    in a separate module instantiated at the top level of the design. User can 
+    run SpyGlass with '-top' option to specify the top level modules. If '-top' 
+    is not specified, then SpyGlass itself determines all the top modules and 
+    performs rule checking on all of them. 
+ 
+C-PRIMITIVE ARGUMENTS :
+    None
+  
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Type of reset detected i.e "internally generated" or "gated".
+    (%s) Name of the reset signal
+
+OUTPUT MESSAGE LOCATION :
+    Line on which the reset was defined
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check if internally generated or gated
+        resets are not generated in a separate module at the top level of the 
+        design. 
+        $msg = "Reset generation circuitry for %s Reset '%s' must be in a separate module at the top level";
+        spyRegisterRule("vhdl", "GateResetAtTop",  "",
+                        "vhIntReset_Init", "vhResetControl", "Warning",
+                        $msg, 5, "", 1);
+ 
+        The following VHDL code will give violation in this case:
+ 
+        architecture top of top is
+           signal reset: bit;
+           ...
+        begin 
+          reset <= d and rst;           --reset is internally generated
+          I1 : dff port map(d, clk, reset, q); --used as reset in this module
+        end top;
+        
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

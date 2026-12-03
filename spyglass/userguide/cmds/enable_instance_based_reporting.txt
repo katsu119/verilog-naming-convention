@@ -1,0 +1,27 @@
+enable_instance_based_resg_shell1options docenable_instance_based_reporting(1)
+
+
+
+NAME
+       enable_instance_based_reporting    -    Enables instance name based
+       reporting in SpyGlass reports.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option enable_instance_based_reporting yes
+
+DESCRIPTION
+       This option is used to enable instance name based reporting in SpyGlass
+       reports.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29enable_instance_based_reporting(1)

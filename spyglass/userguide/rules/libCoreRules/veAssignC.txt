@@ -1,0 +1,64 @@
+C-PRIMITIVE NAME     :  veAssignC
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Check that constants are not truncated when assigned
+ 
+DESIGN VIEW          :  ELABDU (Elaborated RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  assignment width mismatch, constant truncation 
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive reports a violation when a constant is assigned and the 
+    width of the constant is more than the lhs of assignment. In this case
+    the constant will be truncated.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        (nonsigtruncate/sigtruncate) 
+ 
+    Argument Description:
+        (nonsigtruncate/sigtruncate): the argument can take either of the 
+            following two values:-
+ 
+        nonsigtruncate
+            report a violation only if non-significant bits will be truncated
+        sigtruncate
+            report a violation only if significant bits will be truncated
+              
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%d) width of lhs of assignment
+    (%d) width of rhs of assignment (significant width if 'sigtruncate')
+    (%s) Hierarchical path where the problem found after elaboration
+    
+OUTPUT MESSAGE LOCATION :
+    At the line of assignment statement.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    1.  This example illustrates how to check for truncation of significant 
+        bits in constant assignment.
+        $msg = "Significant bits of constant will be truncated (lhs width: %d) (significant bits of RHS: %d)";
+        spyRegisterRule(
+              "Verilog", "ConstAssign", "",
+              "","veAssignC",
+              "Guideline", $msg, 10, "sigtruncate", 1);
+ 
+    2.  Refer Atrenta Policy : lint, rule W328
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

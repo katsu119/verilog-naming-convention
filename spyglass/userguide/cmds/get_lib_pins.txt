@@ -1,0 +1,87 @@
+get_lib_pins(1)         sg_shell commands documentation        get_lib_pins(1)
+
+
+
+NAME
+       get_lib_pins
+           Used to get list of library pins currently loaded in sg_shell
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_lib_pins [-filter expression] [-regexp | -exact ]  < patterns |
+       -of_objects objects >
+
+DESCRIPTION
+       The "get_lib_pins" command is used to get list of library pins
+       currently loaded in sg_shell and matche certain criteria. The command
+       returns a collection if any library cell pins match the patterns or
+       objects and pass the filtering criterion (if specified).
+
+       Following inputs can be provided to this command
+
+       1. < patterns > Matches library pin names against patterns. Patterns
+          can include the wildcard characters * and ? or regular expressions,
+          based on the -regexp option. Patterns can also include collections
+          of type lib_pin. patterns and -of_objects are mutually exclusive;
+          you can specify only one.
+
+       2. <-of_objects objects> Creates a collection of library pins that
+          contain the specified objects. In this case, each object is either a
+          named library cell or netlist pin or a library cell collection or a
+          netlist pin collection. -of_objects and patterns are mutually
+          exclusive. You can specify only one.
+
+       3. [-regexp | -exact] If '-regexp' switch is given then patterns are
+          seen as real regular expressions rather than simple wildcard
+          patterns. If '-exact' switch is given then simple pattern matching
+          is disabled. This is used when searching for objects that contain
+          the * and ? wildcard characters. '-exact' and '-regexp' are mutually
+          exclusive.You can use only one at a time.
+
+       4. [ -filter expression ] Filters collection with expression. For any
+          library pin that match patterns (or objects), the expression is
+          evaluated based on the library pinXs attributes. If the expression
+          evaluates to true, the library pin is included in the result.
+
+RETURN VALUE
+       Returns an empty string or a collection of library pins in case of
+       successful execution. The empty string is returned if nothing matched
+       the filtering criterion. In case of an unsuccessful execution an error
+       is returned which can be trapped using the catch command.
+
+EXAMPLES
+           sg_shell> get_lib_pins mylib_20c.AN2.*
+           {"mylib_20c.AN2.A", "mylib_20c.AN2.B", "mylib_20c.AN2.Z"}
+           sg_shell> get_lib_pins -regexp {mylib.*\.AN[0-9]\.Z}
+           {"mylib_20c.AN2.Z", "mylib_20c.AN3.Z", "mylib_20c.AN2P.Z", "mylib_20c.AN3P.Z", "mylib_20c.AN4.Z", "mylib_20c.AN4P.Z"}
+           sg_shell> get_lib_pins -exact t*ypical.ACHCI~NX2.B%B
+           {"t*ypical.ACHCI~NX2.B%B"}
+           sg_shell> get_lib_pins -of_objects mylib_20c.AN2
+           {"mylib_20c.AN2.A", "mylib_20c.AN2.B", "mylib_20c.AN2.Z"}
+           sg_shell> get_lib_pins -of_objects U1.A
+           {"mylib_20c.OR2.A"}
+           sg_shell> define_user_attribute -class lib_pin -type float pinAttr
+           Defining new attribute `pinAttr' of type `float'
+           sg_shell> set_user_attribute -class lib_pin [get_lib_pins mylib_20c.AN*.A] pinAttr 5.24
+           sg_shell> set_user_attribute -class lib_pin [get_lib_pins mylib_20c.OR*.A] pinAttr 2.22
+           sg_shell> get_lib_pins mylib_20c.*.* -filter "pinAttr == 5.24"
+           {"mylib_20c.AN2", "mylib_20c.AN3", "mylib_20c.AN2P", "mylib_20c.AN3P", "mylib_20c.AN4", "mylib_20c.AN4P"}
+           sg_shell> foreach_in_collection i [get_lib_pins -of_objects [get_lib_cells mylib_20c.AN2*]] {
+               puts "pin_name = [get_attribute $i full_name] (direction = [get_attribute $i direction])"
+           }
+           pin_name = mylib_20c.AN2.A (direction = input)
+           pin_name = mylib_20c.AN2.B (direction = input)
+           pin_name = mylib_20c.AN2.Z (direction = output)
+           pin_name = mylib_20c.AN2P.A (direction = input)
+           pin_name = mylib_20c.AN2P.B (direction = input)
+           pin_name = mylib_20c.AN2P.Z (direction = output)
+
+SEE ALSO
+       get_libs(1), get_lib_cells(1), get_lib_timing_arcs(1),
+       filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   get_lib_pins(1)

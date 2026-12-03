@@ -1,0 +1,34 @@
+sgsyn_clock_gating_thressg_shell options documesgsyn_clock_gating_threshold(1)
+
+
+
+NAME
+       sgsyn_clock_gating_threshold      -      Specifies threshhold
+       no(default 16) of flip-flops beyond which SpyGlass create a simple
+       clock gating logic.
+
+TYPE
+       INTEGER
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option sgsyn_clock_gating_threshold <num>
+
+       sg_shell> set_goal_option sgsyn_clock_gating_threshold <num>
+
+DESCRIPTION
+       Specifies the number (default 16) of flip-flops beyond which SpyGlass
+       create a simple clock gating logic for flip-flops with the same clock
+       signal and the same enable signal.
+
+       NOTE: This option can be specified only when the est_mode option is set
+       or EST mode compatible rules are specified.
+
+SEE ALSO
+       sgsyn_clock_gating
+
+
+
+sg_shell 5.6                      2025-05-29   sgsyn_clock_gating_threshold(1)

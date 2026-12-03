@@ -1,0 +1,90 @@
+C-PRIMITIVE NAME     :  veRegisterOutput
+
+SUPPORT              :  Obsolete
+                        Alternate new primitive is vsRegisterOutput
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks that each output from a module is registered.
+
+DESIGN VIEW          :  VSDU (Hierarchical netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  : 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive checks that each output from a module is registered. It 
+    flags a violation for any non-registered module output in the design.
+    It allows a certain number of buffers and inverters between the register 
+    outputs and module outputs according to the value specified in the perl 
+    args. If block pragma '--spyglass block' is specified before any module,
+    then only such modules are to be checked.
+
+    Default is to check the rule only on top level modules. Besides, all the
+    buffers and single inverter will be allowed.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <arg-list>
+
+    Argument Description:
+        <arg-list>: Can be any of the following
+            [depth=%d] :
+              - specifies the depth of level in design hierarchy of the
+                modules on which the rule would be checked over.
+              - By default, value is 1, which allows to check the rule
+                only on top-level modules.
+              - If it is '-1', rule would be checked over all the modules
+            [bufcount=%d] :
+              - specifies the number of buffers to be allowed between
+                register output and module's output ports.
+              - By default, it is -1, which allows all the buffers.
+              - If it is 0, no any buffer would be allowed.
+            [invcount=%d] :
+              - specified the number of inverters to be allowed between
+                register output and module's output ports.
+              - By default, it is 1, which allows only one inverter.
+              - If it is 0, no any inverter would be allowed.
+              - If it is -1, all the inverters would be allowed.
+             [-isOnlyFlop] :
+              - If specified, rule checks that each output from a module should
+                be the output of a flop. Default is to check that each output
+                from a module should be the output of a flop or a latch.
+             Default args are:
+                depth=1 bufcount=-1 invcount=1
+             Note:
+               - Arguments can be in any order.
+               e.g. bufcount=2 invcount=1 depth=2 is valid.
+               - Spaces are not allowed before and after '=' in args. 
+               e.g. depth = 2 is not valid.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the unregistered module output
+
+OUTPUT MESSAGE LOCATION :
+    At the first place the output signal is assigned
+
+OUTPUT SCHEMATIC :
+    Output of the module that is not registered.
+
+EXAMPLES :            
+
+   1. This example illustrates checking for outputs that are not registered and
+      allow all buffers and inverters in between.
+      $msg = "Port '%s' is not driven by a register";
+      spyRegisterRule(
+             "Verilog", "Example",  "",
+             "veRegisterOutputInit", "veRegisterOutput", "Guideline",
+             $msg, 5, "invcount=-1 bufcount=-1 depth=1", 1);
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

@@ -1,0 +1,75 @@
+C-PRIMITIVE NAME     :  vhPortName
+
+SUPPORT              :  Obsolete 
+                        New alternative Primitive is vhNames
+ 
+LANGUAGE             :  VHDL 
+ 
+PURPOSE              :  Check that port names follow allowed naming convention. 
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  port name
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive checks that each port name follows recommended naming 
+    convention.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <perl-fn>
+ 
+    Argument Description:
+        <perl-fn> : A user-defined Perl callback. Name of perl call-back
+            sub-routine. (see the next section for more detail) 
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Arguments passed to perl callback:
+    1.  Name of the port
+ 
+    The Perl function should return 0 for violation case, 1 for no
+    violation.
+  
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the port
+ 
+OUTPUT MESSAGE LOCATION :
+    At the place where the port is defined
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check that port names follow
+        recommended naming conventions:
+             - Name should contain only lower-case alphanumeric characters
+               or underscore
+             - Name should start with an (lowercase) alpha character
+             - Name length should be between 1 and 16 characters
+             - Name should not have two successive underscores
+
+        sub vhPortName {
+        my $name = shift;
+        unless ( $name =~ /^[a-z][a-z0-9_]*\$/ and /^.{1,16}\$/ and not /__/) {
+            return 0;
+        }
+        return 1;
+        }
+        $PortName_msg = "Port %s does not follow naming convention";
+        spyRegisterRule("vhdl", "PortName", "",  "", "vhPortName",
+                "Guideline", $PortName_msg, 2, "vhPortName", 1);
+ 
+        The following VHDL code will give violation in this case:
+        entity andgate is
+           port(IN1,verylong_port_name : in bit;                --violation
+                c :out bit);
+        end andgate;
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

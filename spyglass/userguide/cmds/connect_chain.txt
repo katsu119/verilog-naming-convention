@@ -1,0 +1,33 @@
+connect_chain(1)        sg_shell commands documentation       connect_chain(1)
+
+
+
+NAME
+       connect_chain
+           specifies connect_chain constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         This constraint is used to specify a serial chain in the design.
+         Syntax:
+          connect_chain -start <> -end <> -instance <> <>..... -in <> -out <>
+
+         where:
+
+         -start               : Specifies the start point and is optional.
+         -end         : Specifies the end point and is optional.
+         -instance      : Specifies the instances which form the chain and is
+         mandatory.
+         -in          : Specifies the serial_in on the -instance and is mandatory.
+         -out         : Specifies the serial_out on the -instance and is
+         mandatory.
+         -add_port      : This is optional and should be used for new port creation.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  connect_chain(1)

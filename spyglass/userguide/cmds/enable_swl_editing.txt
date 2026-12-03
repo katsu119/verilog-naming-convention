@@ -1,0 +1,25 @@
+enable_swl_editing(1)   sg_shell options documentation   enable_swl_editing(1)
+
+
+
+NAME
+       enable_swl_editing   -    enable_swl_editing option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_swl_editing yes
+
+DESCRIPTION
+       Enable editing support of SWL waive commands
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29             enable_swl_editing(1)

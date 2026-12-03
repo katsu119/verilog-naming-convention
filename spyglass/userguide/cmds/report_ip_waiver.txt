@@ -1,0 +1,30 @@
+report_ip_waiver(1)     sg_shell options documentation     report_ip_waiver(1)
+
+
+
+NAME
+       report_ip_waiver    -   Create detail report for waived ip violations
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option report_ip_waiver true
+
+       sg_shell> set_goal_option report_ip_waiver true
+
+DESCRIPTION
+       This option modifies the way violations are displayed in waiver report.
+       By default, violations waived by "waived -ip" waiver are not displayed
+       in waiver report. Detail report for these violations can be created in
+       a separate section in waiver report by setting this option.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29               report_ip_waiver(1)

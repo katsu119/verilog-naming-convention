@@ -1,0 +1,122 @@
+require_value(1)        sg_shell commands documentation       require_value(1)
+
+
+
+NAME
+       require_value
+           specifies require_value constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The require_value constraint defines a check that requires a logic
+       value to be established on a certain node when the circuit has been
+       simulated using the condition specified by the -tag argument.
+
+       NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was
+       requireValue.
+
+   Policy
+       DFT
+
+   Syntax
+       The syntax for require_value constraint is as follows:
+           require_value
+               -name <node-name>
+               -value <value>
+               -tag <condition-name> | -useTestmode | -use_shift |
+               -use_capture | -use_captureATspeed
+               [ -allowInversion ]
+               [ -matchNBits <num> ]
+
+   Arguments
+        -name <node-name>
+           The name can be a top-module port, or any internal net name, or
+           terminal name. More than one pin name can be specified, and it is
+           effectively read as a concise description of as many individual
+           value checks
+
+        -value <value>
+           The value is a logic value string of 0, 1, X or Z. A single-bit
+           value means check at end of complete simulation. A value of 'X' is
+           treated as do-not-compare. A multi-bit value means check on cycle-
+           by-cycle simulation basis. For specification of a vector value,
+           SGDC multi-bit specification format (same as used for the test_mode
+           constraint) should be used.
+
+           You can specify repeat sequences for the require_value constraint.
+           For fields that require repeat sequence, you can specify the values
+           as <I*S>. Here, S is any string that does not contain the <, >, and
+           * characters. However, S can contain another <I*S> expression. I is
+           an integer that is always interpreted as a decimal value. The
+           expression <I*S> means that the sequence S will be repeated I
+           number of times.
+
+               Examples: Consider the following examples:
+
+               Example1
+               sg_shell> require_value -name abc -value "<5*10>"
+               The above example will be expanded as follows:
+               sg_shell> require_value -name abc -value 1010101010
+
+               Example2
+               sg_shell> require_value -name abc -value "11<5*10>010"
+               The above example will be expanded as follows:
+               sg_shell> require_value -name abc -value 111010101010010
+
+               Example3
+               sg_shell> require_value -name abc -value "<50*11<5*10>>010"
+               The above example will be expanded as follows:
+               sg_shell> require_value -name abc -value 111010101010...(repeated 50 times followed by 010)
+
+           NOTE: Tagging for nestings is not allowed. For example,the
+           following require_value statements are not allowed:
+
+               sg_shell> require_value -name sub_seq -value <5*01>
+               sg_shell> require_value -name main_seq -value <100*sub_seq>
+
+        -tag <condition-name>
+           (Optional) This is a previously defined condition name (using the
+           define_tag constraint) that describes a stimulation condition. Note
+           that only one condition name can be defined in an require_value
+           specification. However, simulation for a given condition name
+           simulates all pin-value specifications simultaneously. The built-in
+           power-ground connections are also simulated in this process.
+
+        -useTestmode | -use_shift | -use_capture | -use_captureATspeed
+           For any of these modifiers, require_value simulates testmode of
+           that particular mode.
+
+           If XuseTestmode, -use_shift, -use_capture, or -use_captureATspeed
+           argument is specified, the constraint simulates all, shift,
+           capture, or captureAtspeed test_mode constraints, respectively.
+
+           NOTE: If more than one of the -tag, -useTestmode, -use_shift,
+           -use_capture, or -use_captureATspeed arguments is specified, an
+           error condition occurs. You should specify exactly one of these
+           modifiers with require_value constraint.
+
+        -allowInversion
+           (Optional) Indicates that the inverted simulated pattern is also
+           considered as valid pattern.
+
+        -matchNBits <num>
+           (Optional) Specifies that only the <num> number of least
+           significant bits are to be considered. If <num> is greater than
+           <value> (specified with -value argument), the latter is padded with
+           X to match the former's width.
+
+               Examples : An example of the require_value constraint is as follows:
+               sg_shell> require_value -tag s1 -name top.U1.U2.SEF -value 1010 -allowInversion -matchNBits 2
+
+   Rules
+       The require_value constraint is used by the Soc_01 and Soc_01_Info
+       rules of the DFT policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  require_value(1)

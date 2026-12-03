@@ -1,0 +1,72 @@
+    
+C-PRIMITIVE NAME     :  veElabInstConnect
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General purpose function for checking connections
+                        to an instance
+
+DESIGN VIEW          :  ELABDU (Elaborated RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  instance connection related checks 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive checks the connections to an instance, as directed by 
+    'C-PRIMITIVE ARGUMENTS'.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        <check_list> 
+    
+    Argument Description:
+        <check_list> : A list of one or more of the following:
+            reverse
+                disallow reversed connections
+            onebitgateterm 
+                require single bit connections to primitive gate 
+                terminals
+            inputdriven
+                require that each input be driven
+  
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    Output message argument depends on the C-PRIMITIVE ARGUMENT passed.
+    if argument passed is "reverse".    
+    (%s) Name of the reversed net.
+    (%s) full hierarchical path of the module.
+    
+    if argument passed is "inputdriven".    
+    (%s) Name of the undriven net.
+    (%s) full hierarchical path of the module.
+ 
+OUTPUT MESSAGE LOCATION:
+    Violation is reported on the connection if appropriate, otherwise on the
+    instance.
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for unconnected inout port of an 
+        instance.
+        $msg = "Do not make multibit bus (%s) connections to gate ports.[Hier: %s]";
+        spyRegisterRule(
+              "Verilog", "unconnectedInout", "",
+              "", "veElabInstConnect", "Warning",
+              $msg, 5, "onebitgateterm", 1);
+      
+    2.  Refer Atrenta Policy : lint, rule W156
+    
+REVISION HISTORY :
+    March-24-2003/SPYSO 3.3/Spyglass 3.3.1 : 
+                  Initial Draft
+

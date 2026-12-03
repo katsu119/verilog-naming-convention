@@ -1,0 +1,58 @@
+
+C-PRIMITIVE NAME     :  vhNoGenerate
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Report violation, if Generate statement is used in the 
+                        design.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  generate statement
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-Primitive performs checks for generate statement in the design.If 
+    primitive found any generate statement it reports violation. 
+
+C-PRIMITIVE ARGUMENTS:
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    None
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which the Generate was used 
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for generate statement in the 
+        design.
+
+          $NoGenerate_msg = "Avoid generate statements. They are not portable
+                             to Verilog";
+          spyRegisterRule(
+                   "vhdl", "NoGenerate",  "(OpenMORE 5.3.7.1)", "",
+                   "vhNoGenerate", "Guideline",
+                    $NoGenerate_msg, 2, "", 1);
+
+    2. Refer Atrenta Policy : openmore, rule NoGenerate 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

@@ -1,0 +1,36 @@
+report_design_status(1) sg_shell commands documentationreport_design_status(1)
+
+
+
+NAME
+       report_design_status
+          tells design status whether design has been compiled or flattened
+       and whther these views are up to date
+
+SCOPE
+       PROJECT
+
+USAGE
+       report_design_status
+
+SYNOPSIS
+   Invocations
+           1. report_design_status
+
+   Return Values
+           A two element list for each of compile and flat status of design
+
+DESCRIPTION
+       The "report_design_status" command returns compile and flat status of
+       design for currently selected goal. It returns a 2 element list, with
+       each element a 2 element list itself. First list contains whether
+       synthesized design view is present in memory and whether it is up to
+       date. Second list contains whether flattened design view is present in
+       memory and whether it is up to date.
+
+SEE ALSO
+       link_design(1), comile_design(1), run_goal(1)
+
+
+
+sg_shell 5.6                      2025-05-29           report_design_status(1)

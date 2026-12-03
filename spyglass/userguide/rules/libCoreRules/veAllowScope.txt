@@ -1,0 +1,110 @@
+C-PRIMITIVE NAME     :  veAllowScope 
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Allow use of constructs only inside specific scopes 
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  allow construct scope
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    Checks if a construct is used within a scope other than the 
+    specified scopes.
+    This primitive can be used to limit the use of a verilog
+    construct within some specified scopes only. A construct 
+    allowed in a higher scope makes it allowed every where in 
+    the hierarchy below(all sub-scopes). 
+    The constructs and scopes supported are same as in 
+    'veDisallowConstruct'.
+    
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <construct> <scope-list> 
+ 
+    Argument Description:
+        <construct>  : can be any element from the CONSTRUCT-LIST. If this
+            construst is used in any scope other than specified by the 
+            scope list a violation will be flagged. 
+
+        <scope-list> : One or more elements(space separated) from 
+                       the CONSTRUCT-LIST.
+
+       ============================ CONSTRUCT-LIST ==========================
+       "module_node"              "initial_node"              "always_node" 
+       "udp_node"                 "param_decl"                "port_decl" 
+       "memory_decl"              "integer_decl"              "reg_decl"  
+       "net_decl"                 "defparam_decl"             "macro_decl" 
+       "real_decl"                "realtime_decl"             "time_decl" 
+       "moduleOrUdp_instance"     "gate_instance"             "seq_block" 
+       "parallel_block"           "if_stmt"                   "forever_stmt" 
+       "while_stmt"               "for_stmt"                  "repeat_stmt" 
+       "wait_stmt"                "cont_assign_stmt"          "assign_stmt" 
+       "block_assign_stmt"        "nonblock_assign_stmt"      "quasi_cont_assign_stmt" 
+       "force_stmt"               "case_stmt"                 "casex_stmt" 
+       "casez_stmt"               "case_item"                 "function_decl"
+       "task_decl"                "tfarg_node"                "function_call" 
+       "sys_func_call"            "task_enable"               "sys_task_enable"
+       "repeat_or_delay"          "delay_or_event"            "event_control"
+       "posedge_expr"             "negedge_expr"              "port_conn"  
+       "mintypmax_expr"           "binary_expr"               "unary_expr" 
+       "concat_expr"              "multiple_concat_expr"      "condop_expr"
+       "range"                    "bit_sel"                   "part_sel"  
+       "disable"                  "deassign"                      "const_value"   
+       "string_value"             "based_number"              "float_number"
+       "scope_var"                "event_trigger"             "named_block"  
+       "cont_assign_lexpr"        "cont_assign_rexpr"         "assign_lexpr"
+       "assign_rexpr"             "block_assign_lexpr"        "block_assign_rexpr"   
+       "nonblock_assign_lexpr"    "nonblock_assign_rexpr"     "quasi_cont_assign_lexpr"
+       "quasi_cont_assign_rexpr"  "force_lexpr" "force_rexpr" "all_assign_stmt"  
+       "all_assign_lexpr"         "all_assign_rexpr"          "index_expr" 
+       "bitsel_expr"              "partsel_lexpr"             "partsel_rexpr" 
+       "memword_expr"             "delay_expr"                "event_expr" 
+       "decl_expr"                "param_assign_rexpr"        "wire_assign_rexpr" 
+       "defparam_rexpr"           "inst_portconn"             "mod_portconn" 
+       "libcell_portconn",        "udp_portconn"              "gate_portconn" 
+       "task_argexpr"             "func_argexpr"              "cond_expr"   
+       "if_condexpr"              "while_condexpr"            "for_condexpr" 
+       "repeat_condexpr"          "wait_condexpr"             "ternary_condexpr" 
+       "tristate_condexpr"        "case_condexpr"             "case_labelexpr" 
+       "pos_event_expr"           "neg_event_expr"
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the construct. If name doesn't make sense for the construct
+         (like for, if etc), it returns string '(null)'.
+ 
+OUTPUT MESSAGE LOCATION :
+    Line at which the construct is used. 
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check that if satement is not used
+        outside always block.  
+        $msg = "if statement not used outside always block.";
+        spyRegisterRule("Verilog", "IfOutsideAlways", "", "", 
+                        "veAllowScope", "Warning",$msg, 5, 
+                        "if_stmt always_node", 1);
+ 
+        The following Verilog code will give violation in this case:
+        initial
+        begin
+          if(in)
+            out=in;
+        end
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft  

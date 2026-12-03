@@ -1,0 +1,25 @@
+enable_detailed_hierarchsg_shell options documentaenable_detailed_hierarchy(1)
+
+
+
+NAME
+       enable_detailed_hierarchy    -    enable_detailed_hierarchy option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_detailed_hierarchy 1
+
+DESCRIPTION
+       Enable Detailed Hierarchy for Instances
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29      enable_detailed_hierarchy(1)

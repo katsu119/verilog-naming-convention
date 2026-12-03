@@ -1,0 +1,49 @@
+list_static_messages(1) sg_shell commands documentationlist_static_messages(1)
+
+
+
+NAME
+       list_static_messages
+           Lists or reports the static message(s) associated with the rule.
+
+SCOPE
+       PROJECT
+
+USAGE
+       list_static_messages < rule_name >
+
+SYNOPSIS
+   Invocations
+           list_static_messages command can be used in the following ways:
+
+           1. list_static_messages LPSVM08A
+               o Lists or reports all the static messages associated with LPSVM08A rule.
+
+           2. list_static_messages ErrorAnalyzeBBox
+               o Lists or reports all the static messages associated with ErrorAnalyzeBBox rule.
+
+DESCRIPTION
+       The "list_static_messages" command lists or reports the static
+       message(s) associated with the rule. The command expects a rule name in
+       string format.
+
+       Following inputs can be provided to this command
+
+       1. <rule_name> This will be the rule name for which static message(s)
+          are to be reported.
+
+RETURN VALUE
+       Lists or reports the static message(s) associated with the rule.
+
+EXAMPLES
+           Following example shows the usage and the output returned by list_static_messages command,
+           sg_shell> list_static_messages ErrorAnalyzeBBox
+           static_msg(ErrorAnalyzeBBox): {Design Unit '<BBOX_DU>' (elaborated name '<ELAB_DU>') has no definition; black-box behavior assumed and module interface inferred}
+           static_msg(ErrorAnalyzeBBox): {Design Unit '<BBOX_DU>' has no definition; black-box behavior assumed and module interface inferred}
+
+       "Note:" Please also refer to TCL procs and examples provided in the
+       SPYGLASS_HOME/examples/sg_shell/message_query
+
+
+
+sg_shell 5.6                      2025-05-29           list_static_messages(1)

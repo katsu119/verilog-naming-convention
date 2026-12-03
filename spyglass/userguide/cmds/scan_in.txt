@@ -1,0 +1,24 @@
+scan_in(1)              sg_shell commands documentation             scan_in(1)
+
+
+
+NAME
+       scan_in
+           specifies scan_in constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         scan_in constraint defines a pin used for scanning in serial scan chain
+         data.
+
+         Used by : IOT, TLP, VPC
+         Example : scan_in -name <pin-name> -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                        scan_in(1)

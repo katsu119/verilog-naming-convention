@@ -1,0 +1,36 @@
+block_abstract_directorysg_shell options documentatblock_abstract_directory(1)
+
+
+
+NAME
+       block_abstract_directory    -    Specify directory name where products
+       abstracted view will be generated.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option block_abstract_directory block_abstract_out
+
+       sg_shell> set_goal_option block_abstract_directory block_abstract_out
+
+DESCRIPTION
+       Use this option to specify the directory where products abstracted view
+       will be generated.  For example:
+
+         sg_shell> set_option block_abstract_directory my_abstract_out
+         sg_shell> current_goal soc_abstraction/lint_abstract -top top
+         sg_shell> run_goal #this will generate block abstract for product lintom in <cwd>/my_abstract_out/<top>_<line>_abstract.sgdc
+
+       By default the directoy value is set to
+       <project_dir>/<top>/<goal>/spyglass_reports/abstract_view/.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29       block_abstract_directory(1)

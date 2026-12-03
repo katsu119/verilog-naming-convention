@@ -1,0 +1,48 @@
+C-PRIMITIVE NAME     :  veCheckParallelGates
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Check for parallel gates within a module
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  parallel gates
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive reports a violation if parallel gates are detected in the
+    module.
+ 
+C-PRIMITIVE ARGUMENTS :
+    None
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%1) Name of first detected parallel gate
+    (%2) Name of second detected parallel gate 
+ 
+OUTPUT MESSAGE LOCATION :
+    The point of instantiation of first parallel gate
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to detect parallel gates
+        $msg = "parallel instances detected. Instance %1 is parallel with instance %2";
+        spyRegisterRule(
+              "Verilog", "ParallelGates", "",
+              "","veCheckParallelGates",
+              "Warning", $msg, 10, "", 1);
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

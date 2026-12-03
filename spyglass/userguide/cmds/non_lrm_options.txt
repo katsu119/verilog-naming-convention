@@ -1,0 +1,21 @@
+non_lrm_options(1)      sg_shell options documentation      non_lrm_options(1)
+
+
+
+NAME
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option non_lrm_options ignore_tokenpasting_space
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                non_lrm_options(1)

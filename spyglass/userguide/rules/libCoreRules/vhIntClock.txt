@@ -1,0 +1,57 @@
+
+C-PRIMITIVE NAME     :  vhIntClock
+
+SUPPORT              :  Obsolete 
+                        New alternative Primitive is vnCheckClockTypeInit
+                                                    /vnCheckClockType
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Report violation, if internal Clocks are used in design
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks if internal clock is used in the design.
+    This check is done in RTL view of the design.This primitive may not work
+    properly in all the cases.So user should use primitive vnCheckClockType
+    with argument "internal" to detect internal clock.(For more detail refer 
+    to SPYDOC of vnCheckClockType.)
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+     Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the internally generated Clock Signal
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which the clock was indentified as output of a flop .
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for buffered clocks in the 
+        design.
+        $msg = "Internally generated Clock '%s' used in the design." 
+        spyRegisterRule(
+               "vhdl", "InternalClock",  "", "vhIntClock_Init",
+               "vhIntClock", "Guideline", $msg, 2, "", 1);
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

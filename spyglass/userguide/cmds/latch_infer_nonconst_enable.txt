@@ -1,0 +1,27 @@
+latch_infer_nonconst_enasg_shell options documenlatch_infer_nonconst_enable(1)
+
+
+
+NAME
+       latch_infer_nonconst_enable    -   Ties clock to enable pin and VCC to
+       D pin.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option latch_infer_nonconst_enable yes
+
+DESCRIPTION
+       This option is used to tie clock to enable pin and VCC to D pin. If
+       this option is not set, then clock is driven by async set pin.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29    latch_infer_nonconst_enable(1)

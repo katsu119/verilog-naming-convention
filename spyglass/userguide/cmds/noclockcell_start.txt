@@ -1,0 +1,56 @@
+noclockcell_start(1)    sg_shell commands documentation   noclockcell_start(1)
+
+
+
+NAME
+       noclockcell_start
+           specifies noclockcell_start constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This constraint is used to specify start point of the NoClockCell
+       check.
+
+Policy
+       Clock-Reset
+
+Syntax
+       The syntax for specifying the noclockcell_start constraint is as
+       follows:
+
+               current_design <du-name>
+               noclockcell_start -name <port-net-name>
+
+Arguments
+       <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs) under which you
+           are specifying the start point.
+
+       <port-net-name>
+           The hierarchical name of the start point port/net. You can specify
+           multiple start point signals using multiple noclockcell_start
+           constraints.
+
+           NOTE: You must specify at least one noclockcell_start constraint
+           for the NoClockCell rule to perform rule-checking.
+
+Example
+       The following example specifies net clk1 of design unit top as the
+       start point:
+
+               current_design top
+               noclockcell_start -name top.clk1
+
+Rules
+       The noclockcell_start constraint is used by the NoClockCell rule of the
+       SpyGlass CDC product.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              noclockcell_start(1)

@@ -1,0 +1,164 @@
+
+C-PRIMITIVE NAME     :  vhElabOpSizeMatch
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This function reports violation, if operand sizes do 
+                        not match in an expression or in an assignment. 
+
+DESIGN VIEW          :  ELABDU (elaborated RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  operand size mismatch
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    Following tables describe the names of operators and operands which are
+    to be handled by this primitive:
+ 
+    Operators:
+    ----------
+      The left most column contains label used to refer to all its operators on 
+      its right.
+ 
+       +------------------------+------+------+------+------+------+------+
+       | logical_operator    -> | and  |  or  | nand |  nor |  xor | xnor |
+       +------------------------+------+------+------+------+------+------+
+       | relational_operator -> |  =   |  /=  |  <   |  <=  |  >   |  >=  |
+       +------------------------+------+------+------+------+------+------+
+       | arithmetic_operator -> |  +   |  -   |  *   |  /   |  mod |  rem |
+       +------------------------+------+------+------+------+------+------+
+ 
+       Note : Shift operators ( sll, srl, sla, sra, rol and ror), concat and
+              exponential operators need not to be handled.
+ 
+     Operands:
+     ---------
+       The left most column contains label used to refer to all its types (which
+       are to be supported by the rule) on its right.
+ 
+       +---------------------+----------------------------+
+       | Scalar Type  ->     |  integer types             |
+       +---------------------+----------------------------+
+       | Composite Type ->   |  single-dimensional vector |
+       +---------------------+----------------------------+
+ 
+       Following literals will be handled:
+       1. Decimal Literal
+       2. String Literal
+       3. Bit-String Literal
+       NOTE: Rule-checking will not be made in the function and procedure body 
+             as size of the arguments may depend on the actual passed in the
+             function/procedure call.
+
+C-PRIMITIVE ARGUMENTS:
+    Argument Format:
+        ["usenaturalwidth"] ["extendintegers"] ["checklhs"] ["checktrunc"] ["checkext"]["strict"]["freeint"]["greatercons"]["stringsize"]
+      
+    Argument Description:
+        ["usenaturalwidth"]: If specified, the comparision will take place with
+                             natural width (it would be log2(<number>) + 1) of
+                             integer constants.
+                             Else, default width (LRM states it to be 32 bits)
+                             for integer constant will be used for comparision.
+
+        ["extendintegers"] : If specified, then if one operand is a constant and
+                             the width of that constant is <= the width of the
+                             other operand then no violation will be reported.
+                             Else, widths of two operands must be identical, if
+                             not, violation will be reported.
+
+        ["checklhs"]       : Check LHS size with RHS in assignment statement.
+        ["checktrunc"]     : Check only for truncation. Violation will be reported only
+                             if LHS width of the assignment is less than than width of RHS.
+                             This argument is applicable only when another argument "checklhs"
+                             is specified.
+        ["checkext"]       : Check only for extension. Violation will be reported only
+                             if LHS width of the assignment is more than than width of RHS.
+                             This argument is applicable only when another argument "checklhs"
+                             is specified.
+        ["strict"]         : This argument if passed will flag violations for charlits also in
+                             all the above cases. With this argument cases like x= x+'1' will 
+                             also be flagged.        
+	["freeint"]        : This argument if passed will not increase size of the result of multiplication
+                             between free size integers.	       	     
+	["greatercons"]	   : Works only when extendintegers is enabled. If specified, then if 
+			     one operand is a constant and the width of that constant is >= the width of 
+                             other operand then	the size of the constant is considered.     
+	["stringsize"]	   : used in stdc provides actual size of string & bitstring
+
+        Note: If neither "checktrunc" nor "checkext" is specified, primitive will flag for
+        inequality of width of LHS and RHS.                     
+
+        In case of all integer types with range specified, the rule checking 
+        will be in different manner. For example,
+            signal A1 : integer range -100 to 100 ;
+            signal A2 : integer range -100 to 100 ;
+            signal A3 : integer range -199 to 199 ;
+            signal A4 : integer range -200 to 200 ;
+            A3 <= A1 + A2 ; -- violation,
+        Here, A1+A2 can have values from -200 to 200 but range of A3 is -199 to 199
+        that is less than the range of RHS. Hence such a case will cause a violation.
+        But, in following example, range of LHS (signal A4) is -200 to 200, which is 
+        equal to range of RHS. Therefore, this will not be a violated by this rule.
+            A4 <= A1 + A2 ; -- No violation
+        NOTE: If any operand of RHS side has non-integer range type, size will be 
+        compared as par the package, not the range.   
+        
+        Different types will be handled in following manner :-
+        <Integer_range> <- <Integer_range> OP <Integer_range>
+            - Range will be evaluated of RHS side and then compared with the range
+              of LHS.
+        <Non_integer_range> <- <Non_integer_range> OP <Non_integer_range>
+            - sizeof will be calculated as par the package
+        <Non_integer_range> <- <Integer_range> OP <Integer_range>
+            - Range will be evaluated of RHS, which will then be converted in size 
+              and that will be compared with sizeof LHS.
+        <Integer_range>     <- <Non_integer_range> OP <Non_integer_range>
+        <Non_integer_range> <- <Integer_range> OP <Non_integer_range>
+        <Integer_range>     <- <Integer_range> OP <Non_integer_range>
+            - Size of RHS will be calculated from package
+
+        
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Left Operand causing Mis-match
+    (%d) Width of Left Operand
+    (%s) Right Operand causing Mis-match
+    (%d) Width of Right Operand
+    (%s) Hierarchy path
+
+OUTPUT MESSAGE LOCATION:
+    Line on which the operand mismatch occurs.
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustartes how to detect an assignment statement has width 
+        mismatch in LHS and RHS
+
+        $msg = "LHS: '%1' (width %2) does not match RHS: '%3' (width %4) in assignment [Hierarchy: %5]";
+
+        spyRegisterRule(
+               "vhdl", "W164", "", "vhElabOpSizeMatch_Init", 
+               "vhElabOpSizeMatch",  "Warning", $msg, 10, 
+               "usenaturalwidth extendintegers checklhs", 1);
+
+    2. Refer Atrenta Policy : lint, rule W164 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+        July-25-2003/SPYSO 3.4/Spyglass 3.4 :
+                Added two arguments 'checktrunc' and 'checkext'.
+    Nov-13-2003/SPYSO 3.4.1/Spyglass 3.4.1 :
+                In case of integers, range will be compared instead of bit-width.
+

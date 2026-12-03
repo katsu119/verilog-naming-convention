@@ -1,0 +1,43 @@
+operating_mode_set(1)   sg_shell commands documentation  operating_mode_set(1)
+
+
+
+NAME
+       operating_mode_set
+
+           specifies operating_mode_set constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The operating_mode_set constraint is used to assign modes to a mode
+       set.
+
+       For example, you can create a mode set, SPEED, that contains a set of
+       two modes, FAST and SLOW.
+
+Policy
+       Power Estimation
+
+Syntax
+       The syntax of the operating_mode_set constraint is as follows:
+
+           operating_mode_set -name <mode_set_name> -values <mode_names>
+
+Arguments
+       mode_set_name
+              Specifies the name of a mode set
+
+       mode_names
+              Specifies mode names that should be included in the mode set
+
+Rules
+       PESAE08
+
+SEE ALSO
+       report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29             operating_mode_set(1)

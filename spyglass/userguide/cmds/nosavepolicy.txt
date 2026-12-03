@@ -1,0 +1,44 @@
+nosavepolicy(1)         sg_shell options documentation         nosavepolicy(1)
+
+
+
+NAME
+       nosavepolicy/nosavepolicies    -    Specifies the policy/policies that
+       should not be saved during design save.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option nosavepolicy <policy_name>
+
+       sg_shell> set_option nosavepolicies <policies_list>
+
+DESCRIPTION
+       Specifies the policy (nosavepolicy) or a list of policies
+       (nosavepolicies) that should not be saved during design save.
+
+       Under Design Save-Restore feature, you specify the required policies
+       during design save and run any subset of these policies during design
+       restore. All the base polices and the four advanced policies, that is,
+       constraints, DFT, LowPower, and Txv, are saved by default. In addition,
+       the design view related to the policies being used, which are specified
+       directly by using the policy/policies option or indirectly through
+       templates, is also saved. If you do not want to save certain policies,
+       specify those policies by using the nosavepolicy/nosavepolicies option.
+
+       NOTE: The nosavepolicies option works only when the enable_save_restore
+       option is also specified.
+
+       NOTE: The nosavepolicies option is ignored during the design restore
+       mode.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                   nosavepolicy(1)

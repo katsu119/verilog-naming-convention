@@ -1,0 +1,59 @@
+C-PRIMITIVE NAME     :  vhSyncReset 
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL
+ 
+PURPOSE              :  Report violation if reset signal is asynchronous. 
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  asynchronous reset
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive will report a violation for all asynchronous reset that are
+    used in the design.
+ 
+C-PRIMITIVE ARGUMENTS :
+    None
+  
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Reset signal name
+    (%s) Process label where signal is used
+    (%s) Line number where signal is used   
+   
+OUTPUT MESSAGE LOCATION :
+    Line on which reset signal was defined
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for asynchronous resets: 
+        $msg = "asynchronous reset %s detected in process %s at line (%d)";
+        spyRegisterRule(
+              "vhdl", "NoAsynReset", "",
+              "","vhSyncReset",
+              "Warning", $msg, 2, "", 1);
+ 
+        The following VHDL code will give violation in this case:
+        process (clk,reset)
+        begin
+          if(reset = '1')           --violation
+              q <= '0';
+          elsif(clk'event and clk = '1')
+              q <=d;
+          end if;
+        end process;            
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

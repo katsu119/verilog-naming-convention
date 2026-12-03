@@ -1,0 +1,24 @@
+shadow_ratio(1)         sg_shell commands documentation        shadow_ratio(1)
+
+
+
+NAME
+       shadow_ratio
+           specifies shadow_ratio constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The shadow_ratio constraint is used to specify the fraction of the total
+         logic that is allowed to be shadowed by memories.
+
+         Used by : RAM_01
+         Example : shadow_ratio -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   shadow_ratio(1)

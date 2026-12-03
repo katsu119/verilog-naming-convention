@@ -1,0 +1,30 @@
+retain_old_sgdc(1)      sg_shell options documentation      retain_old_sgdc(1)
+
+
+
+NAME
+       retain_old_sgdc    -    This parameter is used to remove sgdc files
+       generated in previous spyglass runs.
+
+TYPE
+       SGCL_STR
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option retain_old_sgdc yes
+
+DESCRIPTION
+       This parameter is used to remove sgdc files generated in previous
+       spyglass runs.
+
+       By default, sdc2sgdc generated constraint files are retained in
+       subsequent spyglass runs.
+
+SEE ALSO
+       sdc_generated_clocks.dat
+
+
+
+sg_shell 5.6                      2025-05-29                retain_old_sgdc(1)

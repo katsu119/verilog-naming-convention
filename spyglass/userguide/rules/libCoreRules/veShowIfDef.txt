@@ -1,0 +1,58 @@
+
+C-PRIMITIVE NAME     :  veShowIfDef
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to report Ifdef-ed out lines of code.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  ifdef usage  
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION : 
+    This primitive checks for Ifdef-ed out lines of code.
+
+C-PRIMITIVE ARGUMENTS : 
+    None     
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s)Module name.
+    (%d)Start line of Ifdef-ed code.
+    (%d)End line of Ifdef-ed code.
+
+OUTPUT MESSAGE LOCATION :
+    Start line of Ifdef-ed code.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check for Ifdef-ed out lines of code.
+
+        $msg = "Module '%s' has Ifdef-ed code starting at line no '%d', ending at line no '%d'";
+        spyRegisterRule(
+              "verilog", "ShowIfDef", "", "",
+              "veShowIfDef", "Rule", $msg, 10,
+              "", 1);   
+
+        The following Verilog code will give violation in this case:
+           `ifdef LINUX
+             .....
+             .....
+           `endif  
+  
+ 
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+   

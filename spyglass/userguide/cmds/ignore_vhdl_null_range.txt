@@ -1,0 +1,27 @@
+ignore_vhdl_null_range(1sg_shell options documentatioignore_vhdl_null_range(1)
+
+
+
+NAME
+       ignore_vhdl_null_range    -    Ignores VHDL Null range statement and
+       continue Synthesis for rest of the RTL
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option ignore_vhdl_null_range yes
+
+DESCRIPTION
+       This option is used to ignore VHDL null range statements and continue
+       Synthesis for other RTL
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         ignore_vhdl_null_range(1)

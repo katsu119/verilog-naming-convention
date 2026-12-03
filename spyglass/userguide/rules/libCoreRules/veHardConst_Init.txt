@@ -1,0 +1,55 @@
+
+C-PRIMITIVE NAME     :  veHardConst_Init
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is veCheckHardConst
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks for the presence of hard-coded constants in RTL
+
+DESIGN VIEW          :  SETUP (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  : 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive reports occurences of hard-conded constants, other than 
+    0 or 1 in the design.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format
+        None
+
+    Argument Description:
+        Not Applicable
+    
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the constant
+
+OUTPUT MESSAGE LOCATION :
+    At the line where the constant is detected
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check for the presence of hard-coded
+        constants in RTL.
+        $msg = "Constant %s found in design";
+        spyRegisterRule(
+            "Verilog", "nohardconst", "",
+            "veHardConst_Init", "",
+            "Guideline",$msg, 2, "", 1);
+
+REVISION HISTORY :
+    Jan-21-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

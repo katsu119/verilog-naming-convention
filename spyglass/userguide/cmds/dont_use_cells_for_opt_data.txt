@@ -1,0 +1,14 @@
+dont_use_cells_for_opt_dsg_shell options documendont_use_cells_for_opt_data(1)
+
+
+
+NAME
+       -dont_use_cells_for_opt_data    -    Specifies a List of cells to be
+       ingore while generating LBF library .
+
+TYPE
+       LIST
+
+
+
+sg_shell 5.6                      2025-05-29    dont_use_cells_for_opt_data(1)

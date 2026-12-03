@@ -1,0 +1,143 @@
+  
+C-PRIMITIVE NAME     :  vePorts
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks the ordering/count of port-declarations. It has
+                        three different methods of checks related to ports.
+                        
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  port order, port count
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This primitive checks the ordering/count of port-declarations. This 
+    C-primitive has three different methods of checks related to ports which
+    are described in detail from 'C-PRIMITIVE ARGUMENTS' header.
+  
+Method 1:
+
+C-PRIMITIVE ARGUMENTS  :
+Argument Format:
+    max <n>, where n is an integer,
+    
+    Argument Description:
+        max <n> :
+            check that no more than <n> ports be defined. A bus counts as 
+            one port.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the offending module
+    
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the module declaration.
+    
+OUTPUT SCHEMATIC:
+    Not Applicable
+  
+EXAMPLES :
+    1.  This example illustrates how to check that that the module does not 
+        contain more than say, 5 ports.
+    
+        $msg = "Module '%s' contains more than 5 ports";
+        spyRegisterRule("Verilog", "countports", "",
+                        "vePortsInit", "vePorts",
+                        "Warning", $msg, 10, "max 5", 1);
+    
+        The following Verilog code will give violation in this case:
+      
+        module sixports(d,clk,reset,q,r,s);
+       
+Method 2:
+
+C-PRIMITIVE ARGUMENTS  :
+Argument Format:
+    order|declorder <type>-<type>-<type>
+    
+    Argument Description:
+       order|declorder :
+           check that ports are ordered by specified type
+       type : 
+           allowed types are "input", "output" and "inout".
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of out-of-order port
+    
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the line at which the out-of-order port is 
+    declared.
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+  
+EXAMPLES :
+    1.  This example illustrates how to check detect ports which are not
+        declared in correct order.    
+        $msg = "Declare port '%s' in correct order. Recommended order is input, output, inout";
+        spyRegisterRule(
+                "Verilog", "portorder", "",  
+                "vePortsInit", "vePorts", 
+                "Rule", $msg, 10, "order input-output-inout", 1);  
+
+        The following Verilog code will give violation in this case:
+
+        module mymod(out1, in1,out2, in3,in2,out3);
+        output out1,out2,out3;
+        input in1,in2,in3;
+        
+Method 3:
+
+C-PRIMITIVE ARGUMENTS  :
+Argument Format:
+    "declare same"
+    
+    Argument Description:
+        declare same :
+            require that ports be declared (by input, output, etc statements)
+            in the same order as specified in the port list
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the out-of-order net
+
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the line at which the out-of-order net is declared
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+  
+EXAMPLES :
+    1.  This example illustrates how to check detect ports which are not 
+        declared in same order as specified in the port list.
+        $msg = "Define port '%s' in same order as specified in the port list";
+        spyRegisterRule(
+                "Verilog", "portsameorder", "",  
+                "vePortsInit", "vePorts", 
+                "Rule", $msg, 10, "declare same", 1);  
+
+        The following Verilog code will give violation in this case:
+ 
+        module my(in1_t,in2_t,in3_t,out1_t,out2_t,out3_t);
+        output out1_t,out2_t,out3_t;
+        input in1_t,in2_t,in3_t;
+
+
+REVISION HISTORY :
+    Jan-21-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+  

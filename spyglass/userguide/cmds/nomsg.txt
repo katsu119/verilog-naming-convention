@@ -1,0 +1,27 @@
+nomsg(1)                sg_shell options documentation                nomsg(1)
+
+
+
+NAME
+       nomsg    -    Suppresses message generation
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option nomsg 1
+
+       sg_shell> set_goal_option nomsg 1
+
+DESCRIPTION
+       This option is used to suppress message generation
+
+SEE ALSO
+       nosch
+
+
+
+sg_shell 5.6                      2025-05-29                          nomsg(1)

@@ -1,0 +1,85 @@
+get_registers(1)        sg_shell commands documentation       get_registers(1)
+
+
+
+NAME
+       get_registers
+           Used to get list of cells driven by specified object type
+       (clock(s)/reset(s))
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_registers <patterns> [-all ] [ -edge_triggered |-level_sensitive |
+       -posedge_triggered | -negedge_triggered ]
+
+DESCRIPTION
+       The "get_registers" command is used to get list of cells driven by
+       specified object type (clock(s)/reset(s))
+
+       Following inputs can be provided to this command -
+
+       1.  <patterns> It may be specified as collection of the object type
+           (clock(s)/reset(s)) returned from get_clocks/get_resets or
+           collection of domains(clock) returned from get_domains.
+
+       2.  [- all ] If this switch is specified then all registers in and
+           below current design hierarchy driven by the specified object type
+           (clock(s)/reset(s)) are reported. In absence of this switch, all
+           registers driven by the specified object type (clock(s)/reset(s)),
+           only in current design hierarchy, are reported.
+
+       3.  [-edge_triggered | -level_sensitive | -posedge_triggered |
+           -negedge_triggered  ] If switch '-edge_triggered' is specified then
+           only flip flops being driven by the specified object type
+           clock(s)/resets(s) are reported.  If switch '-posedge_triggered' is
+           specified then only flip flops being driven by positive edge of
+           specified clock(s) are reported.  If switch '-negedge_triggered' is
+           specified then only flip flops being driven by negative edge of
+           specified clock(s) are reported.  If switch '-level_sensitive' is
+           specified then only latches being driven by the specified object
+           type clock(s)/reset(s) are reported.
+
+RETURN VALUE
+       Returns a collection of cells driven by the specified object type
+       clock(s)/reset(s) in case of successful execution. The empty collection
+       is returned if no cells are found driven by the specified object type
+       clock(s)/reset(s). In case of unsuccessful execution an error is
+       returned which can be trapped using catch command.  get_registers
+       command fails in case of following situations if
+
+           -Design query view type selected is not flat.
+           -Flat view of design is not present.
+
+EXAMPLES
+           sg_shell> get_registers [get_clocks expr]              # Lists cells (both flip flops and latches) in current design hierarchy driven by specified clocks
+
+           sg_shell> get_registers [get_domains expr] -all         # Lists all cells (both flip flops and latches) driven by clocks of specified domains
+
+           sg_shell> get_registers [get_clocks expr] -all -edge_triggered         # Lists all flip flops driven by specified clocks
+
+           sg_shell> get_registers [get_domains expr] -edge_triggered         # Lists flip flops in current design hierarchy driven by clocks of specified domains
+
+           sg_shell> get_registers [get_domains expr] -posedge_triggered         # Lists flip flops in current design hierarchy driven by positive edge of clocks of specified domains
+
+           sg_shell> get_registers [get_domains expr] -negedge_triggered         # Lists flip flops in current design hierarchy driven by negative edge of clocks of specified domains
+
+           sg_shell> get_registers [get_clocks expr] -all -level_sensitive         # Lists all latches driven by clock
+
+           sg_shell> get_registers <resetName>      # Returns all the flops/latches where the reset <resetName> is reaching
+
+           sg_shell> get_registers [get_resets Xof_object <get_cells/get_pins/get_nets> <obj Name>   # Returns all the registers where the resets, that are returned by get_resets command, are reaching.
+
+           sg_shell> get_registers <resetName> -edge_triggered    # Returns all the flops that are receving the reset <resetName>
+
+           sg_shell> get_registers <resteName> -level_sensitive   #Returns all the latches that are receiving the reset <resetName>
+
+SEE ALSO
+       get_clocks(1), report_clocks(1),
+       propagate_clocks(1),get_domain(1),report_domains(1) get_resets(1),
+       report_resets(1), propagate_resets(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  get_registers(1)

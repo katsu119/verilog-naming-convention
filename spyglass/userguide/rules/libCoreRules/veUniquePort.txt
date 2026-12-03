@@ -1,0 +1,57 @@
+
+C-PRIMITIVE NAME     :  veUniquePort
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Disallows use of same signal on multiple output ports
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  multiple ports
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive reports a violation when the same signal is used on 
+    multiple output ports.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+        
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of second port
+
+OUTPUT MESSAGE LOCATION :
+    At the location of the second port 
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check for the use of the same signal
+        for multiple output ports.
+        $msg = "Same signal used on port '%s' used earlier";
+        spyRegisterRule(
+            "Verilog", "noUniquePort", "",
+            "veUniquePort", "",
+            "Guideline",$msg, 2, "", 1);
+
+        The following Verilog code will give violation in this case:
+          module(i1, o1, o1);
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

@@ -1,0 +1,30 @@
+use_goal_rule_sort(1)   sg_shell options documentation   use_goal_rule_sort(1)
+
+
+
+NAME
+       use_goal_rule_sort    -   This option enables rule-order based sorting
+       of violations in reports.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option use_goal_rule_sort yes
+
+       sg_shell> set_goal_option use_goal_rule_sort yes
+
+DESCRIPTION
+       This option enables rule-order based sorting of violations in reports.
+       On specifying this option violations will be reported in order of
+       existence of rules in template/goal file(.spq file).
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29             use_goal_rule_sort(1)

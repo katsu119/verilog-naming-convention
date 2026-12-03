@@ -1,0 +1,50 @@
+list_rule_message_keyworsg_shell commands documenlist_rule_message_keywords(1)
+
+
+
+NAME
+       list_rule_message_keywords
+           Lists all the explicit keywords associated with the rule.
+
+SCOPE
+       PROJECT
+
+USAGE
+       list_rule_message_messages < rule_name >
+
+SYNOPSIS
+   Invocations
+           list_rule_message_keywords command can be used in the following ways:
+
+           1. list_rule_message_keywords LPSVM08A
+               o Lists all the explicit keywords associated with LPSVM08A rule.
+
+           2. list_rule_message_keywords ErrorAnalyzeBBox
+               o Lists all the explicit keywords associated with ErrorAnalyzeBBox rule.
+
+DESCRIPTION
+       The "list_rule_message_keywords" command list the explicit keyword(s)
+       associated with the rule. The explicit keyword is an alias to refer a
+       dynamic part of the message. This command can be useful while writing
+       filter expression in the filter_messages command. The command expects a
+       rule name in string format.
+
+       Following inputs can be provided to this command
+
+       1. <rule_name> This will be the rule name for which explicit keywords
+          have to be listed
+
+RETURN VALUE
+       Lists all the explicit keywords associated with the rule.
+
+EXAMPLES
+           sg_shell> list_rule_message_keywords LPSVM08A
+
+           sg_shell> list_rule_message_keywords ErrorAnalyzeBBox
+
+       "Note:" Please also refer to TCL procs and examples provided in the
+       SPYGLASS_HOME/examples/sg_shell/message_query
+
+
+
+sg_shell 5.6                      2025-05-29     list_rule_message_keywords(1)

@@ -1,0 +1,67 @@
+report_cell(1)          sg_shell commands documentation         report_cell(1)
+
+
+
+NAME
+       report_cell
+           Used to displays information and statistics about cells in the
+       current instance or current design
+
+SCOPE
+       PROJECT
+
+USAGE
+       report_cell [-connections [-verbose]] [cell_names]
+
+DESCRIPTION
+       The "report_cell" command is used to displays information and
+       statistics about cells in the current instance or current design.If
+       current instance is set, the report is generated for the design of that
+       instance. Otherwise, the report is generated for the current design.
+
+       Following inputs can be provided to this command
+
+       1. [cell_names] Specifies the collection or names of cells to be
+          reported. If this option is not specified then all the cells in the
+          current instance is reported
+
+       2. [-connections] Displays the pins and the nets to which they connect.
+
+       3. [-verbose] Displays verbose connection information. For each input
+          pin, displays the net and the driver pins on that net. For each
+          output pin, displays the net and the load pins on that net. Use this
+          option in conjunction with Xconnections option.
+
+   Return Values
+       Returns empty string if the command is successfully executed and
+       nothing in case of any error.
+
+EXAMPLES
+           sg_shell> report_cell
+           *************************************************
+           Report : cell
+           Design : design1
+           *************************************************
+
+                    h - hierarchical
+                    l - leaf level instance
+                    b - blackbox
+
+
+           Cell               Master             Library            Attributes
+           --------           -----------        ------------       -------------
+           U0                  AN2                 mylib_20c             l
+           U1                  OR2                 mylib_20c             l
+           U2                  AN2                 mylib_20c             l
+           U3                  OR3                 mylib_20c             l
+           U4                  AN3                 mylib_20c             l
+           A1                  AOI                                       h
+           AU0                 AN2                 mylib_20c             l
+           OU                  AN2P                mylib_20c             l
+
+SEE ALSO
+       get_cells(1), get_lib_cells(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    report_cell(1)

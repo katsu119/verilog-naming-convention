@@ -1,0 +1,36 @@
+use_scan_flops(1)       sg_shell options documentation       use_scan_flops(1)
+
+
+
+NAME
+       use_scan_flops    -    Enables SpyGlass to pick scan flops from the
+       technology library.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option use_scan_flops yes
+
+       sg_shell> set_goal_option use_scan_flops yes
+
+DESCRIPTION
+       Enables SpyGlass to pick scan flops from the technology library for
+       mapping flops in the design.
+        When this switch is specified, SpyGlass gives priority to the scan
+       flops rather than normal flops in the technology library for mapping.
+       If scan cells are not present in the technology library, SpyGlass
+       selects the normal flops for mapping in the design.
+
+       NOTE: This option can be specified only when the est_mode option is set
+       or EST mode compatible rules are specified.
+
+SEE ALSO
+       preserve_mux
+
+
+
+sg_shell 5.6                      2025-05-29                 use_scan_flops(1)

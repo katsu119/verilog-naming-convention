@@ -1,0 +1,79 @@
+force_ta(1)             sg_shell commands documentation            force_ta(1)
+
+
+
+NAME
+       force_ta
+           specifies force_ta constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The force_ta constraint specifies control and/or observe values for
+       ports/pins/nets.
+
+       Use the force_ta constraint when it is known that various
+       ports/pins/nets are be connected or tied off at the next higher level
+       of assembly in order to evaluate the effect of coverage within the
+       current design.
+
+       If some pins of this design cannot be fully controlled or observed when
+       instantiated in a larger design and the force_ta constraint is not
+       used, the coverage for this design is reported as unrealistically high.
+
+Policy dft, dft_dsm
+   Syntax
+       The syntax of the force_ta constraint is as follows:
+           force_ta
+               -name <net-name>
+                   -value <cnt_obs_value>
+                   | -control <control-value> | -observe <observe-value>
+                   | -control <control-value>   -observe <observe-value>
+
+   Arguments
+        -name <net-name>
+           The port/pin/net on which control or observe value is being set.
+           You can specify a single port/pin/net name or a space-separated
+           list of port/pin/net names.
+
+           The port names can be simple names while pin names and net names
+           should be hierarchical names.
+
+        -value <cnt_obs_value>
+           The control value or observe value for a port/pin/net.
+
+           Possible control values: nnn, nny, nyn, nyy, ynn, yny, yyn, yyy
+
+           Possible observe values: n, y
+
+        -control <control-value>
+           The control value for a port/pin/net.
+
+           Possible control values: nnn, nny, nyn, nyy, ynn, yny, yyn, yyy
+
+        -observe <observe-value>
+           The observe value for a port/pin/net.
+
+           Possible observe values: n, y
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> force_ta -name {pin1[3:0]} -value ynn
+               The above example will treat all bit of pin1 to be controllable
+               to only Zero (0).
+           Example2
+               sg_shell> force_ta -name outPin -observe n
+               The above example will treat outPin as unobservable.
+
+   Rules
+        The force_ta constraint is used by all dft and dft_dsm policy rules.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       force_ta(1)

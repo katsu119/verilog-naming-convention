@@ -1,0 +1,29 @@
+hw_variant_name(1)      sg_shell options documentation      hw_variant_name(1)
+
+
+
+NAME
+       hw_variant_name     -    This option is used to provide high level
+       abstraction in DashBoard to show results of different 'top' modules
+       using different 'hw_variant_name'.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option hw_variant_name <hw_variant>
+
+DESCRIPTION
+       This option is used to provide high level abstraction in DashBoard to
+       show results of different 'top' modules using different
+       'hw_variant_name'
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                hw_variant_name(1)

@@ -1,0 +1,18 @@
+tmax_enc_flow_info(1)   sg_shell options documentation   tmax_enc_flow_info(1)
+
+
+
+NAME
+       tmax_enc_flow_info    -    Specifies the file which will have tetramax
+       pid through which Spyglass is invoked.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+SEE ALSO
+sg_shell 5.6                      2025-05-29             tmax_enc_flow_info(1)

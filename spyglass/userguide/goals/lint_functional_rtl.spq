@@ -1,0 +1,81 @@
+// ----------------------------------------------------------------------------
+// SpyGlass Methodology2.0 Goal File
+// 
+// Goal Name :  lint_functional_rtl
+// Version: 5.6.1
+// 
+// Revision History:
+// Ver		Date		Comments 
+// 1.0.0     26-Nov-2014     Initial version
+// 5.4.1     04-Mar-2015     Made following changes
+//							   Removed arg: +syntharg -ignoreHanginFF
+// 							   Added use_inferred_clocks & use_inferred_resets
+//
+// 5.5.0     16-Apr-2015       Added Av_signed_unsigned_mismatch and Av_width_mismatch_expr
+//
+// 5.6.0     18-Nov-2015     5.6     Added Following Rules
+//              Rule Name                 Policy       GW Type
+//              ===============================================
+//              Av_width_mismatch_expr02  auto-verify  MUST
+//              Av_width_mismatch_expr03  auto-verify  MUST
+//              Av_dontcare_mismatch      auto-verify  MUST
+//              Av_case_default_missing   auto-verify  MUST
+//              Av_case_default_redundant auto-verify  MUST
+//
+// 5.6.1     29-Mar-2015     Removed use_inferred_resets & use_inferred_clocks                   
+//
+// Copyright Atrenta Inc, 2015.  All rights reserved.
+// ----------------------------------------------------------------------------
+
+=template+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+lint_functional_rtl mixed
+*
+Helps identify width related issues in assignment, case expression-select, instance 
+port connection and function arguments using functional analysis 
+*
+This goal uses functional analysis to identify width related issues in the design. 
+=cut++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+//------------------------------------------------
+// Policy Registration
+//------------------------------------------------
+-policies=auto-verify
+
+//------------------------------------------------
+// General Setup commands
+//------------------------------------------------
+
+//------------------------------------------------
+// Policy Specific Parameter Setting
+//------------------------------------------------
+-nocheckoverflow='yes' // Width will be calculated as per LRM rather best fit.
+
+//------------------------------------------------
+// Rule Registration
+//------------------------------------------------
+-rule=Av_Info_Case_Analysis  // Highlights case-analysis settings
+
+-rule=Av_width_mismatch_assign   // LHS width is less than RHS width of assignment (Truncation)
+
+-rule=Av_width_mismatch_case     // Case expression width does not match case select expression width
+
+-rule=Av_width_mismatch_port     // Instance port connection has different width compared to the port definition
+
+-rule=Av_width_mismatch_function // Bit-width of function call arguments must match bit-width of the corresponding function definition arguments
+
+// Do not mix signed & unsigned variables/constants in expressions, assignment statements or in comparisons
+-rule=Av_signed_unsigned_mismatch
+
+//Bit-width of operands of a logical operator must match
+-rule=Av_width_mismatch_expr
+
+-rule=Av_case_default_missing // A case statement(or selected signal assignment) does not have a default clause
+
+-rule=Av_width_mismatch_expr03 // Unequal length in arithmetic comparison operator
+
+-rule=Av_width_mismatch_expr02 // Unequal length operands in bit wise logical/arithmetic/relational operator
+
+-rule=Av_dontcare_mismatch // Use of don't-care except in case labels may lead to simulation/synthesis mismatch
+
+-rules Av_case_default_redundant // A case statement marked full_case or a priority/unique case statement have a default clause.
+

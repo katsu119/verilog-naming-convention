@@ -1,0 +1,99 @@
+memory_port(1)          sg_shell commands documentation         memory_port(1)
+
+
+
+NAME
+       memory_port
+           specifies memory_port constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The memory_port constraint is used to specify information about memory
+       cells in the design.
+
+       This information is used by PESAE07 rule to compute read/write
+       frequencies on the data ports of the memory modules.
+
+       This information is used by PESTR24,PESTR25,PEPWR24,PEPWR25 rules to
+       determine pins involved in memory read/write operations and then use
+       STC/ODC techniques to find suitable memory gating oppurtunities.
+
+       This information is used by
+       PESTR20,PESTR21,PESTR22,PESTR23,PEPWR20,PEPWR21,PEPWR22,PEPWR23 rules
+       to determine pins involved in read/write operations and then use
+       STC/ODC techniques to find suitable register gating oppurtunities.
+
+Policy
+       Power Estimation
+
+Syntax
+       The syntax of the memory_port constraint is as follows:
+
+       memory_port -name <list-of-memory-cells>
+           -data <data-port>
+           -address <address-port>
+           -operation <read|write|unwanted>
+           -posedge|-negedge <clk_pin>
+           -when <pin-state>
+           -async
+           -retain_output <0|1>
+           -cycle_count <1|2>
+
+Arguments
+       list-of-memory-cells
+              Name of the memory cell, or a list of memory cells. You can also use wildcards for specifying the memory cell names.
+
+       data-port
+              Specifies the data port of the memory module.
+
+       address-port
+              Specifies the address port of the memory module.
+
+              B<NOTE:>  For the -address/-data argument, the address/data bus that is defined in library as A[0:32]
+              is specified as 'A'. For some libraries, where the address/data bus is in form of bits such as A1, A2, A3,
+              you can collectively specify 'A%d' for all the pins. The tool infers all such pins from the library as
+              the pins of the specified address/data bus.
+
+       operation <read|write|unwanted>
+              Specifies the type of operation to be performed on the memory module.
+
+              The unwanted operation represents a condition, where the memory control pins are in an unexpected state.
+              For example, if a clock edge is applied while the chip enable for the memory is turned off.
+
+       -when <pin-state>
+              Lists the conditions, comprising of the states of pins required to trigger the specified operation on the
+              memory module. In this option, you can specify pins, which should be asserted high and pins, which must be
+              asserted low (with a ! prefix). For example, if CE must be high and WENB must be low for the write operation,
+              you need to specify -when "CE !WENB"
+
+              To specify the condition, you can use any of the following operators :
+              ()&|^!.
+
+       -posedge|-negedge <clk_pin>
+              Specifies whether the specified operation occurs on the rising or falling transition of the associated clock pin.
+
+       -async
+              Specifies, whether the read operation is asynchronous or not.The usage of -async with -posedge and -negedge
+              fields is invalid.
+
+       -retain_output
+              Specify whether read output retains its value or not, when memory is switched off for redundant read cycles.
+
+       -cycle_count
+              Specifies how many clock cycles data at input pins takes to reach memory out pins once data write is initiated.
+              i.e. '1' means both read and transfer happens parallely,
+                   '2' means data transfer happens 1 cycle after memory write.
+
+Rules
+       The memory_port constraint is used by the
+       PESAE07,PESTR20,PESTR21,PESTR22,PESTR23,PEPWR20,PEPWR21,PEPWR22,PEPWR23
+       rules of the Power Estimation policy.
+
+SEE ALSO
+       report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    memory_port(1)

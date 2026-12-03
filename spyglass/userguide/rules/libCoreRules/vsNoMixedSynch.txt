@@ -1,0 +1,59 @@
+C-PRIMITIVE NAME     :  vsNoMixedSynch
+ 
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  This primitive reports if a module has both synchronous
+                        logic and asynchronous logic.
+
+DESIGN VIEW          :  VSDU (Hierarchical netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  Synchronous, asynchronous logic, mixed
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    Partition asynchronous logic from synchronous logic. Synchronous logic
+    is defined as logic in edge-triggered blocks with no asynchronous inputs.
+    Asynchronous logic is defined as logic in any other edge-triggered block
+    with asynchronous inputs.
+    This primitive reports if a module has both synchronous logic and
+    asynchronous logic.
+    Violation will be reported for the second logic encountered. If synchronous
+    logic is found first, violation will be flagged for the first asynchronous
+    logic. Similarly, if asynchronous logic is found first, violation will
+    be flagged for the first synchronous logic.
+
+C-PRIMITIVE ARGUMENTS :
+    None 
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+    
+OUTPUT MESSAGE LOCATION :
+    The place where the second type of logic is inferred
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+   
+    1. Refer Atrenta Policy : openmore, rule NoMixedSynch
+    
+       $msg = "Do not mix synchronous and asynchronous logic in one module";
+       spyRegisterRule(
+             "Verilog+VHDL", "NoMixedSynch", "", 
+             "",  "vsNoMixedSynch", "Guideline",
+             $msg, 5, "", 1);    
+       
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+

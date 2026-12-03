@@ -1,0 +1,70 @@
+
+C-PRIMITIVE NAME     :  vnOneResetModule
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to perform checks on reset signals, 
+                        as per the "C-PRIMITIVE ARGUMENTS" specified
+
+DESIGN VIEW          :  FLATDU2_WL (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  reset polarity synchronous asynchronous  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This function performs checks on reset signals, as per the "C-PRIMITIVE
+    ARGUMENTS" specified. If "samesynch" is specified then it reports
+    violations on modules which uses reset synchronously as well as 
+    asynchronously. If "samepolarity" is specified then it reports 
+    violations on modules which uses both positive and negative polarity
+    within the same module.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        samesynch | samepolarity
+        
+    Argument Description:
+        samesynch:
+            require reset be used consistently as synchronous or as asynchronous
+            within a module
+   
+        samepolarity :
+            require reset be used with same polarity within a module
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the reset source
+    (%s) Name of the violating module
+    (%s) Name of file previously used.
+    (%d) Line number previously used.
+      
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the the first place the output net
+    of second edge flipflop is set.
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check whether a reset is used
+        consistently as synch or as asynch in a module.
+        $msg = "Reset '%s' used both synchronously and asynchronously in module '%s'";
+        spyRegisterRule(
+                "Verilog", "oneresetmodule", "",
+                "vnOneResetModuleInit", "vnOneResetModule",
+                "Warning", $msg, 5, "samesynch",1);
+
+    2.  Refer Atrenta Policy : lint, rule W392
+
+REVISION HISTORY :
+    Jan-29-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+

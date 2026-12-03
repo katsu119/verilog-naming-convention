@@ -1,0 +1,77 @@
+ungroup(1)              sg_shell commands documentation             ungroup(1)
+
+
+
+NAME
+       ungroup_cells
+           specifies ungroup_cells constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The ungroup_cells constraint is used to specify the levels of hierarchy
+       to be removed.
+
+   Policy
+       Power Estimation
+
+   Syntax
+               ungroup_cells [-inst <inst_list>]
+                           [ -all ]
+                           [ -flatten ]
+                           [ -limit <num> ]
+                           [ -level <depth> ]
+                           [ -mod <mod_list> ]
+
+   Arguments
+        <inst-list >
+           Specifies a list of instances in the current module that are to be
+           ungrouped. Current module will be specified using current_design
+           SGDC constraint.
+
+        -all
+           Indicates that all the instances in the current module are to be
+           ungrouped.  NOTE: The -all argument is automatically considered if
+           you specify the -flatten argument.
+
+        -flatten
+           Indicates that the specified instances are to be ungrouped
+           recursively till leaf level cells. The default behavior is single
+           level flattening.  NOTE: The -all argument is automatically
+           considered if you specify the -flatten argument.
+
+        <num>
+           Specifies a number of leaf cells so that all instances in the
+           current module which have less than the specified number of leaf
+           cells should be ungrouped.  If you specify the -limit <num>
+           argument, all instances under the current design are considered.
+           That is, the -inst argument cannot be specified in this case.
+           NOTE: The -all argument is automatically considered if you specify
+           the -limit argument.
+
+        <depth>
+           Specifies a depth so that all instances at a depth greater or equal
+           to the specified depth should be dissolved.  NOTE: The -all
+           argument is automatically considered if you specify the -depth
+           argument.
+
+        <mod-list>
+           Specifies a list of modules so that all instances within the
+           specified modules should be dissolved.  Please note all instances
+           which are immediately inside the current design are ungrouped. They
+           are not ungrouped recursively inside the hierarchy of the current
+           design.
+
+   Examples
+           sg_shell> ungroup_cells -inst u1 -limit 5
+           sg_shell> ungroup_cells -flatten -all
+           sg_shell> ungroup_cells -mod M
+           sg_shell> ungroup_cells -level 5
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                        ungroup(1)

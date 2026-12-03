@@ -1,0 +1,35 @@
+use_du_sch_hier(1)      sg_shell options documentation      use_du_sch_hier(1)
+
+
+
+NAME
+       use_du_sch_hier    -    Use schematic and hierarchical information to
+       waive violations.
+
+TYPE
+       BOOL
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option use_du_sch_hier yes
+
+       sg_shell> set_goal_option use_du_sch_hier yes
+
+DESCRIPTION
+       Use this option to enable use of schematic information to waive
+       violations on a design unit (using 'waive -du' command). By default,
+       only back-reference information of du is considered while waiving a
+       violation using 'waive -du' command.
+           This option also enables use of hierarchical information while
+       applying IP waivers. Consider a module instantiated in multiple Ips,
+       but 'waive -ip' is not provided for all the Ips, then violation on such
+       module will not get waived if this option is used.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                use_du_sch_hier(1)

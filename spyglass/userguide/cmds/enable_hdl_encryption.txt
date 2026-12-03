@@ -1,0 +1,29 @@
+enable_hdl_encryption(1)sg_shell options documentationenable_hdl_encryption(1)
+
+
+
+NAME
+       enable_hdl_encryption    -    Enables encryption of VHDL/Verilog
+       libraries during compilation.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_hdl_encryption yes
+
+DESCRIPTION
+       This option enables encryption of VHDL/Verilog libraries during
+       compilation.
+
+       By default, the encryption feature is disabled.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          enable_hdl_encryption(1)

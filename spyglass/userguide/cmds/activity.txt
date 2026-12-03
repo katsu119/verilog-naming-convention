@@ -1,0 +1,141 @@
+activity(1)             sg_shell commands documentation            activity(1)
+
+
+
+NAME
+       activity
+           specifies activity constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The activity constraint is used to specify the input signal activity
+       values and probability values used for the rules that report
+       power/activity.
+
+       You can specify the activity value for an individual non-clock signal
+       or all non-clock signals contained in a specified instance.
+
+       NOTE: The information provided by the activity constraint overrides the
+       simulation information provided by the activity_data constraint.
+
+   Policy
+       Power Estimation
+
+   Syntax
+       The syntax to specify the activity constraint is as follows:
+               sg_shell> current_design <du-name>
+                         activity
+                         -name <sig-name> | -instname <inst-name> | -default
+                         -prob <p-value>
+                         -activity <a-value>
+                         -all_primary_input
+                         -all_register_output
+                         -all_blackbox_output
+                         -clock <clk-name>
+
+   Arguments
+       du-name
+           Module name (for Verilog designs) or design unit name in
+           <entityname>.<arch-name> format (for VHDL designs).
+
+       sig-name
+           Name of the non-clock signal for which you are specifying the
+           activity value.
+
+       inst-name
+           Name of the instance under which you are specifying the activity
+           value for all non-clock signals. This field supports regular
+           expressions.  The -instname field supports a hierarchical instance
+           name and NOT leaf-level cell name or blackboxes.
+
+       p-value
+           The probability of the signal being high (a real value between 0
+           and 1).
+
+       a-value
+           The toggle activity value (a real number representing the number of
+           transitions from 0 to 1 or from 1 to 0 in a clock cycle).  The
+           -default argument indicates that the specified probability and
+           activity values are applicable to all nets for which these values
+           have not been specified by name (in another activity constraint
+           using the -name argument or the -instname argument). Use the
+           -default argument when you want all nets except some special nets
+           to have uniform (same) probability and activity values.
+
+        -all_primary_input
+           When you specify this argument with -instname argument, the
+           activity values are set for all the input/inout pins of the
+           respective hierarchical instance. Otherwise, the activity values
+           are set for all the primary input/inout pins of the top domain in
+           the design.
+
+        -all_register_output
+           If this field is specified, it sets the activity values for all the
+           nets driven by registers.  The scope of this field can be specified
+           through the -instname field of activity constraint. If scope is not
+           specified, it sets the activity values for all the nets driven by
+           registers in the design. For example:
+               sg_shell> activity -instname top.a -activity 0.3 -prob 0.5
+           -all_register_output
+
+           The above example sets the activity values of the nets driven by
+           registers in the top.a hierarchy.
+
+        -all_blackbox_output
+           If this field is specified, it sets the activity values for all the
+           nets which are driven by blackboxes.  The scope of this field can
+           be specified through the -instname field of activity constraint.
+           For example:
+               sg_shell> activity -instname top.a -activity 0.3 -prob 0.5
+           -all_blackbox_output
+
+           The above example sets the activity values of the nets driven by
+           registers in the top.a hierarchy.  If the scope is not specified,
+           it sets the activity values for all the nets which are driven by
+           the blackboxes in the design.
+
+       clk-name
+           In general, all the activity values are considered with respect to
+           the fastest clock in the design. However, if you want to specify
+           the activity of a net with respect to a local clock of a block, use
+           this argument.
+
+           Consider the following example:
+               sg_shell> clock -name "clk1" -period 10
+               sg_shell> activity -instname "Top" -activity 0.5 -prob 0.3
+               sg_shell> clock -name "INST1.clk2" -period 20
+               sg_shell> activity -name "INST1.n1" -activity 0.5  -clock
+           INST1.clk2 -prob 0.4
+
+           Here, activity value for the n1 net of the INST1 block is
+           considered with respect to the local clock INST1.clk2 rather than
+           clk1, which is the fastest clock in the design. The last command of
+           the above specification is equivalent to the following:
+               sg_shell> activity -name "INST1.n1" -prob 0.40 -activity 0.25
+               The activity value for the n1 net of the INST1 block remains
+           the same as it is considered with respect to clk1 clock.
+
+   Rules
+       The activity constraint is used by the following rules of the Power
+       Estimation policy:
+
+           PEPWR02 PEPWR03 PEPWR04 PEPWR05
+           PEPWR13 PEPWR14 PEPWR15 PEPWR16
+           PEPWR17 PEPWR18 PEPWR20 PEPWR21
+           PEPWR22 PEPWR23 PEPWR24 PEPWR24
+           PESTR03 PESTR04 PESTR05 PESTR06
+           PESTR13 PESTR15 PESTR16 PESTR17
+           PESTR20 PESTR21 PESTR22 PESTR23
+           PESTR24 PESTR25 poweraudit
+
+   Example
+           sg_shell> activity -name top.data -prob 0.60 -activity 1.65
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       activity(1)

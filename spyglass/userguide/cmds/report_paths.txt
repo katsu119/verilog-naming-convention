@@ -1,0 +1,55 @@
+report_paths(1)         sg_shell commands documentation        report_paths(1)
+
+
+
+NAME
+       report_paths
+           reports elements in a defined path in current design
+
+SCOPE
+       PROJECT
+
+USAGE
+       report_paths [<paths>] [-instances] [-csv]
+
+DESCRIPTION
+       The "report_paths" command is used to report results returned by
+       get_paths command in current design.
+
+       1. [<paths>] Collection returned by get_paths in current design.
+          [-instances] Report instance list on the path.  [-csv] Report data
+          in CSV format (intermediate cells (including tool generated cells)).
+
+          It is mandatory to run command 'get_paths' before report_paths, so
+          that paths are reported.
+
+RETURN VALUE
+       None.
+
+       report_paths command fails in case of following situations if
+           -Design query view type selected is not flat.
+           -Flattened design view is not present.
+           -An improper collection (a collection which is not of paths as
+       returned by get_paths) of objects has been provided as input to
+       report_paths.
+
+EXAMPLES
+           sg_shell> report_paths
+
+           1.  Start Point: Top.FF1
+           End Point:  Top.FF2
+           Path Type: Data
+               Path:
+               a)  Top.N1
+                   Top.N2
+                   Top.N3
+               b)     Top.N11
+                   Top.N21
+                   Top.N31
+
+SEE ALSO
+       get_paths(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   report_paths(1)

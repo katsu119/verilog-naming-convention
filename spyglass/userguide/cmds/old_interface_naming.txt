@@ -1,0 +1,32 @@
+old_interface_naming(1) sg_shell options documentation old_interface_naming(1)
+
+
+
+NAME
+       old_interface_naming    -    To enable old naming style for interface
+       port/nets.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option old_interface_naming 1
+
+DESCRIPTION
+       old_interface_naming    -    To enable old naming style for interface
+       port/nets.
+
+       For example, if "intf" is the name of interface and "net" is the name
+       of net/variable inside interface, then name according to old convention
+       would be "intf_net", whereas, according to new convention it would be
+       "\intf.net ".
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           old_interface_naming(1)

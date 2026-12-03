@@ -1,0 +1,57 @@
+
+C-PRIMITIVE NAME     :  veNoLoopDisable_Init
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Disallows use of the disable construct as a means of 
+                        exiting a loop
+
+DESIGN VIEW          :  SETUP (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  : 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive reports 'disable' constructs which are used to exit a 
+    loop. The 'disable' construct is allowed elsewhere in the design.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+    
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+
+OUTPUT MESSAGE LOCATION :
+    At the line, which disable statement is present in a loop
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check for the use of the 'disable'
+        statement inside loops.
+        $msg = "Disable construct used inside a loop";
+        spyRegisterRule(
+            "Verilog", "noDisableInLoop", "",
+            "veNoLoopDisable_Init", "",
+            "Guideline",$msg, 2, "", 1);
+
+REVISION HISTORY :
+    Jan-21-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+    July-14-2003/SPYSO 3.4/Spyglass 3.4 :
+                 Made status Production.
+

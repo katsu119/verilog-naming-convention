@@ -1,0 +1,31 @@
+blocksize(1)            sg_shell commands documentation           blocksize(1)
+
+
+
+NAME
+       blocksize
+           specifies blocksize constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         For each synthesizable block, it is possible to define the maximum or
+         minimum
+         allowed block size in order that SpyGlass Constraints can flag any block
+         that
+         exceeds these limits.
+
+         Default     : max = 100000 min = 5000
+         Example     : current_design top
+                     sdc_data -type sdc/top.sdc -mode function #top.sdc stored in
+         sdc
+                     block -name lower1 lower2 lower3
+                     blocksize -min 20000 -max 100000
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      blocksize(1)

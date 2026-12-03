@@ -1,0 +1,49 @@
+language_mode(1)        sg_shell options documentation        language_mode(1)
+
+
+
+NAME
+       language_mode    -    Specifies language specification to use.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option language_mode <value>
+
+DESCRIPTION
+       This option is used to specify the operating language to use in current
+       run. The allowed values for language specification <value> are:
+       verilog, vhdl, mixed, or def.
+
+   vhdl
+       Specifies that the operating language is VHDL. Thus, you can process
+       VHDL Only design files or generate information about VHDL policies and
+       reports.  To tell SpyGlass that you are running a VHDL design, enter
+       the vhdl as language_mode option.
+
+   verilog
+       Specifies that the operating language is Verilog. Thus, you can process
+       Verilog Only design files or generate information about Verilog
+       policies and reports.  To tell SpyGlass that you are running a Verilog
+       design, enter the verilog as language_mode option.
+
+   mixed
+       Specifies that the operating language is Mixed-Language. Thus, you can
+       process Mixed-Language design files or generate information about
+       Mixed-Language policies and reports.  To tell SpyGlass that you are
+       running a Mixed-Language design, use the mixed as language_mode option.
+
+   def
+       Specifies the language mode of SpyGlass (which can be Verilog, VHDL,
+       Mixed, or Def).
+
+       NOTE: The def language_mode option is used by the Low Power policy
+       only.  The option requires the lef option to be specified along with
+       it.
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29                  language_mode(1)

@@ -1,0 +1,49 @@
+# Google Verilog Style Guide —— Verible formatter 配置
+# 用法：
+#   verible-verilog-format --flagfile=.verible-format.flags <file...>
+#   verible-verilog-format --flagfile=.verible-format.flags --verify <file...>
+#
+# 说明：每个 flag 一行；# 开头为注释。
+
+# 基本版面：2 空格缩进、100 字符行宽、续行 4 空格、LF 换行
+--column_limit=100
+--indentation_spaces=2
+--wrap_spaces=4
+--line_terminator=LF
+
+# 换行优化惩罚参数（默认值，显式写出便于统一）
+--line_break_penalty=2
+--over_column_limit_penalty=100
+
+# Google 建议表格化对齐；空行作为对齐组边界
+--alignment_group_boundary=blank-lines
+--module_net_variable_alignment=align
+--port_declarations_alignment=align
+--parameter_declaration_alignment=align
+--formal_parameters_alignment=align
+--named_port_alignment=align
+--named_parameter_alignment=align
+--struct_union_members_alignment=align
+--class_member_variable_alignment=align
+--assignment_statement_alignment=align
+--enum_assignment_statement_alignment=align
+--case_items_alignment=align
+--distribution_items_alignment=align
+
+# 缩进/换行方式
+--formal_parameters_indentation=wrap
+--port_declarations_indentation=wrap
+--named_port_indentation=wrap
+--named_parameter_indentation=wrap
+--port_declarations_right_align_packed_dimensions=false
+--port_declarations_right_align_unpacked_dimensions=false
+
+# 其它 Google / IEEE 风格选择
+--class_parameter_space=false
+--compact_indexing_and_selections=true
+--expand_coverpoints=false
+--wrap_end_else_clauses=false
+--try_wrap_long_lines=true
+
+# CLI/CI 专用参数（--max_search_states、--failsafe_success、--verify_convergence）
+# 放在 .verible-format-cli.flags 中，因为 verible-verilog-ls 不识别这些 flag。

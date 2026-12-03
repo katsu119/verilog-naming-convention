@@ -1,0 +1,45 @@
+ignore_supply_pin(1)    sg_shell commands documentation   ignore_supply_pin(1)
+
+
+
+NAME
+       ignore_supply_pin
+           specifies ignore_supply_pin constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This constraint is used to specify specific pins of a cell on which the
+       LPPLIB06 or LPPLIB15 rules should not report a violation. This ADC
+       command corresponds to the 'ignore_supply_pin' SGDC command.
+
+Policy
+       Low Power
+
+Syntax
+       ignore_supply_pin -cell <cell-name> -pin <pin-name-list>
+
+Arguments
+       -cell
+           Use this argument to specify name of the cell. Wildcard is also
+           supported. This argument is mandatory.
+
+       -pin
+           Use this argument to specify the pins of the cell. Wildcard is also
+           supported. This argument is mandatory.
+
+Rules
+       LPPLIB06, LPPLIB15
+
+Examples
+       1)  The ignore_supply_pin command can be used as follows:
+
+              sg_shell> ignore_supply_pin -cell AN2 -pin A
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              ignore_supply_pin(1)

@@ -1,0 +1,29 @@
+higher_capacity(1)      sg_shell options documentation      higher_capacity(1)
+
+
+
+NAME
+       higher_capacity    -    Disables rules designed for SpyGlass version
+       3.2.0.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option higher_capacity yes
+
+DESCRIPTION
+       Disables rules designed for SpyGlass version 3.2.0 that require both
+       the RTL view and the Netlist view, if any. In addition, SpyGlass
+       deletes the RTL view from memory before executing rules designed for
+       SpyGlass version 3.2.0 that require the Netlist view only.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                higher_capacity(1)

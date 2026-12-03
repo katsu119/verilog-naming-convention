@@ -1,0 +1,79 @@
+
+C-PRIMITIVE NAME     :  vhNoTopGates
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is vhAllowGates.
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function to report a violation if gates are 
+                        instantiated at the top level. 
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :    
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION : 
+    This primitive checks that gates from the list are not instantiated at the
+    top level nor any concurrent statement is used. 
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        <type-list>
+
+    Argument Description:
+        <type-list>: Comma separated list. List of gates not allowed.
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Type of violation - on account of gates or concurrent statement.
+    (%s) Gate name or concurrent statement label.
+
+OUTPUT MESSAGE LOCATION :
+    Line on which gate or concurrent statement is detected.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check top gates or concurrent
+        statements are not instantiated at top level.
+
+        $NoTopGates_msg = "%s '%s' instantiated in top level of design hierarchy.";
+        @NoTopGates_list = ("one", "two");
+        spyRegisterRule(
+              "vhdl", "NoTopGates", "(OpenMORE 5.6.8.1)",
+              "", "vhNoTopGates", "Guideline",
+              $NoTopGates_msg, 2, "@NoTopGates_list", 1);
+       
+        The following VHDL code will give violation in this case:
+            entity two1 is
+             port(in1  : integer;
+                  out1 : out integer);
+            end;
+            architecture a of two1 is
+             begin
+             end;
+            entity top is
+            end;
+            architecture a of top is
+            component two
+             port(in1 : integer; out1 : out integer);
+            end component;
+            begin
+             inst_two : two
+             port map(in2, out1 => in3);
+            end;
+                      
+  
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft 
+  

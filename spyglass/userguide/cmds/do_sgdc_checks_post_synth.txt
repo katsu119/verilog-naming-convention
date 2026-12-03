@@ -1,0 +1,23 @@
+do_sgdc_checks_post_syntsg_shell options documentado_sgdc_checks_post_synth(1)
+
+
+
+NAME
+       do_sgdc_checks_post_synth    -    for deferring sgdc existence checks
+       to post synthesis.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       do_sgdc_checks_post_synth    -    for deferring sgdc existence checks
+       to post synthesis.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29      do_sgdc_checks_post_synth(1)

@@ -1,0 +1,35 @@
+define_incr_dirmap(1)   sg_shell options documentation   define_incr_dirmap(1)
+
+
+
+NAME
+       define_incr_dirmap    -    Provides mapping for different locations of
+       RTL files.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option define_incr_dirmap <dir1> <dir2>
+
+       sg_shell> set_goal_option define_incr_dirmap <dir1> <dir2>
+
+DESCRIPTION
+       Provides mapping for different locations of RTL files. It is used by
+       the incremental algorithm to find if the RTL files in the current run
+       are the same as the RTL files in old SpyGlass run with respect to the
+       incremental analysis that is being performed.
+
+       The define_incr_dirmap option takes two input values. For example:
+
+       sg_shell> set_option define_incr_dirmap { "case01/v_1" "case01/v_2" }
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29             define_incr_dirmap(1)

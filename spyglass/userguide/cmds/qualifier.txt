@@ -1,0 +1,120 @@
+qualifier(1)            sg_shell commands documentation           qualifier(1)
+
+
+
+NAME
+       qualifier
+           specifies qualifier constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This constraint is used to specify a qualifier for synchronizing a CDC
+       by qualifier synchronization scheme.
+
+Syntax
+       qualifier -name <name> -from_clk <src-clk-list> -to_clk <des-clk-list>
+           -type <src/des> <-strict>
+           [-crossing]
+
+         or
+
+       qualifier -name <name> -from_domain <src-dom-list> -to_domain
+       <des-dom-list>
+           -type <src/des> <-strict>
+           [-crossing]
+
+Arguments
+       <name>
+           name of the qualifier. This can be the name of a port, net or a
+           hierarchical terminal. You can also use a combination of wildcard
+           characters (X*X and X?X) when specifying names.
+
+           NOTE: Set the hier_wild_card parameter to no to specify wildcard
+           for each hierarchy. For example, by default, the top.*.n1
+           expression is matched with the hierarchies, top.u1.n1 and
+           top.u1.u2.n1. However, if this parameter is set to no, the
+           qualifier constraint matches only top.u1.n1.  Setting the value of
+           the hier_wild_card parameter to no improves runtime performance of
+           the qualifier constraint.
+
+           You can also specify a pin name (of a master design unit) in the
+           <du-name>/<pin-name> format.
+
+       <src-clk-list>
+           space separated list of clock names that drive the source of a
+           crossing to be synchronized by the qualifier.
+
+       <des-clk-list>
+           space separated list of clock names that drive the destination of a
+           crossing to be synchronized by the qualifier.
+
+       <src-dom-list>
+           space separated list of domain names that drive the source of a
+           crossing to be synchronized by the qualifier.
+
+       <des-dom-list>
+           space separated list of domain names that drive the destination of
+           a crossing to be synchronized by the qualifier.
+
+       <type>
+           can be 'des' if the qualifier reaches to the destination of a
+           crossing or 'src' if it reaches to the source of a crossing.
+           Default value is 'des'.
+
+       <-strict>
+           Whether to allow strict synchronization checks for qualifier
+           synchronization scheme. Specify -strict option to allow these
+           checks.
+
+           Qualifier propagation stops on arithmetic macros and memories when
+           the -strict option is specified in the qualifier constraint.
+
+           NOTE: Refer to the Qualifier Synchronization Scheme section of the
+           SpyGlass CDC Rules Reference Guide for more details.i
+
+       <-crossing>
+           Specify this argument to consider a crossing as synchronized if the
+           specified qualifier defines a crossing output that contains only a
+           single destination flop.
+
+Example
+       qualifier -name qual -from_clk c1 -to_clk c2 c3 -type src
+
+       The above constraint specifies a qualifier for synchronization of the
+       crossings where the source is driven by c1 and destination by c2 and
+       c3.  The type src specifies that qual is reaching the source of the
+       crossings.
+
+       qualifier -name qual -from_domain d1 d2 -to_domain d3 d4 - type des
+
+       The above constraint specifies a qualifier for synchronization of the
+       crossings where the source is driven by clocks from domain d1 and d2
+       and destination by clocks of domain d3 and d4. The type des specifies
+       that qual is reaching the destination of the crossings.
+
+       qualifier -name qual -from_clk c1 c2 -to_clk c3 -strict
+
+       The above constraint specifies a qualifier for synchronization of the
+       crossings where the source is driven by c1 and c2 and destination by c3
+       and qual is reaching the destination of the crossings. In addition, the
+       constraint specifies that strict synchronization checks should be
+       allowed for qualifier synchronization scheme.
+
+Rules
+       The qualifier constraint is used by the following rules of the SpyGlass
+       CDC product:
+
+           Clock_sync01 Clock_sync02 Clock_sync08 Clock_sync03a
+           Clock_sync03b Clock_sync08a Clock_sync09 Ac_cdc01a
+           Ac_cdc01b Ac_cdc01c Ac_cdc04a Ac_cdc04b
+           Ac_cdc08 Propagate_Clocks Ac_conv02 Ac_sync02
+           Ac_sync01 Ac_unsync02 Ac_unsync01
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      qualifier(1)

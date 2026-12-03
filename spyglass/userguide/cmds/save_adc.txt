@@ -1,0 +1,35 @@
+save_adc(1)             sg_shell commands documentation            save_adc(1)
+
+
+
+NAME
+       save_adc
+           Saves the active constraints
+
+SCOPE
+       PROJECT
+
+USAGE
+       save_adc
+
+SYNOPSIS
+   Invocations
+           1. save_adc
+
+   Return Values
+           None
+
+DESCRIPTION
+       The "save_adc" command is used to save an active constraints used in
+       the project in adc format. This can be used to save the changes made to
+       design constraints on sg_shell through various commands like remove_adc
+       etc. This will save the set active constraints to project.
+
+           sg_shell> save_adc
+
+SEE ALSO
+       save_waiver(1), save_project(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       save_adc(1)

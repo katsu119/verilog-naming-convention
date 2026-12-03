@@ -1,0 +1,62 @@
+current_design(1)       sg_shell commands documentation      current_design(1)
+
+
+
+NAME
+       current_design
+           Used to select a current_design for interactive constraint and
+       design query commands
+
+SCOPE
+       PROJECT
+
+USAGE
+        current_design <current_design_name>
+
+        current_design
+
+SYNOPSIS
+   Mutually Exclusive Invocations
+           1. current_design <current_design_name>
+
+           <current_design_name>                design unit to be selected
+
+           2. current_design
+
+   Return Values
+           Invocation #1                        returns nothing
+           Invocation #2                        returns design unit name
+
+DESCRIPTION
+       The "current_design" command selects a design unit to be used for
+       subsequent interactive constraint and design query commands.
+
+       There are two flavors of "current_design" specification -
+
+       1.
+         current_design with specific design unit name - allows to set the
+         current_design
+
+       2.
+         current_design without any argument - returns currently selected
+         design unit in current_design
+
+EXAMPLES
+           # specify current_design for verilog design unit
+           sg_shell> current_design test
+           {"test"}
+
+           # specify current_design for vhdl design unit test_state.rtl
+           sg_shell> current_design  test_state.rtl
+           {"test_state"}
+
+           # run without current_design specification
+           sg_shell> current_design
+           {"test_state"}
+
+           # error scenario when wrong current_design set
+           sg_shell> current_design test_stat.rtl
+           current_design: error: can't find design `test_stat.rtl'
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29                 current_design(1)

@@ -1,0 +1,146 @@
+sync_cell(1)            sg_shell commands documentation           sync_cell(1)
+
+
+
+NAME
+       sync_cell
+           specifies sync_cell constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The sync_cell constraint is used to specify synchronizer cells that
+       should be considered valid for crossings that contain specified
+       frequencies, source/destination clocks, or domains.
+
+       NOTE: If you use the synchronize_cells or synchronize_data_cells
+       parameter along with this constraint, the constraint is used for the
+       specified clocks and frequencies and the parameter will be applicable
+       for the rest of the crossings.h
+
+Policy
+       Clock-Reset
+
+Syntax
+       The syntax to specify the sync_cell constraint is as follows:
+
+           sync_cell
+           -name <synchronizer-modules>
+               [ -to_clk <dest-clk>
+               [ -from_clk <src-clk> ]
+               ]
+           |
+               [-to_domain <dest-domain
+               [ -from_domain <src-domain> ]
+               ]
+           |
+               [ -to_period <dest-period>
+               [-from_period <src-period>]
+               ]
+       B<NOTE:> Please note the following points:
+       X You can specify only one combination of the following arguments:
+       X -from_clk and -to_clk
+       X -from_domain and -to_domain
+       X -from_period and -to_period
+       You cannot mix the above combinations.
+       X You must specify the -to_clk argument while specifying the -from_clk argument.
+       X You must specify the -to_domain argument while specifying the -from_domain argument.
+       X You must specify the -to_period argument while specifying the -from_period argument.
+
+Arguments
+       <synchronizer-modules>
+           Space-separated list of synchronizer cells/modules. You can use
+           wildcard characters while specifying such modules.  Details of such
+           modules are discussed in the following points:
+
+           * Such modules can either be user-defined modules containing at
+             least one sequential element or it can be a sequential library
+             cell.  NOTE: Such modules cannot be black boxes. For black boxes,
+             use the qualifier constraint along with the synchronize_cells
+             parameter.
+
+           * You can specify multiple synchronizer cells for the same clock,
+             domain, or period, as shown in the following example:
+
+             sync_cell -name SYNC1 SYNC2 SYNC3 -to_period 10
+
+           * If clock names are specified in some sync_cell constraints and in
+             other constraints, domain or period is specified for those
+             clocks, all the sync_cell constraints will be considered.
+             Consider the following example:
+
+             clock -name top.clk1 -domain d1 -period 10 clock -name top.clk2
+             -domain d2 -period 20 sync_cell -name SYNC1 -from_clk top.clk1
+             -to_clk top.clk2 sync_cell -name SYNC2 -from_domain d1 -to_domain
+             d2 sync_cell -name SYNC3 -to_period 20
+
+             In this case, all the SYNC1, SYNC2, and SYNC3 synchronizer cells
+             will be considered valid for crossings from clk1 (d1) to clk2
+             (d2).
+
+           * For the same synchronizer cell, if multiple sync_cell constraints
+             are specified for different clocks, domains, and clock periods,
+             the synchronizer cell is considered valid for all the specified
+             clocks, domains, and clock periods.
+
+             This is explained in the following examples: // SYNC1 cell is
+             valid for crossings from // CLK1 to CLK2 and crossings with //
+             destination CLK3 sync_cell -name SYNC1 -from_clk CLK1 -to_clk
+             CLK2 sync_cell -name SYNC1 -to_clk CLK3
+
+             // SYNC2 cell is valid for crossings with destination // clock
+             period 20 and 40 sync_cell -name SYNC2 -to_period 20 sync_cell
+             -name SYNC2 -to_period 40
+
+             // SYNC3 cell is valid for crossings from domain // D1 -> D2 and
+             also for crossings from D3 to D4 sync_cell -name SYNC3
+             -from_domain D1 -to_domain D2 sync_cell -name SYNC3 -from_domain
+             D3 -to_domain D4
+
+       -from_clk <src-clk>
+           Name of source clock.  You can use wildcard characters while
+           specifying a source clock.
+
+       -to_clk <dest-clk>
+           Name of destination clock.  You can use wildcard characters while
+           specifying a destination clock.
+
+       -from_domain <src-domain
+           Name of source domain.
+
+       -to_domain <dest-domain>
+           Name of destination domain.
+
+       -from_period <src-period >
+           Source clock period value.
+
+       -to_period <dest-period>
+           Destination clock period value.
+
+Example
+       Example 1 Consider the following constraints: sync_cell -name SYNC1
+       -from_period 50 -to_period 10 sync_cell -name SYNC2 -to_period 20
+
+       In this case, SYNC1 is the valid synchronizer module/cell for crossings
+       with destination clock period 10 and source clock period 50. However,
+       for crossings with destination clock period 20, SYNC2 is the valid
+       synchronizer.
+
+Rules
+       The sync_cell constraint is used by the following rules:
+
+           Clock_sync01 Clock_sync02 Clock_sync08 Clock_sync03a
+           Clock_sync03b Ac_handshake01 Clock_sync08a Clock_sync09
+           Ac_handshake02 Ac_cdc01a Ac_cdc01b Ac_cdc01c
+           Ac_cdc04a Ac_cdc04b Ac_cdc08 Propagate_Clocks
+           Ac_conv01 Ac_conv02 Ac_conv03 Ac_glitch02
+           Ac_sync01 Ac_sync02 Ac_unsync01 Ac_unsync02
+           Ac_glitch03
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      sync_cell(1)

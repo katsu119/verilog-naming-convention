@@ -1,0 +1,23 @@
+define_rule_group(1)    sg_shell commands documentation   define_rule_group(1)
+
+
+
+NAME
+       define_rule_group
+           specifies define_rule_group constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         This constraint is used to specify a  group  of rules which should be
+         checked together under a simulation condition defined using define_runflow.
+
+         Syntax: define_rule_group -name <rule-group-name> -rules <rule list>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              define_rule_group(1)

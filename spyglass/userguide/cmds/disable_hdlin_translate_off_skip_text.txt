@@ -1,0 +1,39 @@
+disable_hdlin_translate_sg_shell_optiodisable_hdlin_translate_off_skip_text(1)
+
+
+
+NAME
+       disable_hdlin_translate_off_skip_text    -    Disables interpretation
+       of VHDL design code between Synopsys translate_off/translate_on pragma
+       pair as comments.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option disable_hdlin_translate_off_skip_text yes
+
+DESCRIPTION
+       By default, SpyGlass interprets the VHDL design code between Synopsys
+       translate_off/translate_on pragma pair as comments. This option
+       disables this behavior, and the code between Synopsys
+       translate_off/translate_on pragma pair is checked by SpyGlass.
+
+       If this option is specified along with 'hdlin_translate_off_skip_text'
+       then it is ignored, and the VHDL design code between Synopsys
+       translate_off/translate_on pragma pair is treated as comments.
+
+       This option can also be specified as part of sources.f supplied with
+       'libhdlf' option while precompiling a given logical library. It enables
+       parsing of VHDL code between Synopsys translate_off/translate_on pragma
+       pair for design files precompiled as part of the given logical library.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025disable_hdlin_translate_off_skip_text(1)

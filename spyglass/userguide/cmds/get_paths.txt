@@ -1,0 +1,89 @@
+get_paths(1)            sg_shell commands documentation           get_paths(1)
+
+
+
+NAME
+       get_paths
+           returns the complete paths between the specified start and end
+       points
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_paths [-from <from_pattern>] [-to  <to_pattern>] [-from_objects
+       <f_object>] [-to_objects <t_object>] [-of_objects <obj>] [-regexp]
+       [-type clock|async_reset|sync_reset|data] [-path_limit <limit>]
+       [-np_path_reason]
+
+DESCRIPTION
+       The "get_paths" returns the complete path between the specified start
+       and end points in current design matching specified criteria.
+
+       Following inputs can be provided to this command
+
+       1.
+         [ <from> ] List of net name, pin name, port name of a start point [
+         <to> ] List of net name, pin name, port name of an end point [
+         <from_objects> ] clock/reset objects returned from
+         get_clocks/get_resets commands, net objects, pin objects that are
+         returned from other tcl commands (example: get_nets, get_pins ). This
+         is for start points [ <to_objects> ] clock/reset objects returned
+         from get_clocks/get_resets commands, net objects, pin objects that
+         are returned from other tcl commands (example: get_nets, get_pins ).
+         This is for end points [ <of_objects> ] Specifies collection of flat
+         cells, flat nets and flat pins. Collection of resets driving
+         specified flat objects are returned [ <regexp> ] Collection indicates
+         that all the arguments are regular expressions [ <type> ] By default,
+         it is set to data. It can have clock, async_reset, sync_reset if user
+         wants to see data paths for specific clock, asynchronous or
+         synchronous resets [ <path_limit> ] Limit the number of paths to be
+         shown. By default, it will show paths for 1000 start/end points.
+         Specify 0 to show all the paths [ <no_path_reason> ] Indicates
+         whether to report or not the reason for not finding a path
+
+         e.g. report_paths [get_paths -from top.FF1 -to top.FF2]
+
+RETURN VALUE
+       get_paths returns a collection of complete paths between the specified
+       start and/or end points.
+
+       It is mandatory to run command 'propagate_clocks' and/or
+       'propagate_resets' before get_paths when using with -type
+       clock/async_reset/sync_reset, so that flops/latches driven by
+       clocks/resets are reported.
+
+       Following are some salient features:
+           o     If the start or end point is a clock or reset, the path will
+       be computed between the flops data path driven by the specified
+       clocks/resets
+           o     Following are the stop points while finding a path:
+              o Black-box without assume_path/abstract_port path_type
+       combo|buf|inv
+              o Blocked path
+              o Flops, latches, clock gating cells
+              o Library sequential elements without combinational arc
+
+       get_paths command fails in case of following situations if
+
+           -Design query view type selected is not flat.
+           -Flattened view of design is not present.
+
+EXAMPLES
+            ___                                     ___
+           |FF1|    |--\      |--\       |--\      |FF2|
+           |   |----|N1 |-----|N2 |------|N3 |-----|   |---
+           |>__|    |--/      |--/       |--/      |>__|
+
+           sg_shell> get_paths -from top.FF1 -to top.FF2
+
+           sg_shell> get_paths -from {top.FF1} -to {top.FF2}
+           sg_shell> get_paths -from {top.FF11 top.FF12} -to {top.FF21 top.FF22}
+           sg_shell> get_paths -of_objects [get_paths -from {top.FF11 top.FF12} -to {top.FF21 top.FF22}]
+
+SEE ALSO
+       report_paths(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      get_paths(1)

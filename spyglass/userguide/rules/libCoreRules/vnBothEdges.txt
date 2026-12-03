@@ -1,0 +1,90 @@
+    
+C-PRIMITIVE NAME     :  vnBothEdges
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  This primitive checks if both the edges of a single
+                        clock source or multiple clock sources are used in 
+                        the design/module. 
+
+DESIGN VIEW          :  FLATDU (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  both edges of clock 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive checks if if both the edges of a single clock 
+    source or multiple clock sources are used in the design/module.
+    When no argument is passed, it reports violation if flip flops 
+    driven at two different edges are used in the same module. When
+    "bothphase" is passed as argument, it reports violation if a clock
+    drives flip-flops at both positive and negative edges within 
+    the same design. Using both edges creates a design whose correct 
+    functioning may depend on the clock duty cycle and which may
+    therefore be less portable.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        [bothphase]
+    
+    Argument Description:
+        bothphase :
+            If specified, the primitive checks for both the edges of 
+            a clock within the same design. Otherwise, when no argument
+            is passed it checks for both edges of a clock within the
+            same module.
+
+       
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    Output message argument when no C-PRIMITIVE ARGUMENT is passed.
+    (%1) Name of clock source corresponding to current flop
+    (%2) Name of the output of current flop
+    (%3) Name of clock source corresponding to first flop
+    (%4) Name of the output of first flop
+    (%5) Name of the module 
+
+    Output message argument when argument "bothphase" is passed.
+    (%1) Name of the clock source 
+    (%2) Name of the output of first flop with one edge of clock
+    (%3) Line number of the first flop inferrence 
+    (%4) Name of the output of second flop with opposite edge of clock
+    (%5) Line number of the second flop inferrence
+ 
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the first place where the clock source
+    is used
+   
+OUTPUT SCHEMATIC:
+    In schematic path from the clock source to one of the flop clock
+    pin which is triggered by say, positive edge of the clock signal
+    will be highlighted in one color and the path from the inverter to 
+    the the flop clock pin which is triggered by the other say, negative
+    edge of the clock signal will be highlighted in a different color .
+   
+EXAMPLES :
+    1.  This example illustrates how to check if a clock drives flip-flops
+        at both positive and negative edges within the same design. 
+        $msg = "Clock '%1' is driving flip-flops '%2' (line %3) and '%4'
+        (line %5) on two different edges in the design";
+        spyRegisterRule(
+                "Verilog+Vhdl", "clockphase",  "", 
+                "vnBothEdgesInit", "vnBothEdges",
+                "Guideline", $msg,5, "bothphase",1);
+
+    2.  Refer Atrenta Policy : openmore, rule SepClock
+    
+REVISION HISTORY :
+    Jan-23-2003/SPYSO 3.3/Spyglass 3.3 : 
+        Initial Draft
+    Feb-27-2003/SPYSO 3.3/Spyglass 3.3 : 
+        Modified 'Output Message Arguments' for "bothphase" option 
+

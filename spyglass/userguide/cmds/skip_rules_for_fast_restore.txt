@@ -1,0 +1,56 @@
+skip_rules_for_fast_restsg_shell options documenskip_rules_for_fast_restore(1)
+
+
+
+NAME
+       skip_rules_for_fast_restore    -    Enables skip of design's re-parsing
+       and/or resynthesis during design restore.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option skip_rules_for_fast_restore 1
+
+DESCRIPTION
+       Causes the rules that require designXs re-parsing and/or resynthesis to
+       be skipped during design restore.  Depending on the selected rulesX
+       characteristics, SpyGlass may not be able to work with saved design
+       view and hence unchanged designXs reparsing and/or re-synthesis may be
+       required. You can skip such rules by specifying the
+       skip_rules_for_fast_restore commandline option.  Consider an example in
+       which you run the template,
+       Initial_RTL/Ensure_RTL_Block_is_simulation_ready/Connectivity, and save
+       the design by specifying the enable_save_restore switch.
+
+       In the second SpyGlass run, if you specify the same options as in the
+       first run, you would see the following message:
+
+       "WARNING [237]" Following rules can not run on restored design
+       database. Hence, HDL being re-read: W110 STARC05-2.1.3.1
+
+       Here, SpyGlass re-reads the design, runs the W110 and STARC-2.1.3.1
+       rules, and restores the netlist from the disk.  In the third SpyGlass
+       run, if you specify the same options as in the previous run and also
+       specify the skip_rules_for_fast_restore switch additionally, the
+       following message appears:
+
+       "WARNING [236]" Following rules not being run (design database restored
+       & skip_rules_for_fast_restore is set): W110 (need HDL re-read)
+       STARC05-2.1.3.1 (need HDL re-read)
+
+       Here, SpyGlass disables the W110 and STARC-2.1.3.1 rules, skips the
+       design parsing, and loads the netlist straight from the disk.
+
+       NOTE: The skip_rules_for_fast_restore option works only when the
+       enable_save_restore option is also specified.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29    skip_rules_for_fast_restore(1)

@@ -1,0 +1,27 @@
+use_block_interface(1)  sg_shell options documentation  use_block_interface(1)
+
+
+
+NAME
+       use_block_interface
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option use_block_interface  { 1 | 0 | yes | no }
+
+DESCRIPTION This Global option specifies that block interface present in
+       abstract model has to be used. Block abstract model can be present in
+       the abstract model in twwo different ways: (1) encrypted or (2)
+       abstracted in the form of SGDC. If both the ways are present in the
+       abstract model, encry pted part is picked and the SGDC's are ignored.
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            use_block_interface(1)

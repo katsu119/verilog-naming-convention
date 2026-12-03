@@ -1,0 +1,23 @@
+do_sanity_precomp_viol_csg_shell options documedo_sanity_precomp_viol_count(1)
+
+
+
+NAME
+       do_sanity_precomp_viol_count    -    for doing sanity check on number
+       of violations reported in precomp run.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       do_sanity_precomp_viol_count    -    for doing sanity check on number
+       of violations reported in precomp run.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29   do_sanity_precomp_viol_count(1)

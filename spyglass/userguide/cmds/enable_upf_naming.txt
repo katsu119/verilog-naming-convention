@@ -1,0 +1,27 @@
+enable_upf_naming(1)    sg_shell options documentation    enable_upf_naming(1)
+
+
+
+NAME
+       enable_upf_naming    -    Enable UPF naming for register names
+       referenced from struct during synthesis
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option enable_upf_naming yes
+
+DESCRIPTION
+       This option is used to enable UPF naming for register names referenced
+       from struct during synthesis
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29              enable_upf_naming(1)

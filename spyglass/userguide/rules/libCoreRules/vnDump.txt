@@ -1,0 +1,51 @@
+    
+C-PRIMITIVE NAME     :  vnDump
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Debug rule to dump info about a flat netlist
+
+DESIGN VIEW          :  FLATDU (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  dump flat netlist 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This primitive is a debug rule to dump info about a flat netlist
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        None
+        
+    Argument Description:
+        Not Applicable
+       
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+
+OUTPUT MESSAGE ARGUMENTS:
+    None
+
+OUTPUT MESSAGE LOCATION:
+    Not Applicable (No Message)
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to dump information about a flat netlist.
+        spyRegisterRule( 
+               "Verilog+VHDL", "DumpInfo",  "",
+               "vnDumpInit","vnDump","Info",
+               "", 2, "", 1);
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+   

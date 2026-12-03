@@ -1,0 +1,74 @@
+precompile_design(1)    sg_shell commands documentation   precompile_design(1)
+
+
+
+NAME
+       precompile_design
+           Simplified usemodel to compile designs into a library
+
+SCOPE
+       sg_shell
+
+USAGE
+       precompile_design -lib <library_name> -path <lib_directory>
+       <source_files>
+
+SYNOPSIS
+   Return Values
+           return 0 on success 1 on any errors
+
+DESCRIPTION
+       The "precompile_design" command is used to create libraries. These
+       libraries will be used automatically with other design files specified
+       with read_design commands for analysis.
+
+       Following sanity checks are performed on files specified in
+       "precompile_design" command:
+           1. File should exist
+           2. File should have read permissions for current user
+
+       In case any of the above checks fails, an error would be flagged and
+       the command will return non zero status
+
+OPTIONS
+       -lib <library_name>
+                   specifies a logical name for the library
+
+       -path <lib_directory>
+                   Identify a physical directory location where the compiled
+                   library data will be saved
+
+       <source_files>
+                   Identifies library source files. Wild card syntax for the
+                   file name is supported
+
+EXAMPLES
+           sg_shell> precompile_design -lib grlib -path PRECOMPILE_DATA/grlib design_data/rtl_libs/grlib/*.v
+           current_project: info: no project opened so far
+           Creating new project spyglass.prj...
+           current_methodology: info: methodology is now `/u/spyrelease/staging/5.1.0-FCS-C1/SpyGlass-5.1.0/SPYGLASS_HOME/GuideWare2.0/block/rtl_handoff'
+           set_option lib grlib PRECOMPILE_DATA/grlib
+           set_option libhdlfiles grlib "design_data/rtl_libs/grlib/*.vhd"
+           Compiling library grlib...
+           current_goal: info: loading goal `Design_Read' (in progress)
+
+           WARNING [360]    Unsetting 'enable_gateslib_autocompile' option as no tech library specified with 'gateslib' option
+
+           ....
+           ---------------------------------------------------------------------------------------------------
+              Goal Violation Summary:
+                  Waived   Messages:                      0 Errors,      0 Warnings,      0 Infos
+                  Reported Messages:         0 Fatals,    0 Errors,      0 Warnings,      0 Infos
+           ---------------------------------------------------------------------------------------------------
+
+           ---------------------------------------------------------------------------------------------------
+
+           run_goal: info: spyglass.log successfully updated with goal summary
+           0 {Rule-checking completed without errors or warnings}
+
+SEE ALSO
+       read_design(1), run_lint(1), run_cdc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              precompile_design(1)

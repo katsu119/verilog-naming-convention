@@ -1,0 +1,104 @@
+C-PRIMITIVE NAME     :  vhAllowGates
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive checks the instantiations in the 
+                        design units and report violation depending upon the
+                        specified arguments
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  gates allowed in design units  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks of instantiations in the whole design.
+    User can give list of gate types whose instantiation will be cheked in the
+    top module , or in the modules which are not top , or in the whole design
+    depending upon the arguments. User can allow or disallow these instantiation
+    in the design by arguments and accordingly this primitive flags violation.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        <allow-type> <location> [designware] [gate-list] [-limitvioldesign (all/<num>)] [-limitviolarch (all/<num>)]
+
+      
+    Argument Description:
+        <allow-type>  : allow or disallow.
+            allow 
+                gate-list is a list of allowed gates (all others are disallowed) 
+            disallow
+                gate-list is a list of disallowed gates (all others are allowed)
+        
+        <location>    : top or nottop or anywhere
+            top      
+                gate-list applies only to top-level
+            nontop   
+                gate-list applies only to all levels except the top level
+            anywhere  
+                gate-list applies only to all levels
+
+        [designware]  : String 'designware'
+            if passed 'designware' then it will ignore violations of all 
+            DesignWare instantiations.  [This is an optional argument.]
+            note  :  All instantiation which starts with 'dw' will be treated as
+                     DesignWare
+
+        [gate-list]   :  
+            a list of gate-types to be allowed/disallowed depending upon the 
+              first argument.  It can be NULL also.
+
+            
+        -limitvioldesign :
+             Limits the number of violations for a rule flagged
+             in the whole design.
+                 -limitvioldesign all
+                     - No limit on violations flagged for the whole design.
+                 -limitvioldesign <num>
+                     - Limits total number of violations in the design to <num>
+        -limitviolarch :
+             Limits the number of violations flagged per architecture.
+                 -limitviolarch all
+                     - No limit on violations flagged per architecture.
+                 -limitviolarch <num>
+                     - Limits the total number of violations per architecture for a 
+                       rule to <num>.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the disallowed gate
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which the gate is instantiated
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.This example illustrates how to check instantiation in the
+      design.
+
+      $NoGates_msg = "Do not instantiate gate '%s' directly in design";
+
+      spyRegisterRule(
+              "vhdl", "NoGates",  "(OpenMORE 5.3.6.2)",
+              "", "vhAllowGates",
+              "Guideline", $NoGates_msg, 2,
+              "allow anywhere designware $gates", 1);
+
+    2.Refer Atrenta Policy : openmore, rule NoGates
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft 
+    Oct-10-2003/SPYSO 3.4/Spyglass 3.4.1 :
+                Violation count limit added
+

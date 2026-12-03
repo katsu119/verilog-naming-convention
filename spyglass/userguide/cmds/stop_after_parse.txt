@@ -1,0 +1,27 @@
+stop_after_parse(1)     sg_shell options documentation     stop_after_parse(1)
+
+
+
+NAME
+       stop_after_parse          -    This option allows user to enable
+       spyglass to parse the stopped module & clean it after parse.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option stop_after_parse 1
+
+DESCRIPTION
+       This option allows user to enable spyglass to parse the stopped module
+       & clean it after parsing.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29               stop_after_parse(1)

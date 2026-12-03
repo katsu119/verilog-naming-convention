@@ -1,0 +1,34 @@
+syn_set_dont_use(1)     sg_shell commands documentation    syn_set_dont_use(1)
+
+
+
+NAME
+       syn_set_dont_use
+        Sets  the  dont_use  attribute  on library cells to exclude them from
+       the target library during optimization.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         Sets  the  dont_use  attribute  on library cells to exclude them from the target library during optimization.
+
+   Syntax The syntax to specify the ref_power_data constraint is as follows:
+       current_design <du-name> -libname <libname> -cellname <cellname>
+       -exclude <exclude>
+   Arguments <du-name> Module name (for Verilog designs) or design unit name
+       in <entityname>.< arch-name> format (for VHDL designs).
+        -libname <libname>
+         Specifies the library name.
+
+         -cellname <cellname>
+         Specifies the cell name.
+
+         -exclude <exclude>
+         cells that have the "dont_use" attribute specified in the library
+         description but we still want that cell to be used for technology mapping,
+         use the -exclude 1 field to specify that.
+
+
+
+sg_shell 5.6                      2025-05-29               syn_set_dont_use(1)

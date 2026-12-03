@@ -1,0 +1,66 @@
+define_goal(1)          sg_shell commands documentation         define_goal(1)
+
+
+
+NAME
+       define_goal
+           Used to define custom goal in current selected methodology
+
+SCOPE
+       METHODOLOGY
+
+USAGE
+        define_goal  <goal_name> [ -policy <policy_list> ] {
+        ...
+        set_goal_option <option> <value>
+        set_parameter <param> <value>
+        ...
+        }
+
+DESCRIPTION
+       The "define_goal" command is used to define a new custom goal with a
+       given name. This custom goal will be part of current selected
+       methodology. You can use the custom goal similar to normal goals to
+       select and run them.
+
+       The invocation of "define_goal" does not return anything.
+
+       1.  Policies for the custom goal can be given with -policy switch in
+           custom goal definition, if no policy is given then -policy=none
+           will be taken as part of custom goal definition.
+
+       2.  Settings to the custom goals (like rules, parameters, overloadrule,
+           reports etc.) can be defined inside define_goal body.
+           set_goal_options & set_parameter commands can be used to set custom
+           goal specific options. set_option/read_file commands are not
+           allowed to be part of custom goal definitions.
+
+OPTIONS
+       <goal_name> The first positional argument to define_goal command will
+                   be taken as custom goal name and is a mandatory option.
+
+       -policy <policy_list>
+                   specify list of policies which you want to be part of this
+                   custom goal.
+
+       <define_goal_body>
+                   specify the goal specific settings/options inside braces
+                   '{' <define_goal_body> '}'
+
+EXAMPLES
+           sg_shell> define_goal  my_goal -policy { lint clock-reset } {
+
+           ? set_goal_option rules MultipleDriver
+
+           ? set_parameter fast yes
+
+           ? }
+
+           sg_shell> current_goal my_goal -alltop
+
+SEE ALSO
+       import_project(1), set_parameter(1), set_goal_option(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    define_goal(1)

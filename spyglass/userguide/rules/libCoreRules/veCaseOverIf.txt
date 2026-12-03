@@ -1,0 +1,56 @@
+C-PRIMITIVE NAME     :  veCaseOverIf
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Report violation if the chain of if-else construct is
+                        long.
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  nested if else, case over if  
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    Report if the if-else-if construct is nested more than n times. If the 
+    condition expression of "if" constructs test the same signal more than x
+    times the nesting is assumed to be done x number of times. A signal is 
+    assumed tested if in a comparison operation( ==, <=, >=, != etc.) the
+    signal and only the signal appears on the lhs of the operands. 
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <integer_value>
+ 
+    Argument Description:
+        <integer_value> : Number of levels allowed. 
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+ 
+OUTPUT MESSAGE LOCATION :
+    At the line of first "if" construct.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check that if-else chain is not more than
+        3 levels long.
+        $CaseOverIf_msg = "Case statement is recommended over deeply nested 'if'statement";
+        spyRegisterRule("Verilog", "CaseOverIf", "(OpenMORE 5.5.7.1)",  "", 
+                        "veCaseOverIf", "Guideline", $CaseOverIf_msg, 5, "3", 1);
+
+    (b) Refer Atrenta Policy : openmore, rule CaseOverIf
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

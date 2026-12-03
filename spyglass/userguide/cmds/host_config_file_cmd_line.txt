@@ -1,0 +1,21 @@
+host_config_file_cmd_linsg_shell options documentahost_config_file_cmd_line(1)
+
+
+
+NAME
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option host_config_file_cmd_line <file_name>
+
+DESCRIPTION
+SEE ALSO
+       sdc2sgdc
+
+
+
+sg_shell 5.6                      2025-05-29      host_config_file_cmd_line(1)

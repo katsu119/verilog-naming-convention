@@ -1,0 +1,35 @@
+prefer_tech_lib(1)      sg_shell options documentation      prefer_tech_lib(1)
+
+
+
+NAME
+       prefer_tech_lib    -    Enables higher preference of tech library
+       definitions over hdl definitions while resolving master of instances.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option prefer_tech_lib true
+
+DESCRIPTION
+       By default, which searching for the master definition of an instance
+       SpyGlass gives preference to user-specified hdl definition in the form
+       of source hdl, precompiled hdl, lib definition (v, y) over tech library
+       definitions in the form of .sglib/.lib. If user wants to give higher
+       preference to technology libraries over user-specified hdl definition,
+       he/she can set this design read option.
+
+       By default, the value of this key is set to no and the preference is
+       given to hdl definitions.
+
+       If this option is set to yes, then while resolving the master of
+       instances having the same name, tech library definitions (.sglib/.lib)
+       are given higher preference compared to hdl
+       definitions(.v,.vhd,precompile,v,y)
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29                prefer_tech_lib(1)

@@ -1,0 +1,47 @@
+C-PRIMITIVE NAME     :  veDisallowEvent
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog
+
+PURPOSE              :  Report violation for event variable declarations,
+                        event variables are not synthesisable.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  : event synthesis 
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive flags a violation for event variable declarations.
+  
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+
+    Argument Description:
+        Not Applicable
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+ 
+OUTPUT MESSAGE LOCATION :
+    Location of event variable declaration.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for hierchical statement
+        used.
+  
+REVISION HISTORY :
+    June-09-2009/SPYSO 4.3.0/Spyglass 4.3.0 :
+                Initial Draft 

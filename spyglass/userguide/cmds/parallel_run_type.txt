@@ -1,0 +1,21 @@
+parallel_run_type(1)    sg_shell options documentation    parallel_run_type(1)
+
+
+
+NAME
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option parallel_run_type <mode_name>
+
+DESCRIPTION
+SEE ALSO
+       sdc2sgdc
+
+
+
+sg_shell 5.6                      2025-05-29              parallel_run_type(1)

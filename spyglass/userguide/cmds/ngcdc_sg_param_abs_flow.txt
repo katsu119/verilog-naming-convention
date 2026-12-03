@@ -1,0 +1,26 @@
+ngcdc_sg_param_abs_flow(sg_shell options documentatingcdc_sg_param_abs_flow(1)
+
+
+
+NAME
+       ngcdc_sg_param_abs_flow   -    This option is used when spyglass is
+       invoked from VC for abstract flow.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+       The option is used when spyglass is invoked from VC for abstract flow.
+       run1 is for sgdc translation flow and run2 is for getting instance_list
+       and default parameter information from spyglass.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29        ngcdc_sg_param_abs_flow(1)

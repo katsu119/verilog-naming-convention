@@ -1,0 +1,159 @@
+num_flops(1)            sg_shell commands documentation           num_flops(1)
+
+
+
+NAME
+       num_flops
+           specifies num_flops constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the minimum number of flip-flops required in synchronizer
+       chain for the Conventional Multi-Flop Synchronization Scheme.
+
+Policy
+       Clock-Reset
+
+Syntax
+       The syntax of the num_flops constraint is as follows:
+
+           num_flops
+           -to_domain <dest-clk-domain>
+           -value <num>
+           [ -from_domain <src-clk-domain> ]
+           [ -cells <library-cell-names> ]
+           [ -reset ][ -from_domain <src-clk-domain> ]
+           [ -cells <library-cell-names> ]
+           [ -reset ]
+
+           or
+
+           num_flops
+           -to_clk <dest-clk-name>
+           -value <num>
+           [ -from_clk <src-clk-name> ]
+           [ -cells <library-cell-names> ]
+           [ -reset ]
+
+           or
+           num_flops
+           -to_period <dest_clk_period>
+           -value <num>
+           [ -cells <library-cell-names> ]
+           [ -reset ]
+
+           or
+
+           num_flops -default <def_val>
+           [ -cells <library-cell-names> ]
+           [ -reset ]
+
+       NOTE: Please note the following points:
+
+       * You must specify the -to_clk argument while specifying the -from_clk
+       argument.
+
+       * You must specify the -to_domain argument while specifying the
+       -from_domain argument.
+
+Arguments
+       <src-clk-domain>
+           The domain name of the source clock.
+
+       <dest-clk-domain>
+           The domain name of the destination clock.
+
+       <src-clk-name>
+           Name of the source clock.
+
+       <dest-clk-name>
+           Name of the destination clock.
+
+       <dest-clk-period>
+           Period of the destination clock. The value is applicable to all the
+           crossings with destination clocks that have period less than or
+           equal to <destclk- period>.
+
+       <num>
+           The minimum number of flip-flops in a synchronizer chain for the
+           crossing between source clock of domain <src-clk-domain> / name
+           <srcclk- name> to the destination clock of domain <dest-clk-domain>
+           / name <dest-clk-domain> can have for Conventional Multi-Flop
+           Synchronization Scheme.
+
+           NOTE: The smallest value for <num> accepted by SpyGlass is 2.
+
+           For domain pairs not mentioned with this constraint, the number of
+           flops to be used for multi-flop synchronization is the value of the
+           parameter, num_flops, which is 2 by default.
+
+       <def_val>
+           The number of flip-flops for crossings not specified with the
+           num_flops constraint.
+
+       <library-cell-namese>
+           Space-separated list of library cell names. You can use wildcard
+           characters while specifying library cell names.
+
+           The following example shows the usage of the -cells argument:
+
+           num_flops -from_domain D1 -to_domain D2 -cells X_CELL -value 3
+
+           In this case, for crossings from D1 to D2, the X_CELL cell is
+           allowed to be a part of the synchronizer chain and there should be
+           minimum three such cells in the chain, including the destination
+           instance.
+
+       -reset
+           Applies the num_flops constraint on reset synchronizers with
+           respect to a clock, domain, or frequency.  NOTE: You cannot specify
+           the -from_clk/-from_domain arguments along with the -reset
+           argument.
+
+Example
+       Some of the examples of the num_flops constraint are as follows:
+
+       num_flops -from_clk clk1 -to_clk clk2 -value 3
+
+       The above specification specifies that for multi-flop synchronization,
+       at least three flip-flops should be used for the crossings between the
+       clocks, clk1 and clk2.
+
+       num_flops -from_domain D1 -to_domain D2 -value 3
+
+       The above specification specifies that for multi-flop synchronization,
+       at least three flip-flops should be used for the crossings between all
+       the clocks in domains, D1 and D2.
+
+       num_flops -to_period 20 -value 4
+
+       The above specification specifies that for all the crossings with
+       destination clocks that have period less than or equal to 20, at least
+       four flip-flops should be used for multi-flop synchronization.
+
+       num_flops -default 2
+
+       The above specification specifies that for all the clock crossings for
+       which the num_flops constraint is not specified, at least two flip-
+       flops should be used for multi-flop synchronization.
+
+Rules
+         The num_flops constraint is used by the following rules:
+
+           Clock_sync01 Clock_sync02 Clock_sync08 Clock_sync03a
+           Clock_sync03b Ac_handshake01 Clock_sync08a Clock_sync09
+           Ac_handshake02 Ac_cdc01a Ac_cdc01b Ac_cdc01c
+           Ac_cdc04a Ac_cdc04b Ac_cdc08 Propagate_Clocks
+           Ac_conv01 Ac_conv02 Ac_conv03 Ac_sync01
+           Ac_sync02 Ac_unsync01 Ac_unsync02 Reset_sync01
+           Reset_sync03 Reset_sync04 Ar_sync01 Ar_unsync01
+           Ac_glitch03
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      num_flops(1)

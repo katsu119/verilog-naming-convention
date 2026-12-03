@@ -1,0 +1,56 @@
+work(1)                 sg_shell options documentation                 work(1)
+
+
+
+NAME
+       work    -    Specifies the logical library directory for compilation of
+       Verilog/VHDL libraries.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option work <workdir_name>
+
+DESCRIPTION
+       This option specifies the logical library directory for compilation of
+       Verilog/VHDL libraries.
+
+       The default work directory is the WORK directory under the current
+       output directory. If the WORK directory does not exist in the current
+       output directory, SpyGlass creates this directory.
+
+       SpyGlass expects to find the working library in the WORK directory. If
+       you want to use a different working library in your own library
+       directory, you can specify its name using the work option.
+
+       To use the work option, you need to map the library name to its
+       physical location using the lib option, as described above.
+
+       NOTE: Libraries are platform-specific. For example, you cannot compile
+       on Sun platform, then use a library on Linux platform. If you switch
+       platforms, you need to delete the working library and other user-
+       defined VHDL libraries and rebuild them. Atrenta supplies versions of
+       all four default libraries for all supported platforms. These should
+       not need to be rebuilt.
+
+   To specify and map a working library
+       You can name a working library by entering the work option and name of
+       your working library followed by the lib option and map to the
+       libraryXs physical location.
+
+       For example, to use the working library work2, located in the directory
+       my_work_lib, enter:
+
+       sg_shell> set_option work work2 sg_shell> set_option lib work2
+       ~/my_work_lib
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                           work(1)

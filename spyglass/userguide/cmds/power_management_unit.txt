@@ -1,0 +1,23 @@
+power_management_unit(1)sg_shell commands documentatiopower_management_unit(1)
+
+
+
+NAME
+       power_management_unit
+           specifies power_management_unit constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         A power_management_unit is used to specify PMUs in the design.
+
+         A module must be declared as a power_management_unit for proper functioning
+         in this way.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29          power_management_unit(1)

@@ -1,0 +1,29 @@
+set_instance_for_activitsg_shell1commands doset_instance_for_activity_trace(1)
+
+
+
+   NAME
+       set_instance_for_activity_trace
+
+           specifies set_instance_for_activity_trace constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         Sets the instance for activity trace.  This is used by PESAE04 rule. By
+         default, if this constraint is not specified, PESAE04 rule dumps the trace
+         for the top design in the activity browser. Use this constraint to specify
+         additional hierarchies (using the -inst field) for which the activity
+         trace should be created.
+
+         Note:
+         its name changed to instance_trace after 4.3.0. Please refer instance_trace
+         for more information.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29set_instance_for_activity_trace(1)

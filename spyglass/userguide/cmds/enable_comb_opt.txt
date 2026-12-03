@@ -1,0 +1,27 @@
+enable_comb_opt(1)      sg_shell options documentation      enable_comb_opt(1)
+
+
+
+NAME
+       enable_comb_opt    -    Enables combinational optimisations in classic
+       flow during synthesis
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option enable_comb_opt yes
+
+DESCRIPTION
+       This option is used to enable combinational optimisations in classic
+       flow during synthesis
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                enable_comb_opt(1)

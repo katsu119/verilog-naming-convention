@@ -1,0 +1,25 @@
+no_atspeed(1)           sg_shell commands documentation          no_atspeed(1)
+
+
+
+NAME
+       no_atspeed
+           specifies no_atspeed constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The no_atspeed constraint is used to exclude flip-flops from being treated
+         as
+         launch and capture point even if they so qualify.
+
+         Used by : all transition coverage related rules.
+         Example : no_atspeed -name <du-name>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     no_atspeed(1)

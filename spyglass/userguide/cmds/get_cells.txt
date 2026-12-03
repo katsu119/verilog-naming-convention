@@ -1,0 +1,123 @@
+get_cells(1)            sg_shell commands documentation           get_cells(1)
+
+
+
+NAME
+       get_cells
+           creates a list of cells in the current design that match certain
+       criteria
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_cells [-filter expression] [-regexp | -exact ]  < patterns |
+       -of_objects objects >
+
+DESCRIPTION
+       The "get_cells" command creates a collection of cells in the current
+       design/instance that match certain criteria. The command returns a
+       collection if any cells match the patterns or -of_objects specification
+       and also pass the filtering criteria (if specified). If no objects
+       match the criteria, the empty string is returned
+
+       Following inputs can be provided to this command
+
+       1. < patterns > Matches cell names against patterns. Patterns can
+          include the wildcard characters "*" and "?" or regular expressions,
+          based on the -regexp option. Patterns can also include collection of
+          cell type. patterns and -of_objects are mutually exclusive
+
+       2. <-of_objects objects> Create collection of cells connected to
+          specified objects. Object specified could be pin names, collection
+          of pins, net names or collection of nets.
+
+       3. [-regexp | -exact] If '-regexp' switch is given then patterns are
+          seen as real regular expressions rather than simple wildcard
+          patterns. If '-exact' switch is given then simple pattern matching
+          is disabled. This is used when searching for objects that contain
+          the * and ? wildcard characters. '-exact' and '-regexp' are mutually
+          exclusive.You can use only one at a time.
+
+       4. [ -filter expression ] Filter collection with expression. For any
+          cells that match patterns (or objects),  the expression is evaluated
+          based on the cellXs attributes. If the expression evaluates to true,
+          the cell is included in the result
+
+RETURN VALUE
+       Returns an empty string or a collection of cells in case of successful
+       execution. The empty string is returned if nothing matched the
+       filtering criterion. In case of unsuccessful execution an error is
+       returned which can be trapped using catch command.
+
+EXAMPLES
+           sg_shell> set_pref dq_design_view_type du
+           du
+           sg_shell> get_cells
+           {Xinst_XX, Xinst_YX, Xinst_ZX}
+
+           sg_shell> get_cells inst_*
+           {Xinst_XX, Xinst_YX , Xinst_ZX}
+
+           sg_shell> get_cells Xregexp {inst.*}
+           {Xinst_XX, Xinst_YX , Xinst_ZX}
+
+           sg_shell> get_cells Xof_objects Xinst_X.AX
+           {Xinst_XX}
+
+           sg_shell> get_cells Xregexp Xof_objects Xinst_.*\.AX
+           {Xinst_XX, Xinst_YX, Xinst_ZX}
+
+           sg_shell> get_cells Xregexp Xof_objects [get_nets]
+           {Xinst_XX, Xinst_YX, Xinst_ZX}
+
+           sg_shell> get_cells Xregexp Xof_objects [get_pins inst_X.A]
+           {Xinst_XX}
+
+           sg_shell> define_user_attribute -class du_cell -type int intAttr
+           sg_shell> set_user_attribute [get_cells "inst_Y"] intAttr 10
+           set_user_attribute: info: setting attribute `intAttr' on object `inst_Y' with value `10'
+           sg_shell> get_cells  -filter {intAttr == 10}
+           {Xinst_YX}
+           sg_shell> get_cells -filter {is_sequential==true}
+           {Xinst_ZX}
+
+           sg_shell> get_cells {{\cstate_r_reg[0] } {\cstate_r_reg[1] } U6} -filter {is_blackbox==false}
+           {"\cstate_r_reg[0] ", "\cstate_r_reg[1] ", "U6"}
+           sg_shell> set_pref dq_design_view_type flat
+           flat
+           sg_shell> get_cells {{top.u_ctrl.U_CT.\cstate_r_reg[0] }}
+           {"top.u_ctrl.U_CT.\cstate_r_reg[0] "}
+
+           sg_shell> foreach_in_collection i [get_cells -filter {is_sequential == true}] {
+               puts "cell_name = [get_attribute $i full_name] (file: [get_attribute $i file_name], line: [get_attribute $i line_num])"
+           }
+           cell_name = {top.u_ctrl.U_CT.\cstate_r_reg[0] } (file: netlist.v, line: 47)
+           cell_name = {top.u_ctrl.U_CT.\cstate_r_reg[1] } (file: netlist.v, line: 48)
+           cell_name = top.u_ctrl.out_dvl1_reg (file: netlist.v, line: 29)
+           cell_name = top.u_ctrl.out_dvld_reg (file: netlist.v, line: 31)
+           cell_name = top.u_ctrl.U_CT.U9 (file: netlist.v, line: 55)
+
+           sg_shell> set_pref dq_design_view_type hier_flat
+           hier_flat
+           sg_shell> current_instance .
+           current_instance: info: current instance is the top-level of design `SISO'.
+           sg_shell> get_cells
+           {"SISO.comb_cloud_inst_2", "SISO.comb_cloud_inst_1", "SISO.icgc_inst", "SISO.sf_inst_2", "SISO.sf_inst_1"}
+           sg_shell> get_cells SISO.*.*
+           {"SISO.sf_inst_1.bbox_inst", "SISO.sf_inst_1.flop_inst_sf", "SISO.sf_inst_1.mux_inst_sf", "SISO.sf_inst_2.bbox_inst", "SISO.sf_inst_2.flop_inst_sf", "SISO.sf_inst_2.mux_inst_sf", "SISO.icgc_inst.and_inst_icgc", "SISO.icgc_inst.latch_inst_icgc"}
+           sg_shell> get_cells SISO.*.*.*
+           {"SISO.sf_inst_2.mux_inst_sf.leaf_mux_inst", "SISO.sf_inst_1.mux_inst_sf.leaf_mux_inst"}
+           sg_shell> current_instance sf_inst_1
+           {"SISO.sf_inst_1"}
+           sg_shell> get_cells *
+           {"SISO.sf_inst_1.bbox_inst", "SISO.sf_inst_1.flop_inst_sf", "SISO.sf_inst_1.mux_inst_sf"}
+           sg_shell> get_cells *.*
+           {"SISO.sf_inst_1.mux_inst_sf.leaf_mux_inst"}
+
+SEE ALSO
+       get_nets(1), get_ports(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      get_cells(1)

@@ -1,0 +1,31 @@
+translateIODelay(1)     sg_shell options documentation     translateIODelay(1)
+
+
+
+NAME
+       translateIODelay    -    To enable/disable translation of
+       set_input_delay/set_output_delay in sdc file to sgdc file during sdc to
+       sgdc translation
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option translateIODelay 1
+
+       sg_shell> set_goal_option translateIODelay 1
+
+DESCRIPTION
+       This option when set to a true value enables translation of
+       set_input_delay/set_output_delay in sdc files to sgdc files when SDC-
+       SGDC feaure is enabled
+
+SEE ALSO
+       sdc2sgdc
+
+
+
+sg_shell 5.6                      2025-05-29               translateIODelay(1)

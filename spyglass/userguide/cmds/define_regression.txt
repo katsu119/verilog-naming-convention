@@ -1,0 +1,40 @@
+define_regression(1)    sg_shell commands documentation   define_regression(1)
+
+
+
+NAME
+       define_regression
+           Used to define a regression setup containing goal(s)
+
+SCOPE
+       METHODOLOGY
+
+USAGE
+        define_regression  <regression_name> -goals <goal_list>
+
+DESCRIPTION
+       The "define_regression" command is used to define a regression run
+       setup with a given name. You can use the regression run similar to
+       normal goals using run_goal command.
+
+       1.  Goals for the regression run can be given with -goals switch in
+           regression run definition, -goals is mandatory switch for
+           regression run definition.
+
+OPTIONS
+       <regression_name>
+                   The first positional argument to define_regression command
+                   will be taken as regression run name and is a mandatory
+                   option.
+
+       -goals <goal_list>
+                   specify list of goals which you want to be part of this
+                   regression run.
+
+EXAMPLES
+SEE ALSO
+       run_goal(1)
+
+
+
+sg_shell 5.6                      2025-05-29              define_regression(1)

@@ -1,0 +1,145 @@
+require_path(1)         sg_shell commands documentation        require_path(1)
+
+
+
+NAME
+       require_path
+           specifies require_path constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The require_path constraint is used to define a connectivity check for
+       a path from a pin specified with the -from argument to a pin specified
+       with the -to argument.
+
+       NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was
+       requirePath.
+
+Policy dft, dft_dsm
+   Syntax
+       The syntax of the require_path constraint is as follows:
+           require_path
+               [-tag <condition-name> | -useTestmode | -use_shift |
+       -use_capture | -use_captureATspeed]
+               -from <from-pin-list>
+               -to <to-pin-list>
+               [-invert] [-noinvert]
+               [-parallel]
+               -path_type buffered | sensitized | sensitizable
+               [-undirected]
+
+   Arguments
+        -tag <condition-name>
+           (Optional) Specifies a condition name that is previously defined by
+           using the define_tag constraint.
+
+           This condition describes stimulation of circuit into a desired
+           state. Please note only one condition name can be defined in a
+           require_path specification. However, simulation for a given
+           condition name simulates all pin-value specification
+           simultaneously, whether defined directly by pinvalue specification,
+           or merge of other define_tag specifications.  The built-in power-
+           ground connections are also simulated in this process
+           automatically.
+
+           If the -tag argument is specified, an un-blocked path must exist
+           when the defined condition is simulated. If the -tag argument is
+           not specified, the require_path constraint defines a connectivity
+           check that requires a net connection to exist from pin(s) specified
+           with the -from argument to pin(s) specified with the -to argument.
+
+           A net connection means a net connection across hierarchical
+           boundaries between the specified start point and end-point(s) and
+           may only contain buffers or inverters.
+
+        -use_shift | -use_capture | -use_captureATspeed
+           For any of these modifiers, require_path simulates test mode of
+           that particular mode.
+
+           If -use_shift, -use_capture, or -use_captureATspeed argument is
+           specified, the constraint simulates all, shift, capture, or
+           captureAtspeed test_mode constraints, respectively.
+
+           If more than one of the -tag, useTestmode, -use_shift,
+           -use_capture, Or -use_captureATspeed arguments is specified, an
+           error condition occurs.  You should specify only one or none of
+           these modifiers with require_path constraint.
+
+        -from <from-pin-list>
+           These are the start-point nodes, in a circuit (as controlled by
+           effective current_design specification) for which a path is
+           searched after the circuit has been simulated by LE into the
+           desired state (with the -tag argument specified) or a net
+           connection is to be checked (without the -tag argument specified).
+
+           It can be a list of top-module port names, internal net names, or
+           terminal names.
+
+        -to <to-pin-list>
+           These are the end-point nodes, in a circuit (as controlled by
+           effective current_design specification) for which a path is
+           searched after the circuit has been simulated by LE into the
+           desired state (with the -tag argument specified) or a net
+           connection is to be checked (without the -tag argument specified).
+
+           It can be a list of top-module port names, internal net names, or
+           terminal names.
+
+        -invert | -noinvert
+           (Optional) These additional qualifiers mean that check is performed
+           to check a positive polarity or negative polarity path between the
+           two nodes.
+
+           If neither of these is specified, polarity is not relevant for such
+           paths.
+
+        -parallel
+           (Optional) Specifies that paths should be searched from a node in
+           the <from-pin-list> list to a node at the same relative position in
+           the <to-pin-list> list. Thus, the paths should be searched from the
+           first node in the <from-pin-list> list to the first node in the
+           <to-pin-list> list, and so on.
+
+           When you specify the -parallel argument, you need to specify the
+           exact same number of nodes in both the <from-pin-list> list and the
+           <to-pin-list> list. Otherwise, the constraint is not processed.  If
+           the -parallel argument is specified, the require_path constraint
+           assumes that paths should be searched from a node specified with
+           the -from argument to a node specified with the -to argument at the
+           same relative position.
+
+        -path_type buffered | sensitized | sensitizable
+           The -path_type argument accepts only the following predefined list
+           of values: buffered, sensitized, and sensitizable. The default
+           value of this qualifier is sensitizable.
+
+        -undirected
+           The undirected qualifier checks in both the directions, that is,
+           from -from node to -to node and then from -to node to -from node.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> require_path -tag s1 -from {{top.SEF}} -to {{top.U1.U3.inst_add.D}}
+               Path is traced from top.SEF through top.U1.U3.inst_add.D under
+               's1' simulation condition
+           Example2
+               sg_shell> require_path -tag s101 -from {{top.SEF[2:0]} {top.SFF}} -to {{top.FGT[3:0]}} -parallel
+               Above command is equivalent to following commands:
+               sg_shell> require_path -tag s101 -from {{top.SEF[2]}} -to {{top.FGT[3]}}
+               sg_shell> require_path -tag s101 -from {{top.SEF[1]}} -to {{top.FGT[2]}}
+               sg_shell> require_path -tag s101 -from {{top.SEF[0]}} -to {{top.FGT[1]}}
+               sg_shell> require_path -tag s101 -from {{top.SFF}}    -to {{top.FGT[0]}}
+
+   Rules
+        The require_path constraint is used by all Soc_02 and Soc_02_Info rules of dft policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   require_path(1)

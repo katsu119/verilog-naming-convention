@@ -1,0 +1,28 @@
+noispy(1)               sg_shell options documentation               noispy(1)
+
+
+
+NAME
+       noispy    -    Suppresses the generation of module schematic data.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option noispy 1
+
+       sg_shell> set_goal_option noispy 1
+
+DESCRIPTION
+       This option is same as the 'nosch' option except that the module
+       schematic is also not available in SpyGlass GUI with the noispy option.
+
+SEE ALSO
+       nosch
+
+
+
+sg_shell 5.6                      2025-05-29                         noispy(1)

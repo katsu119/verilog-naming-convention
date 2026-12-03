@@ -1,0 +1,25 @@
+enable_sim_models(1)    sg_shell options documentation    enable_sim_models(1)
+
+
+
+NAME
+       enable_sim_models    -
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option enable_sim_models yes
+
+DESCRIPTION
+       This option is used to enable synthesis of logic inside interfaces.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29              enable_sim_models(1)

@@ -1,0 +1,50 @@
+C-PRIMITIVE NAME     :  veDefParam
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Report violation if defparam statement is used in the 
+                        design 
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  defparam
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive will report a violation for every defparam statement used
+    in the design. This primitive will only report a violation if '-nodefparam'
+    is passed at the command line and if '-no_synth_celldefine' is specified at
+    command-line, primitive will not check on `celldefine modules     
+ 
+C-PRIMITIVE ARGUMENTS :
+    None   
+  
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+ 
+OUTPUT MESSAGE LOCATION :
+    Location of defparam statement.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for defparam statements.
+        $msg = "Parameter override using 'defparam' may not be synthesizable";
+        spyRegisterRule("Verilog", "NoDefParam", "",  "", "veDefParam",
+                        "Warning", $msg, 5, "", 1);
+
+    (b) Refer Atrenta Policy : lint, rule W510 
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

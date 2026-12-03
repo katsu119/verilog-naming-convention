@@ -1,0 +1,66 @@
+create_clock(1)         sg_shell commands documentation        create_clock(1)
+
+
+
+NAME
+       create_clock
+           specifies create_clock constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The create_clock command creates the clock for the design. It is
+       created in the current design and is applied to the specified value of
+       source objects. If you do not specify a source object, but gives a
+       clock name, a virtual clock is created. This ADC command corresponds to
+       the 'clock' SGDC command.
+
+Policy
+       Auto-Verify, Constraints, DFT, DFT_DSM, Power Estimation, ERC, Low
+       Power, and Clock-Reset
+
+Syntax
+       create_clock -period period_value [-name clock_name]
+            [-waveform egde_list] [-add] [port_pin_list]
+
+Arguments
+       -period
+           Use this argument to specify the clock field. This argument is
+           mandatory.
+
+       -name
+           Use this argument to specify the clock name. This argument
+           corresponds to the -tag field in the clock SGDC command.
+
+       -waveform
+           Use this argument to specify the rise and fall edge times of clock
+           waveform. This argument corresponds to the -edge field in the clock
+           SGDC command.
+
+       -add
+           Use this argument to specify whether to add a clock to the existing
+           clock or to overwrite the existing clock. Currently, sg_shell
+           ignores this argument.
+
+       port_pin_list
+           Use this argument to specify a list of ports and pins on which the
+           clock needs to be set.
+
+Examples
+       1)  The create_clock command can be used as follows:
+
+               sg_shell> create_clock -name clk_tag -period 20 clk
+
+       2)  The create_clock command fails in the following case:
+
+               sg_shell> create_clock -name clk_tag -period 20 clk_typo
+               create_clock: error: Rule `SGDC_clock01':
+               'clk_typo'[TopPort + Net + HierTerminal] not found on/withinmodule 'clkdiv_15'
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   create_clock(1)

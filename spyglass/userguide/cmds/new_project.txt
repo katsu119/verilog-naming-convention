@@ -1,0 +1,84 @@
+new_project(1)          sg_shell commands documentation         new_project(1)
+
+
+
+NAME
+       new_project
+           Starts a new project
+
+SCOPE
+       NONE
+
+USAGE
+       new_project <prj_name> [-projectwdir <path>] [-force]
+
+SYNOPSIS
+   Invocations
+           1. new_project <prj_name>
+
+           2. new_project <prj_name> -projectwdir <project_path>
+
+           3. new_project <prj_name> -force
+
+           4. new_project <prj_name> -projectwdir <project_path> -force
+
+           <prj_name>                           string specifying project name
+           <project_path>                       string specifying project work directory path
+
+   Return Values
+           None
+
+DESCRIPTION
+       The "new_project" command is used to start a new project with the
+       specified project name. You need to create a project as a first step
+       for design analysis inside sg_shell. The project stores design setup
+       information, and also the goal setup information, which is defined
+       during an interactive sg_shell session. Once the project is saved, it
+       can be loaded in subsequent sg_shell session, to start from where it
+       was left in the earlier session.
+
+       As you are running various goals inside the given project, its output
+       is saved on disk inside the project working directory. By default, the
+       project working directory is the same area from where the project file
+       is picked. However, you can specify your own working area using
+       -projectwdir option. There is a directory created with the name of
+       project, inside the project working directory, where the outputs of
+       various runs are stored.
+
+       The "new_project" command would fail if there is already some other
+       project open. It is required that you close any existing project using
+       "close_project" command, and then issue this command.
+
+OPTIONS
+       -projectwdir <project_path>
+                   specifies project work directory where the project output
+                   would be created. If not specified, directory where project
+                   file is to be created is taken as project work directory.
+                   Same project work directory can be used for multiple
+                   projects. sg_shell would create all its output directories
+                   inside project directory
+
+                   All intermediate directories in -projectwdir specification
+                   should be already present, else "new_project" command would
+                   fail. Also, the output area specified with -projectwdir
+                   should have write permission.
+
+       -force      removes already existing project (both the project file and
+                   the project directory) and starts a new project with same
+                   name. Be careful with -force option, as you may loose any
+                   previous run data.
+
+EXAMPLES
+           sg_shell> new_project new -projectwdir new_dir  # will create a project file new.prj in cwd
+                                                           # project output is stored inside new_dir/new
+           sg_shell> new_project new
+           new_project: error: please save and close the current project before opening any new project
+
+           sg_shell> new_project new -projectwdir new_dir -force
+
+SEE ALSO
+       open_project(1), close_project(1), save_project(1), current_project(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    new_project(1)

@@ -1,0 +1,90 @@
+force_scan(1)           sg_shell commands documentation          force_scan(1)
+
+
+
+NAME
+       force_scan
+           specifies force_scan constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The force_scan constraint is used to declare flip-flops as scannable
+       even if they do not so qualify.
+
+       NOTE: The force_scan constraint supports wildcard characters.
+
+POLICY
+       dft, dft_dsm
+
+SYNTAX
+       The syntax of the force_scan constraint is as follows:
+           force_scan
+               -name <du-name> | <reg-name>  |
+               -clock_control  <signal-name> |
+               -set_control    <signal-name> |
+               -reset_control  <signal-name>
+
+   Arguments
+        -name <du-name>
+           Specifies the name of the design unit in which all flip-flops are
+           to be treated as force_scan.
+
+           You can specify design units that are single flip-flop or design
+           units where one or more flip-flops are described besides other
+           logic.  Then, all flip-flops in the specified design unit are
+           included in force_scan.
+
+        -name <reg-name>
+           The name of a net that is connected to the output pin of a flip-
+           flop.
+
+           Then, the corresponding flip-flop is included in scan. You can
+           specify a simple net name or a hierarchical net name. The net
+           specified as simple net name is searched at the top-level. You can
+           specify a single net name or a space-separated list of net names.
+
+        <signal-name>
+           Flip-flops whose control pins (clock, set, or reset) are driven by
+           this signal are included in the scan. The <signal-name> argument
+           can have the following values:
+            CLOCK: For the clock_control option, if the <signal-name> argument
+           is driving
+                   CLOCK pin of the flip-flop.
+            SET  : For the set_control option, if the <signal-name> argument
+           is driving
+                   SET pin of the flip-flop.
+            RESET: For the reset_control option, if the <signal-name> argument
+           is driving
+                   RESET pin of the flip-flop
+
+EXAMPLE
+       Consider the following examples:
+
+           Example1
+               sg_shell> force_scan -name top.U11
+               All flip-flops inside block top.U11 will be treated as scannable
+               flip-flop.
+           Example2
+               sg_shell> force_scan -clock_control top.clk
+               All flip-flops whose clock pin is driven by top.clk will be
+               treated as scannable flip-flop.
+           Example3
+               sg_shell> force_scan -reset_control top.rst
+               All flip-flops whose asyn-reset pin is driven by top.rst will be
+               treated as scannable flip-flop.
+           Example4
+               sg_shell> force_scan -set_control   top.pre
+               All flip-flops whose async-set pin is driven by top.pre will be
+               treated as scannable flip-flop.
+
+RULES
+        The force_scan constraint is used by all dft and dft_dsm policy rules.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     force_scan(1)

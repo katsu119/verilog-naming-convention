@@ -1,0 +1,118 @@
+help(1)                 sg_shell commands documentation                help(1)
+
+
+
+NAME
+       help
+           Displays help for a particular command/item
+
+SCOPE
+       ANY
+
+USAGE
+        help [-verbose] [-list] [-methodology | -goals | -rules | -params | -sgdc | -reports | -options | -preferences] [pattern]
+
+SYNOPSIS
+   Mutually Exclusive Invocations
+           help command can be used in the following ways:
+
+           1.  help
+
+               o Shows a list of sg_shell specific commands
+               o Returns nothing
+
+           2.  help <command_pattern>
+
+               o Shows the help of commands matching "command_pattern"
+               o Returns nothing
+
+           3.  <command_name> -help
+
+               o Shows the help of command "command_name"
+               o Returns nothing
+
+           4.  help [-list] -methodology [meth_pattern]
+
+           5.  help [-list] -goals [goal_pattern]
+
+           6.  help [-list] -rules [rule_pattern]
+
+           7.  help [-list] -params [param_pattern]
+
+           8.  help [-list] -sgdc [sgdc_pattern]
+
+           9.  help [-list] -reports [report_pattern]
+
+           10. help [-list] -options [option_pattern]
+
+           11. help [-list] -preferences [variable_pattern]
+
+   Return Values
+       All invocations, when done without a pattern but using -list option,
+       return an array of strings specifying available values for the
+       requested category (like methodology, goals etc.).
+
+DESCRIPTION
+       "help" is like usual shell's help command. It is used to know the usage
+       of any sg_shell command/item. It can be used for any of the following
+       purposes:
+
+       1.  To show the list of commands under help
+
+       2.  To show the usage of a particular command
+
+       3.  To show the list of methodologies available
+
+       4.  To show the help of a particular methodology
+
+       5.  To show the list of goals available
+
+       6.  To show the help of a particular goal
+
+       7.  To show the list of rules available
+
+       8.  To show the help of a particular rule
+
+       9.  To show the list of parameters in current scope
+
+       10. To show the help of a particular parameter
+
+       11. To show the list of constraints in current scope
+
+       12. To show the help of a particular constraint
+
+       13. To show the list of reports available in current scope
+
+       14. To show the help of a particular report
+
+       15. To show the list of options in current scope
+
+       16. To show the help of a particular option
+
+       17. To show the list of recognized preference variables and help for
+           any particular preference variable(s)
+
+EXAMPLES
+           sg_shell> help new_project
+            new_project          # starts a new project
+
+            Usage:
+                new_project <prj_name> [-projectwdir <path>] [-force]
+
+           sg_shell> help -verbose new_project
+            new_project          # starts a new project
+
+            Usage:
+                new_project <prj_name> [-projectwdir <path>] [-force]
+             Options:
+                  -force                 # do not ask user for confirmation
+                  -projectwdir <path>    # directory to store all the project related data
+                  <project>              # project file name for the new project
+
+           sg_shell> current_goal rtl_handoff/dft_readiness/dft_latches
+           sg_shell> help -rules TA_*
+
+           -- shows help for rules TA_01,TA_02,TA_06,TA_07,TA_08
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29                           help(1)

@@ -1,0 +1,26 @@
+dont_save_deleted_waiversg_shell options documentadont_save_deleted_waivers(1)
+
+
+
+NAME
+       dont_save_deleted_waivers    -    dont_save_deleted_waivers option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option dont_save_deleted_waivers 1
+
+DESCRIPTION
+       remove deleted waivers in waiver file. If this option is enabled,
+       deleted waivers will not be dumped as comments
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29      dont_save_deleted_waivers(1)

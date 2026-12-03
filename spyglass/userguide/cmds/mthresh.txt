@@ -1,0 +1,42 @@
+mthresh(1)              sg_shell options documentation              mthresh(1)
+
+
+
+NAME
+       mthresh    -    Specifies the bit-count threshold for the compilation
+       of net/ variables in a design unit.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option  mthresh 1024
+
+DESCRIPTION
+       This option specifies the bit-count threshold for the compilation of
+       net/ variables in a design unit.
+
+       If the individual net/variable size (bit-count) is more than the
+       specified threshold, the module is not compiled and is treated as a
+       blackbox and the SYNTH_ERROR[5273] is flagged. To solve the problem,
+       specify the threshold value greater than or equal to the value
+       displayed in the error message. However, please note that this higher
+       value may not be feasible due to system memory size limitations.
+
+       NOTE: If handlememory option is specified the individual memory size is
+       reduced memory size.
+
+       The default setting is 4K bits.
+
+       NOTE: Starting from SpyGlass 3.9.2, the default value of mthresh has
+       changed from 128 bits to 4K bits.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                        mthresh(1)

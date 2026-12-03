@@ -1,0 +1,68 @@
+    
+C-PRIMITIVE NAME     :  vnCheckGatedClockAtTop
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Function to check if all the gated clocks are
+                        present in a single top level module
+
+DESIGN VIEW          :  FLATDU (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  gated clock at top
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This primitive checks if all the gated clocks are present in a 
+    single top level module. Following will make this rule report
+    violation:
+        1. Top-level module has clocks and they are not ports
+        2. Clocks are generated in more than one instance
+        3. All clocks are generated in a instance, but all output 
+           port of that instance are not clock port.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        None
+    
+    Argument Description:
+        Not Applicable
+       
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    IF (offending net is inside ILM, celldefine or library cells)
+        (%s) internal to module <ILM, celldefine or library cell name>
+    ELSE         
+        (%s) Hierarchial path-name of the clock violating the rule
+      
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the RTL statement where the violating
+    net is used or read for the first time.
+   
+OUTPUT SCHEMATIC:
+    In schematic path from the internally generated clock signal to
+    one of the instance pin which is triggered by the clock signal
+    will be highlighted.
+   
+EXAMPLES :
+    1.  This example illustrates how to check if all gated clocks
+        are generated in a single top level module.
+        $msg = "Gated clock '%s' not generated in a separate module at top-level";
+        spyRegisterRule(
+                "Verilog+Vhdl", "gateclkattop",  ")",  
+                "vnCheckGatedClockAtTop_Init", "vnCheckGatedClockAtTop",
+                "Guideline",$msg, 5, "", 1);
+
+    2.  Refer Atrenta Policy : openmore, rule GateClockAtTop
+    
+REVISION HISTORY :
+    Jan-24-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+

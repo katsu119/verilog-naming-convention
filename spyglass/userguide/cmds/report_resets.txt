@@ -1,0 +1,62 @@
+report_resets(1)        sg_shell commands documentation       report_resets(1)
+
+
+
+NAME
+       report_resets
+           reports properties of user specified resets in current design
+
+SCOPE
+       PROJECT
+
+USAGE
+       report_resets [<resets>] [-verbose]
+
+DESCRIPTION
+       The "report_resets" command is used to report properties of user
+       specified resets in current design.
+
+       Following options are supported with this command, none of which is
+       mandatory -
+
+       1. [<resets>] Collection of resets returned from command get_resets.
+          This command reports properties of resets in tabular format.
+
+       2. [-verbose] Displays verbose information about resets. If specified
+          it will report following properties of resets.
+
+              reset Name
+              Backref of reset
+              List of latches/flops being driven by reset(if at least one exists)
+
+          It is mandatory to run command 'propagate_resets' before
+          reports_resets, so that flops/latches driven by resets are reported.
+
+          If -verbose is not specified then below properties related to resets
+          would be reported -
+
+              reset Name
+              Backref of reset
+              List of latches/flops being driven by reset(if at least one exists)
+
+RETURN VALUE
+       None.
+
+       report_resets command fails in case of following situations if
+           -Design query view type selected is not flat.
+           -Flattened design view is not present.
+           -An improper collection (a collection which is not of resets as
+       returned by get_resets) of objects has been provided as input to
+       report_resets.
+
+EXAMPLES
+           sg_shell> report_resets              # reports properties of all user defined resets in current design
+
+           sg_shell> report_resets [get_resets rstName]  -verbose # reports verbose properties of resets in current design for which resetName is defined as rstName
+
+SEE ALSO
+       get_resets(1),propagate_resets(1),get_registers(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  report_resets(1)

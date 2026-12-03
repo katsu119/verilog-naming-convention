@@ -1,0 +1,24 @@
+prefer_tech_lib_for_du(1sg_shell options documentatioprefer_tech_lib_for_du(1)
+
+
+
+NAME
+       prefer_tech_lib_for_du    -    Enables higher preference of tech
+       library definitions over hdl definitions (for the lib cells specified
+       with this option) while resolving master of instances.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option prefer_tech_lib_for_du <libcell_list>
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         prefer_tech_lib_for_du(1)

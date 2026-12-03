@@ -1,0 +1,32 @@
+sdc2sgdcfile(1)         sg_shell options documentation         sdc2sgdcfile(1)
+
+
+
+NAME
+       sdc2sgdcfile    -    Specifies the file to save the output of
+       SDC-to-SGDC translation.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option sdc2sgdcfile <file>
+
+       sg_shell> set_goal_option sdc2sgdcfile <file>
+
+DESCRIPTION
+       This option specifies the file to save the output of SDC-to-SGDC
+       translation.
+
+       If the file specified by the sdc2sgdcfile option already exists, then
+       SpyGlass overwrites the existing file.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                   sdc2sgdcfile(1)

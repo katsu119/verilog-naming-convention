@@ -1,0 +1,32 @@
+abstract_searchpath(1)  sg_shell options documentation  abstract_searchpath(1)
+
+
+
+NAME
+       abstract_searchpath    -    In SoC flow specify this option to locate
+       block sgdc files during abstract model use run.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option abstract_searchpath { <dir_path1> <dir_path2> }
+
+DESCRIPTION
+       In SoC flow specify this option to locate block sgdc files during
+       abstract model use run. In case the block SGDC files is moved or
+       relocated to some other path,  please specify the new block SGDC path
+       with this option otherwise SpyGlass may flag SGDC_abstract_file03 rule
+       violation in such case.
+
+       Example set_option abstract_searchpath {./block1_sgdc/}
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            abstract_searchpath(1)

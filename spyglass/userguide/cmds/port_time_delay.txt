@@ -1,0 +1,58 @@
+port_time_delay(1)      sg_shell commands documentation     port_time_delay(1)
+
+
+
+NAME
+       port_time_delay
+           specifies port_time_delay constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the design units to be checked by the PortTimeDelay rule.
+
+Policy
+       Clock-Reset
+
+Syntax
+               current_design <du-name>
+               port_time_delay
+               -name <ptddu-name>
+               [ -ignore_instances <instance-list> ]
+               [ -ignore_ports <port-name-list> ]
+               [ -notimedelay_ports <ntdport-name-list> ]
+
+Arguments
+       <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs) under which you
+           are specifying the design unit <ptddu-name> to be checked.
+
+       -ignore_instances
+           (Optional) Allows you to specify a comma-separated hierarchical
+           name list <instance-list> of instances that should be ignored by
+           the PortTimeDelay rule, if found in the path.
+
+       -ignore_ports
+           (Optional) Allows you to specify a comma-separated name list
+           <portname- list> of ports of the design unit <ptddu-name> specified
+           with the -name argument that should be ignored by the PortTimeDelay
+           rule.
+
+       -notimedelay_ports
+           (Optional) Allows you to specify a comma-separated name list
+           <ntdport-name-list> of ports of the design unit <ptddu-name>
+           specified with the -name argument that should be checked for
+           unexpected time delay value by the PortTimeDelay rule.
+
+Rules
+       The port_time_delay constraint is used by the PortTimeDelay rule of the
+       SpyGlass CDC product.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                port_time_delay(1)

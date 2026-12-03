@@ -1,0 +1,60 @@
+
+C-PRIMITIVE NAME     :  vhNotInSens_Init
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function to check process sensitivity list is complete.
+
+DESIGN VIEW          :  SETUP
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  incomplete sensitivity list
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None  
+
+DETAILED DESCRIPTION :
+    This primitive flags a violation if a signal is read inside a
+    combinational process but is not included in the sensitivity list. 
+
+C-PRIMITIVE ARGUMENTS : 
+    None     
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) List of missing signals.
+
+OUTPUT MESSAGE LOCATION :
+    Line on which the process was used.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check signals in the process
+        sensitivity list.
+
+        $NotInSens_msg = "Process sensitivity list is incomplete. Signal(s) '%s' are/is needed";
+        spyRegisterRule(
+              "vhdl", "NotInSens", "(OpenMORE 5.5.5.1)",
+              "vhNotInSens_Init", "", "Rule", $NotInSens_msg,
+              10, "", 1);
+
+        The following VHDL code will give violation in this case:
+            t_PROC: process(clk, in1)
+              begin
+               if (clk'event and clk = '1') then
+                 out1 <= in1 & in2;
+               end if;
+              end process;
+                        
+                           
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+  

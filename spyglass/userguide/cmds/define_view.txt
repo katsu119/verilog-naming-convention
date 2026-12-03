@@ -1,0 +1,95 @@
+define_view(1)          sg_shell commands documentation         define_view(1)
+
+
+
+NAME
+       define_view
+           Used to define how the messages selected via define_filter should
+       be
+           shown to the user.
+
+SCOPE
+       ANY
+
+USAGE
+       define_view -name <view_name> [-header <header_string>] [-filter
+       <filter_name>] [-display <list_of_fields>] [-sort <list_of_fields>]
+       [-group <list_of_fields>]
+
+DESCRIPTION
+       The "define_view" command is used to define the sorting and grouping
+       criteria for a set of messages selected by the specified filter. This
+       command also defines which fields are displayed to the user.
+
+       The invocation "define_view" does not return anything.
+
+OPTIONS
+       -name <view_name>
+                   view name, later to be referred by "define_report" command.
+                   If the view with same name is already defined, it is
+                   overwritten with the current definition.
+
+       -header <header_string>
+                   header string for the current view.
+
+       -filter <filter_name>
+                   specify filter name as created using "define_filter"
+                   command. Messages filtered by given filter are part of the
+                   current view. If not specified, all messages become the
+                   part of the current view.
+
+       -display <list_of_fields>
+                   list of fields to be displayed. Allowed values are 'policy
+                   rule alias severityclass severitylabel weight file line
+                   message du'. The fields are displayed in the order
+                   specified in this option. If this option is not specified,
+                   then the default is 'rule alias severitylabel file line
+                   weight message'.
+
+                   If there is a grouping criteria specified, then you can
+                   skip displaying those fields, as all messages of a group
+                   would have same values for these grouped fields. Moreover,
+                   these grouped fields values are shown as part of the group
+                   header also.
+
+       -sort <list_of_fields>
+                   list of fields on the basis of which sorting is needed.
+                   Allowed values are 'message_id builtin policy rulegroup
+                   rule alias severityclass severitylabel weight file line
+                   message du'. There is no sorting done on messages by
+                   default. For string values, sorting is done alphabetically
+                   ascending in case-sensitive manner, whereas it is
+                   numerically ascending for numeric fields. However, for
+                   numeric field - weight, sorting is done in descending order
+                   of weight. In case of sorting based on severityclass, the
+                   order is FATAL, ERROR, WARNING & INFO. This difference is
+                   there for weight and severityclass, so that more severe
+                   messages come on the top after sorting.
+
+       -group <list_of_fields>
+                   list of fields on the basis of which grouping is needed.
+                   Allowed values are 'builtin policy rulegroup rule alias
+                   severityclass severitylabel weight file line message du
+                   goal sdcmode'. The filtered messages are first grouped as
+                   per grouping criteria, and then each group is sorted as per
+                   the sorting criteria. If grouping is done based on multiple
+                   fields, then each group has messages where those multiple
+                   fields have same value for all messages. Further, each
+                   group has a header containing the grouped fields values for
+                   the current group.
+
+EXAMPLES
+           sg_shell> define_view -name v1 -filter f1 -display "rule policy severitylabel message" -header "DISPLAY: rule policy severitylabel message"   # display specified fields for messages in 'f1' filter
+
+           sg_shell> define_view -name v2 -filter f1 -display "rule policy severityclass message" -sort "severityclass" -header "SORT: severityclass"    # sort messages in 'f1' filter as per severityclass
+
+           sg_shell> define_view -name v3 -filter f2 -display "rule policy severityclass message" -group "severityclass" -header "GROUP: severityclass"  # group messages in 'f2' filter as per severityclass
+
+           sg_shell> define_view -name v4 -display "rule policy severityclass message" -group "severityclass" -header "GROUP: severityclass"  # group all messages as per severityclass
+
+SEE ALSO
+       define_filter(1), define_report(1), write_report(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    define_view(1)

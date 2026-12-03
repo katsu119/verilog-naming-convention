@@ -1,0 +1,53 @@
+C-PRIMITIVE NAME     :  vhSepFSMLogic
+
+SUPPORT              :  Production
+
+LANGUAGE             :  VHDL
+
+PURPOSE              :  Checks if processes containing FSM logic and those 
+                        containing Non-FSM logic are mixed in same design unit.
+                          
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  mixed FSM Non-FSM logic, state machine
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive flags violation if the design unit has both type of process
+    blocks i.e those containing FSM logic and those containg Non-FSM logic.
+    FSM logic and Non-FSM should be in separate modules.
+ 
+C-PRIMITIVE ARGUMENTS :
+    None
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the process label. 
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the other process is defined
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check if process blocks with FSM logic
+        and Non-FSM logic are mixed in same module 
+        $msg = "Non-FSM process '%s' appears with FSM modules in the same architecture";
+        spyRegisterRule("vhdl", "SepFSMLogic",  "",
+                        "vhSepStateMachine_Init",
+                        "vhSepFSMLogic", "Guideline", $msg, 5, "", 1); 
+ 
+    (b) Refer Atrenta Policy : openmore, rule SepFSMLogic
+  
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

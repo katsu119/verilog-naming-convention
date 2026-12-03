@@ -1,0 +1,58 @@
+report_messages(1)      sg_shell commands documentation     report_messages(1)
+
+
+
+NAME
+       report_messages
+           Lists or reports messages of the messages contained in message
+       collection in basic format for quick view.
+
+SCOPE
+       PROJECT
+
+USAGE
+       report_messages < message_collection >
+
+SYNOPSIS
+   Invocations
+           report_messages command can be used in the following ways:
+
+           1. report_messages [get_messages]
+               o Reports the whole messages collection passed to it in basic format.
+
+           2. report_messages [filter_messages [get_messages -of_rule [get_rules LPSVM08A]] -object_filter { STRATEGY == ISO3 }]]
+               o Reports all the messages of rule LPSVM08A where strategy is 'ISO3' in basic format.
+
+           3. report_messages [get_messages -of_rule [get_rules LPSVM08A]]
+               o Reports all the messages of LPSV08A rule in basic format
+
+DESCRIPTION
+       The "report_messages" command lists or reports messages of the message
+       collection in basic format. The command expects an input message
+       collection which can be passed either through get_messages option or
+       using the other existing TCL Spyglass complaint commands like
+       filter_messages etc.
+
+       Following inputs can be provided to this command
+
+       1. <message_collection> This will be the input message collection that
+          will be decompiled. This will be useful to see the set of messages
+          returned by get_messages, filter_messages etc.
+
+RETURN VALUE
+       Lists or reports the collection of messages passed as input in basic
+       format in case of successful execution.
+
+EXAMPLES
+           sg_shell> report_messages [get_messages] -object_filter { DEST == top.wrapper.Z }
+
+           sg_shell> report_messages [get_messages -of_rule [get_rules LPSV]] -object_filter { DEST == top.wrapper.Z || SOURCE == top.wrapper.A }
+
+           sg_shell> report_messages [filter_messages [get_messages -of_rule [get_rules LPSVM08A]] -object_filter { STRATEGY == ISO3 }]]
+
+       "Note:" Please also refer to TCL procs and examples provided in the
+       SPYGLASS_HOME/examples/sg_shell/message_query
+
+
+
+sg_shell 5.6                      2025-05-29                report_messages(1)

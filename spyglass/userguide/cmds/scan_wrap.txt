@@ -1,0 +1,77 @@
+scan_wrap(1)            sg_shell commands documentation           scan_wrap(1)
+
+
+
+NAME
+       scan_wrap
+           specifies scan_wrap constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The scan_wrap constraint is used to specify blackbox design units or
+       instance that will be designed with scan wrappers.
+
+       Use of the scan_wrap constraint will cause the input pins of the
+       designated blackbox design unit or instance to be treated as
+       observable, output pins to be treated as controllable and inout pins to
+       be treated as both controllable and observable.
+
+       NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was
+       scanwrap.
+
+Policy dft, dft_dsm
+   Syntax
+       The syntax of the scan_wrap constraint is as follows:
+           scan_wrap
+               -name <du-name> | <instance-name>
+
+           NOTE: The scan_wrap constraint supports wildcard characters.
+
+   Arguments
+        -name <du-name>
+           The scanwrap design unit (black box) name.
+
+           The design unit must be a black box. That is, its definition must
+           not exist in the design or in the specified libraries, if any.
+
+           The design unit name <du-name> can be specified as module name (for
+           Verilog designs) or as entity name (for VHDL designs). For VHDL
+           designs, all architectures of the specified entity are considered.
+
+           You can specify a single design unit name or a space-separated list
+           of design unit names.
+
+        -name <instance-name>
+           The scanwrap design unit (black box) hierarchical instance name.
+
+           The master design unit of the specified instance must be a black
+           box. That is, its definition must not exist in the design or in the
+           specified libraries, if any.
+
+           You can specify a single instance name or a space-separated list of
+           instance names.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> scan_wrap -name mod_1
+               The above example will treat all instantiations of mod_1 in desing
+               as scan wrapped
+           Example2
+               sg_shell> scan_wrap -name top.inst_mod_1
+               The above example will treat inst_mod_1 instantiation of mod_1
+               inside top as scan wrapped. Other instantiations of mod_1 will not
+               be considered scan wrapped
+
+   Rules
+        The scan_wrap constraint is used by all dft and dft_dsm policy rules.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      scan_wrap(1)

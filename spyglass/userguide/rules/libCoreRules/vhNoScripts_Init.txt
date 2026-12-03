@@ -1,0 +1,60 @@
+
+C-PRIMITIVE NAME     :  vhNoScripts_Init
+
+SUPPORT              :  Obsolete
+                        New alternate primitive is vhNoScripts
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Disallows use of certain commands as pragmas
+
+DESIGN VIEW          :  SETUP (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive reports a violation if the code contains any of the
+    specified commands, preceeded by a pragma prefix (as specified by the
+    pragma option). The list of disallowed commands is specified by the user
+    in a <command-list>.
+    For example, if -pragma synopsys is specified at run-time and <command-list>
+    contains dc_script_begin, any occurrence of --synopsys dc_script_begin
+    will be flagged as a violation.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <command-list>
+
+    Argument Description:
+        <command-list> is a space separated list of commands which are not
+        allowed to be used as pragmas.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the offending pragma
+
+OUTPUT MESSAGE LOCATION :
+    At the line, which command is used as a pragma
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check for the use of the specific
+        commands as pragmas
+        $msg = "Command '%s' should not be used as a pragma";
+        spyRegisterRule(
+            "vhdl", "noCommandAsPragma", "",
+            "vhNoScripts_Init", "",
+            "Guideline",$msg, 2, "dc_script_begin dc_script_end", 1);
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft 

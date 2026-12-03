@@ -1,0 +1,36 @@
+// ===========================================================================
+// clocks.sgdc -- 设计约束示例: 时钟 / 复位
+// ---------------------------------------------------------------------------
+// 这是**约束**(design intent), 不是检查规则. 它告诉 SpyGlass:
+//   "这个模块里, clk_a / clk_b 是时钟; rst 是同步复位(低有效)"
+// 有了这些声明, 依赖它们的规则才能跑:
+//   - ClkName / ResetName (openmore)      —— 时钟/复位命名
+//   - Clock_* / Reset_* (clock-reset)     —— 时钟树、复位同步
+//   - CDC 系列 (clock/cdc 策略)           —— 跨时钟域
+// 没有声明时, ClkName / ResetName 会因为"识别不到时钟/复位"而 0 命中 ——
+// 这正好说明: SGDC 提供 "事实", 规则提供 "判断".
+//
+// 语法要点:
+//   current_design <du>      后面所有约束作用于该 design unit
+//   clock -name <sig> -period <n> [-domain <d>] ...
+//   reset -name <sig> [-sync|-async] [-value 0|1]
+// 反斜杠注释不合法, SGDC 用 // 注释 (Tcl/SGDC 通吃).
+// ===========================================================================
+
+// ---- 多时钟模块: G-040 的例子 ---------------------------------------------
+current_design cdc_multi_clock_bad
+clock -name clk_a -period 10
+clock -name clk_b -period 10
+
+// ---- 低电平有效的模块: G-042 的例子 ---------------------------------------
+current_design active_low_bad
+clock -name clk -period 10
+reset -name rst -sync -value 0      // 低电平有效 -> 应当叫 rst_n
+reset -name cs  -sync -value 0      // 低电平有效 -> 应当叫 cs_n
+reset -name irq -async -value 0     // 低电平有效 -> 应当叫 irq_n
+
+// ---- 多时钟域: 加上 -domain 后 CDC 类规则才有意义 ---------------------------
+// (示例, 这两个信号在 naming_bad.sv 里没有, 用到时请替换成真实设计)
+// current_design foo_to_bar_cdc_fifo
+// clock -name foo_clk -period 10 -domain foo
+// clock -name bar_clk -period 20 -domain bar

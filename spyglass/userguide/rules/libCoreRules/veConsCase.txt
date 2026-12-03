@@ -1,0 +1,122 @@
+C-PRIMITIVE NAME     :  veConsCase
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Checks the usage of same name for different language 
+                        constructs within same scope. 
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  same name
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    The primitive should check for the usage of same name with different cases 
+    for different language constructs within same scope. Name of a specific 
+    construct will be checked against names of some other specific(not all) 
+    consructs only, within the same scope. Following table describes clearly 
+    what other construct should be compared against a specific language 
+    construct.
+    -------------------------------------------------------------------------
+          First  Construct           |   Second Construct
+    -------------------------------------------------------------------------
+          signal                     |   all the constructs in the same scope
+                                         (signals/variables/ports/parameters/
+                                         function/task/instance/named-block)
+
+          variable                   |   all the constructs in the same scope
+                                         (signals/variables/ports/parameters/
+                                          function/task/instance/named-block)
+
+          port                       |   all the constructs in the same scope
+                                         (signals/variables/ports/parameters/
+                                          function/task/instance/named-block)
+
+          parameter                  |   all the constructs in the same scope
+                                         (signals/variables/ports/parameters/
+                                          function/task/instance/named-block)
+
+          module in instantiation    |   all modules/UDP's
+
+          instance in instantiation  |   all the constructs in the same scope
+                                         (signals/variables/ports/parameters/
+                                          function/task/instance/named-block/
+                                          module)
+
+          function                   |   all the constructs in the same scope
+                                         (signals/variables/ports/parameters/
+                                          function/task/instance/named-block)
+
+          task                       |   all the constructs in the same scope
+                                         (signals/variables/ports/parameters/
+                                          function/task/instance/named-block)
+
+          named-block                |   all the constructs in the same scope
+                                         (signals/variables/ports/parameters/
+                                          function/task/instance/named-block)
+
+          module                     |   all modules/UDP's
+
+          UDP                        |   all module/UDP's
+
+    Note : The name of the cunstructs (signal/variable/port/parameter/instance/
+           function/task/named-block) will also be checked against the name of 
+           the module containing the construct.
+
+    -------------------------------------------------------------------------
+    The 'scope' is defined by module/Udp, function, task and named block 
+    boundaries. The visibility of a construct defined in one scope is
+    restricted to the boundaries of that scope. If a scope is contained in
+    another, it makes the construct defined in the 'containing' scope also
+    visible in the 'contained' scope. Variables defined within parallel scopes
+    however will not be visible across boundaries. 
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        [conscase/(uniqnchar <integer>)]
+ 
+    Argument Description:
+        conscase 
+            Checks for the usage of same name with different cases within 
+            same scope.
+        uniqnchar <integer>
+            Checks for the usage of names with same first 'N' (specified number
+            of) characters. Where 'N' is specified by second argument <integer>
+
+        If no argument is passed to the primitive 'conscase' case is assumed
+        and the primitive will checks for the usage of same name with different
+        cases within same scope.   
+  
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) The name of the 'First Construct'
+    (%s) The name of the 'Second Construct'
+    (%s) FileName of 'Second Construct'
+    (%d) Line number of 'Second Construct' 
+ 
+OUTPUT MESSAGE LOCATION :
+    Line at which the 'First Construct' found. 
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how the check that the same name is not used 
+        with different case.  
+        $ConsCase_msg = "Name '%s' used with different case at different places (prior usage '%s' at file:%s, line:%d)";
+        spyRegisterRule("Verilog", "ConsCase", "",  "veConsCaseInit", "veConsCase",
+                        "Guideline", $ConsCase_msg, 5, "", 1); 
+
+    (b) Refer Atrenta Policy : openmore, rules ConsCase Uniq8Char
+   
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

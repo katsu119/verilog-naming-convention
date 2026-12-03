@@ -1,0 +1,25 @@
+set_instance_for_power(1sg_shell commands documentatiset_instance_for_power(1)
+
+
+
+NAME
+       set_instance_for_power
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         Specifies the name of the leaf level instance in the design for which
+         power has to be separately reported. In case there are specific instances
+         in the design for which the user wants the power information, it should
+         be specified using this constraint.
+
+Syntax
+          set_instance_for_power -instname <instance_name | instance_name_list>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29         set_instance_for_power(1)

@@ -1,0 +1,47 @@
+remove_adc(1)           sg_shell commands documentation          remove_adc(1)
+
+
+
+NAME
+       remove_adc
+           Used for removing constraint command
+
+USAGE
+       remove_adc [-id <idNum>] [<collection>]
+
+SYNOPSIS
+   Invocations
+           1.  remove_adc -id <idNum>
+
+           <idNum>                         integer specifying id of constraint command
+
+           2. remove_adc <collection>
+
+           <collection>                    collection get from get_adc command. See get_adc command help for more details on get_adc
+
+   Return Values
+           None
+
+DESCRIPTION
+       The "remove_adc" command is used to remove constraint command either on
+       the basis of command id or commands get from get_adc collection.
+
+       Note: If a global constraint is removed using remove_adc in goal scope
+       then it is also removed from global scope.
+
+OPTIONS
+EXAMPLES
+           sg_shell> remove_adc -id 1
+
+           The above command will remove constraint command having id as 1. A list of applicable constraint commands and their id can be seen using report_adc command.
+
+           sg_shell> remove_adc [get_adc]
+
+           The above command will remove adc command(s) get from get_adc command
+
+SEE ALSO
+       report_adc(1), get_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     remove_adc(1)

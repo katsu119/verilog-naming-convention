@@ -1,0 +1,107 @@
+get_pins(1)             sg_shell commands documentation            get_pins(1)
+
+
+
+NAME
+       get_pins
+           creates a list of pins in the current design that match certain
+       criteria
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_pins [-filter expression] [-regexp | -exact ]  < patterns |
+       -of_objects objects >
+
+DESCRIPTION
+       The "get_pins" command creates a collection of pins in the current
+       design/instance that match certain criteria. The command returns a
+       collection if any pins match the patterns or -of_objects specification
+       and also pass the filtering criteria (if specified). If no objects
+       match the criteria, the empty string is returned
+
+       Following inputs can be provided to this command
+
+       1. < patterns > Matches pin names against patterns. Patterns can
+          include the wildcard characters "*" and "?" or regular expressions,
+          based on the -regexp option. Patterns can also include collection of
+          pin type. patterns and -of_objects are mutually exclusive
+
+       2. <-of_objects objects> Create collection of pins connected to
+          specified objects. Object specified could be net names, collection
+          of nets cell names or collection of cells
+
+       3. [-regexp | -exact] If '-regexp' switch is given then patterns are
+          seen as real regular expressions rather than simple wildcard
+          patterns. If '-exact' switch is given then simple pattern matching
+          is disabled. This is used when searching for objects that contain
+          the * and ? wildcard characters. '-exact' and '-regexp' are mutually
+          exclusive. You can use only one at a time.
+
+       4. [ -filter expression ] Filter collection with expression. For any
+          pins that match patterns (or objects),  the expression is evaluated
+          based on the pinXs attributes. If the expression evaluates to true,
+          the pin is included in the result
+
+RETURN VALUE
+       Returns an empty string or a collection of pins in case of successful
+       execution. The empty string is returned if nothing matched the
+       filtering criterion. In case of unsuccessful execution an error is
+       returned which can be trapped using catch command.
+
+EXAMPLES
+           sg_shell> set_pref dq_design_view_type du
+           du
+           sg_shell> get_pins
+           {Xinst_A.AX, Xinst_A.BX, Xinst_A.ZX, Xinst_B.AX, Xinst_B.BX, Xinst_B.ZX}
+
+           sg_shell> get_pins *
+           {Xinst_A.AX, Xinst_A.BX, Xinst_A.ZX, Xinst_B.AX, Xinst_B.BX, Xinst_B.ZX}
+
+           sg_shell> get_pins Xregexp Xinst_A.*\.A.*X
+           {Xinst_A.AX}
+
+           sg_shell> get_pins Xof_objects [get_cells inst_A]
+           {Xinst_A.AX, Xinst_A.BX, Xinst_A.ZX}
+
+           sg_shell> define_user_attribute -class du_pin -type int intAttr
+           sg_shell> set_user_attribute [get_pin "inst_A.B inst_B.A"] intAttr 10
+           set_user_attribute: info: setting attribute `intAttr' on object `inst_A.B' with value `10'
+           set_user_attribute: info: setting attribute `intAttr' on object `inst_B.A' with value `10'
+           sg_shell> get_pins * -filter "intAttr == 10"
+           {Xinst_A.BX, Xinst_B.AX}
+
+           sg_shell> set_pref dq_design_view_type flat
+           flat
+           sg_shell> get_pins -of_objects {{top.u_ctrl.U_CT.\cstate_r_reg[0] }}
+           {"top.u_ctrl.U_CT.\cstate_r_reg[0] .Q", "top.u_ctrl.U_CT.\cstate_r_reg[0] .QN", "top.u_ctrl.U_CT.\cstate_r_reg[0] .D", "top.u_ctrl.U_CT.\cstate_r_reg[0] .CP"}
+           sg_shell> foreach_in_collection i [get_pins -of_objects {{top.u_ctrl.U_CT.\cstate_r_reg[0] }} -filter {direction==input}] {
+                         puts "pin_name = [get_attribute $i full_name] (file: [get_attribute $i file_name], line: [get_attribute $i line_num])"
+                     }
+           pin_name = {top.u_ctrl.U_CT.\cstate_r_reg[0] .D} (file: netlist.v, line: 47)
+           pin_name = {top.u_ctrl.U_CT.\cstate_r_reg[0] .CP} (file: netlist.v, line: 47)
+
+           sg_shell> set_pref dq_design_view_type hier_flat
+           hier_flat
+           sg_shell> current_instance icgc_inst
+           {"SISO.icgc_inst"}
+           sg_shell> get_pins *.Z
+           {"SISO.icgc_inst.and_inst_icgc.Z"}
+           sg_shell> get_pins *.Q*
+           {"SISO.icgc_inst.latch_inst_icgc.Q", "SISO.icgc_inst.latch_inst_icgc.QN"}
+           sg_shell> get_pins -filter {is_enable_pin == true}
+           {"SISO.icgc_inst.latch_inst_icgc.G"}
+           sg_shell> current_instance
+           current_instance: info: current instance is the top-level of design `SISO'.
+           sg_shell> current_instance sf_inst_1.mux_inst_sf
+           {"SISO.sf_inst_1.mux_inst_sf"}
+           sg_shell> get_pins -filter {is_mux_select_pin == true}
+           {"SISO.sf_inst_1.mux_inst_sf.leaf_mux_inst.S"}
+
+SEE ALSO
+       get_nets(1), get_cells(1), current_instance(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       get_pins(1)

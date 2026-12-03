@@ -1,0 +1,75 @@
+incdir(1)               sg_shell options documentation               incdir(1)
+
+
+
+NAME
+       incdir    -    Searches the specified path for include files.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option incdir <dir_path>
+
+DESCRIPTION
+       Searches the specified path for include files.
+
+       Your design may contain code that defines some frequently performed
+       action and is used in a number of modules in identical manner. Then,
+       Verilog allows you to separate out this common code in to a separate
+       source file and include this source file at required locations in the
+       design using the 'include compiler directive.
+
+       When using 'include files in Verilog, it is recommended to use relative
+       pathnames instead of absolute pathnames to ensure portability of the
+       include files.
+
+       To support this feature, SpyGlass requires you to specify the include
+       file with relative pathnames and use the incdir option to name the
+       directories that contain these files.
+
+       NOTE: If your incdir directory name includes wildcard characters (*, or
+       ?), the name should be enclosed in curly braces, and the wildcard
+       characters should be preceded by a backslash (\) to treate them as
+       literal. For example, if your incdir directory name is "abc*d", you
+       need to refer to it as {{abc\*d}}. However, if you want to refer to two
+       directories, for example "abc1d" and "abc2d", you can specify them
+       using SpyGlass pattern matching support, that is, you can specify
+       {{abc*d}} in this case.
+
+   To map the paths for one or more `include files
+       To tell SpyGlass where to find the directories containing your 'include
+       files, enter the incdir option followed by the paths to the
+       directories.
+
+       For example, to direct SpyGlass to an include file in the
+       "/mypath/globals" directory, enter:
+
+       sg_shell> set_option incdir /mypath/globals
+
+       SpyGlass first searches the current directory for the 'include files.
+       It then searches the directories specified by the incdir option in the
+       sequence in which you list them. SpyGlass returns an error message and
+       terminates if it cannot find all the required 'include files in your
+       directory structure.
+
+       When using the incdir option and relative pathnames, you cannot have
+       duplicate file names in the directory list. The file corresponding to
+       the second instance of the duplicate file name will never be read
+       because SpyGlass searches the directory structure until it finds the
+       first instance of the file and then stops.
+
+       To specify multiple directories in the incdir option, specify a space-
+       separated list of those directories, as shown in the following example:
+
+       sg_shell> set_option incdir "abc bcd xyz"
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                         incdir(1)

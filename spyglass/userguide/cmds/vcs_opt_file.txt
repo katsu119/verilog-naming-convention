@@ -1,0 +1,18 @@
+vcs_opt_file(1)         sg_shell options documentation         vcs_opt_file(1)
+
+
+
+NAME
+       vcs_opt_file    -    Specifies the file which will have options which
+       needs to be passed to VCS in UFE flow.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+SEE ALSO
+sg_shell 5.6                      2025-05-29                   vcs_opt_file(1)

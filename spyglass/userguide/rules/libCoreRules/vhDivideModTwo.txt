@@ -1,0 +1,64 @@
+
+C-PRIMITIVE NAME     :  vhDivideModTwo
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This function reports violation, if right operand of 
+                        division, modulo and remainder operation not static and 
+                        a power of two.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  non static RHS of division, modulo and remainder
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks if the RHS of division, modulo and rem operators
+    is static then it should be power of 2. If both LHS as well RHS of these
+    three operators is static then this rule does not perform check on it.
+    If the RHS is real or exponent then violation is flagged irrespective of
+    whether it is power of two or not.
+    If 'strict' option is specified in perl argument then the rule flag the
+    violation in subprogram body also.
+
+C-PRIMITIVE ARGUMENTS:
+    Argument Format:
+        [strict] 
+      
+    Argument Description:
+        [strict] - If specified, the rule will check inside the function body.
+        Default is to ignore function body.
+        
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Expression/Sub-Expression string. 
+
+OUTPUT MESSAGE LOCATION:
+    Line on which the  division, modulo or rem operators have a RHS which
+    is not a power of two or is not static. 
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustartes how to check if right operand of division, 
+        modulo and remainder operation not static and a power of two.
+
+        $msg = "Right operand of \"%s\" operator should be a power of 2";
+        spyRegisterRule(
+                 "vhdl", "DivideModTwo", "", "", "vhDivideModTwo",  "Warning",
+                 $msg, 5, "$strict", 1);
+
+    2. Refer Atrenta Policy : lint, rule DivideModTwo 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

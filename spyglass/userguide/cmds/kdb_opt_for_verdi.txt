@@ -1,0 +1,23 @@
+kdb_opt_for_verdi(1)    sg_shell options documentation    kdb_opt_for_verdi(1)
+
+
+
+NAME
+       kdb_opt_for_verdi -     Specify kdb gen options n Verdi flow
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option kdb_opt_for_verdi <value>
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29              kdb_opt_for_verdi(1)

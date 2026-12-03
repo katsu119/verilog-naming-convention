@@ -1,0 +1,96 @@
+operating_mode(1)       sg_shell options documentation       operating_mode(1)
+
+
+
+NAME
+       operating_mode    -    Enables setting value of special variable
+       SG_OPERATING_MODE for SGDC conditional compilation.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option operating_mode <values>
+
+       sg_shell> set_goal_option operating_mode <values>
+
+DESCRIPTION
+       This option is used to set the same SGDC file for different functional
+       and testing analysis modes. This can be achieved by compiling different
+       commands from the same SGDC file based on different conditions.
+
+       These conditions are represented by expressions made up using SGDC
+       variables and a given set of common logical operators. Spyglass enables
+       you to set the value of the special variable SG_OPERATING_MODE using
+       operating_mode option. This variable can also be set from within an
+       SGDC file (using setvar) or from the environment.
+
+       The order of precedence (from highest to lowest) for resolving multiple
+       definitions of the SG_OPERATING_MODE variable is given below:
+
+           1. SG_OPERATING_MODE variable set through the operating_mode option from sg_shell.
+
+           2. SG_OPERATING_MODE variable set through a local variable inside an SGDC file
+
+           3. SG_OPERATING_MODE variable set through environment variable.
+
+       For example :
+        sg_shell> set_option operating_mode 1
+
+        and SGDC file have the conditions:
+
+           setvar SG_OPERATING_MODE 2
+           if { $SG_OPERATING_MODE == 1} {
+               constraint xyz
+           } elseif { $SG_OPERATING_MODE == 2} {
+               constraint abc
+           }
+
+        In above case, constraint set "xyz" would be active since "operating_mode" option is set to "1".
+
+       Please note the following:
+
+       X If the condition given in the if statement is an invalid expression
+       then neither the then part nor the else part is interpreted.
+
+       X After providing the condition following the if keyword, you may or
+       may not give the then keyword. However, you must begin the then block
+       with a { on the same line.
+
+       X Both then and else blocks must always be enclosed within curly braces
+       ({}).
+
+       X It is mandatory to give the else keyword before the beginning of an
+       else block.
+
+       X The list operators (in and ni) can be used only when the RHS is a
+       list variable. A list variable is constructed automatically when its
+       value is a list of space-separated values. In this case the entire list
+       needs to be given in quotes.
+
+       For example:
+
+        sg_shell> set env(SG_OPERATING_MODE) "x x1 x2"
+        sg_shell> set_option operating_mode "x y z x1 x2"
+
+           if {"y" in $SG_OPERATING_MODE} then {
+               constraint abc
+           } else {
+               constraint xyz
+           }
+
+       In above case, since option "operating_mode" has preference over
+       "SG_OPERATING_MODE" environment variable setting, so constraint set
+       "abc" would be picked during conditional compilation.
+
+SEE ALSO
+       read_file -type sgdc
+
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                 operating_mode(1)

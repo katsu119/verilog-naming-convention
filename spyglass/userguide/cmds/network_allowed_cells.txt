@@ -1,0 +1,97 @@
+network_allowed_cells(1)sg_shell commands documentationetwork_allowed_cells(1)
+
+
+
+NAME
+       network_allowed_cells
+           specifies network_allowed_cells constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies cells that can be allowed or disallowed in clock trees (or
+       other trees).
+
+       NOTE: The network_allowed_cells constraint works for gate-level netlist
+       cells only; all other types of cells are ignored.
+
+Policy
+       Clock-Reset
+
+Syntax
+       The syntax for specifying the network_allowed_cells constraint is as
+       follows:
+               current_design <du-name>
+               network_allowed_cells
+               -name <name-list>
+               [ -type <type-list> ]
+               [ -from <from-list> ]
+               [ -disallow ]
+
+Arguments
+       <type-list>
+           Specifies whether only clock, reset, or both trees should be
+           checked.
+
+       <from-list>
+           Specifies a space-separated list of names of nets from which the
+           check should start.
+
+           You can use a combination of wildcard characters (X*X and X?X) when
+           specifying netlist cells, clock and/or reset trees, and nets.
+
+       -disallow
+           Indicates that the cells specified with the -name argument should
+           be disallowed. By default, the specified cells are the only cells
+           allowed in the network. If the -disallow argument is specified,
+           these cells are the only cells NOT allowed in the network.
+
+           If you supply the -type argument, you must also specify the clock
+           names, reset names, or both using the clock and reset constraints.
+           If you supply both the -type argument and the -from argument, the
+           -type argument overrides the -from argument.
+
+           If you do not supply both -type and -from arguments, the complete
+           design is checked for allowed/disallowed cells. For example,
+           consider the following:
+
+                   current_design top
+                   clock -name clk1
+                   network_allowed_cells -name A1234 -type clock
+
+           In this case, the Clock_Reset_check01 rule reports instances of
+           cells other than A1234 found in the clock tree of clock signal
+           clk1.
+
+Example
+       Now consider the following example:
+
+               current_design top
+               reset -name rst1
+               network_allowed_cells -name A1234 -type reset -disallow
+
+       In this case, the Clock_Reset_check01 rule reports instances of A1234
+       found in the reset tree of reset signal rst1.
+
+       Another example is as follows:
+               current_design top
+               network_allowed_cells -name A1234 -from w1 -disallow
+
+       In this case, the Clock_Reset_check01 rule reports instances of the
+       A1234 found in the fan-out tree of net w1.
+
+       NOTE: Only one network_allowed_cells constraint can be specified. If
+       you want to specify constraints for multiple clocks or resets, use a
+       single network_allowed_cells constraint.
+
+Rules
+       The network_allowed_cells constraint is used by the Clock_Reset_check01
+       rule of the SpyGlass CDC product.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29          network_allowed_cells(1)

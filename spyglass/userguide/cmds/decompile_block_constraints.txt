@@ -1,0 +1,27 @@
+decompile_block_constraisg_shell options documendecompile_block_constraints(1)
+
+
+
+NAME
+       decompile_block_constraints -  This is a boolean switch and requires no
+       argument.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option decompile_block_constraints 1
+
+DESCRIPTION
+        To decompile the block file specified in abstract_file command in the abstract file itself.
+        The same has facilitated so that individual abstract sgdc files may be ported from creation directory to separate directory under source control.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29    decompile_block_constraints(1)

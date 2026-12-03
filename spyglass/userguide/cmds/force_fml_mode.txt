@@ -1,0 +1,34 @@
+force_fml_mode(1)       sg_shell options documentation       force_fml_mode(1)
+
+
+
+NAME
+       force_fml_mode    -    forces the current run to proceed as if FML
+       logic is present in the design
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option force_fml_mode yes
+
+DESCRIPTION
+       This option is to debug the runtime impact of fml related checks even
+       if no FML logic is present in the design.
+
+       It is added to review impact of policies when run along with auto-
+       verify.  In such cases, we invoke extra APIs to skip FML objects for
+       these policies.  The purpose of this option is to determine the runtime
+       impact of these extra checks. By default, if there is no FML logic in
+       the complete design, we skip these checks. This option forces these
+       checks to happen even if no FML logic is present in the design.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                 force_fml_mode(1)

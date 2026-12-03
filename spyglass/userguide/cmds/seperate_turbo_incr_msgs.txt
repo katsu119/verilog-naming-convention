@@ -1,0 +1,27 @@
+seperate_turbo_incr_msgssg_shell options documentatseperate_turbo_incr_msgs(1)
+
+
+
+NAME
+       turbo    -    seperate_turbo_incr_msgs option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option seperate_turbo_incr_msgs 1
+
+DESCRIPTION
+       Disable clubbing of primary and secondory violations in
+       moresimple_turbo report in incremental mode to allow correct
+       categorization of new and pre-existing violations.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29       seperate_turbo_incr_msgs(1)

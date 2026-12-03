@@ -1,0 +1,30 @@
+abstract_file_name_stylesg_shell options documentatabstract_file_name_style(1)
+
+
+
+NAME
+       abstract_file_name_style   -    The option generates file name parallel
+       to elab names by removing the parameter info. The same has been
+       facilitated so that user finds short names generated for the abstracted
+       file.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option abstract_file_name_style no
+
+DESCRIPTION
+       The option generates file names parallel to elab names by removing the
+       parameter info. The same has been facilitated so that user finds short
+       names generated for the abstracted file.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29       abstract_file_name_style(1)

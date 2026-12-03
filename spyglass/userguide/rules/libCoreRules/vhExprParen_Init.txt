@@ -1,0 +1,58 @@
+
+C-PRIMITIVE NAME     :  vhExprParen_Init
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive reports violation if expression is not 
+                        properly parenthesized.
+
+DESIGN VIEW          :  SETUP
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  expression parenthesis
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks the expressions present in the design.
+    And report violation if the expression is not parenthesized at same operator
+    precedence level.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        space-separated list of numbers        
+      
+    Argument Description:
+        These numbers denotes Syntax or Synthesis Error messages number of 
+        built-in rules.See BuiltInMessages.pdf for get list of this numbers.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    None
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which expression was not properly parenthesized
+ 
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example shows how we check properly not parenthesized expressions,
+        
+         $ExprParen_msg = "Parentheses recommended to clarify evaluation order";
+         spyRegisterRule(
+                   "vhdl", "ExprParen",  "(OpenMORE 5.6.5.1)",
+                   "vhExprParen_Init", "", "Guideline", 
+                   $ExprParen_msg, 2, "", 1);
+
+    2. Refer Atrenta Policy : openmore, rule ExprParen
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

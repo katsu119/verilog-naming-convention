@@ -1,0 +1,59 @@
+report_option(1)        sg_shell commands documentation       report_option(1)
+
+
+
+NAME
+       report_option
+           report options in tabular format
+
+SCOPE
+       PROJECT, GOAL
+
+USAGE
+       report_option [ get_option ]
+
+       report_option [ get_goal_option ]
+
+       report_option [ get_run_option ]
+
+DESCRIPTION
+       The "report_option" command is used to display options in tabular
+       format.
+
+       Following commands without arguments can be provided as input to this
+       command, one of these commands is mandatory to provide as input to this
+       command :
+
+       1.  get_option  : to display options set in project in tabular format.
+
+       2.  get_goal_option  : to display options set in goal scope in tabular
+          format.
+
+       3.  get_run_option  : to display options to be used while during run in
+          tabular format.
+
+EXAMPLES
+           Example :
+
+           sg_shell> report_option
+           report_option: error: invalid usage (mandatory options missing, or wrong combination of options)
+           Try `report_option -help' for more details.
+           sg_shell> get_option
+           language_mode mixed enable_save_restore 1 enable_save_restore_builtin true
+           sg_shell> report_option [ get_option ]
+           Options set in current context:
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           Option Name                 Current Value
+           ===============================================================================
+           language_mode               mixed
+           enable_save_restore         1
+           enable_save_restore_builtin true
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           sg_shell>
+
+SEE ALSO
+       get_option(1),get_goal_option(1),get_run_option(1),report_parameter(1),get_parameter(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  report_option(1)

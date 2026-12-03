@@ -1,0 +1,33 @@
+disable_le_levelize(1)  sg_shell options documentation  disable_le_levelize(1)
+
+
+
+NAME
+       disable_le_levelize    -    disables levelization during logic engine
+       evaluation
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option disable_le_levelize yes
+
+DESCRIPTION
+       This option is used to disable levelization during logic engine (LE)
+       evaluation.  By default, LE works on the levelized flat netlist, and
+       processes events for nets with lower logic level earlier compared to
+       those with higher logic level.
+
+       Since this is new support, so this option has been added to get the
+       older behavior where LE works on events in a queue fashion where event
+       generated earlier is processed first.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            disable_le_levelize(1)

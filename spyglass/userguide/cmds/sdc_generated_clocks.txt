@@ -1,0 +1,30 @@
+sdc_generated_clocks(1) sg_shell options documentation sdc_generated_clocks(1)
+
+
+
+NAME
+       sdc_generated_clocks    -    dump generated clocks uncommented in SGDC.
+
+TYPE
+       SGCL_STR
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option sdc_generated_clocks  yes
+
+DESCRIPTION
+       This parameter is used to dump generated clocks uncommented in sgdc.
+
+       Also these clocks will be availble to sgdc in the same run.  By default
+       generted clocks having same domain if not given on bbox are dumped in
+       commented form. Set this switch to yes for dumping all generated clocks
+       in uncommented form.
+
+SEE ALSO
+       sdc_generated_clocks.dat
+
+
+
+sg_shell 5.6                      2025-05-29           sdc_generated_clocks(1)

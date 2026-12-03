@@ -1,0 +1,21 @@
+set_black_box_parameterssg_shell commands documentaset_black_box_parameters(1)
+
+
+
+NAME
+       set_black_box_parameters
+
+          Specifies set_black_box_parameters constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         Internal use for 1-Team-Gensys Power product only
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29       set_black_box_parameters(1)

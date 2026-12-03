@@ -1,0 +1,20 @@
+fifo(1)                 sg_shell commands documentation                fifo(1)
+
+
+
+NAME
+       fifo
+           specifies fifo constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         fifo constraint is used for specifying a fifo.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                           fifo(1)

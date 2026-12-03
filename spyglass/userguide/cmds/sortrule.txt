@@ -1,0 +1,123 @@
+sortrule(1)             sg_shell options documentation             sortrule(1)
+
+
+
+NAME
+       sortrule    -     Specifies the sort order for messages in SpyGlass
+       reports.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option sortrule <value>
+
+       sg_shell> set_goal_option sortrule <value>
+
+DESCRIPTION
+       SpyGlass provides a predefined sorting order of messages in the
+       SpyGlass reports. By default, the messages are first sorted based on
+       their severity, followed by their rule name, and for a given rule, by
+       their file and line.
+
+       You can specify your own message sorting order based on message
+       components using the sortrule option.
+
+       The syntax of the <value> for sortrule option is as follows:
+
+   sg_shell> set_option sortrule <language>+<rule-name>+<sort-order>
+       NOTE: There are no spaces between the value format, more then one
+       values can be specified by seprating them with spaces.
+
+        Where:
+         X <language> is the rule language. You can specify the value of
+         <language> to be Verilog, VHDL, Mixed or Verilog+VHDL. The rule for
+         which message sorting order is being defined must be registered for
+         the specified language. If the rule is specified for both languages,
+         you can optionally specify only one of the languages if you want to
+         specify the message sorting order for only that language.  X
+         <rule-name> is the rule name X <sort-order> is the user-defined sort
+         order and is defined in the following format:
+             <arg-number><arg-type><arg-sort-order> =back
+
+          Where:
+             X <arg-number> is the argument number.  To get the argument
+             number, refer the rule message template in the Policy ruledeck
+             file. For example, the LPFSM16 rule of the SpyGlass LowPower
+             policy has the following message template:
+                     Attribute '%1' found on enumerated type '%2' used for
+             encoding FSM states Thus, the first argument is the attribute
+             name and is specified as 1. The second argument is the state
+             variable name and is specified as 2.  Refer the corresponding
+             rules reference document for explanation of the rule message
+             arguments.
+
+             X <arg-type> is the argument type.
+
+             In the above example, the argument type for both arguments is
+             string and is specified as s. The other possible argument types
+             are numerals (specified as n) and enumerated types (specified as
+             e).
+
+             X <arg-sort-order> is the argument value sorting order as
+             ascending (specified as a) or descending (specified as d).
+
+         Consider the following example:
+
+         sg_shell> set_option sortrule Verilog+R1+2sa+1nd+3e/val1/val2/val3
+
+         The above specification indicates that it defines the message sorting
+         order of rule named R1 in the Verilog mode. Further, the message
+         sorting order is as follows:
+
+         1. First, sort the messages by 2sa, that is, sort by the value of the
+         second argument (2) which is a string argument (s) in ascending order
+         (a).
+
+         2. For messages with the same second argument value, sort by 1nd,
+         that is, sort by the first argument (1) which is a numeral argument
+         (n) in descending order (d).
+
+         3. For messages with the same first argument value, sort by 3e/
+         val1/val2/val3, that is, sort by the third argument (3) which is an
+         enumerated type argument (e) based argument values val1, val2, and
+         val3 in that order.
+
+         In addition to the argument-based sorting orders described above, you
+         can specify message sorting order by file (specified as f) and by
+         line number (specified as l), both in either ascending order
+         (specified as a) or descending order (specified as d). Thus, fd means
+         that sort the messages by file name in descending order. la means
+         that sort by line number in ascending order.
+
+         Consider the sortrule specification in the above example with
+         addition values as follows:
+
+         sg_shell> set_option sortrule
+         Verilog+R1+2sa+1nd+3e/val1/val2/val3+fd+la
+
+         This specification means that any sorting after the argument-based
+         sorting will be done first by file names in descending order and then
+         by line numbers in ascending order.
+
+         By default, the argument values are sorted in a case-sensitive
+         manner.  Specify i (for ignore case) to indicate that the argument
+         values are to be sorted in a case-insensitive manner. Consider the
+         following example:
+
+         sg_shell> set_option sortrule
+         Verilog+R1+2sai+1nd+3e/val1/val2/val3+fdi+la
+
+         The above specification indicates that argument-based sorting
+         indicated by 2sa and file-based sorting indicated by fd should be
+         performed in a case-insensitive manner.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                       sortrule(1)

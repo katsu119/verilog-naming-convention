@@ -1,0 +1,60 @@
+aggregate_report(1)     sg_shell options documentation     aggregate_report(1)
+
+
+
+NAME
+       aggregate_report    -    Specifies the aggregate report format type(s)
+       to be generated.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option aggregate_report { <report_type_list> }
+
+DESCRIPTION
+       This option is used to specify the aggregate report format type(s) to
+       be generated in batch console mode.
+
+       The aggregate report types supported in "aggregate_report" command are
+       -
+
+          1.  project_summary
+
+          2.  datasheet
+
+          3   dashboard
+
+       You can specify more then one aggregate report types to be generated
+       after batch console run.
+
+       NOTE: To specify configuration file path containing project/dump
+       directory names where data for aggregate report is present, please
+       specify config file path using command 'aggregate_report_config_file'.
+
+       NOTE: To override default output directory name (which is
+       "<projectwdir>/<prj_name>/<top_name>/aggregated_report") where given
+       report(s) will be generated, please provide aggregate report directory
+       name using 'aggregate_reportdir' command.
+
+       For example:
+
+           sg_shell> set_option aggregate_report { project_summary dashboard }
+           sg_shell> set_option aggregate_report_config_file { config_file }
+           sg_shell> set_option aggregate_report  { ./my_aggregate_outputdir }
+
+       If the above settings is given in some project file then after running
+       goals on the project in batch console mode it will generate
+       project_summary and dashboard report(s) (using the project/dump
+       directory name specified in file named 'config_file') in the directory
+       specified with aggregate_reportdir option.
+
+SEE ALSO
+       aggregate_report_config_file, aggregate_reportdir
+
+
+
+sg_shell 5.6                      2025-05-29               aggregate_report(1)

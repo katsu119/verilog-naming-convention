@@ -1,0 +1,65 @@
+report_style(1)         sg_shell options documentation         report_style(1)
+
+
+
+NAME
+       report_style    -    Enables customization of report format.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option report_style <value>
+
+       sg_shell> set_goal_option report_style <value>
+
+DESCRIPTION
+       Enables you to customize the report format according to your
+       requirements. The <value> can take the following values:
+
+       [flat | grouped] | [display_msgid | hide_msgid] | [display_rulegroup |
+       hide_rulegroup] | display_taggroup | display_sdcgroup |
+       print_severity_based_header | group_by_msg_tree_category
+
+       NOTE: You can specify only one option from each set of options
+       (mentioned above) in a given run.
+
+       X The grouped option groups the content of the report (for example, by
+       templates).
+       X The display_msgid option enables the display of the message index
+       column in the reports.
+       X The hide_msgid option hides the message index column in the reports.
+       X The display_rulegroup option allows grouping of rule messages in the
+       reports by rule group.
+       X The hide_rulegroup option disallows grouping of rule messages by rule
+       group in the report.
+       X The display_taggroup option allows grouping of rule messages by tag
+       group in the report.
+       X The display_sdcgroup option allows grouping of rule messages by sdc
+       group in the report.
+       X The print_severity_based_header option prints severity based counts
+       in report header.
+       X The default values of the report_style option are grouped,
+       display_msgid, and hide_rulegroup.
+
+       If conflicting options are specified:
+
+       sg_shell> set_option report_style { hide_msgid display_msgid }
+
+       then the last specified option is considered effective (in this
+       example, display_msgid is the last specified option).
+
+       Consider the following example that sets the report_style option as
+       hide_msgid:
+
+       sg_shell> set_option report_style hide_msgid
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                   report_style(1)

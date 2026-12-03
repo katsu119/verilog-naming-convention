@@ -1,0 +1,22 @@
+false_path(1)           sg_shell commands documentation          false_path(1)
+
+
+
+NAME
+       false_path
+           specifies false_path constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The false_path constraint enables the user to input false paths that are to
+         be
+         excluded from at-speed testing.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     false_path(1)

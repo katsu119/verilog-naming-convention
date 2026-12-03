@@ -1,0 +1,25 @@
+report_ilm_violations(1)sg_shell options documentationreport_ilm_violations(1)
+
+
+
+NAME
+       report_ilm_violations    -    violations on abstracted block and
+       having rtlc_ilm in their message will be reported.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+       report_ilm_violations    -    violations on abstracted block and having
+       rtlc_ilm in their message will be reported.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          report_ilm_violations(1)

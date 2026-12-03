@@ -1,0 +1,67 @@
+compare_collections(1)  sg_shell commands documentation compare_collections(1)
+
+
+
+NAME
+       compare_collections
+           Used to compare two collections, returning 0 if they match
+
+SCOPE
+       PROJECT
+
+USAGE
+       compare_collections  [-order_dependent] <collection1> <collection2>
+
+DESCRIPTION
+       The "compare_collections" command is used to compare the contents of
+       two collections. The behavior of this command is somewhat similar to
+       the string compare (strcmp) function in a way that it returns 0 in case
+       collection1 and collection2 match and any other integer in case of mis-
+       match.
+
+       By default, the order of the objects in collection1 and collection2
+       does not matter. But if you use the [-order_dependent] option, then
+       the order of objects in both collections are also matched.
+
+       An empty string ("") is equivalent to an empty collection - collection
+       of size 0 with no objects. So if two empty collections (strings) are
+       compared, the comparison succeeds i.e the result is "0".
+
+       Following inputs can be provided to this command
+
+       1. [-order_dependent]  Specifies that order of objects in the
+          collections are to be considered during comparison
+
+       2. <collection>  Specifies the first collection to be compared
+
+       3. <collection>  Specifies the second collection to be compared
+
+RETURN VALUE
+       Returns an integer value with '0' indicating a match and any other
+       number indicating a mis-match. In case of an unsuccessful execution an
+       error is returned which can be trapped using the catch command.
+
+EXAMPLES
+           sg_shell> append_to_collection obj1 [get_cells U*]
+           {"U0", "U1", "U2", "U3"}
+           sg_shell> append_to_collection obj1 [get_nets N*]
+           {"U0", "U1", "U2", "U3", "N0", "N1", "N2", "N3"}
+           sg_shell> append_to_collection obj2 [get_nets N*]
+           {"N0", "N1", "N2", "N3"}
+           sg_shell> append_to_collection obj2 [get_cells N*]
+           {"N0", "N1", "N2", "N3", "U0", "U1", "U2", "U3"}
+           sg_shell> compare_collections $obj1 $obj2
+           0
+           sg_shell> compare_collections $obj1 $obj2 -order_dependent
+           -4
+           sg_shell> compare_collections "" $obj2
+           -1
+           sg_shell> compare_collections "" ""
+           0
+
+SEE ALSO
+       foreach_in_collection(1), sizeof_collection(1), append_to_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29            compare_collections(1)

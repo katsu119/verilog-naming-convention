@@ -1,0 +1,23 @@
+lint_functional_mode(1) sg_shell options documentation lint_functional_mode(1)
+
+
+
+NAME
+       lint_functional_mode
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option lint_functional_mode yes
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           lint_functional_mode(1)

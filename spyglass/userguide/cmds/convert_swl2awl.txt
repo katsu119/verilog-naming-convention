@@ -1,0 +1,42 @@
+convert_swl2awl(1)      sg_shell commands documentation     convert_swl2awl(1)
+
+
+
+NAME
+       convert_swl2awl
+           converts waiver commands specified in an input file to
+       corresponding awl commands in the specified output file.
+
+SCOPE
+       PROJECT
+
+USAGE
+       convert_swl2awl [<input_swl_file>] [<output_awl_file>]
+
+DESCRIPTION
+       The "convert_swl2awl" command is used to convert the waiver commands in
+       an input file to corresponding awl commands in the specified output
+       file.
+
+       Following option(s) are to be provided with this command. All are
+       mandatory. -
+
+       1.  [<input_swl_file>] Input swl file which is normally passed in batch
+           run to spyglass. See examples below.
+
+       2.  [<output_awl_file>] Output file specified by the user where all the
+           corresponding awl commands are dumped. See examples below.
+
+EXAMPLES
+           Example 1--
+
+           sg_shell> convert_swl2awl test.swl test.awl
+
+           The file test.awl is output containing corresponding awl commands.
+
+SEE ALSO
+       convert_sgdc2adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                convert_swl2awl(1)

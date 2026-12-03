@@ -1,0 +1,33 @@
+nopreserve(1)           sg_shell options documentation           nopreserve(1)
+
+
+
+NAME
+       nopreserve    -   Forces SpyGlass to remove hanging/unconnected
+       instances and nets.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option nopreserve true
+
+DESCRIPTION
+       This option forces SpyGlass to remove hanging/unconnected instances and
+       nets.  The SpyGlass RTL synthesis engine normally retains hanging nets
+       (open ended interconnections among logic gates) and hanging/
+       unconnected instances. If you want to remove these instances and nets
+       in your design in order that the result matches that of your main
+       synthesis engine, you can do so by supplying the nopreserve option.
+       Preserving all instances and nets makes it easier for you to relate
+       inferred logic back to your source code.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                     nopreserve(1)

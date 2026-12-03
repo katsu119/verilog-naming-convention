@@ -1,0 +1,21 @@
+inferblackbox_rtl(1)    sg_shell options documentation    inferblackbox_rtl(1)
+
+
+
+NAME
+       inferblackbox_rtl    -   This option has been deprecated starting
+       SpyGlass release 4.5.0
+
+TYPE
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       This option has been deprecated starting SpyGlass release 4.5.0. Please
+       use option 'inferblackbox' instead.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29              inferblackbox_rtl(1)

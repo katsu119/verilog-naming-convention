@@ -1,0 +1,18 @@
+skip_rules_file(1)      sg_shell options documentation      skip_rules_file(1)
+
+
+
+NAME
+       skip_rules_file    -    Specifies the file containing rules to be
+       skipped in sg2vclp waiver migration flow.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+SEE ALSO
+sg_shell 5.6                      2025-05-29                skip_rules_file(1)

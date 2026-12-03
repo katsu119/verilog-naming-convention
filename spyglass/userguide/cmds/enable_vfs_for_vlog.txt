@@ -1,0 +1,30 @@
+enable_vfs_for_vlog(1)  sg_shell options documentation  enable_vfs_for_vlog(1)
+
+
+
+NAME
+       enable_vfs_for_vlog     -    Enables the VFS for precompiling Verilog
+       library.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_vfs_for_vlog true
+
+DESCRIPTION
+       This option is used to enable VFS for precompiling Verilog library,
+       which precompiles and dumps the design under specified working
+       directory with 'work' option as a single sdb file.
+
+       By default, the VFS for precompiling Verilog library is not enabled.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            enable_vfs_for_vlog(1)

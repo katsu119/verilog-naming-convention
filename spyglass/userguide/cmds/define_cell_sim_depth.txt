@@ -1,0 +1,55 @@
+define_cell_sim_depth(1)sg_shell options documentationdefine_cell_sim_depth(1)
+
+
+
+NAME
+       define_cell_sim_depth    -    Specifies the threshold limit for logic
+       evaluation of synthesis macros
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option define_cell_sim_depth 12
+
+DESCRIPTION
+       Synthesis Macro Logic Evaluation is done partially if its size crosses
+       the threshold limit. The default threshold limit is data bus size of
+       1024, and macros with data bus size > 1024 are partially simulated.
+
+       In order to completely simulate such big macros to improve the accuracy
+       of logic simulation, you can increase the threshold limit using this
+       option.  This option takes the threshold limit in terms of size of data
+       bus given as a power of 2. For e.g. if it's value is specified as 12,
+       then data bus of size 4096 (2^12) would be completely evaluated.
+
+       The default value of this option is 10, and it can be set to any value
+       in the range 1 to 30 (both limits inclusive). A lower value means quick
+       evaluation but improper result. A higher value means longer evaluation
+       period but more accurate result.
+
+       There are following synthesis macros for which this option increases
+       the threshold limit during logic evaluation -
+
+        M_RTL_ARITH_SHIFT
+        M_RTL_MUX_N
+        M_RTL_PRIM_MUX
+        M_RTL_LSHIFT
+        M_RTL_RSHIFT
+        M_RTL_SHIFT
+        M_RTL_ROTATE
+
+       If there are any of the above macros which are partially simulated as
+       their size exceeds the threshold limit, then FLAT_504 message is
+       flagged which indicates what value is required for this option in the
+       current run to completely simulate these macros.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          define_cell_sim_depth(1)

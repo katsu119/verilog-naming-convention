@@ -1,0 +1,38 @@
+unalias(1)              sg_shell commands documentation             unalias(1)
+
+
+
+NAME
+       unalias
+           Removes an alias set for a group of word(s)
+
+SCOPE
+       ANY
+
+USAGE
+       unalias  <alias_name>
+
+SYNOPSIS
+           unalias  <alias_name>
+
+           <alias_name>                         string
+
+   Return Values
+           None
+
+DESCRIPTION
+       "unalias" is like usual unix shell's "unalias" command. It is used to
+       unalias a previously set alias for a group of words.
+
+EXAMPLES
+           sg_shell> alias np { new_project start.prj -projectwdir ./start }
+           new_project start.prj -projectwdir ./start
+
+           sg_shell> unalias np
+
+SEE ALSO
+       alias(1)
+
+
+
+sg_shell 5.6                      2025-05-29                        unalias(1)

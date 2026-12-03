@@ -1,0 +1,23 @@
+enable_ip_based_report(1sg_shell options documentatioenable_ip_based_report(1)
+
+
+
+NAME
+       enable_ip_based_report    -    enable_ip_based_report option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_ip_based_report 1
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         enable_ip_based_report(1)

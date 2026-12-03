@@ -1,0 +1,76 @@
+
+C-PRIMITIVE NAME     :  vhConstControlExpr
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive reports violation if the control 
+                        expression in IF, WHILE and  CONDITIONAL SIGNAL 
+                        ASSIGNMENT is a constant
+
+DESIGN VIEW          :  RTLDULIST
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  constant control expression
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    Report violation, if a control expression/sub-expression in the following
+    constructs is constant which may result in always on/off logic inference:
+    - if
+    - elsif
+    - while
+    - conditional signal assignment
+ 
+    Rule will check for control expression or sub-expression inside the function
+    body only if 'strict' is specified in the argument.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        [strict] [arglist]
+      
+    Argument Description:
+        [strict]   : If specified, the rule will check inside the function body.
+                     Default is to ignore function body.
+                     
+        [arglist]  : can be any of none of the following:
+        
+            while   : will check the control expression/sub-expression in while 
+            if      : will check the control expression/sub-expression in if
+            elsif   : will check the control expression/sub-expression in elsif
+            condsig : will check the control expression/sub-expression in 
+                      conditional signal assignment      
+        
+NOTE: If no arguments are passed in arglist then by default the primitive will do the
+      rule-checking for all the four types of control expressions.
+                      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s)  Expression/Sub-Expression string.
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which the constant control expression is being used 
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustartes how to detect if the control expression 
+        in IF, WHILE and CONDITIONAL SIGNAL ASSIGNMENT is a constant or not
+
+        $msg = "Control expression/sub-expression '%s' is a constant";
+        spyRegisterRule(
+               "vhdl", "W490", "", "", "vhConstControlExpr", "Warning",
+               $msg, 2, "$strict", 1);
+
+    2.  Refer Atrenta Policy : lint, rule W490 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

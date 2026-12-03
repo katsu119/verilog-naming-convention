@@ -1,0 +1,42 @@
+create_clock_attribute(1sg_shell commands documentaticreate_clock_attribute(1)
+
+
+
+NAME
+       create_clock_attribute
+           specifies create_clock_attribute constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Purpose: The create_clock_attribute command specifies the clock
+       attributes that cannot be specified through the create_clock command,
+       but can only be specified through the clock SGDC command.
+
+       Policy: Auto-Verify, Constraints, DFT, DFT_DSM, Power Estimation, ERC,
+       Low Power, and Clock-Reset
+
+       Syntax: create_clock_attribute -name clock_name [-domain domain_name]
+       [-sysclock] [-testclock] [-value value] [-freq freq] [-fflimit fflimit]
+       [-polarity polarity] [-switchingpin switching_pin_list]
+       [-switching_value_list switching_value_list] [-atspeed]
+       [-pll_reference]
+
+       Arguments: -name - Use this argument to specify the clock name. This
+       argument corresponds to the -tag field in the clock SGDC command. This
+       argument is mandatory.
+
+       NOTE: Refer to the clock SGDC command to view the description of other
+       arguments of the create_clock_attribute command.
+
+       Examples: 1) sg_shell> create_clock -name clk_tag -period 20 clk
+
+       sg_shell> create_clock_attribute -name clk_tag -testclock
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29         create_clock_attribute(1)

@@ -1,0 +1,4 @@
+
+current_design mytop
+    test_mode -name sel   -value 1
+    test_mode -name b     -value 0

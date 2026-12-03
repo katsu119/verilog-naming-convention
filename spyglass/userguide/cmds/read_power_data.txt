@@ -1,0 +1,64 @@
+read_power_data(1)      sg_shell commands documentation     read_power_data(1)
+
+
+
+NAME
+       read_power_data
+           Used for providing UPF files
+
+SCOPE
+       PROJECT
+
+USAGE
+       read_power_data <-type <upf> > [-top <top_name>] [-version <version>]
+       <file>
+
+SYNOPSIS
+   Invocations
+           read_power_data -type upf -top <top_name> -version <version> <file>
+
+           <top_name>                           association of upf file with design top
+           <version>                            association of upf file with a version
+           <file>                               file to be read
+
+   Return Values
+           Boolean
+
+DESCRIPTION
+       The "read_power_data" command is used to provide upf files to be read
+       by sg_shell. These files are read when user runs some goal.
+
+       All files are applicable to the whole project scope. "read_power_data"
+       cannot be specified after "current_goal" command.
+
+       The file path in <file> can be relative or absolute. In case these are
+       relative, then the current sg_shell working directory should match with
+       the project current working directory at the time of opening the
+       project. The idea is - all relative paths should be relative to a
+       single base working directory which is the project current working
+       directory.
+
+       Following sanity checks are performed on files specified in
+       "read_power_data" command:
+           1. File should exist
+           2. Multiple specification of read_power_data
+
+       In case any of the above checks fails, an error would be flagged.  Any
+       file that has been already added (or any duplicate entries in current
+       "read_power_data" command) would be ignored and user would be
+       appropriately informed.  Also if there are multiple occurence of
+       read_power_data command then only the last command would be honored and
+       user would be appropriately informed.
+
+EXAMPLES
+           sg_shell> read_power_data -type upf example_upf_file.upf -top TOP -version X
+           sg_shell> read_power_data -type upf example_upf_file.upf
+           sg_shell> read_power_data -type upf example_upf_file.upf -top TOP
+           sg_shell> read_power_data -type upf example_upf_file.upf -version X
+
+SEE ALSO
+       read_activity_data(1), read_sdc_data(1)
+
+
+
+sg_shell 5.6                      2025-05-29                read_power_data(1)

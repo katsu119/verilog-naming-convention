@@ -1,0 +1,185 @@
+waive(1)                sg_shell commands documentation               waive(1)
+
+
+
+NAME
+       waive
+            Used for defining the criteria to waive a set of messages from the
+       set of all generated messages.
+
+SCOPE
+       PROJECT
+
+USAGE
+       waive [-du <list of du> | <logical-lib-name>] [-ip <list of ip> |
+       <logical-lib-name>] [-file <list of file>] [-file_line <file> <line>]
+       [-file_lineblock <file> <start_line> <end_line>] [-severity <list of
+       severity label/class>] [-rules <list of rules/groups or keywords>]
+       [-msg <message>] [-except <list of rules/groups or keywords>] [-weight
+       <weight>] [-weight_range <weight_start> <weight_end>] [-regexp |
+       -exact] [-invert]
+
+DESCRIPTION
+       The "waive" command is used to waive a set of messages from the
+       generated messages.
+
+       The invocation of "waive" returns an id which is unique for every
+       waiver command. Sanity checking is done for the values which are
+       specified for the waive command options.
+
+OPTIONS
+       -du <list of du>
+                   space-separated lists of design unit names (module names
+                   <module-name> for Verilog or entity names in the format
+                   <entity-name> [for the entity and all its architectures],
+                   <entity-name>.<arch-name> [for the entity and the specified
+                   architecture], package names <pkg-name>, or configuration
+                   names <config-name> for VHDL) or the logical library name
+                   <logical-lib-name> of a pre-compiled Verilog/VHDL library.
+
+                   Use the -du option to waive the messages in the span of
+                   duName for the specified design units or for all design
+                   units in the specified library.  e.g. waive -du "duName" or
+                   waive -du "du1 du2" or waive -du { du1 du2} etc.
+
+       -ip <list of ip>
+                   space-separated lists of design unit names (module names
+                   <module-name> for Verilog or entity names in the format
+                   <entity-name> [for the entity and all its architectures],
+                   <entity-name>.<arch-name> [for the entity and the specified
+                   architecture], package names <pkg-name>, or configuration
+                   names <config-name> for VHDL) or the logical library name
+                   <logical-lib-name> of a pre-compiled Verilog/VHDL library.
+
+                   Use the -ip option to waive the messages in the hierachy of
+                   ipName for the specified design units (IP blocks) or all
+                   design units in the specified IP library.  e.g. waive -ip
+                   "ipName" or  waive -ip ipName or waive -ip "ip1 ip2" or
+                   waive -ip { ip1 ip2} etc.
+
+       -file <list of file>
+                   space-separated list of source file names. Use the -file
+                   option to waive all messages for the specified files.  e.g.
+                   waive -file fName or waive -file "fName" or waive -file
+                   "fName1 fName2" or  waive -file { "fName1" "fName2" }
+
+       -file_line <file> <line>
+                   space-separated pair of source file name and line number.
+                   Use the -file_line option to waive the rule messages for a
+                   particular line of a source file.  e.g. waive -file_line
+                   fName lineNum
+
+       -file_lineblock <file> <start_line> <end_line>
+                   space-separated tuple of source file name, start line
+                   number, and end line number. Use the -file_lineblock option
+                   to waive the rule messages for a block of lines in a source
+                   file.  e.g. waive -file_lineblock fName lineNum1 lineNum2
+
+       -severity <list of severity label/class> actual severity-label or a
+       severity class. Use the -severity option to waive the rule messages of
+       the specified severity. e.g. waive -severity Info
+       -rules <list of rules/groups or keywords>
+                   space-separated list of rule names, rule group names, or
+                   policy mnemonics. Use the -rule/-rules option to waive
+                   messages of the specified rules, rule groups, policies or
+                   by rule type keywords. The allowed keywords are: ALL |
+                   ALL_INFO | ALL_WRN | ALL_ELAB | ALL_SYNTHERR | ALL_SYNTHWRN
+                   e.g. waive -rule R or waive -rule "R" or waive -rule "R1
+                   R2" or waive -rule { "R1" "R2"}
+
+       -msg <message>
+                   actual rule message. Use the -msg option to waive a
+                   message. The <message> should be specified in curly braces
+                   {} to prevent any Tcl interpretation being applied on it.
+                   For e.g. a bit-select "top.i1.n1[0]" would be taken as
+                   command "0", so always enclose your message in {} for it to
+                   read verbatim.  waive -msg message or waive -msg  {message}
+
+       -except <list of rules/groups or keywords>
+                   space-separated list of rule names, rule group names, or
+                   policy mnemonics. Use the -except option to exclude
+                   messages of the specified rules, rule groups, or policies
+                   or by rule type keywords from the waived set. The allowed
+                   keywords are same as in -rules option.  e.g. waive -except
+                   R or waive -except "R" or waive -except "R1 R2" or waive
+                   -except { "R1" "R2"}
+
+       -weight <weight>
+                   actual rule weight value. Use the -weight option to waive
+                   the messages of the rules with the specified weight.  e.g.
+                   waive -weight wt
+
+       -weight_range <weight_start> <weight_end>
+                   a weight range for message waiving. Use the -weight_range
+                   option to waive the messages of the rules with the weight
+                   within the specified range (both range values inclusive).
+                   e.g. waive -weight_range wt1 wt2
+
+        -regexp    turns on regular expression matching for various fields.
+                   The optional -regexp option allows use of regular
+                   expressions in many other options: -du, -ip, -file,
+                   -file_line, -file_lineblock, -msg e.g. waive -msg msg1
+                   -regexp
+
+        -comment   This options is to add comment as a single line text string
+                   enclosed in double quotes. The comment is printed in the
+                   Waiver report and the sign_off report. Comment can be
+                   specified to add some information about waive command for
+                   readability.  e.g.- waive -du du_name -comment "command to
+                   clean du_name based messages"
+
+        -disable   Disables the waive command in which this option is
+                   specified. e.g.- waive -rule R -disable. This means this
+                   command is disabled and will not be used.  Note - When you
+                   specify -disable it acts on the current command only.
+                   e.g.- you write- ##command 1 waive -rule R ##command 2
+                   waive -rule R -disable this means command 2 is disabled and
+                   not the command 1 as both commands are separate commands.
+
+        -ignore    This option causes SpyGlass to list only waived message
+                   count in the Adjustments Waiver Report section of the
+                   Waiver report and not the actual waived message(s).
+
+        -import    This option enables importing waiver file specified at the
+                   block-level to be used at the chip-level.  e.g.- waive
+                   -import <block_name> <block_level_waiver_file> For more
+                   details on this, refer to "Support for Hierarchical
+                   Waivers" in doc SpyGlassPredictiveAnalyzerUserGuide.pdf.
+                   Note- Impact of waiver commands having -import will be seen
+                   after run_goal only.
+
+        -exact  If -exact is specified in the waive cmd then wildcards are
+       considered as plain characters. e.g.- waive -msg {message is this*}
+       -exact here '*' in the msg field will be treated as literal character.
+       If -exact would not have been specified then it (char '*') would have
+       acted as wildcard character. Note that this field can only be specified
+       with Tcl format waive commands and not with normal swl (waiver)
+       commands.
+        -invert    inverts the waiving selection. If the complete message set
+                   is 100 messages, and set without -invert has 20 messages,
+                   then there would be remaining 80 messages in the waived set
+                   if -invert is specified.  e.g. waive -msg msg1 -invert
+
+EXAMPLES
+           sg_shell> waive -msg {Module clcell is a top level design unit} -regexp
+
+           sg_shell> waive -msg {"Module clcell is a top level.*"} -regexp
+
+           sg_shell> waive -du {cl.* sr.*}  -regexp
+
+           sg_shell> waive -severity {warning info} -except {DetectTopDesignUnits checkSGDC_01}
+
+           sg_shell> waive -file_lineblock test.v 3 5 -file_lineblock test4.v 1 22 -file_lineblock abc.v 4 5
+
+           sg_shell> waive -file_line test4.v 22 -file_line test4.v 4
+
+           sg_shell> waive -weight 2
+
+           sg_shell> waive -weight_range 2 10
+
+SEE ALSO
+       report_waiver(1), remove_waiver(1), get_waiver(1)
+
+
+
+sg_shell 5.6                      2025-05-29                          waive(1)

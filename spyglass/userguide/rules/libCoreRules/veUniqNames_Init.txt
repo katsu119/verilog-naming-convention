@@ -1,0 +1,60 @@
+
+C-PRIMITIVE NAME     :  veUniqNames_Init
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is veConsCase
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks if a name collides with another name within the
+                        first <n> characters.
+
+DESIGN VIEW          :  SETUP (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    The primitive checks if a name clashes with another name within the first
+    <n> characters. The comparision is done in a case-insensitive manner and 
+    a violation is reported if a name clashes with a previous name.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format :
+        <n>
+
+    Argument Description:
+        <n> :  An integer specifying the number of leading characters to be
+               checked for uniqueness.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s)  Name of construct having the name clash 
+    (%s)  Name of previous name having common characters 
+    (%d)  Line number of previous usage 
+
+OUTPUT MESSAGE LOCATION :
+    At the line where the first name is detected
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1. This example illustrates how to check for the uniqueness of names of
+       constructs, upto the first 8 characters. 
+       $msg = "Name '%s' not unique in first 8 characters (prior usage %s, line %d)";
+       spyRegisterRule(
+                "Verilog", "UniqName",  "", 
+                "veUniqNames_Init", "",
+                "Guideline", $msg, 2, "", 1);
+
+REVISION HISTORY :
+    Jan-31-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

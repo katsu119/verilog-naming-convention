@@ -1,0 +1,32 @@
+enable_le_cache(1)      sg_shell options documentation      enable_le_cache(1)
+
+
+
+NAME
+       enable_le_cache    -    enables caching during logic engine evaluation
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option enable_le_cache yes
+
+DESCRIPTION
+       This option is used to enable caching during logic engine (LE)
+       evaluation.  By default, LE doesn't use cache during evaluation, and a
+       gate is simulated again for the same inputs.
+
+       It is added to review the runtime advantage in LE evaluation since a
+       gate is not simulated again for the same inputs when this option is
+       enabled.  However, we haven't seen much improvement in LE runtime (<
+       5%) with it, so it is not enabled by default.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                enable_le_cache(1)

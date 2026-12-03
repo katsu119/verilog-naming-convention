@@ -1,0 +1,73 @@
+generate_constraints(1) sg_shell commands documentationgenerate_constraints(1)
+
+
+
+NAME
+       generate_constraints
+          Identify design constraints required for analysis
+
+SCOPE
+       PROJECT
+
+USAGE
+       generate_constraints [-type {initial | incremental | update}] [-product
+       {all | cdc | dft | power}] [-output_file <out_file>] [-abstract_ports
+       {true | false}] [-quiet]
+
+SYNOPSIS
+   Invocations
+          generate_constraints
+              -type <mode>
+              -product <prod>
+              -output_file <file_name>
+              -abstract_ports <gen_abs_ports>
+              -quiet
+
+              <mode>               constraints generation mode: initial | incremental | update
+              <prod>               constraints specific to products: all | cdc | dft | power
+              <file_name>          output file name
+              <gen_abs_ports>      generate abstract ports flag: true | false
+
+   Return Values
+          return 0 on success 1 on any errors
+
+DESCRIPTION
+       The "generate_constraints" command is used to identify constraints
+       needed for proper design analysis.  The design read step must be
+       completed successfully before using this command. The contents of the
+       output file must be reviewed and edited with appropriate changes before
+       actual use.
+
+OPTIONS
+       -type {initial | incremental | update}
+                   Defines the constraints generation mode. Default is
+                   'incremental'.  The 'initial' mode, complete constraints
+                   are created, ignoring any input constraints.  In
+                   'incremental' mode, only the missing constraints/options
+                   are identified.  The 'update' mode functions as incremental
+                   mode but will also include all input constraints files.
+
+       -product {all | cdc | dft | power}
+                   Defines products for which the constraints are generated.
+                   Default is 'all'.  Constraints generated include clock,
+                   reset, test_mode, set_case_analysis, activity and abstract
+                   ports.
+
+       -output_file file_name
+                   Output constraints are saved in the file <file_name>.  The
+                   default output file is <top>.sgdc, where <top> is the name
+                   of the top level module.
+
+       -abstract_ports {true | false}
+                   Control to include/exclude abstract ports constraints in
+                   the output file.
+
+       -quiet      Provide minimal screen output. The details are redirected
+                   to a log file.
+
+SEE ALSO
+       read_design(1)
+
+
+
+sg_shell 5.6                      2025-05-29           generate_constraints(1)

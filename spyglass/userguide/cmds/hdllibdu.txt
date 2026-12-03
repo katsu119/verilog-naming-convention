@@ -1,0 +1,49 @@
+hdllibdu(1)             sg_shell options documentation             hdllibdu(1)
+
+
+
+NAME
+       hdllibdu    -    Enables RTL and lexical rule-checking on pre-compiled
+       Verilog/VHDL design units
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option hdllibdu yes
+
+       sg_shell> set_goal_option hdllibdu yes
+
+DESCRIPTION
+       Causes SpyGlass to perform RTL and lexical rule-checking and lexical
+       rule-checking on pre-compiled Verilog/VHDL design units that are
+       directly or indirectly instantiated in the design being processed.
+       While restoring a design unit, design parsing is not done, this option
+       also restores design parsing messages for design units loaded in case
+       they were saved in precompilation run by option
+       'dump_precompile_builtin'. Messages of only those rules would be
+       restored that were enabled in preocmpilation run and are enabled in
+       restore run also. Messages on encrypted design units would nto be
+       restored in case option 'disable_hdllibdu_lexical_checks' is specified
+       in the restore run.
+
+       By default, this option is turned off, and SpyGlass does not perform
+       RTL and lexical rule-checking on pre-compiled Verilog/VHDL design
+       units.
+
+       Please note the following points for the hdllibdu option:
+
+       X You can disable lexical rule-checking on pre-compiled Verilog/ VHDL
+       design units by specifying the disable_hdllibdu_lexical_checks option.
+       X SpyGlass ignores the hdllibdu option if you specify this option with
+       the cell_library option.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                       hdllibdu(1)

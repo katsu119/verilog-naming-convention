@@ -1,0 +1,38 @@
+physical_lib_config_filesg_shell options documentatphysical_lib_config_file(1)
+
+
+
+NAME
+       physical_lib_config_file    -    Specifies path of configuration file
+       for library preparation for SpyGlass Physical through physical library
+       compilation
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option physical_lib_config_file
+       {./my_libprep_config_file}
+
+DESCRIPTION
+       This option is used to specify path of configuration file for library
+       preparation for SpyGlass Physical through physical library compilation.
+
+       This option is meaningful only when physical library compilation
+       feature is turned on through "set_option physical true" and automatic
+       compilation of gateslib is also turned on.
+
+       It facilitates extending SpyGlass Physical library compilation for
+       advanced capabilities. For more details on the semantics of this config
+       file, please refer to relevant sections in SpyGlass Physical
+       documentation.
+
+SEE ALSO
+        physical, physical_target
+
+
+
+sg_shell 5.6                      2025-05-29       physical_lib_config_file(1)

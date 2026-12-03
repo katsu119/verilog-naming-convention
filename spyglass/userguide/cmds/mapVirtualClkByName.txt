@@ -1,0 +1,33 @@
+mapVirtualClkByName(1)  sg_shell options documentation  mapVirtualClkByName(1)
+
+
+
+NAME
+       mapVirtualClkByName    -    This parameter is used to determine the
+       method used for mapping virtual clocks to real clocks. If it is set to
+       no or not specified, then traversal method is followed. Otherwise
+       naming convention is only used for mapping.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option mapVirtualClkByName yes
+
+       sg_shell> set_goal_option mapVirtualClkByName yes
+
+DESCRIPTION
+       This parameter is used to determine the method used for mapping virtual
+       clocks to real clocks. If it is set to no or not specified, then
+       traversal method is followed. Otherwise naming convention is only used
+       for mapping.
+
+SEE ALSO
+       sdc2sgdc
+
+
+
+sg_shell 5.6                      2025-05-29            mapVirtualClkByName(1)

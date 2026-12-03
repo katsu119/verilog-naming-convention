@@ -1,0 +1,46 @@
+report_domains(1)       sg_shell commands documentation      report_domains(1)
+
+
+
+NAME
+       report_domains
+           reports list of clocks of specified domains
+
+SCOPE
+       PROJECT
+
+USAGE
+       report_domains [<domains>]
+
+DESCRIPTION
+       The "report_domains" command is used to report list of clocks of
+       specified domains.
+
+       Following option is supported with this command, which is not mandatory
+       -
+
+       1. [<domains>] It may be specified as collection of domains returned
+          from command get_domains. This command reports list of clocks of
+          specified domains in tabular format.
+
+RETURN VALUE
+       None.
+
+       report_domains command fails in case of following situations if
+           -Design query view type selected is not flat.
+           -Flattened design view is not present.
+           -An improper collection (a collection which is not of domains as
+       returned by get_domains) of objects has been provided as input to
+       report_domains.
+
+EXAMPLES
+           sg_shell> report_domains              # reports list of clocks of all user defined domains
+
+           sg_shell> report_domains [get_domains expr] # reports list of clocks of domains which match 'expr'
+
+SEE ALSO
+       get_clocks(1),report_clocks(1),get_domains(1),propagate_domains(1),get_registers(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 report_domains(1)

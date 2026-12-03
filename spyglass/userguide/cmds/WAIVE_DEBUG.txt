@@ -1,0 +1,55 @@
+WAIVE_DEBUG(1)          sg_shell options documentation          WAIVE_DEBUG(1)
+
+
+
+NAME
+       WAIVE_DEBUG    -    Decompiles debug information about various flows of
+       Spyglass waiver.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option WAIVE_DEBUG  <stage>
+
+       sg_shell> set_goal_option WAIVE_DEBUG <stage>
+
+DESCRIPTION
+       This option allows to decompile debug information about various flows
+       of Spyglass waiver. The flow(s) to be debugged are specified as value
+       for this option.
+
+       It is allowed to specify one or more of following values for this
+       option:
+
+           ip  This value turns on generation debug messages for waive -ip
+               commands. This information is printed in spyglass.out as well
+               as spyglass.log.
+
+               sg_shell> current_goal initial_rtl/lint/structure
+
+               sg_shell> capture goal.out [run_goal]  # goal.out captures the
+               screen dump of run_goal command
+
+           violations
+               This value turns on the generation of debug information of
+               waive status of each of the violation.
+
+               This dumps the information in a hidden debug file at -
+
+               <..>/spyglass_spysch/waiver/.violWaiverDebug
+
+       For example to generate debug information for ip and violations set the
+       following option :
+
+       sg_shell> set_option DEBUG { "ip" "violations" }
+
+SEE ALSO
+       w
+
+
+
+sg_shell 5.6                      2025-05-29                    WAIVE_DEBUG(1)

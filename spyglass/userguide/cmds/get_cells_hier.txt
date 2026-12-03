@@ -1,0 +1,56 @@
+get_cells_hier(1)       sg_shell commands documentation      get_cells_hier(1)
+
+
+
+NAME
+       get_cells_hier
+           creates a list of cells in the current hierarchical flattened
+       design that match certain criteria
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_cells_hier <patterns>
+
+DESCRIPTION
+       The "get_cells_hier" command creates a collection of cells in the
+       current design/instance that match certain criteria. The command
+       returns a collection if any of the cells matches the patterns. If no
+       objects match the criteria, the empty string is returned.
+
+       This design query command can only be used on hierarchically flattened
+       netlist.
+
+       Following inputs can be provided to this command
+
+       1. < patterns > Matches cell names against patterns. Patterns can
+          include the wildcard characters "*" and "?" or regular expressions.
+          Patterns can also include collection of cell type.
+
+RETURN VALUE
+       Returns an empty string or a collection of cells in case of successful
+       execution. The empty string is returned if nothing matched the pattern.
+       In case of unsuccessful execution an error is returned which can be
+       trapped using catch command.
+
+EXAMPLES
+           sg_shell> get_cells_hier
+           current_instance: error: dq_design_view_type is not set to `hier_flat'; this command works only on hierarchically flattened netlist.
+           sg_shell> set_pref dq_design_view_type hier_flat
+           preparing appropriate flattened view for design query
+           hier_flat
+           sg_shell> get_cells_hier m1.*
+           {"top.m1.rtlc_I3", "top.m1.rtlc_I2", "top.m1.r1", "top.m1.r2", "top.m1.b1"}
+           sg_shell> get_cells_hier {top.* b1.*}
+           {"top.rtlc_I5", "top.rtlc_I3", "top.d1", "top.r1", "top.m1", "top.m1.b1.rtlc_I7", "top.m1.b1.rtlc_I5", "top.m1.b1.rtlc_I3", "top.m1.b1.r3",
+           "top.m1.b1.r2", "top.m1.b1.r1"}
+           sg_shell> get_cells_hier *.m1.r?
+           {"top.m1.r1", "top.m1.r2"}
+
+SEE ALSO
+       get_cells(1), get_pins_hier(1), get_nets_hier(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 get_cells_hier(1)

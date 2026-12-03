@@ -1,0 +1,27 @@
+disable_report(1)       sg_shell options documentation       disable_report(1)
+
+
+
+NAME
+       disable_report    -    This option may be used to specify reports which
+       should be disabled in current run.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option disable_report {R1 R2}
+
+DESCRIPTION
+       This option may be used to specify reports which should be disabled in
+       current run.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                 disable_report(1)

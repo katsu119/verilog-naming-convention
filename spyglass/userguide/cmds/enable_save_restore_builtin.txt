@@ -1,0 +1,33 @@
+enable_save_restore_builsg_shell options documenenable_save_restore_builtin(1)
+
+
+
+NAME
+       enable_save_restore_builtin - Restores design parsing, elaboration and
+       synthesis messages in restore run.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option enable_save_restore_builtin yes
+
+       sg_shell> set_goal_option enable_save_restore_builtin yes
+
+DESCRIPTION
+       This option when specified asks SpyGlass to restore builtin design
+       parsing, elaboration and synthesis messages that were flagged during
+       design save in a design restore run. Messages flagged on precompiled
+       design units would be restored only if option 'hdllibdu' is specified.
+       Messages saved for encrypted design units would not be restored in case
+       option 'disable_encrypted_hdl_checks' is specified.
+
+SEE ALSO
+       enable_save_restore <hdllibdu> <disable_encrypted_hdl_checks>
+
+
+
+sg_shell 5.6                      2025-05-29    enable_save_restore_builtin(1)

@@ -1,0 +1,205 @@
+sdc_data(1)             sg_shell commands documentation            sdc_data(1)
+
+
+
+NAME
+       sdc_data
+           specifies sdc_data constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The SGDC constraint to specify a constraint file type is sdc_data
+       <arglist>
+
+Policy
+       Power Estimation, Constraints, DFT_DSM
+
+For Power Estimation Policy
+   Syntax
+       The syntax to specify the sdc_data constraint is as follows:
+           sg_shell> current_design <du-name>
+           sg_shell> sdc_data -file <file-list>
+
+   Arguments
+        <du-name>
+         Module name (for Verilog designs) or design unit name in
+         <entityname>.<arch-name> format (for VHDL designs).
+
+        <file-list>
+         Space-separated list of SDC files or a single SDC file.
+
+   Rules
+       The sdc_data constraint is used by the following rules of the Power
+       Estimation policy:
+            PEPWR01 PEPWR02 PEPWR03 PEPWR04
+            PEPWR05 PEPWR13 PEPWR14 PEPWR15
+            PEPWR16 PEPWR17 poweraudit
+
+For Constraints Policy
+   Syntax
+       The syntax to specify the sdc_data constraint is as follows:
+           current_design <du-name>
+           sdc_data -file <file-list>
+           [ -level <level> ]
+           [ -mode <mode> ]
+           [ -corner best | worst ]
+
+   Arguments
+        <du-name>
+         The top-level module name (for Verilog designs) or the top-level
+         entity name (for VHDL designs) or a synthesis partition name
+         specified using the block keyword.
+
+        -file <file-list>
+         Specifies the list of associated SDC files.
+
+         All following arguments are attached to these SDC files to qualify
+         the scope of these SDC files.
+
+         NOTE: If you are specifying a list of SDC files with the -name
+         argument, please ensure that the SDC files are specified in the
+         correct order so that the definition of a variable is available
+         before it is used.
+
+         NOTE: The -type argument that was used to specify SDC files is
+         replaced by the -file argument. While the -type argument is still
+         available for backward compatibility, its functionality is expected
+         to change in future.
+
+         NOTE: You can also specify compressed SDC files with the -file
+         argument.
+
+         NOTE: If rules that require SDC are run and no sdc_data constraint is
+         specified in SGDC, then the following fatal message is reported.
+
+         SGDC_sdc_data02 : SDC_data is required to run some of the selected
+         rule(s).
+
+        -level <level>
+         (Optional) Specify the scope of the SDC File type by design phase.
+         Specify one of rtl, prelayout, postlayout, or all. If omitted, the
+         current schema applies to all design phases.
+
+         Current Status of the -level argument
+
+         The -level argument has been removed from most rules except the
+         Const_Struct03 and Clk_Uncert04 rules since these rules check across
+         analysis levels. For example, the Const_Struct03 rule requires SDC
+         files of both prelayout and postlayout levels.
+
+         All other rules have been localized for a particular level and/or
+         particular tool type and have been added to the constraints-related
+         templates accordingly. For example, the Clk_Lat05 rule works on only
+         in the postlayout level and for implementation and STA tools.  Thus,
+         it is only present in the templates related to postlay netlist
+         implementation and postlay netlist STA.
+
+         The impact of removing the -level argument is as follows:
+
+             1. You need to design an SGDC file for each level that has
+             sdc_data constraints specifying the SDC files for that level
+             only. Then, you should use them with templates of the
+             corresponding level. For example, you need to create an SGDC file
+             for the RTL level and use it with the rtl* templates only. Using
+             the SGDC file of one level with the templates of another level
+             will give wrong results.
+
+             2. If you have used the -level argument in an SGDC files, the
+             -level argument is ignored and there is no warning message when
+             running with the templates. For example, if you have specified as
+             follows:
+
+             #Top.sdc
+
+             sg_shell> current_design top
+
+             sg_shell> sdc_data -file top_fn1_rtl.sdc -level rtl -mode fn1
+
+             sg_shell> sdc_data -file top_fn1_prelay.sdc -level prelayout
+             -mode fn1
+
+             Both files will be processed with an RTL template or a prelayout
+             template when the original intention was to process one file for
+             each level.
+
+             3. You need to design different SGDC file for the Const_Struct03
+             and Clk_Uncert04 rules where the -level argument is used with the
+             sdc_data constraint and separate SDC files are specified for
+             different levels.
+
+             4. The Const_Struct03 and Clk_Uncert04 rules are available in the
+             multilevel-miscellaneous template.
+
+        -mode <mode>
+         (Optional) Specify the mode name to indicate a functional mode of
+         operation, such as test mode, functional mode, or bypass mode, for
+         the design. The rules in the Constraints policy are independently
+         evaluated for each mode of operation and coverage is generated for
+         each specified mode.
+
+         For example, you can specify the functional mode or the scan shift
+         mode. As the mode name is user-defined, it does not follow any
+         pattern; its only purpose is to differentiate one mode from another.
+         If omitted, the current schema applies to all modes.
+
+         In addition, you can specify a seed SDC file for the SDC_GenerateIncr
+         rule by specifying seed as the mode name.
+
+         In the const_mgmt policy, the mode values have specific meanings. For
+         example, mode could be flatTop or block for the Equiv_SDC_block rule.
+
+        -corner [ best | worst]
+         (Optional) Identifies the analysis corner for the Const_Struct08,
+         Const_Struct09, Inp_Trans05, and Inp_Trans06 rules.
+
+         For all other rules, the associated files will be assumed valid for
+         both best and worst corners, where applicable.
+
+        block -name <name-list>
+         (Optional) Specifies the sub-blocks that are synthesis partitions if
+         the current design is actually the design top-level.  Each name in
+         <name-list> should name a module (for Verilog) or entity (for VHDL)
+         appearing in the design that should be treated as a top-level
+         partition. More than one block constraints may appear, or all blocks
+         may be specified in one constraint.
+
+         NOTE: The design top is also considered to be a block and all block-
+         level rules are run on it unless explicitly mentioned otherwise.
+
+        block_size  [ -min <num> ] [ -max <num> ]
+         (Optional) Specify the minimum and maximum allowed block sizes in
+         terms of gate count.  You must specify at least one of the -min and
+         -max arguments with valid integer values.  By default, the minimum
+         block size is 5000 gates and maximum block size is 100000 gates.
+
+   Rules
+       The sdc_data constraint is used by all rules of the Constraints policy
+       except ParamSanityCheck01a, ParamSanityCheck01b, Const_Struct02,
+       SDC_GenerateIncr, and Block02 rules.
+
+For DFT_DSM Policy
+   Syntax
+       The syntax to specify the sdc_data constraint is as follows:
+           sg_shell> current_design <du-name>
+           sg_shell> sdc_data -file <sdc-file-name>
+
+   Arguments
+        <du-name>
+         Module name (for Verilog designs) or design unit name in
+         <entityname>.<arch-name> format (for VHDL designs).
+
+        <sdc-file-name>
+         Name of the SDC file.
+
+   Rules
+       The sdc_data constraint is used by the Atspeed_05 rule of the DFT_DSM
+       policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       sdc_data(1)

@@ -1,0 +1,27 @@
+allow_fatal_downgrade(1)sg_shell options documentationallow_fatal_downgrade(1)
+
+
+
+NAME
+       The option allows overloading of FATAL sgdc rules which is now off by
+       default.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option allow_fatal_downgrade 1
+
+DESCRIPTION
+       The option allows overloading of FATAL sgdc rules which is now off by
+       default.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          allow_fatal_downgrade(1)

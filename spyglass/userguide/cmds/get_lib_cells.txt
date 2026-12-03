@@ -1,0 +1,89 @@
+get_lib_cells(1)        sg_shell commands documentation       get_lib_cells(1)
+
+
+
+NAME
+       get_lib_cells
+           Used to get list of library cells currently loaded in sg_shell
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_lib_cells [-filter expression] [-regexp | -exact ]  < patterns |
+       -of_objects objects >
+
+DESCRIPTION
+       The "get_lib_cells" command is used to get list of library cells
+       currently loaded in sg_shell and matches certain criteria. The command
+       returns a collection if any library cells match the patterns or objects
+       and pass the filtering criterion (if specified).
+
+       Following inputs can be provided to this command
+
+       1. < patterns > Matches library cell names against patterns. Patterns
+          can include the wildcard characters * and ? or regular expressions,
+          based on the -regexp option. Patterns can also include collections
+          of type lib_cell. patterns and -of_objects are mutually exclusive;
+          you can specify only one.
+
+       2. <-of_objects objects> Creates a collection of library cells that
+          contain the specified objects. In this case, each object is either a
+          named library or library pin or netlist cell or a library pin
+          collection or a netlist cell collection. -of_objects and patterns
+          are mutually exclusive. You can specify only one.
+
+       3. [-regexp | -exact] If '-regexp' switch is given then patterns are
+          seen as real regular expressions rather than simple wildcard
+          patterns. If '-exact' switch is given then simple pattern matching
+          is disabled. This is used when searching for objects that contain
+          the * and ? wildcard characters. '-exact' and '-regexp' are mutually
+          exclusive.You can use only one at a time.
+
+       4. [ -filter expression ] Filters collection with expression. For any
+          library cell that match patterns (or objects), the expression is
+          evaluated based on the library cellXs attributes. If the expression
+          evaluates to true, the library cell is included in the result.
+
+RETURN VALUE
+       Returns an empty string or a collection of library cells in case of
+       successful execution. The empty string is returned if nothing matched
+       the filtering criterion. In case of an unsuccessful execution an error
+       is returned which can be trapped using the catch command.
+
+EXAMPLES
+           sg_shell> get_lib_cells mylib_20c.AN*
+           {"mylib_20c.AN2", "mylib_20c.AN3", "mylib_20c.AN2P", "mylib_20c.AN3P", "mylib_20c.AN4", "mylib_20c.AN4P"}
+           sg_shell> get_lib_cells -regexp {mylib.*\.AN[0-9]}
+           {"mylib_20c.AN2", "mylib_20c.AN3", "mylib_20c.AN2P", "mylib_20c.AN3P", "mylib_20c.AN4", "mylib_20c.AN4P"}
+           sg_shell> get_lib_cells -exact t*ypical.ACHCI~NX2
+           {"t*ypical.ACHCI~NX2"}
+           sg_shell> get_lib_cells -of_objects mylib_20c.AN2.A
+           {"mylib_20c.AN2"}
+           sg_shell> get_lib_cells -of_objects U*
+           {"mylib_20c.AN2", "mylib_20c.OR2", "mylib_20c.AN3", "mylib_20c.OR3"}
+           sg_shell> define_user_attribute -class lib_cell -type string cellAttr
+           Defining new attribute `cellAttr' of type `string'
+           sg_shell> set_user_attribute -class lib_cell [get_lib_cells mylib_20c.AN*] cellAttr attr1
+           sg_shell> set_user_attribute -class lib_cell [get_lib_cells mylib_20c.AO*] cellAttr attr6
+           sg_shell> get_lib_cells mylib_20c.A* -filter "cellAttr == attr1"
+           {"mylib_20c.AN2", "mylib_20c.AN3", "mylib_20c.AN2P", "mylib_20c.AN3P", "mylib_20c.AN4", "mylib_20c.AN4P"}
+           sg_shell> foreach_in_collection i [get_lib_cells -of_objects [get_libs fast] -filter {is_sequential==true}] {
+                         puts "cell_name = [get_attribute $i base_name] (area = [get_attribute $i area], no. of pins = [get_attribute $i number_of_pins])"
+                     }
+           cell_name = DFFHQX1 (area = 35.64540100097656, no. of pins = 3)
+           cell_name = DFFHQX2 (area = 35.64540100097656, no. of pins = 3)
+           cell_name = DFFHQX4 (area = 45.82979965209961, no. of pins = 3)
+           cell_name = DFFHQX8 (area = 49.22460174560547, no. of pins = 3)
+           cell_name = DFFNSRX1 (area = 37.34280014038086, no. of pins = 6)
+           cell_name = DFFNSRX2 (area = 40.73759841918945, no. of pins = 6)
+           cell_name = DFFNSRX4 (area = 56.014198303222656, no. of pins = 6)
+           cell_name = DFFNSRXL (area = 37.34280014038086, no. of pins = 6)
+
+SEE ALSO
+       get_libs(1), get_lib_pins(1), get_lib_timing_arcs(1),
+       filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  get_lib_cells(1)

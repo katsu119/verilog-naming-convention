@@ -1,0 +1,51 @@
+gui_start(1)            sg_shell commands documentation           gui_start(1)
+
+
+
+NAME
+       gui_start
+          Used to start SpyGlass in GUI mode
+
+SCOPE
+       ANY
+
+USAGE
+       gui_start [-force] [-se|-console]
+
+SYNOPSIS
+   Invocations
+           1. gui_start
+
+           2. gui_start -force
+
+   Return Values
+           None
+
+DESCRIPTION
+       The "gui_start" command invokes Atrenta Console with the currently
+       active project. This command allows to go back and forth between the
+       shell environment, and the gui interface to interactively debug design
+       issues.
+
+       Before launching gui, current project is saved and closed. If project
+       could not be saved, command fails unless option -force is specified.
+       After user exits Console GUI, shell reloads the last active project at
+       the time of launching gui. If there are any changes done in the gui
+       environment, and saved at the time of gui exit, then those changes are
+       visible when control comes back to sg_shell prompt.
+
+       You can debug messages inside the gui environment via schematic,
+       waveform etc., update project settings/fix RTL to resolve these
+       messages, and come back to sg_shell prompt once debugging is over.
+
+OPTIONS
+       -force      closes current project and starts gui even if project could
+                   not be saved successfully
+
+       -console    launches the standard Atrenta Console GUI environment
+
+       -se         launches the new SpyGlass Explorer GUI environment, if
+                   license is available
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29                      gui_start(1)

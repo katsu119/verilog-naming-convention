@@ -1,0 +1,44 @@
+remove_work(1)          sg_shell options documentation          remove_work(1)
+
+
+
+NAME
+       remove_work    -    Deletes the contents of the WORK directory
+
+TYPE BOOLEAN
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option
+
+DESCRIPTION
+       Causes SpyGlass to delete the contents of the WORK directory (based on
+       the work option) and recompiles all design units in the design.
+
+       By default, SpyGlass creates the WORK directory if it does not exist.
+       If the specified directory already exists, SpyGlass recompiles the
+       required design units (all or some) in this directory.
+
+       When you specify the remove_work option, SpyGlass removes all contents
+       of the WORK directory and recompiles all design units even if some of
+       the existing precompiled design units did not need recompilation.  When
+       working in the 32-bit mode, the remove_work commandline option causes
+       SpyGlass to remove/recompile only the 32-bit version of the precompiled
+       design units. Similarly, SpyGlass removes/ recompiles only the 64-bit
+       version of the precompiled design units when working in the 64-bit
+       mode. However, if you specify the dump64bit option while working in the
+       32-bit mode, SpyGlass also removes/recompiles the 64-bit version of the
+       precompiled design units, if present.
+
+       When you save a design view using the enable_save_restore option and
+       also specify the remove_work option, you would need to specify the
+       remove_work option during design restore also. However, the remove_work
+       option is ignored during the full restore mode.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                    remove_work(1)

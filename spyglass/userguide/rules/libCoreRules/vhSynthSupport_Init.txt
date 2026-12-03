@@ -1,0 +1,100 @@
+C-PRIMITIVE NAME     :  vhSynthSupport_Init
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL 
+ 
+PURPOSE              :  Checks for presence of various non-synthesizable
+                        features based on passed argument. 
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  non synthesizable construct
+ 
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    Checks for presence of various non-synthesizable features based on passed
+    argument. The non-synthesizable features that can be detected by this 
+    primitive are use of guarded block, guarded signal assignment, incomplete 
+    type, multi-dimensional array, disconnect specification, linkage port, 
+    multiple element waveform, allocator expression, deferred constant, 
+    user-defined attribute and attribute specification using all/others. 
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <synth-check>
+ 
+    Argument Description:
+        <synth-check> : This argument can have either of the following values:
+        guardedblock
+            Report violation if guarded block is used.
+        guardedsigasgn
+            Report violation if guarded signal assignment is used
+        incompletetype
+            Report violation if incomplete type declaration is used
+        multidimarr 
+            Report violation if multi-dimensional array is used
+        disconnspec
+            Report violation if disconnection specification is used
+        attrspecothers
+            Report violation if attribute specification uses all/others
+        linkageport
+            Report violation if linkage port is used
+        multelewave
+            Report violation if multiple element waveform is used
+        allocexpr
+            Report violation if allocator expression is used
+        deferconst
+             Report violation if deferred constant is used
+        userdefattr
+             Report violation if user-defined attribute is used
+        feature 
+             Report violation if any of the above features is used            
+  
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+ 
+OUTPUT MESSAGE LOCATION :
+    Line number on which the rule violation occurs. 
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check if disconnect specification is 
+        used:
+        $msg = "Disconnection specification may not be synthesizable";
+        spyRegisterRule("vhdl", "DisconnSpec", "", "vhSynthSupport_Init", 
+                        "",  "Warning",$msg, 5, "disconnspec", 1);
+      
+    (b) Refer Atrenta policy : lint, rule AttrSpecOthers
+ 
+    (c) Refer Atrenta policy : lint, rule LinkagePort
+
+    (d) Refer Atrenta policy : lint, rule AllocExpr
+
+    (e) Refer Atrenta policy : lint, rule DeferConst
+
+    (f) Refer Atrenta policy : lint, rule UserDefAttr
+ 
+    (g) Refer Atrenta policy : lint, rule GuardedBlock
+
+    (h) Refer Atrenta policy : lint, rule GuardedSigAsgn
+
+    (i) Refer Atrenta policy : lint, rule IncompleteType
+
+    (j) Refer Atrenta policy : lint, rule MultiDimArr
+
+    (k) Refer Atrenta policy : lint, rule DisconnSpec    
+     
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

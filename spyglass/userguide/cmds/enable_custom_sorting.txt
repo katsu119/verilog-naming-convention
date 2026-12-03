@@ -1,0 +1,25 @@
+enable_custom_sorting(1)sg_shell options documentationenable_custom_sorting(1)
+
+
+
+NAME
+       enable_custom_sorting    -    enable_custom_sorting option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_custom_sorting 1
+
+DESCRIPTION
+       Enable custom rule sorting for Samsung LDRC flow
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          enable_custom_sorting(1)

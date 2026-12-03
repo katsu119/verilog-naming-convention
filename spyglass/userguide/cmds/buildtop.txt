@@ -1,0 +1,23 @@
+buildtop(1)             sg_shell options documentation             buildtop(1)
+
+
+
+NAME
+       buildtop    -    for specifying top module for language check rules.
+
+TYPE
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option buildtop topName
+
+DESCRIPTION
+       buildtop    -    for specifying top module for language check rules.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                       buildtop(1)

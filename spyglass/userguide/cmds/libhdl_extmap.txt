@@ -1,0 +1,26 @@
+libhdl_extmap(1)        sg_shell options documentation        libhdl_extmap(1)
+
+
+
+NAME
+       libhdl_extmap    -    To provide mapping from ext to lang.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option libhdl_extmap .v verilog2000
+
+DESCRIPTION
+       This option maps language to files specified with libhdlfiles or
+       libhdlf option.
+
+SEE ALSO
+       lib
+
+
+
+sg_shell 5.6                      2025-05-29                  libhdl_extmap(1)

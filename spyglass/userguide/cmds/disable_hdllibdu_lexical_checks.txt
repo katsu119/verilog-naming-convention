@@ -1,0 +1,29 @@
+disable_hdllibdu_lexicalsg_shell1options docdisable_hdllibdu_lexical_checks(1)
+
+
+
+NAME
+       disable_hdllibdu_lexical_checks    -    Disallows lexical rule checking
+       on precompiled libraries.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option disable_hdllibdu_lexical_checks yes
+
+       sg_shell> set_goal_option disable_hdllibdu_lexical_checks yes
+
+DESCRIPTION
+       This Option is used to disallow lexical rule checking on precompiled
+       libraries.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29disable_hdllibdu_lexical_checks(1)

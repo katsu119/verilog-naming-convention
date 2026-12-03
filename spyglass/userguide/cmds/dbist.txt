@@ -1,0 +1,39 @@
+dbist(1)                sg_shell commands documentation               dbist(1)
+
+
+
+NAME
+       dbist
+           specifies dbist constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         Syntax         :  dbist -name <path to node> -value <list of 0s and 1s>
+         Semantics:  Names may refer to internal nodes or top level ports.
+                   value list is the sequence necessary to drive the circuit
+                   into DBIST mode.  The list behavior is the same as that
+                   used for testmode.
+         Used by  :  Info_dBist, Tristate_17, and Latch_16
+
+
+
+
+
+
+
+
+
+
+
+
+         WARNING: Sgdc information could not be found for the following:
+          debug_node
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                          dbist(1)

@@ -1,0 +1,24 @@
+gating_cell_enable(1)   sg_shell commands documentation  gating_cell_enable(1)
+
+
+
+NAME
+       gating_cell_enable
+           specifies gating_cell_enable constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The gating_cell_enable constraint is used to specify the gating cell enable
+
+         signal.
+
+         Example : gating_cell_enable -name <signal-name>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29             gating_cell_enable(1)

@@ -1,0 +1,65 @@
+save_goal(1)            sg_shell commands documentation           save_goal(1)
+
+
+
+NAME
+       save_goal
+           Used to save design query data for the currently selected goal.
+
+SCOPE
+       GOAL
+
+USAGE
+       save_goal
+
+DESCRIPTION
+       The "save_goal" command is used to save design query data for the
+       currently selected goal, so that it can be queried when user comes back
+       to the same goal in the same/different session.
+
+       As part of the save for the design query data, the product attributes
+       defined on object classes - design, du_cell, du_port, du_net, du_pin,
+       flat_pin, flat_port, flat_cell, flat_net are saved.
+
+       If "auto_save" option is enabled prior to running the goal, then the
+       design query data for the currently selected goal is saved as part of
+       "run_goal" command itself. In this case, user needn't have to
+       explicitly save design query data of individual goals using this
+       command, as the save happens automatically in the "run_goal" command.
+
+       "auto_save" option is also honored by "current_goal", "close_project"
+       and "exit" commands where these commands also save the design query
+       data of the last active goal if it hasn't been saved earlier. This
+       option basically ensures that the goal design query data is always
+       saved before coming out of the currently selected goal. If this option
+       is set, then "save_goal" command needn't have to be explicitly
+       specified to save the design query data for individual goals.
+
+       Following input can be provided to this command
+
+       1.
+        -quiet  Turns on silent mode, and no progress information is displayed
+        while the attributes are being saved.
+
+RETURN VALUE
+       Returns an empty string when the save of design query data is
+       successful. In case of an unsuccessful execution an error is returned
+       which can be trapped using the catch command.
+
+EXAMPLES
+           sg_shell> current_methodology $SPYGLASS_HOME/Methodology/DFT
+           sg_shell> current_goal dft_scan_ready -top top
+           sg_shell> run_goal
+           sg_shell> save_goal
+           save_goal: info: flat root information for module `top' is already saved
+           save_goal: info: saving attribute `static_controllability' of product `dft' ...
+           save_goal: info: attribute `static_controllability' saved successfully (Time = 2.10s, Memory = 0.8K)
+           save_goal: info: saving attribute `static_observability' of product `dft' ...
+           save_goal: info: attribute `static_observability' saved successfully (Time = 0.01s, Memory = 0.4K)
+
+SEE ALSO
+       restore_goal(1), auto_save(1), auto_restore(1), run_goal(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      save_goal(1)

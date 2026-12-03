@@ -1,0 +1,25 @@
+ignore_constraint_type(1sg_shell options documentatioignore_constraint_type(1)
+
+
+
+NAME
+       ignore_constraint_type    -    specify constraints which needs to be
+       ignored.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+       ignore_constraint_type    -    specify constraints which needs to be
+       ignored.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         ignore_constraint_type(1)

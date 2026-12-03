@@ -1,0 +1,89 @@
+get_ports(1)            sg_shell commands documentation           get_ports(1)
+
+
+
+NAME
+       get_ports
+           creates a list of ports in the current design that match certain
+       criteria
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_ports [-filter expression] [-regexp | -exact ]  < patterns |
+       -of_objects objects >
+
+DESCRIPTION
+       The "get_ports" command creates a collection of ports in the current
+       design that match certain criteria. The command returns a collection if
+       any ports match the patterns or -of_objects specification and also pass
+       the filtering criteria (if specified). If no objects match the
+       criteria, the empty string is returned
+
+       Following inputs can be provided to this command
+
+       1. < patterns > Matches port names against patterns. Patterns can
+          include the wildcard characters "*" and "?" or regular expressions,
+          based on the -regexp option. Patterns can also include collection of
+          port type. patterns and -of_objects are mutually exclusive
+
+       2. <-of_objects objects> Create collection of ports connected to
+          specified objects. Object specified could be net names or collection
+          of nets
+
+       3. [-regexp | -exact] If '-regexp' switch is given then patterns are
+          seen as real regular expressions rather than simple wildcard
+          patterns. If '-exact' switch is given then simple pattern matching
+          is disabled. This is used when searching for objects that contain
+          the * and ? wildcard characters. '-exact' and '-regexp' are mutually
+          exclusive.You can use only one at a time.
+
+       4. [ -filter expression ] Filter collection with expression. For any
+          ports that match patterns (or objects),  the expression is evaluated
+          based on the portXs attributes. If the expression evaluates to true,
+          the port is included in the result
+
+RETURN VALUE
+       Returns an empty string or a collection of ports in case of successful
+       execution. The empty string is returned if nothing matched the
+       filtering criterion. In case of unsuccessful execution an error is
+       returned which can be trapped using catch command.
+
+EXAMPLES
+           sg_shell> get_ports
+           {XP1X, XP2X, XP3X, XP4X}
+
+           sg_shell> get_ports P*
+           {XP1X, XP2X, XP3X, XP4X}
+
+           sg_shell> get_ports Xregexp {P[0-1].*}
+           {XP1X}
+
+           sg_shell> get_ports Xof_objects [get_nets]
+           {XP1X, XP2X, XP3X, XP4X}
+
+           sg_shell> define_user_attribute -class du_port -type int intAttr
+           sg_shell> set_user_attribute [get_ports "P2 P4"] intAttr 10
+           set_user_attribute: info: setting attribute `intAttr' on object `B' with value `10'
+           set_user_attribute: info: setting attribute `intAttr' on object `C' with value `10'
+           sg_shell> get_ports * -filter "intAttr == 10"
+           {XP2X, XP4X}
+           sg_shell> foreach_in_collection i [get_ports -filter {direction==output}] {
+                         puts "port_name = [get_attribute $i full_name] (object_class = [get_attribute $i object_class])"
+                     }
+           port_name = dload (object_class = du_port)
+           port_name = dclear (object_class = du_port)
+           port_name = cload (object_class = du_port)
+           port_name = cclear (object_class = du_port)
+           port_name = iload (object_class = du_port)
+           port_name = iclear (object_class = du_port)
+           port_name = readf (object_class = du_port)
+           port_name = chk_crc (object_class = du_port)
+
+SEE ALSO
+       get_nets(1), get_ports(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      get_ports(1)

@@ -1,0 +1,30 @@
+sgsyn_loop_limit(1)     sg_shell options documentation     sgsyn_loop_limit(1)
+
+
+
+NAME
+       sgsyn_loop_limit    -    Specifies the loop rolling limit during design
+       synthesis.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sgsyn_loop_limit <value>
+
+DESCRIPTION
+       This option specifies the loop rolling limit during design synthesis.
+
+       By default, the loop unrolling limit is set to 2048. When a loop is not
+       completely rolled in the specified number of iterations, SpyGlass marks
+       the module as un-synthesizable.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29               sgsyn_loop_limit(1)

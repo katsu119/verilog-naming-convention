@@ -1,0 +1,25 @@
+expand_interface_connectsg_shell options documeexpand_interface_connections(1)
+
+
+
+NAME
+       expand_interface_connections    -       Able to covert interface
+       connection in module instance to individual interface ports in module
+       header.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option expand_interface_connections yes
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29   expand_interface_connections(1)

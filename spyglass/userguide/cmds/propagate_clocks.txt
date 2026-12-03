@@ -1,0 +1,28 @@
+propagate_clocks(1)     sg_shell commands documentation    propagate_clocks(1)
+
+
+
+NAME
+       propagate_clocks
+           propagates user defined clocks
+
+SCOPE
+       PROJECT
+
+USAGE
+       propagate_clocks
+
+DESCRIPTION
+       The "propagate_clocks" command propagates user defined clocks. The
+       clocks specified in the sgdc constraints file are propagated across the
+       design.
+
+RETURN VALUE
+       None
+
+SEE ALSO
+       get_clocks(1),report_clocks(1),get_domain(1),report_domains(1),get_registers(1)
+
+
+
+sg_shell 5.6                      2025-05-29               propagate_clocks(1)

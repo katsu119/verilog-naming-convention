@@ -1,0 +1,25 @@
+disable_amg(1)          sg_shell options documentation          disable_amg(1)
+
+
+
+NAME
+       disable_amg    -    Disables AMG flow in optimized synthesis
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option disable_amg yes
+
+DESCRIPTION
+       This option is used to disable AMG flow in optimized synthesis.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                    disable_amg(1)

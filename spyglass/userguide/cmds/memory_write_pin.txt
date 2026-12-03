@@ -1,0 +1,25 @@
+memory_write_pin(1)     sg_shell commands documentation    memory_write_pin(1)
+
+
+
+NAME
+       memory_write_pin
+           specifies memory_write_pin constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The memory_write_pin constraint is used to specify the write pin port name
+         on a memory and the inactive value on that port.
+
+         Used by : RAM_05, RAM_08
+         Example : memory_write_pin -memname <mem-name> -readport <write-pinlist>
+         -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29               memory_write_pin(1)

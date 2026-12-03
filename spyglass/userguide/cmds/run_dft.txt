@@ -1,0 +1,59 @@
+run_dft(1)              sg_shell commands documentation             run_dft(1)
+
+
+
+NAME
+       run_dft
+          Simplified usemodel to perform DFT analysis
+
+SCOPE
+       GOAL
+
+USAGE
+       run_dft [-check_setup | -scan_ready | -best_practice | -dsm_clocks |
+       -dsm_best_practice | -abstract] [-quiet] [<goals_list>]
+
+SYNOPSIS
+   Invocations run_dft -best_pactice
+   Return Values
+           return 0 on success 1 on any errors
+
+DESCRIPTION
+       The "run_dft" command is used to perform DFT analysis after successfull
+       completion of read_design. By default this command would run scan ready
+       checks.
+
+OPTIONS
+       -check_setup
+                   Perform checks related to testclock setup aqnd conditions
+                   necessary to switch circuit from functional mode to test
+                   mode has been properly setup.
+
+       -scan_ready Perform scan replacement requirements analysis.
+
+       -best_practice
+                   Identify structural issues in the design to help improve
+                   coverage.
+
+       -dsm_clocks Facilitate creation of the necessary constraints to achieve
+                   high transition test coverage.
+
+       -dsm_best_practice
+                   Perform checks to help diagnose transition rule violations.
+
+       -abstract   Create abstract view of the design.
+
+       <goals_list>
+                   This option is intended for expert users who can can
+                   define/create and use goals of their interest using other
+                   sg_shell features.
+
+       -quiet      Provide minimal screen output. The details are redirected
+                   to a log file.
+
+SEE ALSO
+       precompile_design(1), read_design(1)
+
+
+
+sg_shell 5.6                      2025-05-29                        run_dft(1)

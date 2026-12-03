@@ -1,0 +1,82 @@
+scan_chain(1)           sg_shell commands documentation          scan_chain(1)
+
+
+
+NAME
+       scan_chain
+           specifies scan_chain constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The scan_chain constraint is used to specify the scan chains in the
+       design.  The user must specify the starting point and the ending point
+       with -scanin and -scanout fields.
+
+       NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was
+       scanchain.
+
+Policy dft, dft_dsm
+   Syntax
+       The syntax of the scan_chain constraint is as follows:
+           scan_chain
+               [-module <module-name>]
+               -scanin <scanin-pin-name>
+               -scanout <scanout-pin-name>
+               [-scanenable <tag-name>]
+
+   Arguments
+        -module <module-name>
+           (Optional) Name of the black box module.
+
+           Specifying this option implies that the software should assume a
+           valid scan chain from its specified scan-in through the scan-out
+           port.
+
+        -scanin <scanin-pin-name>
+           Complete hierarchical name of starting port/pin of the chain.
+
+           The starting points can be primary ports as well as internal pins.
+           For primary ports, you can also specify the simple port name.
+
+        -scanout <scanout-pin-name>
+           Complete hierarchical name of ending port/pin of the chain.
+
+           The ending points can be primary ports as well as internal pins.
+           For primary ports, you can also specify the simple port name.
+
+        -scanenable <tag-name>
+           (Optional) Specifies the simulation condition <tag-name> (specified
+           using the define_tag constraint) required for scan chain detection.
+
+           If the -scanenable argument is not specified, shift mode condition
+           is assumed for scan chain tracing.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> scan_chain -scanin top.sin1 -scanout top.sout1 -scanenable tm_as_tag
+               Scan chain is traced from top.sin1 through top.sout1 under
+               'tm_as_tag' simulation condition
+           Example2
+               sg_shell> scan_chain -scanin top.sin2 -scanout top.sout2
+               Scan chain is traced from top.sin2 through top.sout2 under
+               shift_mode simulation condition
+           Example3
+               sg_shell> scan_chain -scanin top.sin3\[2:0\] -scanout top.sout3\[2:0\]
+               Above command is equivalent to following commands:
+               sg_shell> scan_chain -scanin top.sin3\[2\] -scanout top.sout3\[2\]
+               sg_shell> scan_chain -scanin top.sin3\[1\] -scanout top.sout3\[1\]
+               sg_shell> scan_chain -scanin top.sin3\[0\] -scanout top.sout3\[0\]
+
+   Rules
+        The scan_chain constraint is used by all scan_chain related rules of dft and dft_dsm policies.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     scan_chain(1)

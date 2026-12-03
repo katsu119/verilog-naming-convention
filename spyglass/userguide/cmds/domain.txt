@@ -1,0 +1,59 @@
+domain(1)               sg_shell commands documentation              domain(1)
+
+
+
+NAME
+       domain
+           specifies domain constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         To define domain relation between clocks, domain constraint is used. domain
+         constraint can be specified in terms
+         of SDC clock names or SDC clock_pin names.
+
+         Syntax of domain command :
+
+         current_design <du-name>
+
+         domain -name <domain-name>
+               [ -clock_pin <clk-pin-name-list> ]
+               [ -clock <SDC-clk-name-list> ]
+         Where :
+         <du-name> : The top-level module name (for verlog designs) or the top-level
+         entity name (for VHDL designs) or
+                   a synthesis partition name specified using the block keyword.
+         -name <domain-name> : (Mandatory) Specifies the clock domain name. The
+         domain name can be any valid string.
+         -clock_pin <clk-pin-name-list> : (Optional) Specifies the design clock pin
+         names as a space-separated list.
+         -clock <SDC-clk-name-list> : (Optional) Specifies the SDC clock names as a
+         space-separated list.
+
+         If more than one clocks are defined in the same domain then all these
+         clocks will be assumed as synchronous.
+         Clocks specified in different domains will be assumed as asynchronous.
+
+         Example :
+             current_design top
+             domain -name d1 -clock { C1 C2 }
+             domain -name d2 -clock { C3 }
+
+             Here clocks C1 & C2 are synchronous, and clocks C3 & C1 and C3 & C2 are
+         asynchronous.
+
+         Same clock can't be specified in two different domains. Otherwise,
+         DomainSanityCheck rule will report FATAL
+         error.
+
+         Used By:Clk_Gen05, Clk_Lat03, Clk_Uncert03, False_Path07, False_Path08,
+         Domain_SGDC_Consis.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                         domain(1)

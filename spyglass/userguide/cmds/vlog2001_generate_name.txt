@@ -1,0 +1,28 @@
+vlog2001_generate_name(1sg_shell options documentatiovlog2001_generate_name(1)
+
+
+
+NAME
+       vlog2001_generate_name    -    asks SpyGlass to unroll all verilog
+       generate statements in verilog 2001 syntax
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option vlog2001_generate_name 1
+
+DESCRIPTION
+       This option forces all verilog generate statements to be unrolled in
+       verilog 2001 syntax even if design is a System Verilog design with
+       System Verilog mode turned ON with enableSV option.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         vlog2001_generate_name(1)

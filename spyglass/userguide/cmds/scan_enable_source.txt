@@ -1,0 +1,72 @@
+scan_enable_source(1)   sg_shell commands documentation  scan_enable_source(1)
+
+
+
+NAME
+       scan_enable_source
+           specifies scan_enable_source constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This constraint is used to define the source signal for scan chain
+       enables. Such sources are then used by various Scan Enable rules.
+
+       If this constraint is not used, potential nodes are determined as
+       candidates for use in a scan_enable_source constraint. In that case,
+       Scan Enable rules will use these potential nodes as the basis for
+       checking rule compliance.
+
+Policy dft_dsm
+   Syntax
+       The syntax of the scan_enable_source constraint is as follows:
+           scan_enable_source
+               -name <scan_enable_source_name>
+               [-active_value <0|1>]
+               [-mode <combinational|sequential>]
+               [-clock <clock-name>]
+
+   Arguments
+        -name <scan_enable_source_name>
+           Specifies the scan enable name
+
+        -active_value [1 | 0]
+           (Optional) Check that when this scan_enable source has
+           -active_value, the scan enable pins on flip-flops fed by this
+           source are enabled for scan.
+
+           It may take value as either '1' or '0'
+
+        -mode [combinational | sequential]
+           (Optional) Specifies how to treat the associated source node, that
+           is, whether to consider it as combinational or sequential.
+
+           It may take value as either 'combinational' or 'sequential'.
+
+        -clock <clock-name>
+           (Optional) specifies the name of the clock in which domain this
+           scan enable source signal is suppossed to be generated
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> scan_enable_source -name top.se1 -mode sequential -clock clk1 -active_value 1
+               The above example will treat signal 'se1' as sequential
+               scan enable source that is generated in 'clk1' clock
+               domain and has an active value as '1'.
+           Example2
+               sg_shell> scan_enable_source -name top.se2 -active_value 1
+               The above example will treat signal 'se2' as scan enable
+               source that has an active value as '1'.
+
+   Rules
+        The scan_enable_source constraint is used by Scan-Enable (SE) rules of dft_dsm policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29             scan_enable_source(1)

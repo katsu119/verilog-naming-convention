@@ -1,0 +1,38 @@
+pe_target_db_for_dc(1)  sg_shell options documentation  pe_target_db_for_dc(1)
+
+
+
+NAME
+       pe_target_db_for_dc    -    Specifies list of DB to be used for
+       technology mapping out of the specified list in pe_db_for_dc
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option pe_target_db_for_dc <db-name-list>
+
+       sg_shell> set_goal_option pe_target_db_for_dc <db-name-list>
+
+DESCRIPTION
+       Specifies list of DB to be used for technology mapping out of the
+       specified list in pe_db_for_dc.  By default, all specified DB are used
+       for technology mapping. For example:
+
+        sg_shell> ...
+        sg_shell> set_option pe_db_for_dc { tech1.db tech2.db }
+        sg_shell> set_option pe_target_db_for_dc tech1.db
+        sg_shell> ...
+
+       NOTE: This option can be specified only when the est_mode option is set
+       or EST mode compatible rules are specified.
+
+SEE ALSO
+       sgsyn_clock_gating_threshold
+
+
+
+sg_shell 5.6                      2025-05-29            pe_target_db_for_dc(1)

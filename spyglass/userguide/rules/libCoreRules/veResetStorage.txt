@@ -1,0 +1,57 @@
+
+C-PRIMITIVE NAME     :  veResetStorage
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is veResetLD and
+                        vnResetLD
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks that all storage elements are reset
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive checks that all storage elements in a design have been 
+    reset as specified. It flags a violation for any storage element that is
+    not reset in the design.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+    
+    Argument Description:
+        None
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the storage element not being reset 
+
+OUTPUT MESSAGE LOCATION :
+    At the line where the storage element is assigned a value 
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check if all storage elements are
+        reset or not in a module.
+        $msg = "Signal '%s' not reset";
+        spyRegisterRule(
+            "Verilog", "checkReset", "",
+            "veResetStorageInit", "veResetStorage",
+            "Guideline",$msg, 2, "", 1);
+
+REVISION HISTORY :
+    Jan-28-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

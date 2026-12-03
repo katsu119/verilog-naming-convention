@@ -1,0 +1,54 @@
+run_cdc(1)              sg_shell commands documentation             run_cdc(1)
+
+
+
+NAME
+       run_cdc Simplified usemodel to perform cdc checks
+
+SCOPE
+       sg_shell
+
+USAGE
+       run_cdc [-check_setup | -structural | -functional] [-quiet]
+       [<goals_list>]
+
+SYNOPSIS
+   Return Values
+       return 0 on success 1 on any errors
+
+DESCRIPTION
+       The "run_cdc" command is used to perform cdc checks after successfull
+       completion of read_design.
+
+OPTIONS
+       -quiet      Provide minimal screen output. The details are redirected
+                   to a log file.
+
+       -check_setup
+                   Perform setup correctness & completeness checks. It is
+                   important to fix all violations reported before using
+                   either -structural or -functional options.
+
+       -structural This option is used to verify aspects of clock domain
+                   crossings related to Metastability, Coherency problem on
+                   reconvergent crossings, Ensure all synchronous resets
+                   follow convention specified by reset_sync_style constraint
+
+       -functional This option is used to verify aspects of clock domain
+                   crossings related to Metastability, Data hold with regard
+                   to destination clock and enable, Coherency problem on
+                   reconvergent crossings, Functional correctness of FIFOs and
+                   Handshakes, Ensure all synchronous resets follow convention
+                   specified by reset_sync_style constraint
+
+       <goals_list>
+                   This option is intended for expert users who can can
+                   define/create and use goals of their interest using other
+                   sg_shell features.
+
+SEE ALSO
+       precompile_design(1), read_design(1), run_lint(1)
+
+
+
+sg_shell 5.6                      2025-05-29                        run_cdc(1)

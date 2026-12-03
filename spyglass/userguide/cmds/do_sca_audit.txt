@@ -1,0 +1,24 @@
+do_sca_audit(1)         sg_shell options documentation         do_sca_audit(1)
+
+
+
+NAME
+       do_sca_audit    -    Enables SCA audit checking.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+       do_sca_audit    -    this option is used to enable SCA audit checking
+       in spyglass multi-mode flow..
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                   do_sca_audit(1)

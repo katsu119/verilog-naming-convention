@@ -1,0 +1,203 @@
+C-PRIMITIVE NAME     :  veCheckUsage
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Checks the usage of signals  
+ 
+DESIGN VIEW          :  ELABDU (Elaborated RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  signal, variable, read, write, usage
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This C-Primitve checks for usage of a signal depending upon the
+    arguments passed.
+      e.g. 
+         case 1.  for arguments "input match read" 
+                  it will report for input signals which are not read in the module.
+         case 2.  for argument "output notmatch read" 
+                  it will report for output signals which are read in the module.
+         case 3.  for argument "variable match set_not_read" 
+                  it will report for variable which are set but not read in the
+                  module.
+    In case of variables it will checks for  wire, reg, memory and integers 
+    Use C-Primitive veCheckUsageFree for registering a rule which will
+    free all memory used by this C-Primitive. (for more detail refer SPYDOC
+    of veCheckUsageFree). 
+    Further, the variables of sensivity list of always block (which is combinational) 
+    will not be considered read.
+     
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <signalType> <matchArg> <useList> [ignoreblackbox]
+ 
+    Argument Description:
+        <signalType> : Select the type of signal on which check to be performed.
+            The valid values are:
+        input
+            checks for signals which are input to the module.
+        output
+            checks for signals which are output of the module.
+        inout
+            checks for signals which are inout of the module.
+        variable
+            checks for variable defined in the module. All internaly defined 
+            wire, reg, memory and integers will be treated as variable.
+
+        <matchArg>   : Selects positive/negative nature of check to be performed.
+            The valid arguments are:
+        match
+            positive check 
+            The given condition (by rest of the arguments) should match, 
+            otherwise it is a violation.
+        notmatch
+            negative check
+            If the given condition (by rest of the arguments) matches, 
+            then it is a violation. 
+         
+        <useList>  select the usage of signal for which check to be performed.
+            The valid arguments are:
+        read 
+            checks whether a signal is read or not in a module.
+        set 
+            checks whether a signal is set or not in a module.
+        used
+            checks whether a signal is either read or set in a module.
+        set_not_read
+            checks whether a signal is set but not read in a module.
+        read_not_set
+            checks whether a signal is read but not set in a module.  
+        checkTopDu
+            does the rule checking only on top du.
+
+        [ignoreblackbox] : This is an optional argument. if passed arguments
+             then it will not treat signal connected to blackbox either as 
+             set not read.
+
+        [threshold] [gt/lt/ge/le/eq] [internal_load] : These all are optional
+            arguments. threshold option is an indication that next two args 
+            are for threshold values.
+
+            This will work only with following options:
+               read
+               set
+               used
+            
+            Following results are observed with below mentioned options:
+            match :
+            ~~~~~~~
+               gt :  If this is given then rule will report violation if actual
+                     load value is greater than internal_load.
+               lt :  If this is given then rule will report violation if actual
+                     load value is less than internal_load.
+               ge :  If this is given then rule will report violation if actual
+                     load value is greater than equal to internal_load.
+               le :  If this is given then rule will report violation if actual
+                     load value is less than equal to internal_load.
+               eq :  If this is given then rule will report violation if actual
+                     load value is not equal to internal_load.
+
+            internal_load : This is an integer value passed which specifies the 
+                number permissible number of times a signal/port can be read/set.
+
+            If user has given notmatch then the result will be reverse i.e.
+            notmatch :
+            ~~~~~~~~~~
+               gt :  If this is given then rule will report violation if actual
+                     load value is less than equal to internal_load.
+               lt :  If this is given then rule will report violation if actual
+                     load value is greater than equal to internal_load.
+               ge :  If this is given then rule will report violation if actual
+                     load value is less than internal_load.
+               le :  If this is given then rule will report violation if actual
+                     load value is greater than internal_load.
+               eq :  If this is given then rule will report violation if actual
+                     load value is equal to internal_load.
+
+        isViol       threshVal       internal_load     actual load   Violation
+        ------       ---------       -------------     -----------   ---------
+        notmatch       gt                 3               >3             No
+        notmatch       gt                 3               3              Yes
+        notmatch       gt                 3               <3             Yes
+                                                                         
+        notmatch       lt                 3               >3             Yes
+        notmatch       lt                 3               3              Yes
+        notmatch       lt                 3               <3             No
+                                                                         
+        notmatch       ge                 3               >3             No
+        notmatch       ge                 3               3              No
+        notmatch       ge                 3               <3             Yes
+                                                                         
+        notmatch       le                 3               >3             Yes
+        notmatch       le                 3               3              No
+        notmatch       le                 3               <3             No
+                                                                         
+        notmatch       eq                 3               >3             No
+        notmatch       eq                 3               3              Yes
+        notmatch       eq                 3               <3             No
+
+
+        isViol     threshVal       internal_load     actual load   Violation
+        ------     ---------       -------------     -----------   ----------
+          match      gt                3                 >3           Yes
+          match      gt                3                 3            No
+          match      gt                3                 <3           No
+                                                                   
+          match      lt                3                 >3           No
+          match      lt                3                 3            No
+          match      lt                3                 <3           Yes
+                                                                   
+          match      ge                3                 >3           Yes
+          match      ge                3                 3            Yes
+          match      ge                3                 <3           No
+                                                                   
+          match      le                3                 >3           No
+          match      le                3                 3            Yes
+          match      le                3                 <3           Yes
+                                                                   
+          match      eq                3                 >3           Yes
+          match      eq                3                 3            No
+          match      eq                3                 <3           Yes
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) offending net or reg name
+    (%s) full hierarchical path of the module
+
+    Note :  It will show violation after merging adjacent bits of a net.  
+    
+OUTPUT MESSAGE LOCATION :
+    At the point the net or reg is declared 
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    1. This example illustrates how to check for variables that are not used.
+       $msg = "Variable '%s' declared but not used.[Hier: %s]";
+       spyRegisterRule("Verilog", "VarNotUsed", "", 
+                       "", "veCheckUsage", "Warning",
+                       $msg, 10, "variable match used", 1); 
+
+    2. Refer Atrenta Policy : lint, rules W120 W123 W446 W528 
+                                          W495 W494 W241 W240  
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+    Jan-05-2003/SPYSO 3.4.2/Spyglass 3.4.2 :
+                Now it will show violation after merging adjacent bits of a net.
+    Oct-21-2003/SPYSO 3.5.1/Spyglass 3.5.1 :
+                Instead of setting read/write flag to 1 now it will increment
+                it depending upon its usage
+    Nov-21-2004/SPYSO 3.5.2/Spyglass 3.5.2 :
+                The variables of sensivity list of always block (which is combinational) 
+                will not be considered read.

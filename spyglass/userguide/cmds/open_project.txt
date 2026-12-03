@@ -1,0 +1,105 @@
+open_project(1)         sg_shell commands documentation        open_project(1)
+
+
+
+NAME
+       open_project
+           Opens an existing project
+
+SCOPE
+       NONE
+
+USAGE
+       open_project <prj_name> [-projectwdir <prj_wdir>]
+
+SYNOPSIS
+   Invocations
+           1. open_project <prj_name>
+
+           2. open_project <prj_name> -projectwdir <prj_wdir> [-project_read_only]
+
+           <prj_name>                           string specifying project name
+           <prj_wdir>                           string specifying project work directory path
+           [-project_read_only]                 bool option specifying if project is to be opened in read-only mode
+
+   Return Values
+           None
+
+DESCRIPTION
+       The "open_project" command is used to open an existing project. You can
+       open any Tcl compliant project file which is saved in earlier sg_shell
+       or Console session using this command. Project file created with
+       pre-4.2.0 release is not supported in sg_shell as it is not Tcl
+       compliant. You can open this project file in Console UI 4.2.0 or 4.2.1,
+       and save it to have a Tcl compliant project file.
+
+       When you open a project in sg_shell, it brings you back to the same
+       stage when you last saved it. So, if you left at
+       "initial_rtl/lint/simulation" goal inside "GuideWare/New_RTL"
+       methodology in your last session, then "open_project" would restore the
+       same stage, and any data relevant for this goal would be loaded.
+
+       In case "link_design" is the last command before saving the project,
+       then sg_shell would load "Design_Read" goal on opening this project, as
+       "Design_Read" is the goal associated with "link_design" command.
+
+       You can configure the top setting at the time of "open_project" by
+       setting appropriate top with "set_option top <top_name>" command inside
+       the project file. By default, this command has the last active top at
+       the time of saving the project. You can work on a different top by
+       changing this command as desired.
+
+       It is recommended that you open the project from the same directory
+       where it was last saved. This is needed to take care of relative path
+       references, as these would become invalid if project is opened from a
+       different path. If all the non existent relative paths in your project
+       could not be found in current working directory but are present in the
+       directory where project was last saved and no other error is
+       encountered while opening the project, a message would be flagged about
+       directory mismatch and "open_project" would fail. To open the project
+       successfully, please change your working directory as suggested in the
+       message, and now open the project inside the sg_shell.
+
+       At the time of opening the project, there could be some messages
+       flagged for dirty goals i.e. goals having run data which is not
+       consistent with the setup information. This would happen if you have
+       not saved the project in the last session after changes being made to
+       the goal setup. It is recommended to re-run dirty goals as their
+       message database is otherwise out-of-sync with the saved setup
+       information.
+
+       If there are any errors in the project file, then "open_project" would
+       fail. Further, some of the command names in project files have changed
+       in 4.3.0. Project files generated from 4.2.0 or 4.2.1 are still
+       supported, but if there is any error in these older project files, the
+       error messages would show the name of the new command name only. You
+       can refer Tcl Shell User Guide for details of these command name
+       changes. If you have an old project file, it is recommended to open it
+       in sg_shell, and immediately save it, to get the updated project file
+       with new command names.
+
+OPTIONS
+       -projectwdir <prj_wdir>
+                   specifies project work directory where project run data
+                   would be created. If not specified, project work directory
+                   as specified in project file would be used as project
+                   directory. If no project work directory is found in project
+                   file, directory where project file is present, is taken as
+                   project work directory.
+
+                   All intermediate directories in -projectwdir specification
+                   should be already present, else "open_project" command
+                   would fail. Also, the output area specified with
+                   -projectwdir should have write permission.
+
+EXAMPLES
+           sg_shell> open_project myProject # opens existing project file - myProject.prj
+
+           sg_shell> open_project myProject -projectwdir new_dir   # output is stored inside new_dir/myProject directory
+
+SEE ALSO
+       new_project(1), close_project(1), save_project(1), current_project(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   open_project(1)

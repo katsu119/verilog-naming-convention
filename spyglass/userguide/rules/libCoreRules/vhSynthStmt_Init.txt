@@ -1,0 +1,64 @@
+C-PRIMITIVE NAME     :  vhSynthStmt_Init
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL 
+ 
+PURPOSE              :  Checks for presence of non-synthesizable statements.
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  entity statement, assert statement, synthesis 
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive  will report a violation, depending on the argument passed,
+    for either the presence of stements inside the entity or the use of assert
+    statement.   
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        (assertion/entitystmt)
+ 
+    Argument Description:
+        (assertion/entitystmt) : This argument can have the following values:
+        assertion
+            Report violation if assert statement is used in the design.
+        entitystmt
+            Report violation if statements are present inside the entity 
+            declaration. 
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+ 
+OUTPUT MESSAGE LOCATION :
+    Line number on which the rule violation occurs. 
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for assert statement:
+        $msg = "Assertion statement may be ignored by synthesis tools";
+        spyRegisterRule("vhdl", "AssertStmt", "", "vhSynthStmt_Init", "",
+                        "Warning", $msg, 5, "assertion", 1); 
+ 
+        The following VHDL code will give violation in this case:
+        assert not (S = '1' and R = '1') --violation
+           report "Not valid inputs"
+           severity ERROR;
+ 
+    (b) Refer Atrenta Policy : lint, rule EntityStmt
+
+    (c) Refer Atrenta Policy : lint, rule AssertStmt
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

@@ -1,0 +1,78 @@
+C-PRIMITIVE NAME     :  veDelay
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Checks Delay value 
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  delay value 
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    Depending upon the argument passed the primitive checks the delay value.
+    In case of port net, if port is redeclared with its type and delay 
+    associated with it then it will report violation on first occurrence of
+    declaration of port.
+      e.g.
+         output out;    <-- violation 
+         .
+         .
+         wire #<delay> out;
+      
+      In this case the delay is associated with output port 'out'. So violation
+      will be reported on output port 'out'.
+     
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <check-type>
+  
+    Argument Description:
+        <check-type> : This argument detemines the type of check on delay
+            value and can have the following values.
+        noninteger
+            Value must be an integer
+        nonintegerorbased
+            Value must be integer or based number
+        indeterminate
+            Value may not contain X, Z or ?
+        nonstatic
+            Value may not be variable
+        lezero
+            Value must be greater than 0
+        ltzero
+            Value must be greater than or equal to zero
+        zero
+            Value must be non-zero      
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+ 
+OUTPUT MESSAGE LOCATION :
+    On the line containing the delay value.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check that the delay value in not
+        variable. 
+        $msg = "Variable delay values should be avoided";
+        spyRegisterRule("Verilog", "NonStaticDelay", "",  "", "veDelay", 
+                        "Warning", $msg, 5, "nonstatic", 1);
+ 
+    (b) Refer Atrenta Policy : lint, rules W128 W126 W127 W129   
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

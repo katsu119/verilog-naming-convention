@@ -1,0 +1,64 @@
+deltacheck_stop_module(1sg_shell commands documentatideltacheck_stop_module(1)
+
+
+
+NAME
+       deltacheck_stop_module
+           specifies deltacheck_stop_module constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the design unit where the DeltaDelay01 rule should stop
+       further traversal along the clock tree when the clock pin of an
+       instance of the specified design unit is hit.
+
+Policy
+       Clock-Reset
+
+Syntax
+               current_design <du-name>
+               deltadelay_stop_module -name <stp-du-name>
+
+Arguments
+       <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs) under which you
+           are specifying the stop point design unit.
+
+       <stp-du-name>
+           The name of the stop point design unit.
+
+           You can specify multiple stop point design units using multiple
+           deltacheck_stop_module constraints.
+
+           NOTE: For VHDL design units, names of stop point design units are
+           case-insensitive.
+
+Example
+       The following example specifies design unit m1 as the stop point design
+       unit under the design unit top:
+
+               current_design top
+               deltacheck_stop_module -name m1
+
+       Here, the DeltaDelay01 rule stops further traversal along the clock
+       tree when the clock pin of an instance of design unit m1 is hit.
+
+       The clock traversal automatically stops at instances of a stopped
+       design unit (stopped using the set_option stop <du-name> command in the
+       project file or the equivalent option in Atrenta Console GUI).
+       Therefore, you need not specify such design units with the
+       deltacheck_stop_module constraint.
+
+Rules
+       The deltacheck_stop_module constraint is used by the DeltaDelay01 rule
+       of the SpyGlass CDC product.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29         deltacheck_stop_module(1)

@@ -1,0 +1,44 @@
+unwaive(1)              sg_shell commands documentation             unwaive(1)
+
+
+
+NAME
+       unwaive
+           Used to un-waive the waived violations
+
+SCOPE
+       GOAL
+
+USAGE
+       unwaive [-all] [-transient]
+
+SYNOPSIS
+   Invocations
+           unwaive [-all] [-transient]
+
+           -all                         unwaive all the waivers specified except always waived violations
+           -transient                   unwaive transiently waived violations
+
+   Return Values
+           None
+
+DESCRIPTION
+       The "unwaive" command is used to unwaive the waived violations.
+
+OPTIONS
+EXAMPLES
+           sg_shell> unwaive -all
+
+           The above command will unwaive all the violations except always waived violations
+
+           sg_shell> unwaive -transient
+
+           The above command will unwaive all the transiently waived violations
+
+         =head1 SEE ALSO
+
+       report_waiver(1), waive(1), get_waiver(1)
+
+
+
+sg_shell 5.6                      2025-05-29                        unwaive(1)

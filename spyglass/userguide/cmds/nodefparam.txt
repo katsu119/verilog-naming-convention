@@ -1,0 +1,46 @@
+nodefparam(1)           sg_shell options documentation           nodefparam(1)
+
+
+
+NAME
+       nodefparam    -    Ignores explicit parameter re-definition given by
+       defparam Verilog construct.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option nodefparam 1
+
+DESCRIPTION
+       This option is used to ignore explicit parameter re-definition given by
+       defparam Verilog construct.
+
+       Verilog parameters can be redefined within a module instance using
+       defparam statements, for example:
+
+         module ram (...);
+           parameter WIDTH = 8;
+           parameter SIZE = 256;
+           ...
+         endmodule
+         module my_chip (...);
+           ...
+           //Explicit parameter redefinition by name
+           RAM ram1 (...);
+           defparam ram1.SIZE = 1023;
+           ...
+         endmodule
+
+       If user wants to disable these parameter re-definitions and want to use
+       original parameter values given, nodefparam option can be used.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                     nodefparam(1)

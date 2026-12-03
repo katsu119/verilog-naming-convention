@@ -1,0 +1,73 @@
+sdc_domain_mode(1)      sg_shell options documentation      sdc_domain_mode(1)
+
+
+
+NAME
+       sdc_domain_mode    -    selects the mode in which domains are inferred
+
+TYPE
+       SGCL_STR
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option sdc_domain_mode pessimistic
+
+DESCRIPTION
+       This parameter is used to select the mode in which domains are
+       inferred.
+
+       1. sta_compliant If 'sta_compliant' mode is selected, it infers the
+       domains from the SDC constraints.  The clocks must be constrained with
+       one of the set_clock_group, set_false_path, set_clock_uncertainity  or
+       Master-Generated relationship.  The priority of the different
+       constraints will be as follows: - set_clock_group (ASYNC) - [highest
+       priority] - set_false_path (ASYNC) - set_clock_uncertainity (SYNC) -
+       Master - Generated (SYNC) - The domain of virtual clocks will be
+       matched using the parameter
+         mapVirtualClkByName
+
+         The same domain will be assigned to the clocks for which none of the above
+         constraints are specified to infer the domain.
+
+         2. pessimistic
+         It infers the domains from the SDC constraints.  The clocks must be constrained
+         with one of the set_clock_group, set_false_path, set_clock_uncertainity  or
+         Master-Generated relationship.
+         The priority of the different constraints will be as follows:
+         - set_clock_group (ASYNC) - [highest priority]
+         - set_false_path (ASYNC)
+         - set_clock_uncertainity (SYNC)
+         - Master - Generated (SYNC)
+         - The domain of virtual clocks will be matched using the parameter
+
+         The different domain will be assigned to the clocks for which none of the above
+         constraints are specified to infer the domain.
+
+         3. strict
+         User needs to specify the set_clock_group constraint between the clocks which
+         are ASYNC.  Clocks specified in the same group will be assumed as SYNC.
+         Parent-generated clocks will be assumed to be in same domain unless
+         over-ridden by the user using SCG command.
+         The domain of virtual clocks will be matched using the parameter
+         mapVirtualClkByName
+
+         4. Async
+         This switch is equivalent to extractDomainInfo=no, when this is provided no domain
+         inference from sdc constraints will be done and clocks will be considered asynchronus
+         to each other.
+
+         5. sta_scg
+         Only set_clock_group constraint will be honored to extract asynchronous relationship between clocks.
+         Use this mode to match STA tool's exact behavior.
+
+         5. strict_sta
+         It is same as sta_scg. It is just kept for backward compatibilty.
+
+SEE ALSO
+       sdc_domain_mode.dat
+
+
+
+sg_shell 5.6                      2025-05-29                sdc_domain_mode(1)

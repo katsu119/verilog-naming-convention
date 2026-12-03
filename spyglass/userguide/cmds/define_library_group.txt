@@ -1,0 +1,56 @@
+define_library_group(1) sg_shell commands documentationdefine_library_group(1)
+
+
+
+NAME
+       define_library_group
+
+            Defines the groups of synopsys technology libraries at different PVT
+            values. Library groups need to be defined because same cell definition
+            is possible in multiple library at different PVT values.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+             define_library_group constraint is used to define a library group
+
+Policy
+             Power Estimation
+
+Syntax
+             The syntax to specify the define_library_group constraint is as follows:
+                     current_design <top-du-name>
+                     define_library_group
+                     -name <lib-grp-name>
+                     -libname <lib-name-list>
+
+Arguments
+       top-du-name
+                   Module name (for Verilog designs) or design unit name in
+                   <entity-name>.<arch-name> format (for VHDL designs).
+
+       lib-grp-name
+                   Name of the library group. The specified name should be unique.
+
+       lib-name-list
+                   Name of the library/libraries that you want to add in the specified
+                   library group.
+
+                   NOTE: You can also use the -libname argument as -libnames to
+                   specify a single library or a group of libraries.
+
+                   Consider the following example,
+                   for the libraries: L1, L2, L3, L4 and L5, use the define_library_group constraint as:
+                   define_library_group -name G1 -libname L1 L2
+                   define_library_group -name G2 -libname L3 L4
+
+                   NOTE: Refer to the SGDC command use_library_group to specify
+                   library groups to various design hierarchies.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1), use_library_group(1)
+
+
+
+sg_shell 5.6                      2025-05-29           define_library_group(1)

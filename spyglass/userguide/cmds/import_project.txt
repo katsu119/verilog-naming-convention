@@ -1,0 +1,88 @@
+import_project(1)       sg_shell commands documentation      import_project(1)
+
+
+
+NAME
+       import_project
+           Used to import existing project settings into current project
+
+USAGE
+       import_project <src_project> -design|-goal <goal_name>
+       [-goal_constraint]
+
+       NOTE: It is mandatory to specify either a goal or a design.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The "import_project" command is used to import existing project
+       settings from a source project given through the <src_project> argument
+       into the current project.
+
+       All option values during import are retained as per the original
+       specification, which includes the relative or absolute path. If
+       projected of original and current projects are different, it is
+       recommended that you manually change all relative paths in imported
+       goal-specific options to absolute, otherwise they may not get resolved
+       properly. You would be alerted in such a scenario.
+
+       NOTE: Importing design options and global settings from a source
+       project to the current project is only allowed in global scope.
+
+OPTIONS
+       <src_project>
+                   The <src_project> argument is the first positional argument
+                   to the import_project command and is a mandatory option.
+                   Use this argument to specify a source project name.
+
+       -design     Use this argument to import all design data, such as design
+                   files and all global options given with the set_option
+                   command, from a source project to the current project.
+
+       -goal <goal_name>
+                   Use this argument to import settings from a given goal of a
+                   source project to a project or a currently selected goal.
+                   Because the import_project command can be specified both
+                   outside a goal and after selecting a goal, specifying
+                   <goal_name> would have the following impacts:
+
+                   If the import_project command is specified after selecting
+                   a goal:
+
+                   * Parameter settings from the methodology, which contains
+                   the <goal_name> goal, are imported from the source project
+                   in the currently selected methodology.
+
+                   * Goal options and parameters for the <goal_name> goal are
+                   imported in the currently selected goal.
+
+                   If the import_project command is specified outside a goal:
+
+                   * Parameter settings from the methodology, which contains
+                   the <goal_name> goal, are imported from the source project
+                   in the currently selected methodology.
+
+                   * Goal options and parameters for the <goal_name> goal are
+                   imported in the current project.
+
+       -goal_constraint
+                   Use this argument to import SGDC or ADC files from a goal
+                   given with the -goal <goal_name> argument in a source
+                   project to a currently selected goal.
+
+                   NOTE: While importing settings for an option, the option
+                   value(s) is overwritten if the option is of scalar type.
+                   Otherwise, it is appended with the options of list type.
+
+EXAMPLES
+           sg_shell> import_project src.prj -design -goal "connectivity"
+
+           sg_shell> import_project src.prj -goal_constraint
+
+SEE ALSO
+       set_goal_option(1), new_project(1), open_project(1), save_project(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 import_project(1)

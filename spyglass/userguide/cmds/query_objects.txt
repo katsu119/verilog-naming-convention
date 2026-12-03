@@ -1,0 +1,71 @@
+query_objects(1)        sg_shell commands documentation       query_objects(1)
+
+
+
+NAME
+       query_objects
+           Used to display objects in the argument collection
+
+SCOPE
+       PROJECT
+
+USAGE
+       query_objects  [-verbose] [-truncate elem_count] <collection>
+
+DESCRIPTION
+       The "query_objects" command is used to display objects in the argument
+       collection. The command does not have a meaningful return value, it
+       only prints the names of the objects contained in the collection. An
+       error is returned if the argument collection contains non-displayable
+       objects (like lib_timing_arcs).
+
+       To control the number of objects to be displayed, use the -truncate
+       option. If the display is truncated, you will see the ellipsis (...) as
+       the last element.
+
+       If you use the -verbose option, the object class will be printed along
+       with the object names.
+
+       Please note that the output from the query_objects command looks
+       similar to the output from any command that returns a collection;
+       however, the result of the query_objects command is always an empty
+       string.
+
+       Following inputs can be provided to this command
+
+       1. [-verbose]  Displays the object class of each object. By default,
+          only the name of each object is printed; with this option, the
+          object class will be printed along with the object names.
+
+       2. [-truncate elem_count]  Truncates display to elem_count objects. By
+          default, all objects of <collection> are printed.
+
+       3. <collection>  Specifies the collection whose object names are to be
+          displayed.
+
+RETURN VALUE
+       Returns nothing meaningful on success (""). In case of an unsuccessful
+       execution an error is returned which can be trapped using the catch
+       command.
+
+EXAMPLES
+           sg_shell> query_objects [get_cells U*]
+           {"U0", "U1", "U2", "U3"}
+           sg_shell> query_objects [get_cells U*] -truncate 2
+           {"U0", "U1",...}
+           sg_shell> append_to_collection objs [get_cells U*]
+           {"U0", "U1", "U2", "U3"}
+           sg_shell> append_to_collection objs [get_nets N*]
+           {"U0", "U1", "U2", "U3", "N0", "N1", "N2", "N3"}
+           sg_shell> query_objects $objs
+           {"flat_cell:U0", "flat_cell:U1", "flat_cell:U2", "flat_cell:U3", "flat_net:N0", "flat_net:N1", "flat_net:N2", "flat_net:N3"}
+           sg_shell> query_objects [get_lib_timing_arcs -of_objects *.*]
+           query_objects: error: Collection `_sggrp12' contains object(s) of type `lib_timing_arcs', which cannot be displayed
+
+SEE ALSO
+       collection_display_limit(1), get_cells(1), get_lib_cells(1),
+       get_lib_pins(1), get_libs(1), get_nets(1), get_pins(1) get_ports(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  query_objects(1)

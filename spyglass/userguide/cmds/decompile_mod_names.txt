@@ -1,0 +1,23 @@
+decompile_mod_names(1)  sg_shell options documentation  decompile_mod_names(1)
+
+
+
+NAME
+       decompile_mod_names    -    decompile_mod_names option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option decompile_mod_names 1
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            decompile_mod_names(1)

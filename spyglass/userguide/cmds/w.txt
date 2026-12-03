@@ -1,0 +1,62 @@
+w(1)                    sg_shell options documentation                    w(1)
+
+
+
+NAME
+       w    -    Turns on generation of warnings for PERL-level compilation.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option w true
+
+       sg_shell> set_goal_option w true
+
+DESCRIPTION
+       This option turns on generation of warnings for PERL-level compilation
+       and the SpyGlass checker's activities.
+
+       If you find problems when running SpyGlass, such as a rule failing, you
+       can get more information about these problems by specifying the w
+       (warning) option and running SpyGlass again. The warning option allows
+       SpyGlass to display more details while running, identifying each rule
+       as it is checked. With this feature, you can easily identify the
+       failing rule, since it will be the last rule listed before the error
+       message.
+
+       Once you have identified the rule causing the problem, you can exclude
+       it using the ignorerules option. This lets you continue analyzing your
+       design while the specific rule problem is being fixed.
+
+       NOTE: If for some reason, there is a problem in the SpyGlass
+       environment, it is sometimes difficult to reproduce the problem outside
+       of your company without the design files. These may however be so
+       confidential that it is impossible to make them available, even with a
+       non-disclosure agreement. In order to provide as much debug information
+       as possible without the design files, SpyGlass supports a DEBUG option.
+       This saves information about what processes SpyGlass was running at the
+       time of the problem, allowing Atrenta development to gain additional
+       insight into the problem. This information is stored by default in a
+       spyglass.log file in the working directory, although this can be
+       changed using the logfile option. You should send this file to Atrenta
+       Customer support when reporting the problem.
+
+   To increase runtime warnings
+       To see more details during a SpyGlass run and identify problems,
+       specify the w option, together with all the normal options you may be
+       using.
+
+       For example, enter:
+
+       sg_shell> set_option w true
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                              w(1)

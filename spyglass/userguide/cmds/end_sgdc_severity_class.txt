@@ -1,0 +1,34 @@
+end_sgdc_severity_class(sg_shell commands documentatend_sgdc_severity_class(1)
+
+
+
+NAME
+       end_sgdc_severity_class
+           Marks the end of set of constraints defined in a class with
+       specified severity using define_sgdc_severity_class -value <value>.
+
+SCOPE
+       SGDC/ADC Files
+
+USAGE
+       define_sgdc_severity_class -value { "error" }
+           constr 1
+           constr 2 end_sgdc_severity_class
+
+DESCRIPTION
+       The "end_sgdc_severity_class" marks the end of set of constraints with
+       specified severity.  In the above usage example SGDC existence checks
+       for constr 1 and constr 2 are flagged as error severity.
+
+       Ideally, every define_sgdc_severity_class should marked with this end
+       specification marker.
+
+RETURN VALUE
+       None
+
+SEE ALSO
+       define_sgdc_severity_class(1)
+
+
+
+sg_shell 5.6                      2025-05-29        end_sgdc_severity_class(1)

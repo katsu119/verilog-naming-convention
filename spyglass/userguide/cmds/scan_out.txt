@@ -1,0 +1,24 @@
+scan_out(1)             sg_shell commands documentation            scan_out(1)
+
+
+
+NAME
+       scan_out
+           specifies scan_out constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         scan_out constraint defines a pin used for scanning out serial scan chain
+         data.
+
+         Used by : IOT, TLP, VPC
+         Example : scan_out -name <pin-name> -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       scan_out(1)

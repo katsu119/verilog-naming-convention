@@ -1,0 +1,57 @@
+get_pref(1)             sg_shell commands documentation            get_pref(1)
+
+
+
+NAME
+       get_pref
+           Used to get the value of specified preference variable(s)
+
+SCOPE
+       ANY
+
+USAGE
+       get_pref  [<variable_name>]
+
+SYNOPSIS
+           <variable_name>                      string
+
+           Optional
+
+   Return Values
+           returns a list of variable/value pairs
+
+DESCRIPTION
+       The "get_pref" command is used to get the variable/value pairs for
+       known preference variables. If variable_name is not specified, then
+       variable/value pairs for all those preference variables which have been
+       set either through startup file, or on the sg_shell prompt or through
+       any tcl source file, is returned in a list. Otherwise, the
+       variable/value pair for the specified preference variable is returned
+       in a list. If a preference variable has not been set by the user, then
+       its default value (as in the software) is returned (again as
+       variable/value pair in a list). As of now, wildcard is not supported in
+       variable_name.
+
+EXAMPLES
+           sg_shell> get_pref
+           sh_command_log_file ./sg_shell_command.log
+           sg_shell> get_pref sh_command_log_file
+           sh_command_log_file ./sg_shell_command.log
+           sg_shell> set_pref sh_command_log_file ./new_file.log
+           set_pref: info: command log file is now at `./new_file.log'
+                       (Previously, it was at `./sg_shell_command.log')
+           sg_shell> set_pref sh_command_log_file ./new_file.log
+           sg_shell> get_pref
+           sh_command_log_file ./new_file.log
+           sg_shell> get_pref sh*
+           get_pref: warning: `sh*' is not a recognized preference variable
+           sg_shell>
+
+SEE ALSO
+       set_pref(1), help(1), sh_command_log_file(1),
+       goal_enforce_prerequisite(1), goal_show_hidden(1),
+       dq_design_view_type(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       get_pref(1)

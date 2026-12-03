@@ -1,0 +1,65 @@
+
+C-PRIMITIVE NAME     :  vhModConst
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive detects if a constant quantity is being 
+                        changed like a non constant parameter is being passed 
+                        in case of a constant argument in a function. 
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  constant modified
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-Primitive performs checks at the function calls in the design.
+    Violation is reported if constant modified within the function code .User 
+    can check for explicit constant or implicit constant by passing arguments.
+    This primitive does not perform check in the list of the library names 
+    which is specified by user.
+
+C-PRIMITIVE ARGUMENTS:
+    Argument Format:
+        <0|1> <@liblist>
+      
+    Argument Description:
+        <0|1>       - If 0, only explicit constants will be checked, else if 1
+                      then implicit constants will also be checked.
+        <@liblist> - Space-separated list of library names. It can be NULL also.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s): Name of the constant. 
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which the constant is being modified 
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustartes how to check if a constant is modified within
+        a subprogram.
+
+            $ModConst_msg = "Constant parameter '%s' in subprogram is being 
+                             modified";
+            @ModConst_arg_list = ("std_developerskit");
+            spyRegisterRule(
+                      "vhdl", "ModConst",  "(OpenMORE 5.3.7.3)",
+                      "",  "vhModConst",
+                      "Guideline", $ModConst_msg, 2, "0 @ModConst_arg_list", 1);
+
+    2. Refer Atrenta Policy : openmore, rule ModConst 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

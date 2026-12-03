@@ -1,0 +1,54 @@
+run_goal(1)             sg_shell commands documentation            run_goal(1)
+
+
+
+NAME
+       run_goal
+          Used to run selected goal
+
+SCOPE
+       GOAL
+
+USAGE
+       run_goal [-goal <goal_list>] [-group_name <group_list>]
+       [-host_config_file <parallel_run_config_file>]
+
+SYNOPSIS
+   Invocations
+           1. run_goal
+           2. run_goal -goal <goal_list>
+           3. run_goal -goal <goal_list> -group_name <group_name>
+           4. run_goal -goal <goal_list> -group_name <group_name> -host_config_file <parallel_run_config_file>
+           5. run_goal -goal <goal_list> -host_config_file <parallel_run_config_file>
+           6. run_goal -group_name <group_name> -host_config_file <parallel_run_config_file>
+           7. run_goal <goal_list>
+
+   Return Values
+           returns 'exit_code {error string}' pair
+
+DESCRIPTION
+       The "run_goal" command runs currently selected goal with currently
+       selected top. This command runs all the rules as specified in the goal.
+       Please note that SpyGlass save-restore feature is enabled by default
+       during run_goal. To turn off this feature, please do "set_option
+       enable_save_restore false". This would turn off the save-restore
+       feature for the complete project, i.e. all goals run from now onwards
+       would be run with this feature turned off.
+
+       "run_goal" command normally generates lot of messages on screen, so you
+       may want to re-direct its output to a file using shell re-direction
+       operator ">", or capture it in some file using "capture" command.
+
+       User can run multiple goals in parallel on multiple machines (or can
+       run current goal on a different machine) by turning ON config key
+       "ENABLE_PARALLEL_RUN" in .spyglass.setup file and providing a file
+       containing parallel run settings by option '-host_config_file'. This
+       file can also be provided by config key "HOST_CONFIG_FILE" in
+       .spyglass.setup file.
+
+SEE ALSO
+       current_goal(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       run_goal(1)

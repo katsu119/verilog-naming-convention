@@ -1,0 +1,42 @@
+connect_gate(1)         sg_shell commands documentation        connect_gate(1)
+
+
+
+NAME
+       connect_gate
+           specifies connect_gate constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         This constraint is used to insert logic such as AND|OR|EXOR.
+         Syntax:
+           connect_gate -type <> -from <> <>..... -to <> [-cell] [-add_port]
+         [-use_as_buffer]
+
+         where:
+
+         -type        : Specifies the type of logic (AND|OR|EXOR) and is
+         mandatory.
+         -from        : Specifies the hierarchical_pins which go as inputs to the
+         AND|OR|EXOR and is mandatory.
+         -to          : Specifies the output of the AND|OR|EXOR gate and is
+         mandatory.
+         -add_port      : This is optional and should be used if the output of the
+         gate (-to) has to be connected to
+                        a top-level new port.
+         -cell        : Specifies the name of the user defined module to be
+         instantiated.
+                        This is optional and the cell should have only 2 scalar
+         inputs and 1 output.
+         -use_as_buffer : This is optional and forces the tool to use the cell as a
+         buffer if necessary,
+                        by tying the extra input to 0 (OR, XOR) and 1 (AND).
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   connect_gate(1)

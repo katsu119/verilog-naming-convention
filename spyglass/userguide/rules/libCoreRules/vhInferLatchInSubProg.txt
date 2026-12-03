@@ -1,0 +1,68 @@
+C-PRIMITIVE NAME     :  vhInferLatchInSubProg
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive reports violation if latch is
+                        inferred inside a subprogram 
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  latch inferred
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks inside the subprogram if that 
+    subprogram infers a latch in the design .
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s)  Name of the signal for which the latch is inferred
+    (%s)  Name of the subprogram
+    (%s)  If Statement details that drives the signal and causes
+          the latch inferencing 
+           
+OUTPUT MESSAGE LOCATION:
+    Line of the if statement that causes latch inferencing
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.This example illustrates how to check if a subprogram infers
+      a latch in the design .
+
+      $msg= "Latch is inferred for the signal %s inside the subprogram %s in the %s ";
+      spyRegisterRule(
+              "VHDL", "InferLatchInSub", "",  "vhInferLatch_Init",
+              "vhInferLatchInSubProg", "Rule", $msg, 5,
+              "", 1);
+
+      The following vhdl code will give violation in this case:
+              
+          procedure pro ( input,enable:in std_logic; 
+                          signal output: out std_logic) is
+              begin
+                  if( enable = '1') then
+                       output<=input;
+                  end if;
+ 
+          end procedure; 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

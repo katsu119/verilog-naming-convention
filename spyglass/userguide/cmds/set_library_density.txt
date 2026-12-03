@@ -1,0 +1,19 @@
+set_library_density(1)  sg_shell commands documentation set_library_density(1)
+
+
+
+NAME
+       set_library_density
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         internal use for 1-Team-Gensys Power product only
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29            set_library_density(1)

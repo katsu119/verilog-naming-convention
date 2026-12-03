@@ -1,0 +1,45 @@
+report_parameter(1)     sg_shell commands documentation    report_parameter(1)
+
+
+
+NAME
+       report_parameter
+           report parameters in tabular format
+
+SCOPE
+       PROJECT, GOAL
+
+USAGE
+       report_parameter [ get_parameter ]
+
+DESCRIPTION
+       The "report_parameter" command is used to display parameters in tabular
+       format.
+
+       Provide get_parameter command without argument as input to this
+       command.
+
+EXAMPLES
+           Example :
+
+           sg_shell> report_parameter
+           report_parameter: error: invalid usage (mandatory options missing, or wrong combination of options)
+           Try `report_parameter -help' for more details.
+           sg_shell> get_parameter
+           checkInHierarchy {yes yes} checkRTLCInst {yes yes} check_default_value {yes yes}
+           sg_shell> report_parameter [ get_parameter ]
+           Parameters in the current scope:
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           Parameter Name       Current Value Default Value
+           ===============================================================================
+           checkInHierarchy     yes           yes
+           checkRTLCInst        yes           yes
+           check_default_value  yes           yes
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+SEE ALSO
+       get_option(1),get_goal_option(1),get_run_option(1),report_parameter(1),get_parameter(1)
+
+
+
+sg_shell 5.6                      2025-05-29               report_parameter(1)

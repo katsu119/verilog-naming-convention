@@ -1,0 +1,68 @@
+get_clocks(1)           sg_shell commands documentation          get_clocks(1)
+
+
+
+NAME
+       get_clocks
+           creates a list of user defined clocks in current design
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_clocks [<clkName>] [-filter <filter_expression>] [-of_objects
+       <obj>]
+
+DESCRIPTION
+       The "get_clocks" command creates a collection of user defined clocks in
+       current design matching specified criteria.
+
+       Following inputs can be provided to this command
+
+       1.
+         [ <clkName> ] It may be specified as tag names of clocks. Collection
+         of all clocks having tag name as specified along with this option are
+         returned.
+
+         [-of_objects <obj>] It can be specified as collection of flat
+         instances or flat nets or flat pins or domains. Collection of clocks
+         driving specified flat objects are returned.
+
+         [-filter <filter_expression>] Filter expression can be specified over
+         named attributes of clocks e.g. as 'clk_name' (tag name of
+         clock),'file_name' (source file where clock is defined), 'period'
+         (period of clocks), 'edgelist' (edgelist of clock).
+
+         e.g. report_clocks [get_clocks -filter {clk_name==tag1}]
+
+RETURN VALUE
+       get_clocks returns a collection of user defined clocks in
+       current_design. This collection may be used as input to other commands
+       like report_clocks/get_registers/get_domains .In case no user defined
+       clocks are found then an empty collection would be returned.
+
+       get_clocks command fails in case of following situations if
+
+           -Design query view type selected is not flat.
+           -Flattened view of design is not present.
+
+EXAMPLES
+           sg_shell> set_pref dq_design_view_type flat
+
+           sg_shell> get_clocks             # returns collection of all user defined clocks in current design
+
+           sg_shell> get_clocks tag1       # returns collection of user defined clocks which has tag name 'tag1'
+
+           sg_shell> get_clocks -of_objects [get_pins expr] # returns collection of user defined clocks which are driving flat pins which match expr
+
+           sg_shell> get_clocks -of_objects [get_cells expr] # returns collection of user defined clocks which are driving flat cells which match expr
+
+           sg_shell> get_clocks -of_objects [get_domains expr] # returns collection of user defined clocks of domain returned by get_domains command
+
+SEE ALSO
+       report_clocks(1),
+       propagate_clocks(1),get_domain(1),report_domains(1),get_registers(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     get_clocks(1)

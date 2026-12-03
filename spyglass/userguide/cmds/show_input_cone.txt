@@ -1,0 +1,203 @@
+show_input_cone(1)      sg_shell commands documentation     show_input_cone(1)
+
+
+
+NAME
+       show_input_cone
+           finds the input cone of the input/inout pin specified as argument
+
+SCOPE
+       PROJECT
+
+USAGE
+       show_input_cone {input_pin} {to_where}
+
+DESCRIPTION
+       The "show_input_cone" proc returns a list of lists, where each list
+       contains pins found on each of the path in input cone upto the required
+       destination as specified by 'to_where'. If no objects match the
+       criteria, the empty list is returned. This proc is available for
+       dq_design_view_type 'flat'
+
+       Following inputs can be provided to this command
+
+       1. < input_pin >  input/inout pin(named/collection) for input cone. If
+          collection has more than one node then only first node is
+          considered. This could be a named object or a collection of pins.
+
+       2. < to_where >  It can have either of following values (when nothing
+          is specified, default is "to_flop").  to_primary: returns all nodes
+          in input cone upto primary input.  to_flop: returns all nodes in
+          input cone upto flops.  to_flop_latch: returns all nodes in input
+          cone upto flops/latches.  to_flop_latch_bbox: returns all nodes in
+          input cone upto flops/latches/bbox.
+
+RETURN VALUE
+       It returns a list of lists , where each list contains pins found on
+       each of the path in input cone upto the required destination as
+       specified by 'to_where'.
+
+EXAMPLES
+           sg_shell> show_input_cone invalid_pin_name
+           show_input_cone: nothing matched provided patterns
+
+           sg_shell> show_input_cone [get_pins]
+           show_input_cone: Specify collection with single node
+
+           sg_shell> show_input_cone top.m1.b1.r2.rtlc_I2.Z
+           show_input_cone: output pin specified
+
+           sg_shell> show_input_cone top.rtlc_I5.A to_fp_lch_b
+           show_input_cone: Invalid value passed for to_where
+
+           sg_shell> set path_cnt 1
+           sg_shell> set paths [show_input_cone top.rtlc_I5.A to_flop]
+           sg_shell> foreach p $paths {
+           ? puts "PATH Number -> $path_cnt"
+           ? foreach e $p {
+           ? foreach_in_collection elem $e {
+           ? puts -nonewline "->[get_attribute $elem full_name]"
+           ? }
+           ? }
+           ? puts ""
+           ? incr path_cnt
+           ? }
+
+           PATH Number -> 1
+           ->top.rtlc_I5.A->top.rtlc_I3.Z->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z
+           ->top.m1.b1.rtlc_I2.in2->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z->top.m1.b1.r1.rtlc_I2.in2->top.m1.l1.SpyPort2
+           ->top.m1.l1.SpyPort1->top.m1.r1.q_reg.Q
+           PATH Number -> 2
+           ->top.rtlc_I5.A->top.rtlc_I3.Z->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z
+           ->top.m1.b1.rtlc_I2.in2->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z->top.m1.b1.r1.rtlc_I2.in1->top.m1.r1.q_reg.Q
+           PATH Number -> 3
+           ->top.rtlc_I5.A->top.rtlc_I3.Z->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z
+           ->top.m1.b1.rtlc_I2.in2->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in1->top.m1.r1.q_reg.Q
+           PATH Number -> 4
+           ->top.rtlc_I5.A->top.rtlc_I3.Z->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z
+           ->top.m1.b1.rtlc_I2.in1->top.m1.b1.r2.rtlc_I2.Z->top.m1.b1.r2.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z->top.m1.b1.r1.rtlc_I2.in2->top.m1.l1.SpyPort2
+           ->top.m1.l1.SpyPort1->top.m1.r1.q_reg.Q
+           PATH Number -> 5
+           ->top.rtlc_I5.A->top.rtlc_I3.Z->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z
+           ->top.m1.b1.rtlc_I2.in1->top.m1.b1.r2.rtlc_I2.Z->top.m1.b1.r2.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z->top.m1.b1.r1.rtlc_I2.in1->top.m1.r1.q_reg.Q
+           PATH Number -> 6
+           ->top.rtlc_I5.A->top.rtlc_I3.Z->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z
+           ->top.m1.b1.rtlc_I2.in1->top.m1.b1.r2.rtlc_I2.Z->top.m1.b1.r2.rtlc_I2.in1->top.m1.l1.SpyPort2->top.m1.l1.SpyPort1->top.m1.r1.q_reg.Q
+           PATH Number -> 7
+           ->top.rtlc_I5.A->top.rtlc_I3.Z->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in1->top.m1.r2.q_reg.Q
+
+
+           sg_shell> set path_cnt 1
+           sg_shell> set paths [show_input_cone top.m1.rtlc_I2.in2 to_flop_latch]
+           sg_shell> foreach p $paths {
+           ? puts "PATH Number -> $path_cnt"
+           ? foreach e $p {
+           ? foreach_in_collection elem $e {
+           ? puts -nonewline "->[get_attribute $elem full_name]"
+           ? }
+           ? }
+           ? puts ""
+           ? incr path_cnt
+           ? }
+
+           PATH Number -> 1
+           ->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z
+           ->top.m1.b1.r1.rtlc_I2.in2->top.m1.l1.SpyPort2->top.m1.l1.SpyPort1->top.m1.r1.q_reg.Q
+           PATH Number -> 2
+           ->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z
+           ->top.m1.b1.r1.rtlc_I2.in1->top.m1.r1.q_reg.Q
+           PATH Number -> 3
+           ->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in1->top.m1.r1.q_reg.Q
+           PATH Number -> 4
+           ->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in1->top.m1.b1.r2.rtlc_I2.Z->top.m1.b1.r2.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z
+           ->top.m1.b1.r1.rtlc_I2.in2->top.m1.l1.SpyPort2->top.m1.l1.SpyPort1->top.m1.r1.q_reg.Q
+           PATH Number -> 5
+           ->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in1->top.m1.b1.r2.rtlc_I2.Z->top.m1.b1.r2.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z
+           ->top.m1.b1.r1.rtlc_I2.in1->top.m1.r1.q_reg.Q
+           PATH Number -> 6
+           ->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in1->top.m1.b1.r2.rtlc_I2.Z->top.m1.b1.r2.rtlc_I2.in1->top.m1.l1.SpyPort2->
+           top.m1.l1.SpyPort1->top.m1.r1.q_reg.Q
+
+           sg_shell> set path_cnt 1
+           sg_shell> set paths [show_input_cone top.rtlc_I2.in2 to_flop_latch_bbox]
+           sg_shell> foreach p $paths {
+           ? puts "PATH Number -> $path_cnt"
+           ? foreach e $p {
+           ? foreach_in_collection elem $e {
+           ? puts -nonewline "->[get_attribute $elem full_name]"
+           ? }
+           ? }
+           ? puts ""
+           ? incr path_cnt
+           ? }
+
+           PATH Number -> 1
+           ->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z
+           ->top.m1.b1.r1.rtlc_I2.in2->top.m1.l1.SpyPort2
+           PATH Number -> 2
+           ->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z
+           ->top.m1.b1.r1.rtlc_I2.in1->top.m1.r1.q_reg.Q
+           PATH Number -> 3
+           ->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in1->top.m1.r1.q_reg.Q
+           PATH Number -> 4
+           ->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in1->top.m1.b1.r2.rtlc_I2.Z->top.m1.b1.r2.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z
+           ->top.m1.b1.r1.rtlc_I2.in2->top.m1.l1.SpyPort2
+
+
+           sg_shell> set path_cnt 1
+           sg_shell> set paths [show_input_cone top.rtlc_I3.in1 to_primary]
+           sg_shell> foreach p $paths {
+           ? puts "PATH Number -> $path_cnt"
+           ? foreach e $p {
+           ? foreach_in_collection elem $e {
+           ? puts -nonewline "->[get_attribute $elem full_name]"
+           ? }
+           ? }
+           ? puts ""
+           ? incr path_cnt
+           ? }
+
+           PATH Number -> 1
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.CLR->top.d1.rtlc_I3.Z->top.d1.rtlc_I3.A->top.r1.rtlc_I2.Z->top.r1.rtlc_I2.in2->top.b
+           PATH Number -> 2
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.CLR->top.d1.rtlc_I3.Z->top.d1.rtlc_I3.A->top.r1.rtlc_I2.Z->top.r1.rtlc_I2.in1->top.clk
+           PATH Number -> 3
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.E->top.a
+           PATH Number -> 4
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2
+           ->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z->top.m1.b1.r1.rtlc_I2.in2->top.m1.l1.SpyPort2->top.m1.l1.SpyPort1
+           ->top.m1.r1.q_reg.Q->top.m1.r1.q_reg.CLR->top.reset
+           PATH Number -> 5
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2
+           ->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z->top.m1.b1.r1.rtlc_I2.in2->top.m1.l1.SpyPort2->top.m1.l1.SpyPort1
+           ->top.m1.r1.q_reg.Q->top.m1.r1.q_reg.CP->top.d
+           PATH Number -> 6
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2
+           ->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z->top.m1.b1.r1.rtlc_I2.in2->top.m1.l1.SpyPort2->top.m1.l1.SpyPort1
+           ->top.m1.r1.q_reg.Q->top.m1.r1.q_reg.D->top.a
+           PATH Number -> 7
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2
+           ->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z->top.m1.b1.r1.rtlc_I2.in1->top.m1.r1.q_reg.Q->top.m1.r1.q_reg.CLR
+           ->top.reset
+           PATH Number -> 8
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2
+           ->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z->top.m1.b1.r1.rtlc_I2.in1->top.m1.r1.q_reg.Q->top.m1.r1.q_reg.CP->top.d
+           PATH Number -> 9
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2
+           ->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in2->top.m1.b1.r1.rtlc_I2.Z->top.m1.b1.r1.rtlc_I2.in1->top.m1.r1.q_reg.Q->top.m1.r1.q_reg.D->top.a
+           PATH Number -> 10
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2
+           ->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in1->top.m1.r1.q_reg.Q->top.m1.r1.q_reg.CLR->top.reset
+           PATH Number -> 11
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2
+           ->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in1->top.m1.r1.q_reg.Q->top.m1.r1.q_reg.CP->top.d
+           PATH Number -> 12
+           ->top.rtlc_I3.in1->top.d1.q_reg.Q->top.d1.q_reg.D->top.m1.rtlc_I2.Z->top.m1.rtlc_I2.in2->top.m1.b1.rtlc_I2.Z->top.m1.b1.rtlc_I2.in2
+           ->top.m1.b1.r3.rtlc_I2.Z->top.m1.b1.r3.rtlc_I2.in1->top.m1.r1.q_reg.Q->top.m1.r1.q_reg.D->top.a
+
+SEE ALSO
+       show_output_cone(1)
+
+
+
+sg_shell 5.6                      2025-05-29                show_input_cone(1)

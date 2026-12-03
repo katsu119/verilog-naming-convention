@@ -1,0 +1,22 @@
+scan_cell(1)            sg_shell commands documentation           scan_cell(1)
+
+
+
+NAME
+       scan_cell
+           specifies scan_cell constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         This is used to define the scan_cell module and the data pin of the scan
+         cell. This
+         constraint is used by the rule Scan_18.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      scan_cell(1)

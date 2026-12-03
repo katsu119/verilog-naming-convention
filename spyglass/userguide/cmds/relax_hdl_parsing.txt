@@ -1,0 +1,118 @@
+relax_hdl_parsing(1)    sg_shell options documentation    relax_hdl_parsing(1)
+
+
+
+NAME
+       relax_hdl_parsing    -    Performs relaxed VHDL semantic checking.
+       =head1 TYPE
+
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option relax_hdl_parsing yes
+
+DESCRIPTION
+         Performs relaxed VHDL semantic checking in the following manner:
+
+         1 By automatically inferring missing 'library' clauses for user-
+         defined libraries, provided correct library mappings.
+
+         Consider the following example given in two steps:
+
+         Step 1:
+
+         Compile the following code into a user-library, userlib1:
+
+          entity an2 is
+          port (
+          A : in bit;
+          B : in bit;
+          Y : out bit);
+          end an2;
+
+          architecture behav of an2 is
+          begin
+          Y <= A and B;
+          end behav;
+
+         To compile the above code into a user-defined library, userlib1,
+         specify the following commands:
+
+         sg_shell> read_file -type hdl an2.vhd
+
+         sg_shell> set_option lib userlib1 ./userlib1
+
+         sg_shell> set_option work userlib1
+
+         Step 2:
+
+         Compile the following code using the the user-defined library,
+         userlib1:
+
+          --library userlib1;
+          --if relax_hdl_parsing switch
+          --is used this declaration of library is not needed.
+
+          entity top is
+          port (
+          topA : in bit;
+          topB : in bit;
+          topZ : out bit);
+          end top;
+
+          architecture struct of top is
+          component an2
+          port (
+          A : in bit;
+          B : in bit;
+          Y : out bit);
+          end component;
+
+          for I1 : an2 use entity userlib1.an2(behav);
+          begin
+          I1 : an2
+          port map (topA,
+          topB,
+          topZ);
+          end struct;
+
+         To compile the above code using the the user-defined library,
+         userlib1, specify the following commands:
+
+         sg_shell> read_file -type hdl top.vhd
+
+         sg_shell> set_option lib userlib1 ./userlib1
+
+         sg_shell> set_option relax_hdl_parsing yes
+
+         If you do not specify the relax_hdl_parsing option in the above
+         command, SpyGlass flags STX_VH_11 error.
+
+         2 Relaxes STX_VH_455 (OTHERS must be the only choice in aggregate of
+         non-locally static size)
+
+         For example:
+
+          entity E is
+          end;
+
+          architecture A of E is
+           function ff(a: bit_vector) return integer is
+               type mytype is array(a'range) of bit;
+               variable j: mytype;
+               begin
+                   j := (4=>'1', 5=>'0', others=>'1');
+                   return a'length;
+               end;
+           begin
+          end A;
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29              relax_hdl_parsing(1)

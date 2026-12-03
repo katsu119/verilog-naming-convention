@@ -1,0 +1,2 @@
+CPRIM testVn2APIs T=FLATDU  XF=testVn2APIsExit IF=testVn2APIsInit  EF=testVn2APIs 
+

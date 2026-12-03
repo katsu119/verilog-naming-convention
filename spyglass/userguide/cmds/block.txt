@@ -1,0 +1,32 @@
+block(1)                sg_shell commands documentation               block(1)
+
+
+
+NAME
+       block
+           specifies block constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         In the sgdc file current_design is actually the design top-level, then it
+         is
+         necessary to specify which sub-blocks are partitions. This information is
+         used to determine where block-level checks should be applied.
+         Block partitions are defined using the block constraint:
+         block -name <name-list>
+         Each name in the name-list should name a module or entity appearing in the
+         design, which should be treated as a partition top-level. Several blocks
+         may
+         be specified, as a space-separated list,in one block constraint.
+         Note that the top-level is itself considered a block so most block-level
+         rules
+         (eg registered outputs) will be checked on the top-level also.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                          block(1)

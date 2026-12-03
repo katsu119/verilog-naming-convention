@@ -1,0 +1,29 @@
+gen_blk_sgdc(1)         sg_shell options documentation         gen_blk_sgdc(1)
+
+
+
+NAME
+       gen_blk_sgdc    -    To enable generation of abstract model during
+       block level verification in CDC flow
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option gen_blk_sgdc true
+
+       sg_shell> set_goal_option gen_blk_sgdc  yes
+
+DESCRIPTION
+       This option is used to switch to generate abstract model during block
+       level verification in CDC flow.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                   gen_blk_sgdc(1)

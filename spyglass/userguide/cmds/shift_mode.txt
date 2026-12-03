@@ -1,0 +1,27 @@
+shift_mode(1)           sg_shell commands documentation          shift_mode(1)
+
+
+
+NAME
+       shift_mode
+           specifies shift_mode constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         Shiftmode defines a pin and the active state of this pin to enable the
+         shifting operation of scan flops (rather than the normal operation). It may
+
+         do other scan operation control (such as tristate bus control or disabling
+         memories).
+
+         Used by : DTI, IOT, SSN, SEC, TLP, VPC
+         Example : shift_mode -name <net-name/port-name> -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     shift_mode(1)

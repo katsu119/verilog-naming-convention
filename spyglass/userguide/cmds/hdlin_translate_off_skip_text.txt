@@ -1,0 +1,36 @@
+hdlin_translate_off_skipsg_shell options documhdlin_translate_off_skip_text(1)
+
+
+
+NAME
+       hdlin_translate_off_skip_text    -    Interpret VHDL design code
+       between Synopsys translate_off/translate_on pragma pair as comments.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option hdlin_translate_off_skip_text yes
+
+DESCRIPTION
+       Causes SpyGlass to interpret the VHDL design code between Synopsys
+       translate_off/translate_on pragma pair as comments. This is the default
+       behavior. In case you want to check the VHDL design code between
+       Synopsys translate_off/translate_on pragma pair, and not treat it as
+       comments, then set option 'disable_hdlin_translate_off_skip_text' to
+       yes.
+
+       If both 'hdlin_translate_off_skip_text' and
+       'disable_hdlin_translate_off_skip_text' options are set to yes, then
+       the first one takes precedence, and the VHDL code between Synopsys
+       translate_off/translate_on pragma pair is treated as comments.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29  hdlin_translate_off_skip_text(1)

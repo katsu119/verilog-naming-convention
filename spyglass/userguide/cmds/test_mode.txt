@@ -1,0 +1,289 @@
+test_mode(1)            sg_shell commands documentation           test_mode(1)
+
+
+
+NAME
+       test_mode
+           specifies test_mode constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The test_mode constraint specifies the set of conditions, both pins and
+       values, that when simulated, will force the circuit in test mode.
+
+        NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was testmode.
+
+Policy
+        dft, dft_dsm, STARC, STARC_2002, STARC_2005, and STARCAD21
+
+For dft policy
+       In dft policy, the test_mode constraint when specified forces the
+       circuit into a state for scan shifting or for capture. In mux-scan, for
+       example, during scan shift, all internally generated clocks should be
+       by-passed with a testclock and all flip-flop sets and resets should be
+       held inactive. In capture mode, all system latches should be made
+       transparent.
+
+       Since it is often the case that the same pin must have different values
+       to differentiate scan shift from capture, the test_mode constraint
+       syntax provides for values that are the same in shift and capture (no
+       optional syntax required), values that complement from shift to capture
+       (use the -invertInCapture argument), values that are non-X in shift and
+       X in capture (use the -scanshift argument) and values that are X in
+       shift and non-X in capture (use the -capture argument).
+
+   Syntax
+       The syntax of the test_mode constraint is as follows:
+           test_mode
+               -name <name>
+               -value <value>
+               [ -scanshift ]
+               [ -capture ]
+               [ -captureATspeed ]
+               [ -invertInCapture ]
+               [ -noFaultComb | -noFaultSeq ]
+               [ -initialize_for_bist]
+               [ -memory_force]
+
+           NOTE: The test_mode constraint supports wildcard characters.
+
+   Arguments
+        -name <name>
+           The test_mode port/pin's full hierarchical name.
+
+           The pin can be a primary pin as well as an internal pin.
+
+           You can specify a single port/pin's full hierarchical name or a
+           spaceseparated list of full hierarchical port/pin names.
+
+           The following example shows that the test_mode constraint has been
+           defined on internal net top.U1.U13.tm1 and top.U3.tm3:
+               sg_shell> current_design top
+               sg_shell> test_mode -name top.U1.U13.tm1 -value 1
+
+               For primary ports, you can also specify the simple port name as in the following example:
+               sg_shell> current_design top
+               sg_shell> test_mode -name in15 -value 0
+
+        -value <value>
+           Value list for the test_mode pin.
+
+           The value list is the sequence of one or more values (each value
+           being 0,1, X, Z, or a combination) that when applied to the
+           test_mode pin, will cause the circuit to enter test mode.
+
+           You can specify repeat sequences for the test_mode constraint.
+
+           For fields that require repeat sequence, you can specify the values
+           as <I*S>. Here, S is any string that does not contain the <, >, and
+           * characters. However, S can contain another <I*S> expression. I is
+           an integer that is always interpreted as a decimal value. The
+           expression <I*S> means that the sequence S will be repeated I
+           number of times.
+
+        -scanshift
+           (Optional) Indicates that the test_mode pin is only required during
+           the scan shifting operations. Such a pin may be used for ATPG
+           purposes when not scanning.
+
+           NOTE: You can specify both the -scanshift argument and the -capture
+           argument together.
+
+           NOTE: Use of the -scanshift argument will generally increase the
+           estimated fault coverage since both 0 and 1 values are allowed on
+           such pins whereas without this argument only the specified value is
+           allowed.
+
+        -capture
+           (Optional) Indicates that the test_mode pin is only required during
+           the capture operations.
+
+           NOTE: You can specify both the -scanshift argument and the -capture
+           argument together.
+
+        -captureATspeed
+           (Optional) You should use this option to define test_mode signals
+           exclusively for the at-speed rules.
+
+           This option helps you to apply the test mode condition exclusively
+           for at-speed capture cycle that can be different from the capture
+           used by stuck-at testing or from scan shifting.
+
+           NOTE: This option is not applicable for the dft policy.
+
+        -invertInCapture
+           (Optional) Indicates that the value specified with the -value
+           argument should be simulated in the shift mode as is whereas the
+           inverse of this value (complement of the value for single-bit
+           values or last-bit complement of pattern values) should be
+           simulated in the capture mode.
+
+        -noFaultComb, -noFaultSeq
+           (Optional) Indicates nofault elements in complex dft circuits.
+
+           Testmode on internal nodes are normally added when these are
+           controlled by complex dft structures such as JTAG TAP controllers.
+
+           You need to use these arguments when the test mode sequence is
+           lengthy and does not allow checking the results of test mode.
+
+           If the test_mode constraint with the -noFaultComb argument is
+           specified on an internal net, then all instances feeding that net
+           will be marked as nofault instances till the top-level input ports
+           or any sequential element.
+
+           If the test_mode constraint with the -noFaultSeq argument is
+           specified on an internal net, all the instances till the top-level
+           input ports will be marked as nofault instances.
+
+           The total count of all such instances is listed in the fault
+           coverage report. All these faults are highlighted by the
+           Info_undetectCause rule. These arguments are applicable in the
+           capture mode only and use of the -scanshift argument in the
+           test_mode constraint causes the new arguments to be ignored.
+
+           NOTE: Use these arguments may affect the results of the
+           Info_coverage, TA_01, TA_02, and TA_06 rules.
+
+           NOTE: The test_mode constraint supports wildcard expressions. The
+           supported meta-characters are * (star) and ? (question mark) where
+           * matches any number of characters and ? matches only one
+           character. The wild card support is applicable for non-escaped
+           names only. If the meta-characters appear inside an escaped name,
+           they are treated as literals. For example, in the expression
+           "top.\mid* .bottom", \mid* is considered as a literal and does
+           expand to mid1, mid2 and so on. In addition, if you specify a
+           hierarchical path using a wild card, any sub-portion of this path
+           that contains the wild card does not cross the module boundary
+           while searching for the expression in the design. This means that
+           each level in the hierarchy path should be mentioned explicitly in
+           the wildcard string. For example, the expression 'top.mid*.bottom'
+           will expand to top.mid1.bottom, and not to top.mid1.u1.bottom.
+
+           NOTE: The expression on which a wild card is used should always be
+           enclosed within double quotes. For example, 'top.mid*.bottom'
+
+           NOTE: The wild card support is applicable for design objects only.
+           For non-design objects the support is not applicable.
+
+           NOTE: These options are not applicable for the dft_dsm policy.
+
+        -initialize_for_bist
+           Defines how to drive all registers to a known state. The means to
+           do this is either asynchronously, sequentially, or in some
+           combination of both. If there is a global reset signal, then an
+           initialize_for_bist argument specifies that signal and the value
+           that makes all asynchronous sets or resets ACTIVE.
+
+        -memory_force
+           Lists the primary ports and values that, when simulated, will force
+           all memories used in a circuit to have non-x values on their
+           outputs.
+
+               Notes
+
+               1. More than one test_mode constraint may be necessary for your
+               design. If more than one test_mode constraint is used, they
+               will all be simulated in parallel for determining scannability
+               but only the test_mode constraints without the -scanshift
+               argument will have fixed values when determining test coverage.
+
+               2. The values supplied through the test_mode constraint are 0,
+               1, Z, and X (note case-sensitivity for Z and X). Since the
+               simulator built into SpyGlass DFT is designed for sequential
+               circuits, the value lists may contain sequences of values. For
+               example, the following constraint directive will cause three
+               rising clock edges on a signal tclk and involve six simulation
+               cycles:
+                      sg_shell> test_mode -name tclk -value 010101
+
+               3. Special attention is necessary for a signal that is used
+               both as a test mode signal (that is, used in a test_mode
+               constraint) and as a testclock signal (used in a clock
+               constraint with -testclock argument). In such a case, the last
+               value listed in the test_mode constraint must be an X so that
+               the signal is free to be pulsed as a testclock.
+
+               4. The last value in all test_mode value lists is used by
+               controllability analysis and is preserved for all rules that
+               depend on the test_mode constraint. For example, the following
+               constraint will cause the signal tclk to be uncontrollable to a
+               logic zero since the last value is 1:
+                      sg_shell> test_mode -name tclk -value 010101
+
+               5. Testmode signals that are required to maintain the test mode
+               state must not have a value list that ends in X because the
+               X-value, just as 0s and 1s, will be simulated and be the final
+               value on this pin. This will often cause the propagation of X
+               values into the circuit and override other simulation results
+               established by prior values.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> test_mode -name abc -value "<5*10>"
+               The above example will be expanded as follows:
+               sg_shell> test_mode -name abc -value 1010101010
+           Example2
+               sg_shell> test_mode -name abc -value "11<5*10>010"
+               The above example will be expanded as follows:
+               sg_shell> test_mode -name abc -value 111010101010010
+           Example3
+               sg_shell> test_mode -name abc -value "<50*11<5*10>>010"
+               The above example will be expanded as follows:
+               sg_shell> test_mode -name abc -value 111010101010...(repeated 50 times followed by 010)
+
+           You can also set a variable using the command setvar to obtain the above result as follows:
+               sg_shell> set x 11<5*10>
+               sg_shell> test_mode -name abc -value "<50*${x}>010"
+               The above example will be expanded as follows:
+               sg_shell> test_mode -name abc -value 111010101010...(repeated 50 times followed by 010)
+
+           NOTE: Tagging for nestings is not allowed. For example, the following test_mode statements are not allowed:
+           sg_shell> test_mode -name sub_seq -value <5*01>
+           sg_shell> test_mode -name main_seq -value <100*sub_seq>
+
+           However, you can achieve the same result by using the setvar command.
+
+   Rules
+        The test_mode constraint is used by all dft and dft_dsm policy rules.
+
+For STARC, STARC2002, STARC2005, and STARCAD21 Policies
+       In the STARC, STARC2002, STARC2005, and STARCAD21 policies the
+       test_mode constraint causes certain rules of the policies to work in
+       test mode where all scan flip-flops are controlled by test clocks and
+       all asynchronous set and reset pins are inactive Syntax The syntax of
+       the test_mode constraint is as follows:
+
+           sg_shell> current_design <du-name>
+           sg_shell> test_mode -name <signame> -value <value>
+
+   Arguments
+        <du-name >
+           is the name of the design unit under which you are specifying the
+           test_mode pin
+
+        <signame >
+           is the hierarchical name of the test_mode pin
+
+        <value >
+           is the corresponding logic pattern which, when applied on the
+           test_mode pin, will put the circuit in the test mode.
+
+   Rules
+       The test_mode constraints is used by the following rules of the STARC,
+       STARC2002, STARC2005, and STARCAD21 policies:
+
+       STARC STARC-3.3.2.2a STARC-3.3.2.2.b STARC-3.3.2.3 STARC2002
+       STARC02-3.3.1.1 STARC02-3.3.1.4a STARC02-3.3.2.3 STARC2005
+       STARC05-3.3.1.  4a STARC05-3.3.2.3 STARCAD21 starcad_21_Prereq
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      test_mode(1)

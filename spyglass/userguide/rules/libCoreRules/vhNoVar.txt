@@ -1,0 +1,48 @@
+C-PRIMITIVE NAME     :  vhNoVar
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL 
+ 
+PURPOSE              :  Report violation, if variables are used in the design.
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  variable used
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive reports a violation if variables are used in the design.
+    Use Signals instead of variables to avoid simulation/synthesis mismatch.  
+ 
+C-PRIMITIVE ARGUMENTS :
+    None
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the variable 
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the variable was defined
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for variables used in the design
+        $NoVar_msg = "Use signal declaration instead of variable declaration for '%s' for synthesizable RTL";
+        spyRegisterRule("vhdl", "NoVar",  "",  "",
+                        "vhNoVar", "Guideline",
+                        $NoVar_msg, 2, "", 1);
+
+    (b) Refer Atrenta Policy : openmore, rule NoVar
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

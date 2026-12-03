@@ -1,0 +1,278 @@
+SpyGlass(R) Predictive Analyzer - Version 4.x.y
+Last compiled on Feb 29 2008
+
+All Rights Reserved. Use, disclosure or duplication
+without prior written permission of Atrenta Inc. is prohibited.
+Technical support: email support@atrenta.com.
+ Flattening mytop ....
+ Flattening completed
+
+
+-- Printing the test_mode values --
+         NETNAME                        VALUE
+        mytop.tm                       10101010
+        mytop.clken                    10101010
+        mytop.tclk                     11001100
+        mytop.sclk                     00110011
+        mytop.d[0]                     11111111
+        mytop.d[1]                     00000000
+        mytop.d[2]                     11111111
+        mytop.d[3]                     00000000
+        mytop.d[4]                     11111111
+        mytop.d[5]                     11111111
+        mytop.d[6]                     00000000
+        mytop.d[7]                     11111111
+
+
+-- Printing the values for Data pins --
+         NETNAME (FLOP NAME)            VALUE
+        mytop.q[0]                     XXX11111
+        mytop.q[1]                     XXX00000
+        mytop.q[2]                     XXX11111
+        mytop.q[3]                     XXX00000
+        mytop.q[4]                     XXXX1111
+        mytop.q[5]                     XXXX1111
+        mytop.q[6]                     XXXX0000
+        mytop.q[7]                     XXXX1111
+        mytop.d[0]                     11111111
+        mytop.d[1]                     00000000
+        mytop.d[2]                     11111111
+        mytop.d[3]                     00000000
+        mytop.d[4]                     11111111
+        mytop.d[5]                     11111111
+        mytop.d[6]                     00000000
+        mytop.d[7]                     11111111
+        mytop.tclk                     11001100
+        mytop.sclk                     00110011
+        mytop.tm                       10101010
+        mytop.clken                    10101010
+        mytop.muxedCP                  10011001
+        mytop.enCP                     10001000
+
+
+-- Printing the test_mode values --
+         NETNAME                        VALUE
+        mytop.tm                       10101010
+        mytop.clken                    10101010
+        mytop.tclk                     11001100
+        mytop.sclk                     00110011
+        mytop.d[0]                     11111111
+        mytop.d[1]                     00000000
+        mytop.d[2]                     11111111
+        mytop.d[3]                     00000000
+        mytop.d[4]                     11111111
+        mytop.d[5]                     11111111
+        mytop.d[6]                     00000000
+        mytop.d[7]                     11111111
+
+
+-- Printing the values for Data pins --
+         NETNAME (FLOP NAME)            VALUE
+        mytop.d[0] (mytop.q[0])        11111111
+        mytop.d[1] (mytop.q[1])        00000000
+        mytop.d[2] (mytop.q[2])        11111111
+        mytop.d[3] (mytop.q[3])        00000000
+        mytop.d[4] (mytop.q[4])        11111111
+        mytop.d[5] (mytop.q[5])        11111111
+        mytop.d[6] (mytop.q[6])        00000000
+        mytop.d[7] (mytop.q[7])        11111111
+        mytop.d[7] (mytop.q[7])        11111111
+        mytop.d[7] (mytop.q[7])        11111111
+
+
+-- Printing the test_mode values --
+         NETNAME                        VALUE
+        mytop.tm                       10101010
+        mytop.clken                    10101010
+        mytop.tclk                     11001100
+        mytop.sclk                     00110011
+        mytop.d[0]                     11111111
+        mytop.d[1]                     00000000
+        mytop.d[2]                     11111111
+        mytop.d[3]                     00000000
+        mytop.d[4]                     11111111
+        mytop.d[5]                     11111111
+        mytop.d[6]                     00000000
+        mytop.d[7]                     11111111
+       ----------------------- Cycle 0 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  U 		      1
+        mytop.clken               U 		      1
+        mytop.tclk                U 		      1
+        mytop.sclk                U 		      0
+        mytop.d[0]                U 		      1
+        mytop.d[1]                U 		      0
+        mytop.d[2]                U 		      1
+        mytop.d[3]                U 		      0
+        mytop.d[4]                U 		      1
+        mytop.d[5]                U 		      1
+        mytop.d[6]                U 		      0
+        mytop.d[7]                U 		      1
+        mytop.q[0]                U 		      X
+        mytop.q[1]                U 		      X
+        mytop.q[2]                U 		      X
+        mytop.q[3]                U 		      X
+        mytop.q[4]                U 		      X
+        mytop.q[5]                U 		      X
+        mytop.q[6]                U 		      X
+        mytop.q[7]                U 		      X
+        mytop.muxedCP             U 		      1
+        mytop.enCP                U 		      1
+       ----------------------- Cycle 1 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  1 		      0
+        mytop.clken               1 		      0
+        mytop.muxedCP             1 		      0
+        mytop.enCP                1 		      0
+       ----------------------- Cycle 2 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  0 		      1
+        mytop.clken               0 		      1
+        mytop.tclk                1 		      0
+        mytop.sclk                0 		      1
+       ----------------------- Cycle 3 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  1 		      0
+        mytop.clken               1 		      0
+        mytop.muxedCP             0 		      1
+        mytop.q[0]                X 		      1
+        mytop.q[1]                X 		      0
+        mytop.q[2]                X 		      1
+        mytop.q[3]                X 		      0
+       ----------------------- Cycle 4 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  0 		      1
+        mytop.clken               0 		      1
+        mytop.tclk                0 		      1
+        mytop.sclk                1 		      0
+        mytop.enCP                0 		      1
+        mytop.q[4]                X 		      1
+        mytop.q[5]                X 		      1
+        mytop.q[6]                X 		      0
+        mytop.q[7]                X 		      1
+       ----------------------- Cycle 5 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  1 		      0
+        mytop.clken               1 		      0
+        mytop.muxedCP             1 		      0
+        mytop.enCP                1 		      0
+       ----------------------- Cycle 6 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  0 		      1
+        mytop.clken               0 		      1
+        mytop.tclk                1 		      0
+        mytop.sclk                0 		      1
+       ----------------------- Cycle 7 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  1 		      0
+        mytop.clken               1 		      0
+        mytop.muxedCP             0 		      1
+
+
+-- Printing the test_mode values --
+         NETNAME                        VALUE
+        mytop.tm                       10101010
+        mytop.clken                    10101010
+        mytop.tclk                     11001100
+        mytop.sclk                     00110011
+        mytop.d[0]                     11111111
+        mytop.d[1]                     00000000
+        mytop.d[2]                     11111111
+        mytop.d[3]                     00000000
+        mytop.d[4]                     11111111
+        mytop.d[5]                     11111111
+        mytop.d[6]                     00000000
+        mytop.d[7]                     11111111
+       ----------------------- Cycle 0 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  U 		      1
+        mytop.clken               U 		      1
+        mytop.tclk                U 		      1
+        mytop.sclk                U 		      0
+        mytop.d[0]                U 		      1
+        mytop.d[1]                U 		      0
+        mytop.d[2]                U 		      1
+        mytop.d[3]                U 		      0
+        mytop.d[4]                U 		      1
+        mytop.d[5]                U 		      1
+        mytop.d[6]                U 		      0
+        mytop.d[7]                U 		      1
+        mytop.q[0]                U 		      X
+        mytop.q[1]                U 		      X
+        mytop.q[2]                U 		      X
+        mytop.q[3]                U 		      X
+        mytop.q[4]                U 		      X
+        mytop.q[5]                U 		      X
+        mytop.q[6]                U 		      X
+        mytop.q[7]                U 		      X
+        mytop.muxedCP             U 		      1
+        mytop.enCP                U 		      1
+       ----------------------- Cycle 1 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  1 		      0
+        mytop.clken               1 		      0
+        mytop.muxedCP             1 		      0
+        mytop.enCP                1 		      0
+       ----------------------- Cycle 2 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  0 		      1
+        mytop.clken               0 		      1
+        mytop.tclk                1 		      0
+        mytop.sclk                0 		      1
+       ----------------------- Cycle 3 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  1 		      0
+        mytop.clken               1 		      0
+        mytop.muxedCP             0 		      1
+        mytop.q[0]                X 		      1
+        mytop.q[1]                X 		      0
+        mytop.q[2]                X 		      1
+        mytop.q[3]                X 		      0
+       ----------------------- Cycle 4 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  0 		      1
+        mytop.clken               0 		      1
+        mytop.tclk                0 		      1
+        mytop.sclk                1 		      0
+        mytop.enCP                0 		      1
+        mytop.q[4]                X 		      1
+        mytop.q[5]                X 		      1
+        mytop.q[6]                X 		      0
+        mytop.q[7]                X 		      1
+       ----------------------- Cycle 5 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  1 		      0
+        mytop.clken               1 		      0
+        mytop.muxedCP             1 		      0
+        mytop.enCP                1 		      0
+       ----------------------- Cycle 6 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  0 		      1
+        mytop.clken               0 		      1
+        mytop.tclk                1 		      0
+        mytop.sclk                0 		      1
+       ----------------------- Cycle 7 ------------------------
+         NETNAME            Previous State       Current State
+        mytop.tm                  1 		      0
+        mytop.clken               1 		      0
+        mytop.muxedCP             0 		      1
+
+
+SpyGlass Rule Checking Complete.
+
+---------------------------------------------------------------------------------------------
+Results Summary:
+---------------------------------------------------------------------------------------------
+   Command-line read  :      0 error,      0 warning,      0 information message 
+   Design Read        :      0 error,      0 warning,      1 information message 
+      Found 1 top module:
+         mytop   (file: le_example.v)
+
+   Blackbox Resolution:      0 error,      0 warning,      0 information message 
+   SGDC Checks        :      0 error,      0 warning,      0 information message 
+   -------------------------------------------------------------------------------------
+   Total              :      0 error,      0 warning,      1 information message 
+
+---------------------------------------------------------------------------------------------
+
+

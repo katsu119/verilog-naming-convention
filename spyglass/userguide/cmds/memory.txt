@@ -1,0 +1,71 @@
+memory(1)               sg_shell commands documentation              memory(1)
+
+
+
+NAME
+       memory
+           The memory constraint is used to specify information about memory
+           cells in the design.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+            This information is used by PEPWR18 rule for
+            memory splitting and PESTR11 rule for identifying the enable signals
+            of the memory cells.
+
+            You can specify the memory details like its address ports, data ports,
+            enable signals and their polarity using this constraint. Half-sized
+            equivalent and quarter-sized equivalent memories can also be specified
+            for the memory cells.
+
+Syntax
+            The syntax of the memory constraint is as follows:
+            memory
+            -name <list-of-memory-cells>
+            -address <list-of-address-ports>
+            -data <list-of-data-ports>
+            -halfsize <module-name1>
+            -quartersize <module-name2>
+            -enable <list-of-enables>
+            -enable_polarity <en-polarity>
+
+Arguments
+       list-of-memory-cells
+                 Name of the memory cell, or a list of memory cells. You can also use
+                 wildcards for specifying the memory cell names.
+                 While specifying multiple memory cells or wild card specification with
+                 the -name argument, you cannot use any of -address, -data,
+                 -halfsize or -quartersize argument.
+
+       list-of-address-ports
+                 List of address ports of the memory cell.
+                 NOTE: For the -address/-data argument of the memory constraint,
+                 generally, the address/data bus that is defined in library as A[0:32] is
+                 specified as 'A'. For some libraries, where the address/data bus is in form of
+                 bits like A1, A2, A3, and so on, you can collectively specify 'A%d' for all the
+                 pins. The tool infers all such pins from the library as the pins of the specified
+                 address/data bus.
+
+       list-of-data-ports
+                 List of data ports of the memory cell.
+
+       module-name1
+                 Half-sized equivalent for the memory cell.
+
+       module-name2
+                 Quarter-sized equivalent for the memory cell.
+
+       list-of-enables
+                 List of enable signals of the specified list of memory cells.
+
+       en-polarity
+                 Polarity of the specified enable signals.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                         memory(1)

@@ -1,0 +1,144 @@
+read_file(1)            sg_shell commands documentation           read_file(1)
+
+
+
+NAME
+       read_file
+           Used for providing various types of files for analysis
+
+SCOPE
+       PROJECT, GOAL
+
+USAGE
+       read_file [-type <verilog | vhdl | def | hdl | gateslib | sglib | lef |
+       plib | sgdc | waiver | adc | awl | sourcelist>] <file_list>
+
+SYNOPSIS
+   Invocations
+           read_file -type <file_type> <file_list>
+
+           <file_type>                          string specifying type of file to be read
+           <file_list>                          list of files to be read
+
+   Return Values
+           return list of files read
+
+DESCRIPTION
+       The "read_file" command is used to provide various type of files to be
+       read by sg_shell. Currently all files except for 'sourcelist' type
+       files, are not read immediately but rather stored in some object model.
+       These files are read when user runs some goal. Files of type
+       'sourcelist' are read at the time command execution itself.
+
+       All files except for sgdc and adc files, are applicable to currently
+       selected methodology and goal as well as to any methodology or goal
+       that is selected in future.  For sgdc and adc files, if "read_file" is
+       specified after "current_goal" command, then the given sgdc/adc file is
+       added to the currently selected goal only, and not to other goals. On
+       the other hand, "read_file -type sgdc/adc" command specified outside
+       "current_goal" command adds sgdc/adc files to the complete project, and
+       these sgdc/adc files would be applicable to any goal in the current
+       project.
+
+       The file paths in <file_list> can be relative or absolute. In case
+       these are relative, then the current sg_shell working directory should
+       match with the project current working directory at the time of opening
+       the project. The idea is - all relative paths should be relative to a
+       single base working directory which is the project current working
+       directory.
+
+       The <file_list> can be specified as wildcard patterns containing
+       wildcard characters (*, ?). If you want to refer to two files, for
+       example "abc1d.v" and "abc2d.v", you can specify them using SpyGlass
+       pattern matching support, that is, you can specify "read_file -type hdl
+       abc*d.v" in this case.
+
+       NOTE: Earlier SGDC files were read immediately on execution of command.
+       From 5.3.0 and onwards, they are read during run_goal time
+
+       NOTE: If your filename includes wildcard characters (*, or ?), the name
+       should be enclosed in curly braces, and the wildcard characters should
+       be preceded by a backslash (\) to treate them as literal. For example,
+       if your filename is "abc*d.v", you need to specify it as "read_file
+       -type hdl {{abc\*d.v}}".
+
+       Following sanity checks are performed on files specified in "read_file"
+       command:
+           1. File should exist
+           2. File path should not be a directory
+           3. File should have read permissions for current user
+           4. If wildcard patterns are specified, then they should match
+       atleast one file
+
+       In case any of the above checks fails, an error would be flagged and
+       current "read_file" command would be ignored.  Any file that has been
+       already added (or any duplicate entries in current "read_file" command)
+       would be ignored and user would be appropriately informed.
+
+       Following is the list of all file types that are supported under
+       "read_file" command:
+
+       o verilog       specifies verilog files
+
+       o vhdl          specifies vhdl files
+
+       o def           specifies a def files
+
+       o hdl           specifies hdl files (verilog/vhdl/def)
+
+       o gateslib      specifies gateslib files
+
+       o sglib         specifies sglib files
+
+       o lef           specifies lef files
+
+       o plib          specifies plib files
+
+       o sgdc          specifies sgdc files
+
+       o adc           specifies adc files
+
+       o waiver        specifies waiver files
+
+       o awl           specifies awl files
+
+       o sourcelist    specifies command files. Only option allowed in command
+                       "set_option" and file types allowed in command
+                       "read_file" are read from the files passed. In case
+                       syntax error comes in some file (due to error in
+                       command file or some undefined variable in the file),
+                       contents of problematic file are dropped, and no
+                       further files passed in the command are read
+
+OPTIONS
+       -type <file_type>
+                   specifies type of file to be read. This option is optional,
+                   if not specified file type is assumed to be hdl
+
+EXAMPLES
+           sg_shell> read_file test.v mid.v bot.v
+           sg_shell> read_file test.vhd
+           sg_shell> get_file -type hdl
+           test.v mid.v bot.v test.vhd
+
+           sg_shell> read_file -type gateslib cells.lib
+           sg_shell> get_file -type gateslib
+           cells.lib
+
+           sg_shell> read_file -type sgdc global.sgdc
+           sg_shell> get_file -type sgdc
+           global.sgdc
+           sg_shell> current_goal initial_rtl/lint/structure
+           sg_shell> read_file -type sgdc local.sgdc
+           sg_shell> get_file -type sgdc
+           global.sgdc local.sgdc
+           sge_shell> current_goal none
+           sg_shell> get_file -type sgdc
+           global.sgdc
+
+SEE ALSO
+       remove_file(1), get_file(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      read_file(1)

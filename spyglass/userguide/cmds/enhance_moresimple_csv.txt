@@ -1,0 +1,27 @@
+enhance_moresimple_csv(1sg_shell options documentatioenhance_moresimple_csv(1)
+
+
+
+NAME
+       enhance_moresimple_csv    -    option to add du and severity label
+       information to moresimple_csv report
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enhance_moresimple_csv 1
+
+DESCRIPTION
+       Enable du name and severity label information for each violation in
+       moresimple_csv report
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         enhance_moresimple_csv(1)

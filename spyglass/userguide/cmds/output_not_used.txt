@@ -1,0 +1,50 @@
+output_not_used(1)      sg_shell commands documentation     output_not_used(1)
+
+
+
+NAME
+       output_not_used
+           specifies output_not_used constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       "Conventional Multi-flop" synchronization scheme fails if the output of
+       a flip-flop in the synchronization chain is connected to primary output
+       (ignoring buffers and inverters).  This constraint can be used to
+       specify the name of the primary output port so that the connection is
+       ignored while checking for synchronization.
+
+Policy
+       Clock-Reset
+
+Syntax
+               current_design <du-name>
+               output_not_used -name { <port-name> }
+
+Arguments
+       <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs).
+
+       <port-name>
+           The name of the primary output port.  You can use a combination of
+           wildcard characters (X*X and X?X) when specifying port names.
+
+Rules
+       The output_not_used constraint is used by the following rules of the
+       SpyGlass CDC product:
+
+               Clock_sync01 Clock_sync02 Clock_sync08 Clock_sync03a
+               Clock_sync03b Clock_sync08a Clock_sync09 Propagate_clocks
+               Ac_cdc01a Ac_cdc01b Ac_cdc01c Ac_cdc04a
+               Ac_cdc04b Ac_cdc08 Ac_handshake01 Ac_handshake02
+               Ac_conv01 Ac_conv02 Ac_conv03
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                output_not_used(1)

@@ -1,0 +1,33 @@
+sfcu(1)                 sg_shell options documentation                 sfcu(1)
+
+
+
+NAME
+       sfcu    -    Enables each file to be compiled as a separate compilation
+       unit.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sfcu yes
+
+DESCRIPTION
+       Enables each file to be compiled as a separate compilation unit.
+
+       By default, SpyGlass compiles all the files specified in the run in a
+       single compilation unit. Specify the sfcu switch to have each file,
+       specified in the run, as a separate compilation unit.
+
+       NOTE: The sfcu option can be used only when the enableSV option is
+       turned on.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                           sfcu(1)

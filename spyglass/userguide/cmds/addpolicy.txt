@@ -1,0 +1,44 @@
+addpolicy(1)            sg_shell commands documentation           addpolicy(1)
+
+
+
+NAME
+       addpolicy
+           Adds policies to an existing goal
+
+SCOPE
+       METHODOLOGY
+
+USAGE
+       addpolicy <goal_name> <policy_list>
+
+DESCRIPTION
+       The "addpolicy" command is used to add policies to an existing goal.
+
+       All the new policies are added to the list of existing policies during
+       <"current_goal"> and then executed during <"run_goal"> .
+
+   Invocation
+           addpolicy <goal_name> <policy_list>
+
+           <goal_name>                          string specifying goal name to which new polices are to be added
+           <policy_list>                        list of strings specifying policies to be added to the goal
+
+   Return Value
+            returns nothing
+
+EXAMPLES
+           #adding single policy
+           sg_shell>current_methodology $SPYGLASS_HOME/Methodology/rtl_handoff
+           sg_shell>addpolicy lint/lint_rtl clock-reset
+
+           #adding policy list
+           sg_shell>current_methodology $SPYGLASS_HOME/Methodology/rtl_handoff
+           sg_shell>addpolicy cdc/cdc_verfify_struct { openmore starc starc2005 }
+
+SEE ALSO
+       current_methodology(1) , current_goal(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      addpolicy(1)

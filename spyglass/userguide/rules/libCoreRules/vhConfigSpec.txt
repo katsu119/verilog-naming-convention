@@ -1,0 +1,71 @@
+C-PRIMITIVE NAME     :  vhConfigSpec
+
+SUPPORT              :  Obsolete 
+                        New alternative Primitive is vhNames
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive reports violation , if configuration 
+                        specification appears within an architecture declarative
+                        region.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  configuration specification
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks if configuration specification doesn't 
+    appear within an architecture declarative region. If this case appears then
+    it flags violation.
+
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    None
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which configuration specification is used
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.This example illustartes how to check whether configuration specification 
+      within an architecture declarative region .
+
+      $msg = "configuration specification appears within an architecture declarative region ";
+
+      spyRegisterRule(
+              "vhdl", "ConfigSpec", "", "", "vhConfigSpec",  "Rule",
+              $msg, 10, "", 1);
+
+      The following vhdl code will give violation in this case:
+              
+             architecture str_A of A is
+
+               component C1
+               end component;
+
+             for all: C1 use entity work.e(e);
+
+             begin
+                I1 : C1;
+             end str_A; 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

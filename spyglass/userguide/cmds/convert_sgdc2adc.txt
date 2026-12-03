@@ -1,0 +1,42 @@
+convert_sgdc2adc(1)     sg_shell commands documentation    convert_sgdc2adc(1)
+
+
+
+NAME
+       convert_sgdc2adc
+           converts sgdc commands specified in an input file to corresponding
+       adc commands in the specified output file.
+
+SCOPE
+       PROJECT
+
+USAGE
+       convert_sgdc2adc [<input_sgdc_file>] [<output_adc_file>]
+
+DESCRIPTION
+       The "convert_sgdc2adc" command is used to convert the sgdc commands in
+       an input file to corresponding adc commands in the specified output
+       file.
+
+       Following option(s) are to be provided with this command. All are
+       mandatory. -
+
+       1.  [<input_sgdc_file>] Input sgdc file which is normally passed in
+           batch run to spyglass. See examples below.
+
+       2.  [<output_adc_file>] Output file specified by the user where all the
+           corresponding adc commands are dumped. See examples below.
+
+EXAMPLES
+           Example 1--
+
+           sg_shell> convert_sgdc2adc test.sgdc test.adc
+
+           The file test.adc is output containing corresponding adc commands.
+
+SEE ALSO
+       convert_swl2awl(1)
+
+
+
+sg_shell 5.6                      2025-05-29               convert_sgdc2adc(1)

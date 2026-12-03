@@ -1,0 +1,25 @@
+sdc_abstracted_clocks(1)sg_shell options documentationsdc_abstracted_clocks(1)
+
+
+
+NAME
+       sdc_abstracted_clocks    -    sdc_abstracted_clocks option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sdc_abstracted_clocks yes
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          sdc_abstracted_clocks(1)

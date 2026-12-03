@@ -1,0 +1,31 @@
+generate_consolidated_wasg_shelleoptions dgenerate_consolidated_waiver_file(1)
+
+
+
+NAME
+       generate_consolidated_waiver_file  - This global option enables writing
+       a consolidated waiver file in the project working directory
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option generate_consolidated_waiver_file 1
+
+       sg_shell> set_goal_option generate_consolidated_waiver_file 1
+
+DESCRIPTION
+       This global option enable spyglass to write a consolidated waiver file.
+
+       By enabling this option, a flatten view of waive commands present in
+       the run can be generated.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-generate_consolidated_waiver_file(1)

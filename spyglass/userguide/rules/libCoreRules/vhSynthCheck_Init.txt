@@ -1,0 +1,107 @@
+C-PRIMITIVE NAME     :  vhSynthCheck_Init
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL 
+ 
+PURPOSE              :  Checks various rules for synthesis compliance based on
+                        the arguments passed.
+ 
+DESIGN VIEW          :  SETUP (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  synthesis checks, after clause, clockstyle, generic,
+                        attribute resolution
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive checks various rules for synthesis compliance based on the
+    arguments passed. Depending upon the argument it will report violation for
+    use of invalid clock style, use of predefined attribute, non integer type
+    used for generic, use of after clause or use of user defined resolution 
+    function. 
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <synth-check>
+ 
+    Argument Description:
+        <synth-check> : this argument can have either of the following values:
+        afterclause 
+            Report violation if after clause is used in the design.
+        clockstyle
+            Report violation if a invalid clocking style is used in 'if' 
+            statement.
+        style
+            Report violation if a invalid clocking style is used in 'if' or
+            'wait' statement.
+        generic
+            Report violation if a non-integer type is used for generic.
+        attribute
+            Report violation if a pre-defined attribute is used in the design.
+            The following pre-defined attributes will be checked for:
+            'val  'succ 'pred 'leftof 'rightof 'delayed 'quiet 'transaction
+            'active 'last_event 'last_active 'structure 'behavior
+        resolution
+            Report violation if a user-defined resolution function is used in
+            the design.          
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+ 
+OUTPUT MESSAGE LOCATION :
+    When argument is generic
+    (%s) Non-integer type that is used
+    (%s) Generic name 
+    
+    When argument is attribute
+    (%s) Pre-defined Attreibute that is used
+    
+    When argument is resolution
+    (%s) Name of the resolution function
+ 
+    When argument is afterclause, clockstyle, style
+    None   
+        
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for user defined resolution
+        function. 
+        $msg = "Resolution function %s may not be synthesizable";
+        spyRegisterRule("vhdl", "ResFunction", "", "vhSynthCheck_Init", "",
+                        "Warning", $msg, 5, "resolution", 1);       
+  
+        The following VHDL code will give violation in this case:
+        package pack is
+            function wired_or(inputs:bit_vector) return bit;
+        end pack;
+        package body pack is
+           function wired_or(inputs:bit_vector) return bit is
+           begin
+              for j in inputs'range loop
+                if inputs(j) = '1' then
+                  return '1';
+                end if;
+              end loop;
+              return '0';
+           end wired_or;
+        end pack;
+ 
+        use work.pack.all;
+ 
+        entity test is
+            port(in1: in bit; in2: in bit; out1: out wired_or bit);  
+            --wired_or used as resolution function
+        end test;  
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft 

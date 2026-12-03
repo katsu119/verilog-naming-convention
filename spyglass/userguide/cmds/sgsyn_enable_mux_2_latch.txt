@@ -1,0 +1,17 @@
+sgsyn_enable_mux_2_latchsg_shell options documentatsgsyn_enable_mux_2_latch(1)
+
+
+
+NAME
+       sgsyn_enable_mux_2_latch -
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sgsyn_enable_mux_2_latch { value  mod_1 mod_2 }
+
+sg_shell 5.6                      2025-05-29       sgsyn_enable_mux_2_latch(1)

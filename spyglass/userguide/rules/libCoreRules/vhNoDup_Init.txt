@@ -1,0 +1,73 @@
+
+C-PRIMITIVE NAME     :  vhNoDup_Init
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is vhLintNoDup.
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function to report a violation if same name for
+                        signals, variables and entities or any named object
+                        is used.
+
+DESIGN VIEW          :  SETUP
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :    
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION : 
+    This primitive checks that same name for signals, variables and entities
+    or any named object is not used.
+
+C-PRIMITIVE ARGUMENTS : 
+    None
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the Object.
+    (%d) Line where object with same name already exists.
+
+OUTPUT MESSAGE LOCATION :
+    At the place where the object is used.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check same name for signals, variables
+        and entities or any named object is not used.  
+
+        $msg = "Name %s is same as name on line %d";
+        spyRegisterRule(
+              "vhdl", "NoDup", "", "vhNoDup_Init",
+              "", "Rule", $msg, 10, "", 1);   
+
+        The following VHDL code will give violation in this case:
+          entity ent is
+            port(ent_in1, ent_in2 : integer);
+          end;
+
+          architecture one of ent is
+           begin
+            b1 : block
+             signal ent_in1, ent_in2 : integer;
+             signal in3, in4 : integer;
+            begin
+            end block;
+            p1 : process
+             variable in3, in4 : integer;
+            begin
+             wait;
+            end process;
+                          
+                        
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+

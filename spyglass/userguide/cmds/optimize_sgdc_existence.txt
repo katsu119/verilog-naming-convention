@@ -1,0 +1,23 @@
+optimize_sgdc_existence(sg_shell options documentatioptimize_sgdc_existence(1)
+
+
+
+NAME
+       optimize_sgdc_existence    -    for using map instead of list in
+       getDesignObj related APIs for optimizing sgdc existence check stage.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       optimize_sgdc_existence    -    for using map instead of list in
+       getDesignObj related APIs for optimizing sgdc existence check stage.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29        optimize_sgdc_existence(1)

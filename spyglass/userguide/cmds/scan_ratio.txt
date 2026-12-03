@@ -1,0 +1,25 @@
+scan_ratio(1)           sg_shell commands documentation          scan_ratio(1)
+
+
+
+NAME
+       scan_ratio
+           specifies scan_ratio constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The scan_ratio constraint is used to determine what fraction of the
+         flip-flops
+         should be scanned or scannable.
+
+         Used by : Scan_11
+         Example : scan_ratio -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     scan_ratio(1)

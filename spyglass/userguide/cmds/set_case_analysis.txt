@@ -1,0 +1,47 @@
+set_case_analysis(1)    sg_shell commands documentation   set_case_analysis(1)
+
+
+
+NAME
+       set_case_analysis
+           specifies set_case_analysis constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The set_case_analysis command sets a constant logic value 1 or 0 on a
+       port or a pin or a net. This ADC command corresponds to the
+       set_case_analysis SGDC command.
+
+Policy
+       Auto-Verify, Low Power, Power Estimation, ERC, Clock-Reset, Latch,
+       OpenMore, and STARC
+
+Syntax
+       set_case_analysis value port_pin_net_list -bc -disable_sva
+
+Arguments
+       value
+           Use this argument to specify a constant logic value that needs to
+           be set on a port or pin or net.
+
+       port_pin_net_list
+           Use this argument to specify a list of ports or pins or nets on
+           which the value needs to be set.
+
+       -bc Use this argument if the command is being set on nets or if
+           bit/part select is being used.
+
+        -disable_sva
+           (Optional) Disable SVA Assumption.
+
+Examples
+           sg_shell> set_case_analysis 0 in1
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              set_case_analysis(1)

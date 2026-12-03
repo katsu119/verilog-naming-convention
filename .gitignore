@@ -1,0 +1,9 @@
+# Downloaded tool binaries (macOS arm64 Verible release, ~24MB)
+/verible/
+
+# SpyGlass run scratch dirs and generated outputs
+/spyglass/work/
+
+# Editor / OS noise
+.DS_Store
+*.swp

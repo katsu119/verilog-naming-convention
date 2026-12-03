@@ -1,0 +1,23 @@
+sgsyn_disable_encrypted_sg_shellaoptionssgsyn_disable_encrypted_module_name(1)
+
+
+
+NAME
+       sgsyn_disable_encrypted_module_name    -    for disabling
+       ModuleGetEncryptedName API
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       sgsyn_disable_encrypted_module_name    -    for disabling
+       ModuleGetEncryptedName API
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-0sgsyn_disable_encrypted_module_name(1)

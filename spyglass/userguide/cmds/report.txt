@@ -1,0 +1,56 @@
+report(1)               sg_shell options documentation               report(1)
+
+
+
+NAME
+       report    -    Specifies the report format type to be generated.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option report <report_name>
+
+       sg_shell> set_goal_option report <report_name>
+
+DESCRIPTION
+       This option is used to specifies the report format type to be
+       generated.
+
+       Then, the specified report type is generated and is written to a file
+       named <report-format-name>.rpt (default name) in the current working
+       directory (specified by the wdir option) or the current directory.
+
+       You can save the report under a different file name using the
+       'reportfile' option.
+
+       NOTE: If you generate the same report again with the same settings, the
+       existing report file is overwritten by the new information.
+
+       NOTE: Use the 'printreportformats' option to list the standard report
+       formats available in your SpyGlass installation.
+
+        To specify a single report format at run time, use the report option as in the following example:
+
+       sg_shell> set_option report { "summary" }
+
+       The above command requests SpyGlass to generate and save the summary
+       report on a VHDL file named mydesign.vhd as summary.rpt file.
+
+       If you want reports in more than one format, use the report option for
+       each report format as in the following example:
+
+       sg_shell> set_option report { "summary" "inline" }
+
+       The above command requests both the summary report and the inline
+       report on current design.
+
+SEE ALSO
+       reportfile, printreportformats
+
+
+
+sg_shell 5.6                      2025-05-29                         report(1)

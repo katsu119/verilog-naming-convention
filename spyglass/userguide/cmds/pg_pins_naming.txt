@@ -1,0 +1,54 @@
+pg_pins_naming(1)       sg_shell commands documentation      pg_pins_naming(1)
+
+
+
+NAME
+       pg_pins_naming
+           specifies pg_pins_naming constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       pg_pins_naming constraint is used to specify the power/ground pin names
+       for single supply cells that need to be checked.
+
+Policy
+       Low Power
+
+Syntax
+       pg_pins_naming [ -power <pwr-pin-name-list>] [ -ground
+       <gnd-pin-name-list>]
+           [ -biaspower <bias-pwr-pin-name-list>] [ -biasground
+       <bias-gnd-pin-name-list>]
+
+Arguments
+       -power
+           Use this argument to specify the name of the design unit under
+           which you are specifying the power/ground pin names for single
+           supply cells.
+
+       -power & -ground
+           Use this argument to specify simple pin name lists or lists of
+           regular expressions.  You can use wildcard characters while
+           specifying power/ground pin names.
+
+       -biaspower & -biasground
+           Use this argument to specify simple bias pin name lists or lists of
+           regular expressions.  You can use wildcard characters while
+           specifying power/ground pin names.
+
+Rules
+       LPSVM49 LPPLIB18A LPPLIB18B
+
+Example
+       1)  The pg_pins_naming constraint can be used as follows:
+
+             pg_pins_naming -power "*VDD*" -ground "*GND*" "*VSS*"
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 pg_pins_naming(1)

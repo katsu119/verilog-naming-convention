@@ -1,0 +1,31 @@
+net_osc_count_limit(1)  sg_shell options documentation  net_osc_count_limit(1)
+
+
+
+NAME
+       net_osc_count_limit    -    To override the oscillation count limit for
+       the nets. By default oscillation count is set as 100.
+
+TYPE
+       INTEGER
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option net_osc_count_limit 200
+
+       sg_shell> set_goal_option net_osc_count_limit 200
+
+DESCRIPTION
+       This option specifies the number of oscillations allowed to get a
+       stable value on a particular net inside SpyGlass logic evaluator. By
+       default limit for the oscillation count for any net is defined as 100.
+       Spyglass user can override this value after setting this option.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            net_osc_count_limit(1)

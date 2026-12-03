@@ -1,0 +1,38 @@
+le_cache_using_array(1) sg_shell options documentation le_cache_using_array(1)
+
+
+
+NAME
+       le_cache_using_array    -    uses array instead of
+       aotTwoLevelPagedArray for le caching during logic engine evaluation
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option le_cache_using_array yes
+
+DESCRIPTION
+       This option enables use of 'array' instead of 'aotTwoLevelPagedArray'
+       to store the logic engine cached value. This is more of an experimental
+       switch to check if 'array' provides a better runtime for caching over
+       aotPagedArray.
+
+       As per the current observations, there is not much delta in the runtime
+       with these 2 approaches, however, 'array' has a significant memory hit,
+       and shoots up the peak memory. So, aotPagedArray seems to be a better
+       alternative.
+
+       Memory hit is not high with 'aotPagedArray' as the cached information
+       is very sparse, and same set of simulation values on the input
+       terminals are hit most of the time.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           le_cache_using_array(1)

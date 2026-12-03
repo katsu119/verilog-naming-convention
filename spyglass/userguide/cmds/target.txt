@@ -1,0 +1,38 @@
+target(1)               sg_shell options documentation               target(1)
+
+
+
+NAME
+       target    -    Specifies libraries to be used for technology mapping
+       out of the specified SGLIB libraries.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option target <lib-name-list>
+
+       sg_shell> set_goal_option target <lib-name-list>
+
+DESCRIPTION
+       Specifies libraries to be used for technology mapping out of the
+       specified SGLIB libraries.  By default, all specified SGLIB libraries
+       are used for technology mapping. For example:
+
+        sg_shell> ...
+        sg_shell> read_file -type sglib { tech1.sglib tech2.sglib }
+        sg_shell> set_option target tech1  # considering tech1 as the libname given in tech1.sglib
+        sg_shell> ...
+
+       NOTE: This option can be specified only when the est_mode option is set
+       or EST mode compatible rules are specified.
+
+SEE ALSO
+       sgsyn_clock_gating_threshold
+
+
+
+sg_shell 5.6                      2025-05-29                         target(1)

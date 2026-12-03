@@ -1,0 +1,24 @@
+disable_multidim_and_consg_shell)options docudisable_multidim_and_connpoint(1)
+
+
+
+NAME
+       disable_multidim_and_connpoint -     disable reporting conn-point names
+       and multidim signal names
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option disable_multidim_and_connpoint <value>
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29 disable_multidim_and_connpoint(1)

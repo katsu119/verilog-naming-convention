@@ -1,0 +1,68 @@
+I(1)                    sg_shell options documentation                    I(1)
+
+
+
+NAME
+       I    -    Specifies the directories search path.
+
+SYNOPSIS
+       sg_shell> set_option I <dir-name>
+
+DESCRIPTION
+       I (Optional) Specifies the directories that may contain additional
+       files like customized ruledeck files, customized SpyGlass-compatible
+       library files (.spyso files) etc.
+
+       SpyGlass first attempts to locate the additional files in the
+       directories specified by the I option, before searching in default
+       locations (for example, <your-inst-dir>/SPYGLASS_HOME/lib and
+       <your-inst-dir>/SPYGLASS_HOME/policies).
+
+       You can specify multiple directories, which are searched in the same
+       order as they are specified. This option also adds the specified
+       directories to LD_LIBRARY_PATH environment variable that define the
+       location from where the shared objects are loaded.
+
+       NOTE: If your directory name includes wildcard characters (*, or ?),
+       the name should be enclosed in curly braces, and the wildcard
+       characters should be preceded by a backslash (\) to treate them as
+       literal. For example, if your directory name is "abc*d", you need to
+       refer to it as {{abc\*d}}. However, if you want to refer to two
+       directories, for example "abc1d" and "abc2d", you can specify them
+       using SpyGlass pattern matching support, that is, you can specify
+       {{abc*d}} in this case.
+
+       When you start SpyGlass, it looks in default directory
+       (<your-inst-dir>/SPYGLASS_HOME/policies) to find the available policies
+       (all files with the filename *-policy.pl). Using the I option, however,
+       you can redefine the path to the policy directory, and have SpyGlass
+       start looking for its files in your custom path first.
+
+       Whatever is defined using the I option is prefixed to the already
+       defined default search path. SpyGlass also looks in your directory
+       first to find any subsequently referenced files not qualified by full
+       paths. Similarly, it uses your directory as a starting point for
+       relative path references.
+
+   To change the default file-search path
+       To change the path to the directory where SpyGlass begins file
+       searches, enter the I option followed by the path to your directory.
+       For example, to tell SpyGlass to start the search in the directory
+       "myperlfiles" for a custom policy called "mypolicy" and its subsequent
+       file references, enter:
+
+       sg_shell> set_option  I /mypath/myperlfiles
+
+       Multiple directories can be specified with multiple I arguments. Each
+       argument is prefixed to the existing search path. For example, to tell
+       SpyGlass to search "mydir1" followed by "mydir2" before searching the
+       default search path, enter:
+
+       sg_shell> set_option  I /mydir1 /mydir2
+
+SEE ALSO
+       wdir, w, work, lib, incdir
+
+
+
+sg_shell 5.6                      2025-05-29                              I(1)

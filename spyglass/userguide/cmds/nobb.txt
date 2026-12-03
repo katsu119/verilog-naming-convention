@@ -1,0 +1,28 @@
+nobb(1)                 sg_shell options documentation                 nobb(1)
+
+
+
+NAME
+       nobb    -    Forces SpyGlass to exit without processing if any blackbox
+       is found in the design.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option nobb true
+
+DESCRIPTION
+       This option forces SpyGlass to exit without processing if any blackbox
+       is found in the design.  By default, SpyGlass allows blackboxes to be
+       passed in the design.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                           nobb(1)

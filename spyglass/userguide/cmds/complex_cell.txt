@@ -1,0 +1,36 @@
+complex_cell(1)         sg_shell commands documentation        complex_cell(1)
+
+
+
+NAME
+       complex_cell
+           specifies complex_cell constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         A complex cell is a module that controls clock pulse propagation in a
+         design, by enabling/disabling it under different testmode conditions.
+         Complex cells are instances of clockshapers, and are treated as blackboxes
+         by simulation.
+
+         Note: The complex_cell constraint will be deprecated in a future
+         SpyGlass release. Please make use of clock_shaper constraint in place of
+         this
+         constraint.
+
+         Syntax:
+         complex_cell -name <cell name> -testmodepins <list of testmode ports> \
+                    -scanshift <values for scanshift >  \
+                    -captureStatic <values for capture>  \
+                    -captureATspeed <values for atspeed capture> \
+                    -tclkinport <port name> -tclkoutport <port name.> \
+                    -maskcaptureATspeed <mask values for atspeed capture>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   complex_cell(1)

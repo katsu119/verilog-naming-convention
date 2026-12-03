@@ -1,0 +1,34 @@
+******************************************************************************
+* Copyright (c) Atrenta, Inc.
+* Any information contained in this file and any of the files in the current
+* directory is proprietary to Atrenta Inc.
+******************************************************************************
+
+Purpose:
+=======
+
+  This directory contains example files to demonstrate use of SpyGlass
+  Block Path engine.
+
+List of Files:
+=============
+1. bp_example.v         --  Example Verilog Design File.
+2. bp_example.c         --  Example Rule-Primitive
+3. Makefile             --  Makefile to compile the example Rule-Primitive
+                            (GNU-make 3.79 or above should be used)
+4. bp_example-policy.pl --  Example policy file to run the compiled rule-primitive
+5. bp_example.toc       --  toc file need to compile the Example rule primitive
+6. bp_example.sgdc      --  SpyGlass constraints file.
+7. output.txt           --  SpyGlass output
+
+Build/Run Instructions:
+=======================
+
+1. to compile   : > make 
+
+2. to run       : > spyglass -batch -policies=bp_example -sgdc bp_example.sgdc -I ./ -verilog bp_example.v
+
+3. to recompile : > make clean; make
+
+Please refer to section "Example of Using BP API Functions" of
+"SPYGLASS_HOME/docs/BlockPathAPIs.pdf" for further details.

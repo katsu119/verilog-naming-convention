@@ -1,0 +1,60 @@
+C-PRIMITIVE NAME     :  vhSelectOverWhen 
+
+SUPPORT              :  Production
+
+LANGUAGE             :  VHDL
+ 
+PURPOSE              :  Checks level of when-else nesting on a single
+                        variable
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  select over when, conditional signal assignment
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive flags a violation if levels of when-else nesting in
+    conditional signal assignment statement on the same variable exceeds a
+    specified limit. Use of selected signal statement is recommended for 
+    such cases.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <integer_value>
+ 
+    Argument Description:
+        <integer_value> : Max allowed level of when-else nesting on a variable
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the conditional clause variable
+    (%d) Number of times it is being used
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the statement was used
+     
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check nesting on same variable in 
+        when-else statement exceeds 3 levels.   
+        $msg = "Select Statement preferred instead of when-else. Condition Clause Variable '%s' is being used %d times";
+        spyRegisterRule("vhdl", "SelectOverWhen",  "",  "",
+                "vhSelectOverWhen", "Guideline", $msg, 10, "3",1);
+  
+        The following VHDL code will give violation in this case:
+        out1 <= in1(1) when sel=1 else
+                in1(2) when sel=2 else
+                in1(3) when sel=3 else
+                in1(4) when sel=4;
+    
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

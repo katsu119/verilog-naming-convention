@@ -1,0 +1,25 @@
+include_block_interface(sg_shell options documentatiinclude_block_interface(1)
+
+
+
+NAME
+       include_block_interface : This option dumps block interface information
+       in the form SGDC "block_interface" in the abstract model.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option include_block_interface 1
+
+DESCRIPTION This option dumps block interface information in the form SGDC
+       "block_interface" in the abstract model.
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29        include_block_interface(1)

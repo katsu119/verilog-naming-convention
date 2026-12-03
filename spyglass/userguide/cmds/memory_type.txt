@@ -1,0 +1,74 @@
+memory_type(1)          sg_shell commands documentation         memory_type(1)
+
+
+
+NAME
+       memory_type
+           specifies memory_type constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The memory_type constraint specifies the memory design unit (black box)
+       names. Then, all instances of these design units in the design are
+       assumed to be memory instances.
+
+       NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was
+       memorytype.
+
+Policy dft
+   Syntax
+       The syntax of the memory_type constraint is as follows:
+           memory_type
+               -name <mem-name>
+               [-q_pin <q-pin-name> ]
+               [-d_pin <d-pin-name> ]
+               [-path_type <combinational | sequential>]
+               [-clock_pin <clk-pin-name>]
+
+           NOTE: The memory_type constraint supports wildcard characters.
+
+   Arguments
+        -name <mem-name>
+           The memory design unit (black box) name.
+
+           The design unit must be a black box. That is, its definition must
+           not exist in the design or in the specified libraries, if any. The
+           design unit name <du-name> can be specified as module name (for
+           Verilog designs) or as entity name (for VHDL designs). For VHDL
+           designs, all architectures of the specified entity are treated as
+           memory design units.
+
+        -q_pin <q-pin-name>
+           Q-pin of the memory design unit (black box) name.
+
+        -d_pin <d-pin-name>
+           Data pin of the memory design unit (black box) name.
+
+        -path_type <path_type>
+           When this argument is set as sequential/combinational, the path
+           between <d-pin-name> to <q-pin-name> is treated as sequential/
+           combinational path, respectively. By default, this is set as
+           sequential.
+
+        -clock_pin <clk-pin-name>
+           Clock pin of the memory design unit.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> memory_type -name mem_1
+               The above example will treat all instantiations of mem_1 in desing
+               as memory
+
+   Rules
+        The memory_type constraint is used by all RAM rules of dft policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    memory_type(1)

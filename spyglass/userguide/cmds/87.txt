@@ -1,0 +1,41 @@
+87(1)                   sg_shell options documentation                   87(1)
+
+
+
+NAME
+       87    -    Checks the design for IEEE standard 1076-1987 compliance.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option 87 true
+
+DESCRIPTION
+       Checks the design for IEEE standard 1076-1987 compliance. By default,
+       SpyGlass checks for IEEE standard 1076-1993 compliance.
+
+       SpyGlass assumes you are using the IEEE-1076 VHDL-93 standard syntax in
+       your design. If you are creating a design using the VHDL-87 standard,
+       you need to pass this information to SpyGlass so it can analyze your
+       syntax correctly. It reports any message it detects as syntax errors
+       along with all other SpyGlass errors.
+
+   To specify IEEE-1076 VHDL-87 usage
+       To tell SpyGlass you are using the VHDL-87 standard, enter the 87
+       option.
+
+       For example, if your design file mydesign.vhd uses the IEEE-1076
+       VHDL-87 standard, enter:
+
+       sg_shell> set_option 87 true
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                             87(1)

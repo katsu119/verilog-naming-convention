@@ -1,0 +1,37 @@
+enable_pgnetlist(1)     sg_shell options documentation     enable_pgnetlist(1)
+
+
+
+NAME
+       enable_pgnetlist    -    Enables power and ground pin information to be
+       taken into consideration from specified physical libraries.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_pgnetlist true
+
+DESCRIPTION
+        If this option is specified then SpyGlass reads the power and ground pin information from specified physical libraries or the SGDC constraint 'pg_cell'.  With this information available, SpyGlass then performs rule checking on post-layout netlist designs.
+
+       For example:
+
+           sg_shell> read_file -type plib sample.plib
+           sg_shell> read_file -type sglib sample.sglib
+           sg_shell> set_option enable_pgnetlist true
+           sg_shell> <other option...>
+
+       In this case sg_shell will read the functional model of library cells
+       from sample.sglib and the power and ground pin information from
+       physical library sample.plib.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29               enable_pgnetlist(1)

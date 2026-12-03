@@ -1,0 +1,33 @@
+enable_const_prop_thru_ssg_shell options documentenable_const_prop_thru_seq(1)
+
+
+
+NAME
+       enable_const_prop_thru_seq    -    (Optional) Allows constant
+       propagation beyond sequential elements during logic simulation.
+
+TYPE
+       BOOL
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option enable_const_prop_thru_seq yes
+
+       sg_shell> set_goal_option enable_const_prop_thru_seq yes
+
+DESCRIPTION
+       This option allows constant propagation beyond sequential elements
+       during logic simulation. By default, constant propagation stops at
+       sequential elements.
+
+       NOTE: The enable_case_anal_seq_prop option has been renamed to
+       enable_const_prop_thru_seq.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29     enable_const_prop_thru_seq(1)

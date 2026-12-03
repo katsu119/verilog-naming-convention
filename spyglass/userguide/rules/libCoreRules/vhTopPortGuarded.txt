@@ -1,0 +1,62 @@
+C-PRIMITIVE NAME     :  vhTopPortGuarded
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL
+ 
+PURPOSE              :  Checks if ports at top level are guarded, range
+                        constrained or have a different resolution. 
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  guarded port, resolved, range constrained
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive reports a violation if ports at top level are guarded, have
+    a range constraint or have a different resolution. The design units at top
+    level can be specified using the -top parameter.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+
+    Argument Description:
+       Not Applicable
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the Port and the violation reason
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the port was defined
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check top level ports using this 
+        primitive:
+        $msg = "Top level port '%s' ";
+        spyRegisterRule(
+              "vhdl", "TopPortGuarded", "", "", "vhTopPortGuarded",
+              "Guideline", $msg, 10, "1", 1);
+ 
+        The following VHDL code will give violation in this case:
+        package test is
+           subtype x is integer range 1 to 5;
+        end xyz;
+        use work.xyz.all;
+        entity e is
+           port (a : in x );   --violation
+        end e;
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

@@ -1,0 +1,33 @@
+# gnaming 期望结果 (由 tests/run_tests.sh 逐条比对)
+# 格式: case <TAB> rule <TAB> count
+# 说明:
+#   - 没有列出的 (case, rule) 组合期望是 0;
+#   - sv_good / v_good 这两行必须完全为空 (即 GOOD 语料 0 违规);
+#   - 语料来自 ../tests/google_guide/{sv,v2001}/04_naming/{good,bad}.{sv,v},
+#     对应指南 命名约定 一章 G-037 ... G-047 的正反例.
+sv_bad	GNV_ClockName	4
+sv_bad	GNV_EnumValueName	3
+sv_bad	GNV_FixedPointSuffix	2
+sv_bad	GNV_FunctionName	1
+sv_bad	GNV_InstanceName	1
+sv_bad	GNV_ModuleName	2
+sv_bad	GNV_PackageName	1
+sv_bad	GNV_PortName	4
+sv_bad	GNV_PositiveEnable	6
+sv_bad	GNV_ResetName	2
+sv_bad	GNV_SignalName	3
+sv_bad	GNV_SuffixOrder	4
+sv_bad	GNV_TaskName	1
+sv_bad	GNV_TypedefName	1
+v_bad	GNV_ClockName	4
+v_bad	GNV_FixedPointSuffix	2
+v_bad	GNV_FunctionName	1
+v_bad	GNV_InstanceName	1
+v_bad	GNV_ModuleName	2
+v_bad	GNV_ParameterName	1
+v_bad	GNV_PortName	4
+v_bad	GNV_PositiveEnable	6
+v_bad	GNV_ResetName	2
+v_bad	GNV_SignalName	1
+v_bad	GNV_SuffixOrder	4
+v_bad	GNV_TaskName	1

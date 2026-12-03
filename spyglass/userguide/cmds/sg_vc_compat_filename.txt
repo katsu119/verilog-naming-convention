@@ -1,0 +1,27 @@
+sg_vc_compat_filename(1)sg_shell options documentationsg_vc_compat_filename(1)
+
+
+
+NAME
+       sg_vc_compat_filename    -    if this option is given then file
+       mentioned with this option will be read.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sg_vc_compat_filename fileName
+
+DESCRIPTION
+       sg_vc_compat_filename    -    if this option is given then file
+       mentioned with this option will be read.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          sg_vc_compat_filename(1)

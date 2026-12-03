@@ -1,0 +1,32 @@
+perflog_flat_engine(1)  sg_shell options documentation  perflog_flat_engine(1)
+
+
+
+NAME
+       perflog_flat_engine    -    generates perflog information for flat
+       engines
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option perflog_flat_engine yes
+
+DESCRIPTION
+       This option decompiles perflog data for flat engines. It instruments
+       logic evaluator, block-path, activity, controllability and
+       observability engines.
+
+       Whenever there is a call for any of the above engines from the rules,
+       an entry is added to spyglass.perflog. This option is effective iff
+       'perflog' option is set.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            perflog_flat_engine(1)

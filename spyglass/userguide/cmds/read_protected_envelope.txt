@@ -1,0 +1,18 @@
+read_protected_envelope(sg_shell options documentatiread_protected_envelope(1)
+
+
+
+NAME
+       read_protected_envelope - Triggers the flow for reading decryption
+       envelope(s).
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option read_protected_envelope yes
+
+sg_shell 5.6                      2025-05-29        read_protected_envelope(1)

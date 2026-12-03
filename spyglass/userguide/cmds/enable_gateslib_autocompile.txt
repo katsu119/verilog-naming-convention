@@ -1,0 +1,41 @@
+enable_gateslib_autocompsg_shell options documenenable_gateslib_autocompile(1)
+
+
+
+NAME
+       enable_gateslib_autocompile    -    Enables automatic compilation of
+       Synopsys LibertyX files (.lib files) to a SpyGlass-compatible library
+       file form (.sglib files).
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_gateslib_autocompile true
+
+DESCRIPTION
+       SpyGlass provides the feature to automatically compile the Synopsys
+       LibertyX files (.lib files) to a SpyGlass-compatible format library
+       file (.sglib files) by using the enable_gateslib_autocompile option.
+       Here, all the compiled library files (.sglib files) are internally used
+       for SpyGlass analysis.
+
+       By default, the value of this key is set to no and the auto compilation
+       of gate libraries does not occur.
+
+       If this option is set to yes, then given .lib files are compiled to
+       .sglib file unless there is an up-to-date copy in the cache directory.
+       However, using force_gateslib_autocompile command any criteria for re-
+       compilation of gate libraries will not be evaluated. In such case, the
+       specified .lib files will always get compiled and overwrite the
+       existing .sglib file present in the cache directory.
+
+SEE ALSO
+        force_gateslib_autocompile
+
+
+
+sg_shell 5.6                      2025-05-29    enable_gateslib_autocompile(1)

@@ -1,0 +1,15 @@
+lang_check_report_input_sg_shell options documelang_check_report_input_path(1)
+
+
+
+NAME
+TYPE
+SCOPE
+SYNOPSIS
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29   lang_check_report_input_path(1)

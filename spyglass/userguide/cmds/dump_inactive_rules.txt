@@ -1,0 +1,27 @@
+dump_inactive_rules(1)  sg_shell options documentation  dump_inactive_rules(1)
+
+
+
+NAME
+       gen_active_rules_report   -   enables printing inactive rules in
+       spyglass_active_rules_report.xml
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option dump_inactive_rules 1
+
+DESCRIPTION
+       This option enables printing inactive rules in
+       spyglass_active_rules_report.xml
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            dump_inactive_rules(1)

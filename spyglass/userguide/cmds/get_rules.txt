@@ -1,0 +1,59 @@
+get_rules(1)            sg_shell commands documentation           get_rules(1)
+
+
+
+NAME
+       get_rules
+           returns a collection of rule objects that were loaded for the goal
+       run
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_rules   [pattern | -of_messages message_collection] [-filter
+       <filter expression>]
+
+DESCRIPTION
+       The "get_rules" command returns a collection of rule objects that are
+       loaded for the goal run. The command returns a collection of rules if
+       any rules matches the pattern or the -of_messages specification and
+       also pass the filtering criteria (if specified). If no rules match the
+       criteria, an empty string is returned.
+
+       Following inputs can be provided to this command
+
+       1. <pattern> Matches rule names against the pattern. Pattern can
+          include wildcard characters "*" and "?".
+
+       2. <-of_messages message_collection> Create a collection of rules
+          connected to specifid messsages. Message collection specified are
+          those returned by the "get_messages" command.
+
+       3. [ -filter expression ] Filter collection with expression. For any
+          cells that match patterns (or messages), the expression is evaluated
+          based on the rule's attributes. If the expression evaluates to true,
+          the rule is included in the result.
+
+RETURN VALUE
+       Returns an empty string or a collection of rules in case of succesful
+       execution. The empty string is returned if nothing matched the
+       filtering criterion.
+
+EXAMPLES
+           sg_shell> get_rules
+
+           sg_shell> get_rules STARC*
+
+           sg_shell> get_rules -of_messages [get_messages]
+
+           sg_shell> get_rules -filter {rule_language == "Verilog"}
+
+           sg_shell> get_rules -filter {is_enabled == true}
+
+SEE ALSO
+       get_messages(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      get_rules(1)

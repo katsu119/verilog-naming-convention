@@ -1,0 +1,36 @@
+noelab(1)               sg_shell options documentation               noelab(1)
+
+
+
+NAME
+       noelab    -    Exit after design analysis and without elaborating the
+       design.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option noelab true
+
+DESCRIPTION
+       Causes SpyGlass to exit after design analysis and without elaborating
+       the design.
+
+       Then, only built-in rules are checked on the design.
+
+       Use the noelab option when you only need to compile the Verilog/VHDL
+       files without rule-checking.
+
+       NOTE: Do not specify the noelab and top options together while running
+       SpyGlass. If you specify these options together, SpyGlass exits and
+       flags an error message.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                         noelab(1)

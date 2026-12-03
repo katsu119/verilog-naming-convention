@@ -1,0 +1,25 @@
+enable_one_to_one_conn_asg_shell1options docenable_one_to_one_conn_abs_port(1)
+
+
+
+NAME
+       enable_one_to_one_conn_abs_port    -    for enabling one_to_one
+       connectivity between -ports/-related_ports fields of abstract_port
+       constraint.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       enable_one_to_one_conn_abs_port    -    for enabling one_to_one
+       connectivity between -ports/-related_ports fields of abstract_port
+       constraint.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29enable_one_to_one_conn_abs_port(1)

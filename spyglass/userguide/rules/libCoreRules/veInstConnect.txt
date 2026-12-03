@@ -1,0 +1,97 @@
+    
+C-PRIMITIVE NAME     :  veInstConnect
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General purpose function for checking connections
+                        to an instance
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  instance connection related checks 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive checks the connections to an instance, as directed by 
+    'C-PRIMITIVE ARGUMENTS'.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        <check_list> 
+    
+    Argument Description:
+        <check_list> : A list of one or more of the following:
+            byname        
+                require connection by name, not by position
+               onlyLibCellInstance : checks only library cells Instance.
+               exceptLibCellInstance: checks all instances except Library Cell Instance.
+               
+            noconcats  
+                disallow concat connections
+            noexprs
+                disallow expression connections
+            noconsts
+                disallow constant connections
+            noconnect
+                disallow blank connections (,,)
+            reverse
+                disallow reversed connections
+            onebitgateterm 
+                require single bit connections to primitive gate 
+                terminals
+            inputdriven
+                require that each input be driven
+            outputconnect
+                require that each output be connected to a net
+            inoutconnect  
+                require that each inout be connected to a net
+            missingports
+                check for too few connections
+            extraports   
+                check for too many connections
+  
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    Output message argument depends on the C-PRIMITIVE ARGUMENT passed.
+      
+    (%s) Name of the reversed net, applicable only to "reverse" C-PRIMITIVE 
+         ARGUMENT.
+    (%s) Name of the undriven net, applicable only to "inputdriven" C-PRIMITIVE
+         ARGUMENT.
+    (%s) Name of the port on master that is not connected, applicable only to 
+         "outputconnect" and "inoutconnect" C-PRIMITIVE ARGUMENTS.
+    (%s) Name of the first missing port, applicable only to "missingports" 
+         C-PRIMITIVE ARGUMENT.
+    (%s) Name of the first signal connected to unmatched port, applicable only 
+         to "extraports" C-PRIMITIVE ARGUMENT.
+ 
+OUTPUT MESSAGE LOCATION:
+    Violation is reported on the connection if appropriate, otherwise on the
+    instance.
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for unconnected inout port of an 
+        instance.
+        $msg = "Unconnected instance inout '%s'";
+        spyRegisterRule(
+              "Verilog", "unconnectedInout", "",
+              "", "veInstConnect", "Warning",
+              $msg, 5, "inoutconnect", 1);
+      
+    2.  Refer Atrenta Policy : lint, rule W146
+    
+REVISION HISTORY :
+    Jan-15-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+

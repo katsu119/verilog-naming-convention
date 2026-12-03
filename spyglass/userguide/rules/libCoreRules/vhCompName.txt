@@ -1,0 +1,70 @@
+
+C-PRIMITIVE NAME     :  vhCompName
+
+SUPPORT              :  Obsolete 
+                        New alternative Primitive is vhNames
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function to report a violation if a component name 
+                        does not follow allowed convention.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  component name, naming conventions
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION : 
+    This primitive checks if a component name follows allowed convention.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format :
+        <perl-fn> <type>
+
+    Argument Description :
+        <perl-fn>: is a user-defined Perl function. The Perl function should
+            return 0 for violation, 1 for no violation.
+
+        <type>: component
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Component Name.
+
+OUTPUT MESSAGE LOCATION :
+    At the place where the component is defined.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check that a component name follows
+        allowed convention.
+
+        $msg = "Component '%s' doesnot follow allowed naming convention";
+        spyRegisterRule(
+              "vhdl", "CompName", "", "",
+              "vhCompName", "Rule", $msg,
+              10, "", 1);
+
+        The following VHDL code will give violation in this case:
+          component state__machine is
+           port(
+                clk : in std_logic;
+                reset : in std_logic;
+                inst_in : in std_logic_vector(2 downto 0);
+                inst_out : out std_logic_vector(2 downto 0);
+               );
+          end component;
+                    
+                        
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+  

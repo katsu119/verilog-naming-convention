@@ -1,0 +1,73 @@
+    
+C-PRIMITIVE NAME     :  vnCheckClockType
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Function to detect all the buffered and internally
+                        generated clock sources
+
+DESIGN VIEW          :  FLATDU (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  buffer and internally generated clock 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This primitive detects all the buffered and internally generated
+    clock sources. If a clock source is a sequential element or a black
+    box then it is an internally generated clock signal and if the clock 
+    source is the output of an asic cell( buffer or inverters only) then
+    it is considered buffered.  
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        (buffered | internal | buffered_all )
+    
+    Argument Description:
+        buffered:
+            Checks for and reports buffered(output of an asic cell 
+            buffer or inverter) clocks.
+        buffered_all :
+            Checks for and reports buffered clock. If this option is passed then
+            all bufered including ASIC and Internally generated buffers (rtlc_*)
+            will be reported.
+        internal: 
+            Checks for and reports internal(output of a sequential
+            element or a black box but not of hanging nets) clocks.
+       
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the buffered/internal/ clock signal.
+    (%s) Name of one flop triggered by the above clock.
+      
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the first place the buffered/internal
+    clock signal is assigned.
+   
+OUTPUT SCHEMATIC:
+    In schematic path from the buffered or internal clock to one of
+    the flop clock pin which is triggered by the buffered or internally
+    generated clock will be highlighted.
+   
+EXAMPLES :
+    1.  This example illustrates how to check for buffered (output of 
+        an asic cell buffer or inverter) clock.
+        $msg = "Buffered clock '%1'(flop: %2) detected";
+        spyRegisterRule(
+                "Verilog+Vhdl", "bufclk",  ")",  
+                "vnCheckClockTypeInit", "vnCheckClockType",
+                "Guideline",$msg, 5, "buffered", 1);
+
+    2.  Refer Atrenta Policy : openmore, rule IntClock
+    
+REVISION HISTORY :
+    Jan-24-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+

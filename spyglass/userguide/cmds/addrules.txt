@@ -1,0 +1,39 @@
+addrules(1)             sg_shell options documentation             addrules(1)
+
+
+
+NAME
+       addrules    -    Selectively adds a rule in Current Goal.
+
+TYPE
+       LIST
+
+SCOPE
+       GOAL
+
+SYNOPSIS
+       sg_shell> set_goal_option addrules <rule_names>
+
+DESCRIPTION
+       Selectively adds a rule in the following situations:
+
+       X Enable a switched-off built-in rule
+
+       For example, the SYNTH_5116 Built-in rule is switched off by default.
+       You can activate this run using the following command:
+
+       sg_shell> set_goal_option addrules SYNTH_5116
+
+       X Add a rule to an existing rules specification
+
+       For example, you are running a template named myTempl and want to run
+       an additional rule myRule23. You can then use the following command:
+
+       sg_shell> set_goal_option addrules myRule23
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                       addrules(1)

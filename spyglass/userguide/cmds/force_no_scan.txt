@@ -1,0 +1,90 @@
+force_no_scan(1)        sg_shell commands documentation       force_no_scan(1)
+
+
+
+NAME
+       force_no_scan
+           specifies force_no_scan constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The force_no_scan constraint is used to declare flip-flops not to be
+       used for scan even if they so qualify.
+
+       NOTE: The force_no_scan constraint supports wildcard characters.
+
+POLICY
+       dft, dft_dsm
+
+SYNTAX
+       The syntax of the force_no_scan constraint is as follows:
+           force_no_scan
+               -name <du-name> | <reg-name>  |
+               -clock_control  <signal-name> |
+               -set_control    <signal-name> |
+               -reset_control  <signal-name>
+
+   Arguments
+        -name <du-name>
+           Specifies the name of the design unit in which all flip-flops are
+           to be excluded from scan.
+
+           You can specify design units that are single flip-flop or design
+           units where one or more flip-flops are described besides other
+           logic. Then, all flip-flops in the specified design unit are
+           excluded from scan.
+
+        -name <reg-name>
+           The name of a net that is connected to the output pin of a flip-
+           flop.
+
+           Then, the corresponding flip-flop is excluded from scan. You can
+           specify a simple net name or a hierarchical net name. The net
+           specified as simple net name is searched at the top-level. You can
+           specify a single net name or a space-separated list of net names.
+
+        <signal-name>
+           Flip-flops whose control pins (clock, set, or reset) are driven by
+           this signal are excluded from scan. The <signal-name> argument can
+           have the following values:
+            CLOCK: For the clock_control option, if the <signal-name> argument
+           is driving
+                   CLOCK pin of the flip-flop.
+            SET  : For the set_control option, if the <signal-name> argument
+           is driving
+                   SET pin of the flip-flop.
+            RESET: For the reset_control option, if the <signal-name> argument
+           is driving
+                   RESET pin of the flip-flop
+
+EXAMPLE
+       Consider the following examples:
+
+           Example1
+               sg_shell> force_no_scan -name {{top.U11}}
+               All flip-flops inside block top.U11 will be treated as no scan
+               flip-flop.
+           Example2
+               sg_shell> force_no_scan -clock_control {{top.clk}}
+               All flip-flops whose clock pin is driven by top.clk will be
+               treated as no scan flip-flop.
+           Example3
+               sg_shell> force_no_scan -reset_control {{top.rst}}
+               All flip-flops whose asyn-reset pin is driven by top.rst will be
+               treated as no scan flip-flop.
+           Example4
+               sg_shell> force_no_scan -set_control   {{top.pre1} {top.pre2}}
+               All flip-flops whose async-set pin is driven by top.pre1 and
+               top.pre2 will be treated as no scan flip-flop.
+
+RULES
+        The force_no_scan constraint is used by all dft and dft_dsm policy rules.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  force_no_scan(1)

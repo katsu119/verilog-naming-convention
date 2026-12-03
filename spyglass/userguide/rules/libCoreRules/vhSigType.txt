@@ -1,0 +1,81 @@
+C-PRIMITIVE NAME     :  vhSigType
+ 
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL
+ 
+PURPOSE              :  Report violation if the signals are not of standard
+                        type.  
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+ 
+SEARCH KEYWORD LIST  :  signal type, ieee std_logic std_ulogic
+
+ 
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+ 
+DETAILED DESCRIPTION :
+    Report violation, if the signals are not of standard type. Depending on 
+    the argument passed the primitive will report violation for signals which
+    are not type or subtype of std_logic, std_logic_vector or std_ulogic,
+    std_ulogic_vector or are not of IEEE type.    
+ 
+C-PRIMITIVE ARGUMENTS :
+    None
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Argument Format:
+        [<type-list>] [ignore_top] [ignore_port]
+
+    Argument Description:
+        <type-list>   : This is a optional argument and can have any of the 
+            following values:
+        std_logic
+            This will report violations if signals and ports are
+            not subtypes/types of std_logic/std_logic_vector.
+        std_ulogic
+            This will report violations if signals and ports are
+            not subtypes/types of std_ulogic/std_ulogic_vector.
+        only_ieee
+            This will report violations if signals and ports are
+            types other than ieee types.
+        std_logic_enum
+            This will report violations if signals and ports are
+            not subtypes/types of std_logic/std_logic_vector and enumerated
+            types.
+       
+      If no value is passed for this argument the primitive will report 
+      violations if signals and ports are of type std_ulogic/std_ulogic_vector.
+
+        ignore_top
+            This will ignore the rule checking on top level module top level
+            module should be specified using the -top option  
+        ignore_port
+            This will ignore rule checking for ports    
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the signal
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the signal was defined
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check if signal types are not of IEEE
+        type.
+        $IeeeType_msg = "Type of signal '%s' is '%s'. Use only IEEE types";
+        spyRegisterRule("vhdl", "IEEEType",  "",  "",
+                "vhSigType", "Rule", $IeeeType_msg, 5, "only_ieee", 1);
+
+    (b) Refer Atrenta Policy : openmore, rule IEEEType
+
+    (c) Refer Atrenta Policy : openmore, rule SigType
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

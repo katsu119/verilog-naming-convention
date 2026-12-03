@@ -1,0 +1,119 @@
+add_to_collection(1)    sg_shell commands documentation   add_to_collection(1)
+
+
+
+NAME
+       add_to_collection
+           Add object(s) to a base collection and form a new collection. The
+       base collection remains unchanged.
+
+SCOPE
+       PROJECT
+
+USAGE
+       add_to_collection  [-unique] <base_collection> <objects>
+
+DESCRIPTION
+       The "add_to_collection" command is used to add elements to a
+       collection.
+
+       Firstly all objects in the <"base_collection"> are copied in the result
+       collection. Depending on the nature of the <"base_collection">
+       following actions are taken on the <"objects">.
+
+       If the <"base_collection"> is homogeneous i.e. all objects in the
+       collection are of same object class
+           o <"objects"> is a collection - simply adds the objects in
+       <"objects"> in the result collection. This operation may result in a
+       heterogeneous collection in case the <"base_collection"> and
+       <"objects"> are of different object class.
+           o <"objects"> is a pattern - searches for the design objects name
+       patterns using the object class of the base collection and then adds
+       all the matched objects in the resulting collection
+
+       If the <"base_collection"> is heterogeneous i.e. not all objects in the
+       collection are of same object class
+           o <"objects"> is a collection - simply adds the objects in
+       <"objects"> in the result collection.
+           o <"objects"> is a pattern - all these implicit object patterns are
+       ignored
+
+       If the <"base_collection"> is empty "", then there must be at least one
+       homogeneous collection somewhere in the <"objects"> list (its position
+       in the list does not matter). The first homogeneous collection in the
+       <"objects"> list becomes the base collection. The implicit object name
+       patterns in <"objects"> list are searched using this object class. The
+       order of elements as mentioned in <"objects"> is preserved in the
+       result collection.
+
+       If the <"objects"> is empty "" the result is a copy of the
+       <"base_collection">.
+
+       In case -unique option is provided duplicate objects are removed from
+       the result collection.
+
+       The append_to_collection command has similar semantics as the
+       add_to_collection command. However, the append_to_collection command
+       can be much more efficient for building up a collection in iterations
+       (foreach_in_collection). For more information about the
+       append_to_collection command, refer to its man page.
+
+       Following inputs can be provided to this command
+
+       1. [-unique]  Indicates that duplicate objects are to be removed from
+          the resulting collection. By default, duplicate objects are not
+          removed
+
+       2. <base_collection>  Specifies the base collection to which objects
+          are to be added. This option can be an empty collection (empty
+          string), subject to constraints, as explained in the DESCRIPTION
+          section.
+
+       3. <objects>  Specifies a list of named objects or collections to add
+          to the <"base_collection">.
+
+RETURN VALUE
+       Returns a new collection containing the objects in the <"objects">
+       added to the objects in the <"base_collection">. In case of
+       unsuccessful execution an error is returned which can be trapped using
+       catch command.
+
+EXAMPLES
+           sg_shell> set cells [get_cells U*]
+           {"U0", "U1", "U2"}
+
+           sg_shell> set nets [get_nets N*]
+           {"N0", "N1", "N2"}
+
+           sg_shell> add_to_collection $cells *1
+           {"U0", "U1", "U2", "I1", "U1"}
+
+           sg_shell> set mix [add_to_collection $cells $nets]
+           {"U0", "U1", "U2", "N0", "N1", "N2"}
+
+           sg_shell> add_to_collection $mix N*
+           add_to_collection: warning: nothing implicitly matched `N*'
+           {"U0", "U1", "U2", "N0", "N1", "N2"}
+
+           sg_shell> add_to_collection $mix [get_ports P*]
+           {"U0", "U1", "U2", "N0", "N1", "N2", "P0", "P1", "P2"}
+
+           sg_shell> add_to_collection "" "*2 $cells"
+           {"I2", "U2", "U0", "U1", "U2"}
+
+           sg_shell> add_to_collection "" "U* N*"
+           add_to_collection: error: nothing implicitly matched object(s)
+
+           sg_shell> add_to_collection $cells $cells
+           {"U0", "U1", "U2","U0", "U1", "U2"}
+
+           sg_shell> add_to_collection $nets $nets -unique
+           {"N0", "N1", "N2"}
+
+SEE ALSO
+       append_to_collection(1), remove_from_collection(1),
+       sizeof_collection(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29              add_to_collection(1)

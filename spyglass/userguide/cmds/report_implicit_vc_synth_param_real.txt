@@ -1,0 +1,29 @@
+report_implicit_vc_synthsg_shelleoptionsreport_implicit_vc_synth_param_real(1)
+
+
+
+NAME
+       report_implicit_vc_synth_param_real    -    enables violations of rule
+       VC_SYNTH_PARAM_REAL on implicit real values.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option report_implicit_vc_synth_param_real 1
+
+DESCRIPTION
+       This option allows user to see violations of rule VC_SYNTH_PARAM_REAL
+       on implicit real values in parameter and localparams. eg: localparam p
+       = 14.69.  By default, VC_SYNTH_PARAM_REAL rule flags violations on
+       explicitly specified real types parameters and localparam.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-0report_implicit_vc_synth_param_real(1)

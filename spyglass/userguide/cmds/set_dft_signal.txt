@@ -1,0 +1,89 @@
+set_dft_signal(1)       sg_shell commands documentation      set_dft_signal(1)
+
+
+
+NAME set_dft_signal Specifies the DFT signal types for DRC and DFT insertion.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The set_dft_signal command can be used to specify one or  more  primary
+       input  or  output  ports  as  DFT  signals.
+
+Syntax
+       integer set_dft_signal
+                     -view existing_dft | spec
+                     -test_mode mode_name
+                     -type signal_type
+                     -port port_list
+                     -active_state active_state
+                     -timing timing
+                     -period period
+                     -hookup_pin hookup_pin
+                     -hookup_sense inverted | non_inverted
+                     -internal_clocks none | single | multi
+                     -ctrl_bits ctrl_bits_list
+                     -pll_clock pll_clock
+                     -ate_clock ate_clock
+
+Arguments
+       -view existing_dft | spec
+           Indicates the view to which the specification applies.
+
+       -test_mode mode_name
+           Specifies  the  mode  to  which  the specification applies.The
+           default mode  is  all_dft.
+
+       -type signal_type
+           Specifies  the  signal  type.
+
+       -port port_list
+           Indicates  the  list  of  ports on which to apply the
+           specifications.
+
+       -active_state active_state
+           Specifies the active states for the following signal types:
+
+           ScanEnable
+                           Reset
+                           Constant
+                           TestMode
+
+           The active state can be 0 or 1 and it specifies the active sense of
+           the  port  (high or low), or an internal hookup only pin no port is
+           associated with the hookup pin).
+
+       -timing timing
+           Specifes the rise time and fall time for clocks.
+
+       -period period
+           Specifies the period of the On-Chip  Clocking  reference  clock.The
+           period  value is a floating point number.  The time unit is
+           nanosecond.
+
+       -hookup_pin hookup_pin
+           Identifies  a  specific  pin to which wires are to be connected.
+
+       -hookup_sense inverted | non_inverted
+           Specifies  the  hookup sense for the hookup pin.
+
+       internal_clocks none | single | multi
+           Specifies the setting for an internal clock.
+
+       -ctrl_bits ctrl_bits_list
+           Lists  triplets that specify the sequence of control bits needed to
+           enable the propagation of the clock generator outputs.
+
+       -pll_clock pll_clock
+           Specifies the port name of the pll clock.
+
+       -ate_clock ate_clock
+           Specifies  the  port name of the ATE clock.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 set_dft_signal(1)

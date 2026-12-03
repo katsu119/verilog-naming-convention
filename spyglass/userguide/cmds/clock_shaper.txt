@@ -1,0 +1,165 @@
+clock_shaper(1)         sg_shell commands documentation        clock_shaper(1)
+
+
+
+NAME
+       clock_shaper
+           specifies clock_shaper constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       A clockshaper is a module that controls clock pulse propagation in a
+       design, by enabling/disabling it under certain conditions, or by
+       modifying frequencies.
+
+       A module must be declared as a clockshaper and proper constraint
+       options must be given for proper functioning in this way. Clock shapers
+       are treated as black boxes by simulation.
+
+       The PLL and complex_cell modules are also instances of clock shapers.
+
+       NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was
+       clockshaper.
+
+Policy dft, dft_dsm
+   Syntax
+       The syntax of the clock_shaper constraint is as follows:
+           clock_shaper
+               -name <module-name>
+               -clkin <clkin-pin>
+               -clkout <clkout-pins>
+               [-reset <reset-pin>]
+               [-resetvalue <value>]
+               [-enable <en-pin>]
+               [-envalue <value>]
+               [-freqcontrols <freq-ctrl-pins>]
+               [-freqcontrolvalues <values>]
+               [-freqmult <mult-values>]
+               [-testmodepins <tm-pins>]
+               [-scanshift <values>]
+               [-capture <values>]
+               [-captureATspeed <values>]
+               [-maskcaptureATspeed <values>]
+               [-clockout_reference_inputclock <clkout pins, mapped clkin
+       pins>]
+               [-clockout_frequency_multiplier <clkout pins, mapped freq
+       multiplier>]
+               [-register]
+               [-pll]
+
+           NOTE: The clock_shaper constraint supports wildcard characters.
+
+   Arguments
+        -name <module-name>
+           The name of the module to be declared as clockshaper.
+
+        -clkin <clock-in-pin>
+           Clock input pin of the clockshaper (can be one pin only).
+
+        -clkout <clkout-pin>
+           Clock output pins of the clockshaper (can be multiple pins).
+
+        -reset <reset-pin>
+           (Optional) Reset pin of the clockshaper. When this is activated,
+           the clockshaper does not propagate any clock pulse through its
+           output.
+
+        -resetvalue <value>
+           (Optional) Value on reset pin of the clockshaper that will reset
+           it. When this is activated, the clockshaper does not propagate any
+           clock pulse through its output.
+
+        -enable <en-pin>
+           (Optional) Enable pin of the clockshaper. This pin should be
+           activated for the clockshaper to propagate clock pulses.
+
+           By default, a clockshaper is considered enabled.
+
+        -enable <value>
+           (Optional) Value on enable pin of the clockshaper. This pin should
+           be activated for the clockshaper to propagate clock pulses.
+
+        -freqcontrols <freq-ctrl-pins>
+           (Optional) Pins that control or modify frequency of the clock
+           pulse(s) propagating through the clockshaper.
+
+        -freqcontrolvalues <values>
+           (Optional) Values on control pins that control or modify frequency
+           of the clock pulse(s) propagating through the clockshaper.
+
+        -freqmult <mult-values>
+           (Optional) Multiplying values for a frequency of clock pulses
+           propagating through a clock shaper.
+
+        -testmodepins <tm-pins>
+           (Optional) Pins that determine whether the clockshaper is enabled
+           in a given test mode. The values of these pins for given test modes
+           should be passed under the scanshift, capture etc.
+
+        -scanshift <values>
+           Binary strings (0s and 1s) that specify a combination to be applied
+           to their respective pins. The length of the combination should be
+           equal to the number of pins that it refers.
+
+        -capture <values>
+           Binary strings (0s and 1s) that specify a combination to be applied
+           to their respective pins. The length of the combination should be
+           equal to the number of pins that it refers.
+
+        -captureATspeed <values>
+           Binary strings (0s and 1s) that specify a combination to be applied
+           to their respective pins. The length of the combination should be
+           equal to the number of pins that it refers.
+
+        -maskcaptureATspeed <values>
+           This is an optional argument. This option masks the test mode pin
+           values under capture-atspeed. For any test mode pin, the enabling
+           condition is not checked if the corresponding bit is one in
+           maskcaptureATspeed.
+
+           This option only affects atspeed_17_captureatspeed rule.
+
+        -clockout_reference_inputclock <clkout pins, mapped clkin pins>
+           Specifies a mapping of clkout pins with clockin pins, based on
+           frequency control values in case of multi-pin support.
+
+        -clockout_frequency_multiplier <clkout pins, mapped frequency
+       multiplier>
+           Specifies a multiplicative factor to an input frequency based on
+           frequency control value so that clkout has a modified frequency.
+
+        -register
+           Applies the clock_shaper constraint on hierarchical flop instances
+           or output net of the flops. When you specify this option, you do
+           not need to provide -clockin and -clockout field, as clock pin of
+           the flop is treated as clockin and output pin of the flop is
+           treated as clockout.
+
+           In addition, the default value of the multiplication factor is 0.5.
+           You can change the value of the multiplication factor by using the
+           -clockout_frequency_multiplier option along with the -register
+           option.
+
+        -pll
+           Enables the clock shaper work as a PLL. All the PLL checks are
+           applied to this constraint.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> clock_shaper -name cg2 -clkin ref -clkout cout \
+                               -testmodepins    {{tm0} {tm1}} \
+                               -captureATspeed  {{1} {0}}
+
+   Rules
+        The clock_shaper constraint is used by all dft and dft_dsm policy rules.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   clock_shaper(1)

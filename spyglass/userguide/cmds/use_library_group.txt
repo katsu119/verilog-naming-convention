@@ -1,0 +1,58 @@
+use_library_group(1)    sg_shell commands documentation   use_library_group(1)
+
+
+
+NAME
+       use_library_group
+
+           Helps in specifying the instance and library group mapping that is,
+           specifying the library group from which the cell definition of the
+           instance needs to be picked.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+          use_library_group constraint is used to specify which library group to use.
+
+Syntax
+          The syntax to specify the use_library_group constraint is as follows:
+                        current_design <du-name>
+                        use_library_group
+                        -name <lib-grp-name>
+                        -instname <inst-name-list>
+
+Arguments
+       du-name
+               Module name (for Verilog designs) or design unit name in <entity-
+               name>.<arch-name> format (for VHDL designs).
+
+       lib-grp-name
+               Name of the library group(s) to which the cell definition of the
+               specified instance belongs.
+
+               NOTE: You can also use the -name argument as -names to specify a single
+               library or a group of libraries.
+
+       inst-name-list
+               Hierarchical path and name of the instance or the top design unit name
+               to which library group(s) needs to be bound.
+               Consider the following example, suppose the top design unit name,
+               top, has two instances, g1 and g2, with same library cell definition
+               but the cell definitions are in different library groups (say G1 and G2)
+               at different PVT values.
+               Now, if you want to pick the cell definition for instance g1 from
+               library group G1 and the cell definition for instance g2 from library
+               group G2, then use the use_library_group constraint as follows:
+               use_library_group -name G1 -instname top.g1
+               use_library_group -name G2 -instname top.g2
+
+               NOTE: Refer to the SGDC command define_library_group to club all
+               libraries that are characterized at same PVT together.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1), define_library_group(1)
+
+
+
+sg_shell 5.6                      2025-05-29              use_library_group(1)

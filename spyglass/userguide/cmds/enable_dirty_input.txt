@@ -1,0 +1,26 @@
+enable_dirty_input(1)   sg_shell options documentation   enable_dirty_input(1)
+
+
+
+NAME
+       enable_dirty_input    -       Able to consume dirty RTl.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_const_prop_thru_seq yes
+
+DESCRIPTION
+       Use of "-enable_dirty_input" will create an RTL OM even after getting
+       dirtyRTL.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29             enable_dirty_input(1)

@@ -1,0 +1,42 @@
+pg_cell(1)              sg_shell commands documentation             pg_cell(1)
+
+
+
+NAME
+       pg_cell
+           specifies pg_cell constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       pg_cell constraint is used to specify the pin information
+       (power/ground) of macros present in the design.
+
+Policy
+       Low Power
+
+Syntax
+       pg_cell  -name <lib-group-name>  [ -powerTerms <term-name-list> ]
+          [ -groundTerms <term-name-list> ]
+
+Arguments
+       -name
+           Use this argument to specify an identifier for a PG cell.  You can
+           use wildcard characters while specifying cell names.
+
+       -powerTerms & -groundTerms
+           Use this argument to specify a space-separated list of power/ground
+           terminal names.
+
+Example
+       1)  The pg_cell constraint can be used as follows:
+
+             pg_cell -name cellName -powerTerms VDD1 VDD2 -groundTerms VSS1 VSS2.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                        pg_cell(1)

@@ -1,0 +1,30 @@
+******************************************************************************
+* Copyright (c) 2000-2003, Atrenta, Inc.
+* Any information contained in this file and any of the files in the current
+* directory is proprietery to Atrenta Inc.
+******************************************************************************
+
+Purpose:
+===========
+This directory contains example files to demonstraints use of Spyglass Constraints API.
+
+List of Files:
+===================
+coincidentConstr.c         --Example rule
+createClkWithMultPort.c    --Example rule
+delayconnected.c           --Example rule 
+uncertOnSameClockLine.c    --Example rule
+
+Makefile                   --Makefile to compile the example rule primitive 
+sdc_example-policy.pl      --Example policy file to run compiled rule primitive
+sdc_example.toc            --toc file need to compile the example rule primitive 
+
+test1/                     --Example Verilog design
+test2/                     --Example Verilog design
+
+Build/Run Instruction:
+=======================
+1. To compile : 32 bit platforms :make
+               : 64 bit platform  : make 64bit=yes
+2. To run : spyglass -batch -policies=sdc_example -I <path where policy is compile> <other command line options>
+

@@ -1,0 +1,59 @@
+
+C-PRIMITIVE NAME     :  vhProcLabel
+
+SUPPORT              :  Obsolete 
+                        New alternative Primitive is vhNames
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function to report a violation if a procedure label 
+                        doesnot follow allowed naming convention.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  procedure label name,  naming conventions
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION : 
+    This primitive checks if a procedure label follows allowed naming 
+    convention.
+
+C-PRIMITIVE ARGUMENTS : 
+    None
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Procedure Label.
+
+OUTPUT MESSAGE LOCATION :
+    At the place where the procedure is defined or called.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check that a procedure label follows
+        allowed naming convention.
+
+        $msg = "Procedure '%s' doesnot follow allowed naming convention";
+        spyRegisterRule(
+              "vhdl", "ProcLabel", "", "",
+              "vhProcLabel", "Rule", $msg,
+              10, "", 1);   
+
+       The following VHDL code will give violation in this case:
+            procedure _proc1(ARG1 : bit) is
+             begin
+             end _proc1;
+         
+                             
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+  

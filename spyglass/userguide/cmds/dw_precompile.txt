@@ -1,0 +1,26 @@
+dw_precompile(1)        sg_shell options documentation        dw_precompile(1)
+
+
+
+NAME
+       dw_precompile    -    Option to enable DesignWare component
+       precompilation in UFE.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option dw yes
+
+DESCRIPTION
+       Option to enable DesignWare component precompilation in UFE.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                  dw_precompile(1)

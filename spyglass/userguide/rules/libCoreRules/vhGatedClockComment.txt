@@ -1,0 +1,58 @@
+
+C-PRIMITIVE NAME     :  vhGatedClockComment
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function reports violation, if gated clocks are not
+                        commented. 
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  gated clock comment
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None  
+
+DETAILED DESCRIPTION :
+    Primitive checks that gated clocks are commented.
+
+C-PRIMITIVE ARGUMENTS :
+    None      
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the gated clock.
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the gated clock is defined.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check that gated clocks are commented.
+        
+        $msg = "Gated Clock '%s' is not commented";
+        spyRegisterRule(
+              "vhdl", "GatedClockComment", "(OpenMORE 5.3.7.3)",
+              "vhGatedClockComment_Init", "vhGatedClockComment",
+              "Guideline", msg, 2, "", 1);
+
+        The following VHDL code will give violation in this case:
+            architecture rtl of clockmod is
+             signal clk_gated : std_logic;
+            begin
+             clk_gated <= clk and myen; 
+            end rtl;
+                       
+                          
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+

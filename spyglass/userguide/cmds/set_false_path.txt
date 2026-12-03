@@ -1,0 +1,98 @@
+set_false_path(1)       sg_shell commands documentation      set_false_path(1)
+
+
+
+NAME
+       set_false_path
+                 Removes timing constraints from particular paths.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Removes  timing  constraints  from specified paths that you know do not
+       affect circuit operation
+
+Syntax
+       int set_false_path
+                     [-rise | -fall] [-setup | -hold]
+                     [-from from_list
+                     | -rise_from rise_from_list
+                     | -fall_from fall_from_list]
+                     [-through through_list]
+                     [-rise_through rise_through_list]
+                     [-fall_through fall_through_list]
+                     [-to to_list
+                     | -rise_to rise_to_list
+                     | -fall_to fall_to_list]
+                     [-reset_path]
+
+Arguments
+       -rise
+           Marks  rising delays false, as measured on the path endpoint. If
+           you do not specify either -rise or -fall,  both  rise  and  fall
+           timing are marked false.
+
+       -fall
+           Marks falling delays false, as measured on the path endpoint. If
+           you do not specify either -rise or -fall,  both  rise  and  fall
+           timing are marked false.
+
+       -setup
+           Marks  setup (maximum) paths false
+
+       -hold
+           Marks  hold  (minimum) paths false
+
+       -from from_list
+           Specifies  start  points (clocks, ports, pins, or cells) of dis
+           abled paths.
+
+       -rise_from rise_from_list
+           Same as the -from option, except that the path  must  rise  from
+           the  objects  specified.
+
+       -fall_from fall_from_list
+           Same as the -from option, except that the path  must  fall  from
+           the  objects  specified.
+
+       -through through_list
+           A list of path throughpoints (port, pin, or leaf cell names)  of
+           the  current  design.
+
+       -rise_through rise_through_list
+           Same as the -through option, but applies only to  paths  with  a
+           rising  transition  at  the  specified  objects.
+
+       -fall_through fall_through_list
+           Same  as  the  -through option, but applies only to paths with a
+           falling transition at the specified  objects.
+
+       -to to_list
+           Specifies end points (clocks, ports, pins, or  cells)  of  paths
+           disabled.
+
+       -rise_to rise_to_list
+           Same  as the -to option, but applies only to paths rising at the
+           endpoint.
+
+       -fall_to fall_to_list
+           Same as the -to option, but applies only to paths falling at the
+           endpoint.
+
+       -reset_path
+           Removes  existing  point-to-point  exception  information on the
+           specified paths.
+
+Examples
+       The  following  example removes timing constraints on paths from "ff12"
+       to "ff34".
+
+                     sg_shell> set_false_path -from {ff12} -to {ff34
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 set_false_path(1)

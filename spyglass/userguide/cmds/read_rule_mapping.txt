@@ -1,0 +1,19 @@
+read_rule_mapping(1)    sg_shell options documentation    read_rule_mapping(1)
+
+
+
+NAME
+       read_rule_mapping    -    Specifies list of rule mapping files.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option read_rule_mapping {file1.csv file2.csv file3.csv}
+
+DESCRIPTION
+SEE ALSO
+sg_shell 5.6                      2025-05-29              read_rule_mapping(1)

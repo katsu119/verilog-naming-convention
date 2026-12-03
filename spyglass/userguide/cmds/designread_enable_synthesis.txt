@@ -1,0 +1,29 @@
+designread_enable_synthesg_shell options documendesignread_enable_synthesis(1)
+
+
+
+NAME
+       designread_enable_synthesis    -    To enable synthesis during design
+       read in console and batch console.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option designread_enable_synthesis yes
+
+DESCRIPTION
+       This option when specified enables synthesis during design read stage
+       in console and batch console. This would be saved in project file when
+       user saves the project, and would be consequently used in console and
+       batch console runs.
+
+SEE ALSO
+       designread_synthesis_mode
+
+
+
+sg_shell 5.6                      2025-05-29    designread_enable_synthesis(1)

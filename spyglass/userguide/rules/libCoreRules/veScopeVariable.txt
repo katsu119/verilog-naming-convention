@@ -1,0 +1,53 @@
+C-PRIMITIVE NAME     :  veScopeVariable
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog
+
+PURPOSE              :  Report violation for every hierchical statement 
+                        used in the design.
+
+DESIGN VIEW          :  RTLDU (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  hierchical reference
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive flags a violation for every hierchical reference statement 
+    (e.g. top.abx.clk) used in the design.
+  
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+
+    Argument Description:
+        Not Applicable
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+ 
+OUTPUT MESSAGE LOCATION :
+    Location of hierchical statement. 
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for hierchical statement
+        used.
+        $msg = "Hierarchical references may not be synthesizable";
+        spyRegisterRule("Verilog", "NoHierStatement", "",  "", 
+                        "veScopeVariable", "Warning", $msg, 5, "", 1);
+   
+    (b) Refer Atrenta Policy : lint, rule W239
+  
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft 

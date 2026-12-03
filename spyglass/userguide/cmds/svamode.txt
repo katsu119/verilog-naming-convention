@@ -1,0 +1,33 @@
+svamode(1)              sg_shell options documentation              svamode(1)
+
+
+
+NAME
+       svamode - This option controls whether the user specified constraint
+       should be attached to the implicit property for formal verification.
+       The default value of svamode will be soft. User can select value
+       strict, under which tool with perform performance intensive operation
+       to get more accurate results.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option svamode no
+
+DESCRIPTION
+       This option controls whether the user specified constraint should be
+       attached to the implicit property for formal verification. The default
+       value of svamode will be soft. User can select value strict, under
+       which tool with perform performance intensive operation to get more
+       accurate results.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                        svamode(1)

@@ -1,0 +1,73 @@
+dq_design_view_type(1)sg_shell preferences documentationdq_design_view_type(1)
+
+
+
+NAME
+       dq_design_view_type - Specifies the view on which design query commands
+       are executed
+
+TYPE
+       STRING
+
+SCOPE
+       ANY
+
+SYNOPSIS
+       sg_shell> set_pref dq_design_view_type du
+
+DESCRIPTION
+       This preference variable is used to establish the view on which design
+       query commands will work. The values which can be specified are du,
+       flat or hier_flat. Its default value is "flat".
+
+       Depending on the dq_design_view_type the design query commands -
+       get_cells, get_nets, get_pins and get_ports work accordingly. In case
+       it is set as
+           o "du", then these commands return collection of cells, nets, pins
+       and ports of the current deisgn unit (du). You can dive into
+       hierarchies using the current_design command.
+           o "flat", then these commands return collection of flattened leaf
+       objects. While working with this view, the current_design should be set
+       to top.
+           o "hier_flat", then these commands return collection of flattened
+       objects which maybe leaf or hierarchical. You can dive into hierarchies
+       using the current_instance command.
+
+           e.g.
+           ...
+           sg_shell> current_design
+           {"SISO"}
+           sg_shell> set_pref dq_design_view_type du
+           du
+           sg_shell> get_cells
+           {"icgc_inst", "comb_cloud_inst_1", "sf_inst_1", "comb_cloud_inst_2", "sf_inst_2"}
+           sg_shell> current_design [get_master sf_inst_1]
+           {"SCAN_FLOP"}
+           sg_shell> get_cells
+           {"mux_inst_sf", "flop_inst_sf", "bbox_inst"}
+
+           sg_shell> set_pref dq_design_view_type flat
+           flat
+           sg_shell> get_cells
+           get_cells: error: current_design is set as non-top. Please set current_design to a top module for executing design query commands on flattened view
+           sg_shell> current_design SISO
+           {"SISO"}
+           sg_shell> get_cells
+           {"SISO.sf_inst_1.flop_inst_sf", "SISO.sf_inst_2.flop_inst_sf", "SISO.icgc_inst.latch_inst_icgc", "SISO.sf_inst_1.bbox_inst", "SISO.sf_inst_2.bbox_inst", "SISO.sf_inst_1.mux_inst_sf.leaf_mux_inst", "SISO.sf_inst_2.mux_inst_sf.leaf_mux_inst", "SISO.icgc_inst.and_inst_icgc", "SISO.comb_cloud_inst_1", "SISO.comb_cloud_inst_2"}
+
+           sg_shell> set_pref dq_design_view_type hier_flat
+           hier_flat
+           sg_shell> get_cells
+           {"SISO.comb_cloud_inst_2", "SISO.comb_cloud_inst_1", "SISO.icgc_inst", "SISO.sf_inst_2", "SISO.sf_inst_1"}
+           sg_shell> current_instance SISO.sf_inst_1
+           {"SISO.sf_inst_1"}
+           sg_shell> get_cells
+           {"SISO.sf_inst_1.bbox_inst", "SISO.sf_inst_1.flop_inst_sf", "SISO.sf_inst_1.mux_inst_sf"}
+
+SEE ALSO
+       set_pref(1), get_pref(1), current_design(1), current_instance(1),
+       help(1)
+
+
+
+sg_shell 5.6                      2025-05-29            dq_design_view_type(1)

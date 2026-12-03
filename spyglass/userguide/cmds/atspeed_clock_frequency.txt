@@ -1,0 +1,74 @@
+atspeed_clock_frequency(sg_shell commands documentatatspeed_clock_frequency(1)
+
+
+
+NAME
+       atspeed_clock_frequency
+           specifies atspeed_clock_frequency constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The atspeed_clock_frequency constraint is used to specify frequencies
+       associated with a atspeed clock. The atspeed_clock_frequency constraint
+       might potentially affect the way SpyGlass infers at-speed clock domain.
+
+Policy dft_dsm
+   Syntax
+       The syntax of the atspeed_clock_frequency constraint is as follows:
+           atspeed_clock_frequency
+               -name <atspeed-clock-node>
+               -freqList <freq-symbol-list>
+               [-enables <assign-node-paths>
+               -values <combination1 combination2>]
+
+   Arguments
+        -name <atspeed-clock-node>
+           Path to the atspeed clock node. This node must be declared as a
+           atspeed clock.
+
+        -freqList <freq-symbol-list>
+           List of frequency symbols with which the atspeed clock is
+           associated. These can be actual numbers like 100, 200 or
+           alphanumeric symbols like F1, f2, etc.
+
+        -enables <assign-node-paths>
+           (Optional) Paths to nodes that enable a particular frequency.
+
+        -values <combination1 combination2>
+           (Optional) Binary strings (0s and 1s) that specify a combination to
+           be applied to the enable pins. The length of the combination should
+           be equal to the number of enable pins.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> atspeed_clock_frequency -name atspeed_clk1 -freqList {{f0} {f1}}  \
+                                                 -enables {{en1} {en2}} -value {{01} {10}}
+               This specifies that:
+               When en1=0 & en2=1 then atspeed_clk1 will generate 'f0' frequency.
+               When en1=1 & en2=0 then atspeed_clk1 will generate 'f1' frequency.
+           Example2
+               sg_shell> create_clock -name top.u2.clockout -atspeed
+               sg_shell> atspeed_clock_frequency -name top.u2.clockout \
+                             -freqList {{100} {200} {400} {800}}       \
+                             -enables  {{s1} {s2} {s3} {s4}}           \
+                             -values   {{1000} {0100} {0010} {0001}}
+        The atspeed clock can have frequencies: 100, 200, 400, and 800.
+        These frequencies are selected by signals on the pins s1, s2, s3, and s4.
+        Frequency 100 is produced when s1, s2, s3, & s4 are 1000.
+        Frequency 200 is produced when s1, s2, s3, & s4 are 0100.
+        Frequency 400 is produced when s1, s2, s3, & s4 are 0010.
+        Frequency 800 is produced when s1, s2, s3, & s4 are 0001.
+
+   Rules
+        The atspeed_clock_frequency constraint is used by all dft and dft_dsm policy rules.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29        atspeed_clock_frequency(1)

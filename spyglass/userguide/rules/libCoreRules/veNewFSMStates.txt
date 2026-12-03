@@ -1,0 +1,142 @@
+
+C-PRIMITIVE NAME     :  veNewFSMStates
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to check coding styles of FSM states
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  finite state machines, coding styles
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks various coding styles for states in an FSM (finite
+    state machine). It reports a violation if the style does not conform to the
+    one-hot or one-cold encoding style.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <num> <coding-style>
+        
+    Argument Description:
+        <num>: An integer value greater than 0. The primitive flags a violation
+            only if the number of states of the FSM are less than <num>.
+            
+        <coding-style>: This takes one of the following values :-
+            onehot  - Coding of states should be one-hot
+            onecold - Coding of states should be one-cold
+            mixed   - Coding of states should be one-hot or one-cold
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) First violating case state value as string
+         
+OUTPUT MESSAGE LOCATION :
+    On the line where the 'if' or 'case' statement begins. 
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check if FSM contains states only in
+        the one-hot or one-cold encoded form.
+        $msg = "States of FSM '%s' donot follow one-hot or one-cold style";
+        spyRegisterRule(
+                "Verilog", "FSMStateCoding", "",
+                "veNewFSMStatesInit","veNewFSMStates","Guideline",
+                $msg, 5, "10 mixed", 1);
+
+    The following Verilog code will flag a violation in this case:
+
+    module mod_SepFSMLogic (FSMIN, clk, reset, FSMOUT);
+
+    input  [2:0] FSMIN;
+    input        clk;
+    input        reset;
+    output [2:0] FSMOUT;
+
+    reg [2:0] FSMOUT;
+    reg [1:0] C_STATE, N_STATE;
+    
+    parameter ST0 = 2'b00;
+    parameter ST1 = 2'b01;
+    parameter ST2 = 2'b11;
+    parameter ST3 = 2'b10;
+
+    // sequential current-outputs,next-state block
+    always @(posedge clk or posedge reset)
+    begin
+        if (reset)
+            C_STATE <= ST0;
+        else
+            C_STATE <= N_STATE;
+
+        case(C_STATE)
+            ST0 : begin
+                 if (FSMIN==3'b111)
+             begin
+                     FSMOUT = 3'b111;
+             N_STATE = ST1;
+             end
+             else
+             begin
+                     FSMOUT = 3'b000;
+             N_STATE = ST0;
+             end
+          end
+            ST1 : begin
+                 if (FSMIN==3'b101)
+             begin
+                     FSMOUT = 3'b101;
+             N_STATE = ST2;
+             end
+             else
+             begin
+                     FSMOUT = 3'b000;
+             N_STATE = ST0;
+             end
+          end
+            ST2 : begin
+                 if (FSMIN==3'b110)
+             begin
+                     FSMOUT = 3'b110;
+             N_STATE = ST3;
+             end
+             else
+             begin
+                     FSMOUT = 3'b000;
+             N_STATE = ST0;
+             end
+          end
+            ST3 : begin
+                 if (FSMIN==3'b011)
+             begin
+                     FSMOUT = 3'b011;
+             N_STATE = ST0;
+             end
+             else
+             begin
+                     FSMOUT = 3'b000;
+             N_STATE = ST0;
+             end
+          end
+            default : begin
+                     FSMOUT = 3'b000;
+             N_STATE = ST0;
+              end
+        endcase      
+        endmodule
+
+REVISION HISTORY :
+    Feb-06-2003/SPYSO 3.3/Spyglass 3.3 :
+        Initial Draft
+

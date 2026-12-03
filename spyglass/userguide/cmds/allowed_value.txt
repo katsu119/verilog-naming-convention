@@ -1,0 +1,25 @@
+allowed_value(1)        sg_shell commands documentation       allowed_value(1)
+
+
+
+NAME
+       allowed_value
+           specifies allowed_value constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The allowed_value constraint defines a check that requires a logic value
+         to be established on a certain node when the circuit has been simulated
+         using the condition specified by the -tag argument.
+
+         Used by : ConnRule_01
+         Example : allowed_value -tag <condname> -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  allowed_value(1)

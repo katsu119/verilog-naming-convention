@@ -1,0 +1,93 @@
+C-PRIMITIVE NAME     :  vhInstGateIndirect
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive checks leaf level entities instantiated 
+                        only within wrapper cells. 
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  instantiation in wrapper cells
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive checks the  places of instantiation of leaf level 
+    entities determined by a user function.  This leaf level entities should be
+    instantiated only within wrapper cells. A wrapper architecture contains 
+    exactly one instance of the leaf cell and nothing else.If this case differs
+    this rule flags violation.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        <perl-fn>
+      
+    Argument Description:
+        <perl-fn>  :  A user-defined perl function that determines if a given
+                      entity name should be considered a leaf or not.
+                      (see section 'PERL CALLBACK SUBROUTINE CUSTOMIZATION'
+                      for more detail)
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Arguments passed to perl callback:
+    i    Name of the entity, to be checked by the perl function
+         whether it is leaf level entity or not.
+
+    The Perl function should return 0 if the entity is a leaf level entity, 
+    otherwise it returns 1. 
+   
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Leaf level entity name
+
+OUTPUT MESSAGE LOCATION:
+    Line on which it is instantiated.
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.This example illustrates how to check leaf level entity instantiation in 
+      the design .
+
+      Suppose we define entity 'ent' as leaf level entity.To check whether its 
+      instantiation in the wrapper cell, we can write simple perl subroutine
+      and register a rule as bellow,
+
+         sub check {
+             my $name = shift;
+             return 0 if ( $name !~ /ent/);
+             return 1;
+         }
+ 
+         $msg = "Leaf level entity %s should be instantiated within wrapper cell only";
+
+         spyRegisterRule(
+                  "vhdl", "CheckLeafCell", "",  "", "vhInstGateIndirect",
+                  "Guideline", $msg, 2, "check ", 1);
+
+      The following VHDL code will give violation in this case:
+              
+          architecture top of top is
+            signal sig:bit;
+          begin
+             inst:entity work.ent(ent);
+             sig <='1';
+          end architecture;
+
+      But following code will not give violation:
+
+          architecture top of top is
+            signal sig:bit;
+          begin
+             inst:entity work.ent(ent);
+          end architecture;
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

@@ -1,0 +1,61 @@
+get_domains(1)          sg_shell commands documentation         get_domains(1)
+
+
+
+NAME
+       get_domains
+           creates a list of domains of user defined clocks in current design
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_domains [<dName>] [-of_objects <obj>]
+
+DESCRIPTION
+       The "get_domains" command creates a collection of domains of user
+       defined clocks in current design.
+
+       Following inputs can be provided to this command
+
+       1.
+         [ <dName> ] It can be specified as clock domain name. It this input
+         is provided then domain which have domain name as <dName> are
+         returned.
+
+         [-of_objects <obj>] It can be specified as collection of clocks or
+         flat instances or flat pins or flat nets. If this input is specified
+         as collection of clocks then domain of given clocks are returned, and
+         if this input is specified as collection of flat cells or flat pins
+         or flat nets then domain of clock(s) which are driving specified flat
+         cell(s)/flat pins(s)/flat net(s) are returned.
+
+RETURN VALUE
+       get_domains returns a collection of domains of user defined clocks in
+       current_design. This collection may be used as input to some other
+       commands like report_domains/get_registers/get_clocks. In case no user
+       defined domains are found then an empty collection would be returned.
+
+       get_domains command fails in case of following situations if
+
+           -Design query view type selected is not flat.
+           -Flattened view of design is not present.
+
+EXAMPLES
+           sg_shell> set_pref dq_design_view_type flat
+
+           sg_shell> get_domains             # returns collection of domains of all user defined clocks in current design
+
+           sg_shell> get_domains dName       # returns collection of domains named as dName
+
+           sg_shell> get_domains -of_objects [get_pins expr] # returns collection of domains of clocks which are driving flat pins matching 'expr'
+           sg_shell> get_domains -of_objects [get_cells expr] # returns collection of domains of clocks which are driving flat cells matching 'expr'
+           sg_shell> get_domains -of_objects [get_clocks expr] # returns collection of domains of clocks which matching 'expr'
+
+SEE ALSO
+       get_clocks(1),report_clocks(1),
+       propagate_domains(1),report_domains(1),get_registers(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    get_domains(1)

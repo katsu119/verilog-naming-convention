@@ -1,0 +1,153 @@
+blackbox_power(1)       sg_shell commands documentation      blackbox_power(1)
+
+
+
+NAME
+       blackbox_power
+           specifies blackbox_power constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         blackbox_power constraint provides a way for user to specify the power of
+         black boxes in design.
+
+         This constraint can be used in three ways, as described below
+
+         Method 1. This is the simplest form of modeling the blackbox. In this case, you
+           can specify the leakage, internal, and switching power consumed by
+           the blackbox using the blackbox_power constraint.
+
+           Example:
+           You can specify the power consumed for a blackbox in "Watts". This
+           specification can be given at the module as well as the instance level.
+           You can use this type of specification when you know the value of
+           power consumed for the blackbox in the given application.
+
+           Power Estimation includes the specified values during reporting.
+
+         Method 2. In this case, you can specify the constant power consumption for the
+           static power and also model dynamic power as Power per Hz.So the consumed
+           dynamic power specified using this kind of blackbox modeling is sensitive
+           to the corresponding clock frequency.
+
+           For example:
+              blackbox_power -instance top.dsp -leakage 200e-06 \
+              -internal 5e-12 8e-12 -switching 1e-12 4e-12 -clocks clk1 clk2
+
+           Blackbox top.dsp has leakage power 200uW, internal power 5e-12 W/Hz for
+           the clock clk1 and 8e-12 W/Hz for clock clk2. So if clk1 clock pin of the
+           blackbox has a frequency 100Mhz and clk2 clock pin has a frequency of 20Mhz, the
+           internal power is calculated as:
+
+               (5e-12 *100e+06 + 8e-12*20e+06) = 660e-06W = 66uW
+
+           Similar calculations are done for the switching power of the blackbox.
+           You should specify the clock frequency using the -period argument of the clock
+           constraint.
+
+         Method 3. In the above mentioned cases, the technology library data is not used.
+           The power  information is provided directly using the constraint arguments. In this
+           case, the blackbox is modeled in terms of the register count and the NAND gate
+           equivalent.
+
+           For example:
+             blackbox_power -module foo -equiv_nand2_count 1e6 -clock CLK1 CLK2
+               -register_count 10000 -internal 0.4 0.6 -activity 0.5
+
+           The above example shows the following:
+           The module foo has a gate count of 1000000 ( NAND gate equivalents) and a
+           register count of 10000. 0.4 ( or 40%) of the internal power is contributed by the
+           logic on clock CLK1 and 0.6 (or 60%) by logic on CLK2. The average activity of the
+           module is 0.5. While estimating power for foo, the power is estimated on the basis
+           of the constraint information (like area, clock frequency, and so on)
+
+Syntax
+           Three models are supported for the blackbox modeling. Refer to the
+           Modeling Blackboxes in Power Estimation section of
+           the SpyGlass Power Product Family Rules Reference for details.
+           Different arguments of this constraint are used for a different purpose
+           for each model as explained below:
+
+Case1
+          The <Modeling Blackboxes in Power Estimation> section for the description of this scenario.
+
+          current_design <du-name>
+            blackbox_power
+                modname <mod-name> | -instname <inst-name> }
+                -leakage <lfloat> -internal <ifloat>
+                -switching <sfloat>
+                -input_pin_cap <ipcfloat>
+
+           where,
+           du-name : Module name (for Verilog designs) or design unit
+                   name in <entity-name>.<arch-name> format (for VHDL designs)
+           mod-name: Name of the blackbox module
+           inst-name: Hierarchical instance name of the blackbox
+           lfloat: Leakage power of the blackbox (in Watts)
+           ifloat: Internal power of the blackbox (specified in Watts)
+           sfloat: Switching power of the blackbox (specified in Watts)
+           ipcfloat: Average input pin capacitance of the each pin of the blackbox (in Farad).
+
+Case2
+           The <Modeling Blackboxes in
+           Power Estimation> section for the description of this scenario:
+
+               current_design <du-name>
+                 blackbox_power
+                 modname <mod-name> | -instname <inst-name>
+                 -leakage <lfloat> -internal <ifloat_list>
+                 -switching <sfloat_list>
+                 -clocks <clk_pin_list>
+                 -input_pin_cap <ipcfloat>
+
+           where,
+           du-name : Module name (for Verilog designs) or design unit name in <entity-name>.<arch-name> format (for VHDL
+           designs)
+           mod-name: Name of the blackbox module
+           inst-name: Hierarchical instance name of the blackbox
+           lfloat: Leakage power of the blackbox (in Watts)
+
+           ifloat_list: Space separated list of internal power in
+           `Watts/Hz` contributed by the logic on clocks <clk_pin_list>
+           sfloat_list: Space separated list of Switching power in
+           `Watts/Hz` contributed by the logic on the clock <clk_pin_list>
+           clk_pin_list: List of the clock pins in the blackbox
+           ipcfloat: Average input pin capacitance of the each pin of the blackbox (in Farad).
+
+Case3
+        The <Modeling Blackboxes in Power Estimation> section for the description of this scenario:
+
+              current_design <du-name>
+              blackbox_power
+             -modname <mod-name> | -instname <inst-name>
+             -leakage <lfloat> -internal <ifloat_list>
+             -switching <sfloat_list>
+             -input_pin_cap <ipcfloat> -activity <afloat>
+             -clocks <clk_pin_list>
+             -equiv_nand2_count <gate-count>
+             -register_count <reg-count>
+
+           where,
+           du-name : Module name (for Verilog designs) or design unit
+           name in <entity-name>.<arch-name> format (for VHDL designs)
+           mod-name: Name of the blackbox module
+           inst-name: Hierarchical instance name of the blackbox
+           lfloat: Leakage power of the blackbox (in Watts)
+           ifloat-list: Space separated list of percentage of internal power contributed by the logic on
+                        the clocks <clk_pin_list>
+           sfloat_list: Space separated list of percentage of switching power contributed by the logic on
+                        the clocks <clk_pin_list>
+           ipcfloat: Average input pin capacitance of the each pin of the blackbox (in Farad)
+           afloat: Average activity of the blackbox
+           clk_pin_list: List of the clock pins in the blackbox
+           gate-count: NAND gate equivalent for combinational gates of the blackbox
+           reg-count: Register count of the blackbox.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 blackbox_power(1)

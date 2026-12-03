@@ -1,0 +1,81 @@
+C-PRIMITIVE NAME     :  vhExtAsynchReset
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive reports violation if any asynchronous 
+                        reset signal in a process not connected to a port
+                        in the top level entity. 
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  asynchronous reset not a top level entity port
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks if any asynchronous reset signal in a 
+    process not connected to a port in the top level entity.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Asynchronous reset name
+ 
+OUTPUT MESSAGE LOCATION:
+    Line number on which violating reset signal is defined.
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.This example illustrates how to check if any asynchronous reset signal
+      in a process not connected to a port in the top level entity. 
+
+      $msg = "Asynchronous reset signal %s is not connected to a port in the top level entity";
+
+      spyRegisterRule(
+               "vhdl", "ExtAsynchReset", "",
+               "", "vhExtAsynchReset", "Guideline",
+               $msg, 2, "", 1);
+
+      The following VHDL file will give violation in this case:
+              
+               entity test is
+               port ( in1: bit_vector( 3 downto 0);
+                      clk : bit;
+                      out1: out bit_vector( 3 downto 0)
+                    );
+               end test;
+ 
+               architecture rtl of test is
+                  signal clock : bit;
+                  signal set_n : bit;
+                  signal reset : bit;
+               begin
+                   t_PROC: process(clk, reset, in1)
+                           begin
+                               if (reset = '0') then
+                                   out1<= "0000";
+                               end if;
+                               if (clk'event and clk = '1') then
+                                   out1<= in1;
+                               end if;
+                           end process;
+               end; 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

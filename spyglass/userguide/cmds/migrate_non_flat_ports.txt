@@ -1,0 +1,25 @@
+migrate_non_flat_ports(1sg_shell options documentatiomigrate_non_flat_ports(1)
+
+
+
+NAME
+       migrate_non_flat_ports    -    migrate_non_flat_ports option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option migrate_non_flat_ports 1
+
+DESCRIPTION
+       Migrate ports in sub waivers or non-flat rules
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         migrate_non_flat_ports(1)

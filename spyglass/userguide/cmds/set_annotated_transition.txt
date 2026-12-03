@@ -1,0 +1,53 @@
+set_annotated_transitionsg_shell commands documentaset_annotated_transition(1)
+
+
+
+NAME
+       set_annotated_transition
+           Sets the transition time at a given pin
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Sets the transition time at a given pin
+
+Syntax
+       int set_annotated_transition
+             [-rise | -fall] [-min] [-max] transition  port_pin_list
+
+Arguments
+       -rise | -fall
+           Specifies  whether  the transition time is for data rise or data
+           fall transition. If you do not specify -rise or -fall, both values
+           are set.
+
+       -min -max
+           Specifies whether the transition is to be used for minimum delay
+           analysis or maximum delay analysis.  By default, the  transition
+           value is used for maximum and minimum delay analysis.
+
+       transition
+           Specifies the transition value at the  pins  supplied  with  the
+           port_pin_list  argument.
+
+       port_pin_list
+           Specifies  a  list of leaf cell pins or top-level ports that are
+           the endpoints of the timing arcs for  which  delays  are  to  be
+           annotated.
+
+Examples
+       1)  The following example annotates a transition time of 20 units at
+           input pin "A" of cell instance "U1/U2/U3".
+                 sg_shell> set_annotated_transition 20  U1/U2/U3/A
+
+       2)  The following example annotates a rise transition of 1.4 units  at
+           the input pin "U5/A".
+                sg_shell> set_annotated_transition -rise 1.4 U5/A
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29       set_annotated_transition(1)

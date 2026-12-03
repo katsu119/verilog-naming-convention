@@ -1,0 +1,24 @@
+exclude_tech_lib_for_du(sg_shell options documentatiexclude_tech_lib_for_du(1)
+
+
+
+NAME
+       exclude_tech_lib_for_du    -    Enables higher preference of tech
+       library definitions over hdl definitions (for lib cells which aren't
+       specified with this option) while resolving master of instances.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option exclude_tech_lib_for_du <libcell_list>
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29        exclude_tech_lib_for_du(1)

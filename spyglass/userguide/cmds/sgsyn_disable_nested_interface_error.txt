@@ -1,0 +1,23 @@
+sgsyn_disable_nested_intsg_shellroptionsgsyn_disable_nested_interface_error(1)
+
+
+
+NAME
+       sgsyn_disable_nested_interface_error    -    for removing nested
+       interface error
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       sgsyn_disable_nested_interface_error   -    for removing nested
+       interface error
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-sgsyn_disable_nested_interface_error(1)

@@ -1,0 +1,38 @@
+verbosity(1)            sg_shell options documentation            verbosity(1)
+
+
+
+NAME
+       verbosity     -    This option is used to control the verbosity of log
+       file.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option verbosity 0|1|2|3
+
+DESCRIPTION
+       This option is used to control the verbosity of log file.
+
+       Level      Output
+
+       Level 3    It will contain the maximum information in the spyglass.log
+       file. It basically represents the output with
+                  DEBUG option set.
+
+       Level 2    Default  output representing the current scenario.
+
+       Level 1    Reasonable output
+
+       Level 0    Minimal output
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                      verbosity(1)

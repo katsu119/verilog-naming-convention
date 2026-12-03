@@ -1,0 +1,16 @@
+
+current_design mytop
+    test_mode -name tm    -value 10101010
+    test_mode -name clken -value 10101010
+    test_mode -name tclk  -value 11001100
+    test_mode -name sclk  -value 00110011
+    test_mode -name d[0]  -value 11111111
+    test_mode -name d[1]  -value 00000000
+    test_mode -name d[2]  -value 11111111
+    test_mode -name d[3]  -value 00000000
+    test_mode -name d[4]  -value 11111111
+    test_mode -name d[5]  -value 11111111
+    test_mode -name d[6]  -value 00000000
+    test_mode -name d[7]  -value 11111111
+    clock -name sclk -value rto
+    clock -name tclk -value rto -testclock

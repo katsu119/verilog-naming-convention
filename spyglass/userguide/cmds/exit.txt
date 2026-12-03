@@ -1,0 +1,121 @@
+exit(1)                 sg_shell commands documentation                exit(1)
+
+
+
+NAME
+       exit
+           Quits sg_shell and returns to the unix shell prompt
+
+SCOPE
+       ANY
+
+USAGE
+       exit [-save] [-force] [exit_code] [-dest_prj
+       <destination_project_file_name>]
+
+SYNOPSIS
+           exit_code is integer
+
+   Invocations
+           1. exit
+
+           2. exit -save
+
+           3. exit -force
+
+           4. exit -save -force
+
+           5. exit -save -dest_prj <destination_project_file_name>
+
+           In all of the above, optional exit_code (integer) can be provided.
+
+   Return Values
+           None
+
+DESCRIPTION
+       "exit" like the name suggests is invoked to quit the sg_shell session
+       and return to the unix shell prompt.
+
+       If there are any unsaved changes in the currently active project, then
+       "exit" would prompt to save it before closing the session.In case the
+       project is a default project , the default project is saved without any
+       message on screen. Further, if there are any goals which were run but
+       their setup was not saved, then those are informed at this point. User
+       can decide to save the project using "save_project" command, or
+       forcefully close the session without saving using -force option.
+       Optionally, user can specify -save option to save the project while
+       exiting. User would be prompted if project could not be saved. It is
+       not allowed to exit without saving unless -force option is also
+       specified.Additionally, you can also give some destintation project in
+       which u can save your project before exiting by using options Xdest_prj
+       <prjname> along Xsave option.
+
+       You can optionally specify an integer code value to be returned to the
+       calling unix shell.
+
+OPTIONS
+       -save       saves current_project if it is not saved
+
+       -save -dest_prj prjname
+                   saves current_project prjname
+
+       -force      exits sg_shell even if current_project is not saved
+
+       exit_code   specifies the return code to the calling unix shell. The
+                   default value is 0.
+
+EXAMPLES
+           sg_shell> read_file -type hdl DEST.prj
+           read_file: info: using default project `spyglass-7.prj'
+           DEST.prj
+           sg_shell> exit
+
+
+           sg_shell> new_project new
+           sg_shell> current_methodology $::env(SPYGLASS_HOME)/GuideWare/IP_netlist
+           sg_shell> set_parameter abc 1
+           sg_shell> exit
+           exit: warning: project `new.prj' is not saved
+                          (Use `save_project' to save it), or
+                          (Use `exit -save' to save the project before exiting), or
+                          (Use `exit -save -dest_prj <project_name.prj>' to save the project as project_name.prj before exiting), or
+                          (Use `close_project -force' to close it forcibly), or
+                          (Use `exit -force' to exit anyway, that is, without saving the project)
+           sg_shell> exit -save
+           % ls
+
+           sg_shell> new_project new1
+           sg_shell> current_methodology $::env(SPYGLASS_HOME)/GuideWare/IP_netlist
+           sg_shell> set_parameter abc 1
+           sg_shell> exit
+           exit: warning: project `new1.prj' is not saved
+                          (Use `save_project' to save it), or
+                          (Use `exit -save' to save the project before exiting), or
+                          (Use `exit -save -dest_prj <project_name.prj>' to save the project as project_name.prj before exiting), or
+                          (Use `close_project -force' to close it forcibly), or
+                          (Use `exit -force' to exit anyway, that is, without saving the project)
+           sg_shell> exit -force
+
+           sg_shell> new_project new1
+           sg_shell> current_methodology $::env(SPYGLASS_HOME)/
+           GuideWare/IP_netlist
+           sg_shell> set_parameter abc 1
+           sg_shell> exit
+           exit: warning: project 'new1.prj' is not saved
+                          (Use 'save_project' to save it), or
+                          (Use 'exit -save' to save the project before exiting), or
+                          (Use `exit -save -dest_prj <project_name.prj>' to save the project as project_name.prj before exiting), or
+                          (Use 'close_project -force' to close it forcibly), or
+                          (Use 'exit -force' to exit anyway, that is, without saving the project)
+           sg_shell> exit -save -dest_prj abc.prj
+
+           sg_shell> exit 5
+           % echo $status
+           5
+
+SEE ALSO
+       save_project(1), close_project(1)
+
+
+
+sg_shell 5.6                      2025-05-29                           exit(1)

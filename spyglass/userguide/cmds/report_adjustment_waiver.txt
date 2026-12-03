@@ -1,0 +1,31 @@
+report_adjustment_waiversg_shell options documentatreport_adjustment_waiver(1)
+
+
+
+NAME
+       report_adjustment_waiver    -   Create detail report for violations
+       waived by waivers marked as ignored
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option report_adjustment_waiver true
+
+       sg_shell> set_goal_option report_adjustment_waiver true
+
+DESCRIPTION
+       This option modifies the way violations are displayed in waiver report.
+       By default, violations waived by waivers with '-ignore' option are not
+       displayed in waiver report. Detail report for these violations can be
+       created in a separate section in waiver report by setting this option.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29       report_adjustment_waiver(1)

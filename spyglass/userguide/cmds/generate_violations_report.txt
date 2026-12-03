@@ -1,0 +1,26 @@
+generate_violations_reposg_shell options documentgenerate_violations_report(1)
+
+
+
+NAME
+       generate_run_stat   -   enables creation of
+       spyglass_violations_report.xml
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option generate_violations_report 1
+
+DESCRIPTION
+       This option enables creation of spyglass_violations_report.xml
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29     generate_violations_report(1)

@@ -1,0 +1,79 @@
+C-PRIMITIVE NAME     :  vhSigVarInit
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL 
+ 
+PURPOSE              :  Checks if ports, signals or variables are initialized
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  signal/variable/port initialization
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    Depending upon the argument passed the primitive will report violation for
+    ports,signals or variables that are initialized. 
+ 
+C-PRIMITIVE ARGUMENTS:
+    Argument Format:
+        (port(in|out|inout|all)*|signal|variable|sigvar)+
+ 
+    Argument Description:
+            port    : this argument will flag IN, OUT and INOUT ports that are
+                      initialized.
+                      Following is the list of arguments which can be present:
+
+                        in   : if the check needs to be done for input ports
+                        out  : if the check needs to be done for output ports
+                        inout: if the check needs to be done for inout ports
+                        all  : if the check needs to be done for all types of ports
+
+                      If none of the above arguments are supplied to "port", then
+                      by default, all types of ports will be checked.
+                        
+            signal  : this argument will flag the signals that are initialized.
+            variable: this argument will flag the variables that are initialized.
+            sigvar  : this argument will flag the signals and variables that are
+                      initialized.
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the port/signal/variable. 
+    (%s) Type of the object ( ie. "Port"/"Signal"/"Variable")
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the port/signal/variable is being initialized
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustartes how to check for variables that have been
+        initialized (Output message recieves the type-name from C-primitive):
+
+        $msg = "%2 '%1' is initialized";
+        spyRegisterRule(
+          "VHDL", "TII_CRITICAL_17", "InitializedVariable",
+          "", "vhSigVarInit",
+          "Warning",$msg, 2, "variable", 1);
+
+    (a) This example illustartes how to check for variables that have been
+        initialized (Output message has hard-coded type):
+
+        $msg = "Variable '%1' is initialized";
+        spyRegisterRule(
+          "VHDL", "TII_CRITICAL_17", "InitializedVariable",
+          "", "vhSigVarInit",
+          "Warning",$msg, 2, "variable 0", 1);
+  
+
+REVISION HISTORY :
+    Jul-18-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

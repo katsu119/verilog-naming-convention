@@ -1,0 +1,50 @@
+deltacheck_ignore_instansg_shell commands documendeltacheck_ignore_instance(1)
+
+
+
+NAME
+       deltacheck_ignore_instance
+           specifies deltacheck_ignore_instance constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the instance to be ignored for delta delay value checking.
+
+       Then, the DeltaDelay01 rule does not report the delta delay values for
+       all flip-flops/latches in the specified instance. However, the actual
+       delta delay value for the specified instance is used for further
+       calculations.
+
+Policy
+       Clock-Reset
+
+Syntax
+               current_design <du-name>
+               deltacheck_ignore_instance -name <inst-name>
+
+Arguments
+       <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs) under which you
+           are specifying the instance to be ignored.
+
+       <inst-name>
+           The hierarchical name of the instance to be ignored.
+
+           You can specify multiple instances to be ignored using multiple
+           deltacheck_ignore_instance constraints.
+
+           NOTE: For VHDL design units, instance names are case-insensitive.
+
+Rules
+       The detlacheck_ignore_instance constraint is used by the DeltaDelay01
+       rule of the SpyGlass CDC product.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29     deltacheck_ignore_instance(1)

@@ -1,0 +1,84 @@
+pragma(1)               sg_shell options documentation               pragma(1)
+
+
+
+NAME
+       pragma    -    Specifies a prefix-string for synthesis directives.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option pragma <list_values>
+
+DESCRIPTION
+       The default pragma is set to synopsys for Verilog and synopsys and
+       pragma for VHDL.
+
+       It is likely that your design contains pragmas, which are runtime
+       commands for specific EDA tools embedded as comments in your source
+       code. For example, some pragmas SpyGlass recognizes during the design
+       synthesis step include translate_on/translate_off, full_case, and
+       parallel_case. SpyGlass also assumes by default that you are using
+       pragmas from Synopsys, rather than those of another vendor.
+
+       Here is an example of a Synopsys pragma that SpyGlass automatically
+       recognizes and interprets:
+
+       //synopsys full_case
+
+       The pragma option lets you use the pragmas of other vendors. Note,
+       however, that if you use this option to define one or more pragma
+       families, the default pragma support no longer applies. You must
+       therefore include pragma synopsys in your list of pragma families if
+       you plan to use their pragmas along with the newly defined pragma
+       sources.
+
+       If you do not plan to use pragmas in your design, you can use the
+       pragma option with nopragma argument to turn off all pragmas including
+       the Synopsys default.
+
+   To use a single pragma family
+       To tell SpyGlass that you want it to recognize the pragma family of a
+       specific vendor, enter the pragma option followed by the first word of
+       the specific pragma family and the language and name of your design
+       file.
+
+       For example, to have SpyGlass recognize the Quickturn pragma family in
+       all the files in directory PIC, enter:
+
+       sg_shell> set_option pragma quickturn
+
+       SpyGlass will then recognize the Quickturn pragmas:
+
+       //quickturn translate_off //quickturn translate_on
+
+   To use more than one pragma family
+       You can enable more than one pragma family by entering additional
+       pragma options on the command line. Follow each option with the first
+       word of a pragma family.
+
+       For example, to enable the Quickturn pragma family and the Synopsys
+       pragma family, enter:
+
+       sg_shell> set_option pragma { "quickturn" "synopsys" }
+
+       Here you need to re-enable the Synopsys pragma family because it is no
+       longer recognized by default once you define a new pragma family (the
+       Quickturn family in this case).
+
+   To ignore all pragmas
+       You can tell SpyGlass not to recognize any pragma families, including
+       the Synopsys default by entering the pragma option followed by
+       nopragma.
+
+       For example, to turn off pragma recognition for all files in directory
+       PIC, enter:
+
+       sg_shell> set_option pragma nopragma
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29                         pragma(1)

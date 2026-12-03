@@ -1,0 +1,797 @@
+// ----------------------------------------------------------------------------
+// SpyGlass Goal File
+// 
+// lint_rtl_enhanced 
+// Version: 1.1.0
+// 
+// Revision History:
+// Ver     Date          Comments 
+// 1.0.0   19-May-2021   Initial version - Created compared to the lint_rtl goal
+//        Added Following Rules
+//              Name                          Policy         GW Type
+//              =====================================================
+//              AutomaticFuncTask-ML          morelint       MUST
+//              ImproperRangeIndex-ML         morelint       MUST
+//              InstPortConnType-ML           morelint       MUST
+//              SameControlNDataNet-ML        morelint       MUST
+//              SigAssignZ-ML                 morelint       MUST
+//              sim_race07                    simulation     MUST
+//              STARC-2.3.4.3                 starc          MUST
+//              STARC05-1.1.1.1               starc2005      MUST
+//              STARC05-1.4.3.2               starc2005      MUST
+//              STARC05-2.1.1.2               starc2005      MUST
+//              STARC05-2.2.3.1               starc2005      MUST
+//              STARC05-2.3.4.1               starc2005      MUST
+//              STARC05-2.8.1.3               starc2005      MUST
+//              STARC05-2.8.1.5               starc2005      MUST
+//              STARC05-2.8.5.1               starc2005      MUST
+//              STARC05-2.9.1.2a              starc2005      MUST
+//              TristatePort-ML               morelint       MUST
+//              TristateSig-ML                morelint       MUST
+//              W163                          lint           MUST
+//              W193                          lint           MUST
+//              W238                          lint           MUST
+//              W287c                         lint           MUST
+//              W314                          lint           MUST
+//              W316                          lint           MUST
+//              W438                          lint           MUST
+//              W494                          lint           MUST
+//              W552                          lint           MUST
+//              W553                          lint           MUST
+//              W561                          lint           MUST
+//              W575                          lint           MUST
+//        Removed Following Rules
+//              AllocExpr                     lint           OPTIONAL
+//              AlwaysFalseTrueCond-ML        morelint       OPTIONAL
+//              ArrayIndex                    openmore       OPTIONAL
+//              BothPhase                     lint           OPTIONAL
+//              CheckShiftOperator-ML         morelint       OPTIONAL
+//              ClockEdges                    latch          OPTIONAL
+//              ClockEnableRace               timing         OPTIONAL
+//              ClockStyle                    lint           OPTIONAL
+//              ComplexModport-ML             morelint       MUST
+//              ConcatUnsizedNumbers-ML       morelint       MUST
+//              ConstantInput-ML              morelint       OPTIONAL
+//              DefaultState                  openmore       OPTIONAL
+//              DiffTimescaleUsed-ML          morelint       OPTIONAL
+//              DisabledAnd                   erc            OPTIONAL
+//              DisabledOr                    erc            OPTIONAL
+//              DisallowCaseZ-ML              morelint       OPTIONAL
+//              DisallowXInCaseZ-ML           morelint       OPTIONAL
+//              DisconnSpec                   lint           OPTIONAL
+//              FlopDataConstant              erc            OPTIONAL
+//              FlopEConst                    erc            MUST
+//              ForLoopWait                   lint           OPTIONAL
+//              HangingInstInput-ML           morelint       MUST
+//              HangingInstOutput-ML          morelint       OPTIONAL
+//              IfWithoutElse-ML              morelint       OPTIONAL
+//              IncompleteType                lint           OPTIONAL
+//              Info_Case_Analysis            spyglass       OPTIONAL
+//              IntGeneric                    lint           OPTIONAL
+//              IntReset                      openmore       OPTIONAL
+//              InterfaceWithoutModport-ML    morelint       MUST
+//              LatchDataConstant             erc            OPTIONAL
+//              LatchEnableConstant           erc            OPTIONAL
+//              LatchGatedClock               latch          OPTIONAL
+//              LatchReset                    latch          OPTIONAL
+//              LinkagePort                   lint           OPTIONAL
+//              LogNMux                       timing         OPTIONAL
+//              LogicDepth                    timing         OPTIONAL
+//              LoopBound                     lint           OPTIONAL
+//              MultipleWait                  lint           OPTIONAL
+//              MuxSelConst                   erc            OPTIONAL
+//              NoExprInPort-ML               morelint       OPTIONAL
+//              NoSigCaseX-ML                 morelint       OPTIONAL
+//              NoStrengthInput-ML            morelint       MUST
+//              NoTimeOut                     lint           OPTIONAL
+//              ParamOverrideMismatch-ML      morelint       OPTIONAL
+//              PortType                      lint           OPTIONAL
+//              PreDefAttr                    lint           OPTIONAL
+//              RedundantLogicalOp-ML         morelint       OPTIONAL
+//              RegInputOutput-ML             morelint       MUST
+//              RegOutputs                    openmore       OPTIONAL
+//              ResFunction                   lint           OPTIONAL
+//              ResetFlop-ML                  morelint       OPTIONAL
+//              STARC05-1.3.1.7               starc2005      OPTIONAL
+//              STARC05-2.1.2.2v              starc2005      MUST
+//              STARC05-2.1.2.5v              starc2005      OPTIONAL
+//              STARC05-2.1.3.2               starc2005      OPTIONAL
+//              STARC05-2.1.3.4               starc2005      OPTIONAL
+//              STARC05-2.1.8.6               starc2005      OPTIONAL
+//              STARC05-2.10.3.7              starc2005      OPTIONAL
+//              STARC05-2.10.7.1              starc2005      OPTIONAL
+//              STARC05-2.2.2.3a              starc2005      OPTIONAL
+//              STARC05-2.3.1.4               starc2005      OPTIONAL
+//              STARC05-2.3.2.2               starc2005      OPTIONAL
+//              STARC05-2.3.2.4               starc2005      OPTIONAL
+//              STARC05-2.3.3.1               starc2005      MUST
+//              STARC05-2.3.6.1               starc2005      OPTIONAL
+//              STARC05-2.4.1.3               starc2005      OPTIONAL
+//              STARC05-2.5.1.4               starc2005      OPTIONAL
+//              STARC05-2.7.2.2               starc2005      OPTIONAL
+//              STARC05-2.8.1.4               starc2005      MUST
+//              STARC05-2.8.3.3               starc2005      MUST
+//              STARC05-2.9.1.2c              starc2005      OPTIONAL
+//              STARC05-2.9.1.2e              starc2005      OPTIONAL
+//              SVConstruct-ML                morelint       OPTIONAL
+//              SelfDeterminedExpr-ML         morelint       OPTIONAL
+//              SelfGatingRegister-ML         morelint       OPTIONAL
+//              SensListRepeat-ML             morelint       MUST
+//              SetResetConverge-ML           morelint       OPTIONAL
+//              SigVarInit                    lint           OPTIONAL
+//              SignedUnsignedExpr-ML         morelint       OPTIONAL
+//              sim_race01                    simulation     OPTIONAL
+//              SynthIfStmt                   lint           OPTIONAL
+//              TristateConst                 erc            OPTIONAL
+//              TwoStateData-ML               morelint       MUST
+//              TypedefNameConflict-ML        morelint       MUST
+//              UnConstrLoop-ML               morelint       OPTIONAL
+//              UndrivenNUnloaded-ML          morelint       OPTIONAL
+//              UndrivenOutTermNLoaded-ML     morelint       MUST
+//              UniqueCase-ML                 morelint       OPTIONAL
+//              UniqueIfMissingCond-ML        morelint       MUST
+//              UnloadedInPort-ML             morelint       OPTIONAL
+//              UnpackedStructUsed-ML         morelint       OPTIONAL
+//              UseMuxBusses                  openmore       OPTIONAL
+//              UseParamWidthInOverriding-ML  morelint       MUST
+//              UseSVAlways-ML                morelint       OPTIONAL
+//              UseSVCasting-ML               morelint       OPTIONAL
+//              UserDefAttr                   lint           OPTIONAL
+//              W111                          lint           OPTIONAL
+//              W129                          lint           OPTIONAL
+//              W143                          lint           OPTIONAL
+//              W146                          lint           MUST
+//              W154                          lint           OPTIONAL
+//              W159                          lint           OPTIONAL
+//              W17                           lint           OPTIONAL
+//              W171                          lint           OPTIONAL
+//              W182c                         lint           OPTIONAL
+//              W182g                         lint           OPTIONAL
+//              W182h                         lint           OPTIONAL
+//              W182k                         lint           OPTIONAL
+//              W182n                         lint           OPTIONAL
+//              W187                          lint           OPTIONAL
+//              W189                          lint           OPTIONAL
+//              W190                          lint           OPTIONAL
+//              W213                          lint           OPTIONAL
+//              W224                          lint           MUST
+//              W226                          lint           OPTIONAL
+//              W242                          lint           OPTIONAL
+//              W250                          lint           OPTIONAL
+//              W253                          lint           OPTIONAL
+//              W254                          lint           OPTIONAL
+//              W280                          lint           OPTIONAL
+//              W287b                         lint           MUST
+//              W294                          lint           OPTIONAL
+//              W295                          lint           MUST
+//              W345                          lint           OPTIONAL
+//              W346                          lint           MUST
+//              W415a                         lint           MUST
+//              W422L                         lint           OPTIONAL
+//              W425                          lint           OPTIONAL
+//              W427                          lint           OPTIONAL
+//              W428                          lint           OPTIONAL
+//              W430                          lint           OPTIONAL
+//              W446                          lint           OPTIONAL
+//              W456a                         lint           OPTIONAL
+//              W468                          lint           MUST
+//              W489                          lint           OPTIONAL
+//              W491                          lint           OPTIONAL
+//              W504                          lint           OPTIONAL
+//              W528                          lint           MUST
+//              W551                          lint           OPTIONAL
+//              WhileInSubProg                lint           OPTIONAL
+//
+//        Added Following Switch(es)/Parameter(s)
+//              Name                         Value
+//              ===========================================
+//              checkTopDu                   NoFeedThrus-ML
+//              check_dup_label              yes
+//              genlabeltype                 yes
+//              handle_equivalent_drivers    yes
+//              report_flop_reset_loop       yes
+//        Removed Following Switch(es)/Parameter(s)
+//              checkfullbus                 yes
+//              checkfullrecord              yes
+//              enable_fast_traversal        yes
+//              new_flow_width               yes
+//              report_inferred_cell         yes
+//
+//        Made Changes For Following Rules
+//              Name                          Change
+//              =========================================================
+//              BlockHeader                   Severity:Warning->Error
+//              BufClock                      Severity:Warning->Error
+//              DisallowCaseX-ML              Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              DuplicateCaseLabel-ML         Severity:Warning->Error
+//              FlopSRConst                   Severity:Warning->Error
+//              infiniteloop                  Availability:OPTIONAL->MUST
+//              NoAssignX-ML                  Severity:Warning->Error
+//              NoGenLabel-ML                 Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              NoXInCase-ML                  Severity:Warning->Error
+//              ParamWidthMismatch-ML         Severity:Warning->Error
+//              PragmaComments-ML             Severity:Data->Warning
+//              ReportPortInfo-ML             Severity:Data->Info
+//              ReserveName                   Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              ReserveNameSystemVerilog-ML   Availability:OPTIONAL->MUST, Severity:Info->Error
+//              sim_race02                    Severity:Warning->Error
+//              STARC05-1.1.1.1               Severity:Recommended2->Error
+//              STARC05-1.3.1.3               Severity:Warning->Error
+//              STARC05-1.4.3.4               Severity:Warning->Error
+//              STARC05-2.1.3.1               Severity:Warning->Error
+//              STARC05-2.1.4.5               Severity:Warning->Error
+//              STARC05-2.1.5.3               Severity:Warning->Error
+//              STARC05-2.1.6.5               Severity:Warning->Error
+//              STARC05-2.10.1.4a             Severity:Mandatory->Error
+//              STARC05-2.10.1.4b             Severity:Mandatory->Error
+//              STARC05-2.10.2.3              Severity:Warning->Error
+//              STARC05-2.10.3.2a             Severity:Recommended1->Error
+//              STARC05-2.11.3.1              Severity:Warning->Error
+//              STARC05-2.2.3.3               Severity:Warning->Error
+//              STARC05-2.3.1.6               Severity:Warning->Error
+//              STARC05-2.3.4.1v              Severity:Warning->Error
+//              STARC05-2.5.1.2               Severity:Recommended2->Error
+//              STARC05-2.5.1.7               Severity:Warning->Error
+//              STARC05-2.5.1.9               Severity:Warning->Error
+//              STARC05-2.9.1.2b              Availability:OPTIONAL->MUST, Severity:Mandatory->Error
+//              SetBeforeRead-ML              Availability:OPTIONAL->MUST
+//              UndrivenNet-ML                Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              UnrecSynthDir-ML              Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W110a                         Severity:Warning->Error
+//              W116                          Severity:Warning->Error
+//              W127                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W156                          Severity:Warning->Error
+//              W164a                         Availability:OPTIONAL->MUST
+//              W164b                         Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W167                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W188                          Severity:Warning->Error
+//              W210                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W215                          Severity:Warning->Error
+//              W216                          Severity:Warning->Error
+//              W239                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W241                          Availability:OPTIONAL->MUST
+//              W245                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W263                          Severity:Warning->Error
+//              W287a                         Severity:Warning->Error
+//              W292                          Severity:Warning->Error
+//              W317                          Severity:Warning->Error
+//              W337                          Severity:Warning->Error
+//              W339                          Moved:W339a->W339
+//              W342                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W343                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W362                          Severity:Warning->Error
+//              W391                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W392                          Severity:Warning->Error
+//              W401                          Severity:Warning->Error
+//              W423                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W424                          Severity:Warning->Error
+//              W426                          Severity:Warning->Error
+//              W443                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W444                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W450L                         Severity:Warning->Error
+//              W464                          Availability:OPTIONAL->MUST, Severity:Warning->Error
+//              W467                          Severity:Warning->Error
+//              W479                          Severity:Warning->Error
+//              W480                          Severity:Warning->Error
+//              W481a                         Severity:Warning->Error
+//              W481b                         Severity:Warning->Error
+//              W496a                         Severity:Warning->Error
+//              W496b                         Severity:Warning->Error
+//              W499                          Severity:Warning->Error
+//              W502                          Severity:Warning->Error
+//              W527                          Severity:Warning->Error
+//              W576                          Severity:Warning->Error
+//
+//        Made A Change For The Following Parameter
+//              Name                          Change
+//              =========================================================
+//              strict                        Value:W342,W343->CombLoop
+//
+// 1.1.0   30-Nov-2021   Made a change for the following parameter
+//              Name                          Change
+//              =========================================================
+//              nocheckoverflow               Value:no->W362
+//
+// 
+// Copyright Synopsys Inc, 2021.  All rights reserved.
+// ----------------------------------------------------------------------------
+
+=template++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+lint_rtl_enhanced
+*
+Checks the design for basic Connectivity issues
+Checks the design for basic Simulation issues
+Checks the design for recommended design practices and Structural issues
+Checks the design for basic Synthesis issues
+*
+Checks the design for basic Connectivity issues
+Checks the design for basic Simulation issues
+Checks the design for recommended design practices and Structural issues
+Checks the design for basic Synthesis issues
+
+=cut+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+//------------------------------------------------
+// Policy Registration
+//------------------------------------------------
+
+-policy=openmore,starc,starc2005,erc,simulation,lint,latch,spyglass,morelint,timing
+
+//------------------------------------------------
+// Rule Registration
+//------------------------------------------------
+
+-rules AutomaticFuncTask-ML // Use automatic functions/tasks in modules and interfaces 
+-overloadrules AutomaticFuncTask-ML+severity=Error
+
+-rules badimplicitSM1 // Unsynthesizable modeling style for a sequential logic. Clock and reset cannot be inferred
+-overloadrules badimplicitSM1+severity=Error
+
+-rules badimplicitSM2 // Unsynthesizable implicit sequential logic: states can only be updated on same clock phase
+-overloadrules badimplicitSM2+severity=Error
+
+-rules badimplicitSM4 // Unsynthesizable implicit sequential logic: event control expression may not have more than one edge
+-overloadrules badimplicitSM4+severity=Error
+
+-rules BlockHeader // PORT/GENERIC used in block statement header may be unsynthesizable
+-overloadrules BlockHeader+severity=Error
+
+-rules bothedges // Both edges of the same variable are not allowed in the event control list
+-overloadrules bothedges+severity=Error
+
+-rules BufClock // Clock buffer detected
+-overloadrules BufClock+severity=Error
+
+-rules CheckDelayTimescale-ML // Delay used without timescale compiler directive
+-overloadrules CheckDelayTimescale-ML+severity=Warning
+
+-rules checkPinConnectedToSupply // IO-ports or Output ports of cells/modules may not be connected to supply signals.
+-overloadrules checkPinConnectedToSupply+severity=Error
+
+-rules CombLoop // Combinational loop exists 
+-overloadrules CombLoop+severity=Error
+-enableE2Q="yes" // rule will proceed through enable to Q(output) path of a latch, while detecting the loop
+-report_flop_reset_loop="yes" // rule will report violation if loop exists through
+-strict=CombLoop // this option will force strict checking
+
+-rules DisallowCaseX-ML	// Do not use casex constructs in the design.
+-overloadrules DisallowCaseX-ML+severity=Error
+
+-rules DuplicateCaseLabel-ML // A case choice is covered more than once in a case statement when "parallel_case" pragma is specified
+-overloadrules DuplicateCaseLabel-ML+severity=Error
+
+-rules FlopClockConstant // Flip-flop clock pin driven by a constant value
+-overloadrules FlopClockConstant+severity=Error
+
+-rules FlopSRConst // Flip-flop set or reset pin is permanently enabled
+-overloadrules FlopSRConst+severity=Error
+
+-rules HdlLibDuCheck_03	// Reports that 'hdllibdu' is not required if no precompiled design unit is used in current run
+-overloadrules HdlLibDuCheck_03+severity=Error
+
+-rules ImproperRangeIndex-ML // Possible discrepancy in the range index or slice of an array
+-overloadrules ImproperRangeIndex-ML+severity=Error
+
+-rules InferLatch // Latch inferred
+-overloadrules InferLatch+severity=Error
+
+-rules infiniteloop // While/forever loop has no break control
+-overloadrules infiniteloop+severity=Error
+
+-rules InstPortConnType-ML // Output and inout port connection in instantiation should not be of type, reg
+-overloadrules InstPortConnType-ML+severity=Error
+
+-rules LatchFeedback // There should not be a combinational feedback path from a latch output to data or enable of the same latch.
+-overloadrules LatchFeedback+severity=Error
+
+-rules mixedsenselist // Mixed conditions in sensitivity list may not be synthesizable
+-overloadrules mixedsenselist+severity=Error
+
+-rules NoAssignX-ML // RHS of the assignment contains 'X'
+-overloadrules NoAssignX-ML+severity=Error
+
+-rules NoFeedThrus-ML // Block should not contain feed-throughs
+-overloadrules NoFeedThrus-ML+severity=Warning
+-checkTopDu="NoFeedThrus-ML" // This parameter takes as value a list of rule names for which violations need to be reported at the top level
+
+-rules NoGenLabel-ML // Unnamed generate block or duplicate generate block names used in module.
+-overloadrules NoGenLabel-ML+severity=Error
+-check_dup_label="yes" // rule will report duplicate generate labels
+-genlabeltype="yes" // This parameter can be used to specify the type of generate block to be checked by rule NoGenLabel-ML
+
+-rules NoXInCase-ML // Case expression and case choices should not have 'X' 
+-overloadrules NoXInCase-ML+severity=Error
+
+-rules ParamWidthMismatch-ML // Parameter width does not match with the value assigned
+-overloadrules ParamWidthMismatch-ML+severity=Error
+
+-rules PragmaComments-ML // Pragma Comments have been detected.
+-overloadrules PragmaComments-ML+severity=Warning
+
+-rules ReportPortInfo-ML // Generate a report of all ports of top level block and black-box instances
+
+-rules ReserveName // A reserve name has been used
+-overloadrules ReserveName+severity=Error
+
+-rules ReserveNameSystemVerilog-ML // System Verilog IEEE-1800 reserved word used
+-overloadrules ReserveNameSystemVerilog-ML+severity=Error
+
+-rules SameControlNDataNet-ML // Control (set/reset) signal used as data for the same flop
+-overloadrules SameControlNDataNet-ML+severity=Error
+
+-rules SetBeforeRead-ML	// Signal is read before being set
+-overloadrules SetBeforeRead-ML+severity=Error
+
+-rules SigAssignZ-ML // Signal driven by Z
+-overloadrules SigAssignZ-ML+severity=Error
+
+-rules sim_race02 // Multiple assignments to a signal
+-overloadrules sim_race02+severity=Error
+
+-rules sim_race07 // Non-blocking assignment should not be used in clock or enable path
+-overloadrules sim_race07+severity=Error
+
+-rules STARC-2.3.4.3 // A flip-flop should have an asynchronous set or an asynchronous Reset
+-overloadrules STARC-2.3.4.3+severity=Error
+
+-rules STARC05-1.1.1.1 // Source file name should be same as the name of the module in the file.
+-overloadrules STARC05-1.1.1.1+severity=Error
+
+-rules STARC05-1.2.1.2 // Do not create a RS latch using primitive cells such as AND, OR
+-overloadrules STARC05-1.2.1.2+severity=Error
+
+-rules STARC05-1.3.1.3 // Asynchronous reset/preset signals must not be used as non-reset/preset orsynchronous reset/preset signals  
+-overloadrules STARC05-1.3.1.3+severity=Error
+
+-rules STARC05-1.4.3.2 // Do not use flip-flop outputs as clocks of other flip-flops
+-overloadrules STARC05-1.4.3.2+severity=Error
+
+-rules STARC05-1.4.3.4 // Do not use flip-flop clock signals as non-clock signals.
+-overloadrules STARC05-1.4.3.4+severity=Error
+
+-rules STARC05-2.1.1.2 // A function description must assign return values to all possible states of the function.
+-overloadrules STARC05-2.1.1.2+severity=Error
+
+-rules STARC05-2.1.3.1 // Bit-width of function arguments must match bit-width of the correspondingfunction inputs.
+-overloadrules STARC05-2.1.3.1+severity=Error
+
+-rules STARC05-2.1.4.5 // Flip-flop clock signals must not be used as non-clock signals
+-overloadrules STARC05-2.1.4.5+severity=Error
+
+-rules STARC05-2.1.5.3 // Conditional expressions should evaluate to a scalar.
+-overloadrules STARC05-2.1.5.3+severity=Error
+
+-rules STARC05-2.1.6.5 // For an array index x and z should not be used
+-overloadrules STARC05-2.1.6.5+severity=Error
+
+-rules STARC05-2.10.1.4a // Flags 'X' , 'Z' in condition operators
+-overloadrules STARC05-2.10.1.4a+severity=Error
+
+-rules STARC05-2.10.1.4b // Flags 'X' , 'Z' in condition operators
+-overloadrules STARC05-2.10.1.4b+severity=Error
+
+-rules STARC05-2.10.2.3 // Global signals must not be read in a subprogram description
+-overloadrules STARC05-2.10.2.3+severity=Error
+
+-rules STARC05-2.10.3.2a // Bit-width of operands of a logical operator must match.
+-overloadrules STARC05-2.10.3.2a+severity=Error
+
+-rules STARC05-2.11.3.1 // Global signals must not be read in a subprogram description
+-overloadrules STARC05-2.11.3.1+severity=Error
+
+-rules STARC05-2.2.3.1 // Non-blocking assignment should not be used in combinational always blocks (may lead to shoot through).
+-overloadrules STARC05-2.2.3.1+severity=Error
+
+-rules STARC05-2.2.3.3 // Do not assign over the same signal in an always construct for sequential circuits
+-overloadrules STARC05-2.2.3.3+severity=Error
+
+-rules STARC05-2.3.1.2c // Do not use unsynthesizable User-Defined Primitives (UDPs).
+-overloadrules STARC05-2.3.1.2c+severity=Error
+
+-rules STARC05-2.3.1.5b // Delay values must be non-negative.
+-overloadrules STARC05-2.3.1.5b+severity=Error
+
+-rules STARC05-2.3.1.6 // Same logic level of reset signal must be checked as specified in the sensitivitylist of the always block.
+-overloadrules STARC05-2.3.1.6+severity=Error
+
+-rules STARC05-2.3.4.1 // Do not specify flip-flop initial value using initial construct.
+-overloadrules STARC05-2.3.4.1+severity=Error
+
+-rules STARC05-2.3.4.1v // Flip-flop output must not have initial value in signal/variable declaration
+-overloadrules STARC05-2.3.4.1v+severity=Error
+
+-rules STARC05-2.4.1.5 // Do not use two level latches in the same phase clock
+-overloadrules STARC05-2.4.1.5+severity=Error
+
+-rules STARC05-2.5.1.2 // Logic must not exist in tristate enable conditions
+-overloadrules STARC05-2.5.1.2+severity=Error
+
+-rules STARC05-2.5.1.7 // Tri State output should not be used in the conditional expression of if statement
+-overloadrules STARC05-2.5.1.7+severity=Error
+
+-rules STARC05-2.5.1.9 // Tri State output should not be entered in the selection expression of casex and casez statement 
+-overloadrules STARC05-2.5.1.9+severity=Error
+
+-rules STARC05-2.8.1.3 // case constructs should not have overlapping clause conditions. 
+-overloadrules STARC05-2.8.1.3+severity=Error
+
+-rules STARC05-2.8.1.5 // Do not use the full_case directive.
+-overloadrules STARC05-2.8.1.5+severity=Error
+
+-rules STARC05-2.8.5.1 // Do not use the parallel_case directive. 
+-overloadrules STARC05-2.8.5.1+severity=Error
+
+-rules STARC05-2.9.1.2a	// Loop variable of "for" construct must have constant initial value
+-overloadrules STARC05-2.9.1.2a+severity=Error
+
+-rules STARC05-2.9.1.2b	// Terminating condition of "for" constructs must be a constant
+-overloadrules STARC05-2.9.1.2b+severity=Error
+
+-rules TristatePort-ML // Tristate port detected
+-overloadrules TristatePort-ML+severity=Error
+
+-rules TristateSig-ML // Tristate signal detected
+-overloadrules TristateSig-ML+severity=Error
+
+-rules UndrivenInTerm-ML // Undriven but loaded input terminal of an instance detected
+-overloadrules UndrivenInTerm-ML+severity=Error
+-checkInHierarchy="yes" // HangingInstInput-ML and HangingNet-ML rule group rules will dive down the hierarchy to search for valid driver/load
+-checkRTLCInst="yes" // rule will check for Undriven instances generated by SpyGlass for RTL assignment descriptions
+
+-rules UndrivenNet-ML // Undriven but loaded net is detected in the design.
+-overloadrules UndrivenNet-ML+severity=Error
+
+-rules UndrivenOutPort-ML // Undriven but loaded output port of a module detected
+-overloadrules UndrivenOutPort-ML+severity=Warning
+
+-rules UnrecSynthDir-ML	// Synthesis directive is not recognized
+-overloadrules UnrecSynthDir-ML+severity=Error
+
+-rules W110	// An instance port connection has incompatible width compared to the port definition
+-overloadrules W110+severity=Error
+
+-rules W110a // Use same port index bounds in component instantiation and entity declaration
+-overloadrules W110a+severity=Error
+
+-rules W116 // Unequal length operands in bit wise logical/arithmetic/relational operator
+-overloadrules W116+severity=Error
+
+-rules W122 // A signal is read inside a combinational process but is not included in the sensitivity list
+-overloadrules W122+severity=Error
+
+-rules W123 // A signal or variable has been read but is not set
+-overloadrules W123+severity=Error
+-ignoreModuleInstance="yes" // ignore those violations of the rule W123 for those unset variables, which are only used in the instance port mapping
+
+-rules W127 // Delay values should not contain X(unknown value) or Z(high-impedance state)
+-overloadrules W127+severity=Error
+
+-rules W156	// Do not connect busses in reverse order
+-overloadrules W156+severity=Error
+
+-rules W163	// Truncation of bits in constant integer conversion
+-overloadrules W163+severity=Error
+
+-rules W164a // Identifies assignments in which the LHS width is less than the RHS width
+-overloadrules W164a+severity=Warning
+
+-rules W164b // LHS width is greater than RHS width of assignment (Extension)
+-overloadrules W164b+severity=Error
+
+-rules W167 // Module has no input or output ports
+-overloadrules W167+severity=Error
+
+-rules W188 // Do not write to input ports
+-overloadrules W188+severity=Error
+
+-rules W19 // Truncation of extra bits
+-overloadrules W19+severity=Error
+
+-rules W193	// Empty statement
+-overloadrules W193+severity=Error
+
+-rules W210 // Number of connections made to an instance does not match number of ports on master
+-overloadrules W210+severity=Error
+
+-rules W215 // Inappropriate bit select for integer or time variable
+-overloadrules W215+severity=Error
+
+-rules W216 // Inappropriate range select for integer or time variable
+-overloadrules W216+severity=Error
+
+-rules W218 // Multi-bit signal used in sensitivity list
+-overloadrules W218+severity=Error
+
+-rules W238 // Mixing combinational and sequential styles
+-overloadrules W238+severity=Error
+
+-rules W239 // Hierarchical references may not be synthesizable
+-overloadrules W239+severity=Error
+
+-rules W240 // An input has been declared but is not read
+-overloadrules W240+severity=Warning
+
+-rules W241	// Output is never set.
+-overloadrules W241+severity=Warning
+
+-rules W245 // Probably intended "or", not "|" or "||" in sensitivity list
+-overloadrules W245+severity=Error
+
+-rules W263 // Case clause labels whose widths do not match the width of the corresponding case construct selector.
+-overloadrules W263+severity=Error
+
+-rules W287a // Some inputs to instance are not driven or unconnected.
+-overloadrules W287a+severity=Error
+
+-rules W287c // Inout port of an instance is not connected or connected net is hanging
+-overloadrules W287c+severity=Error
+
+-rules W289 // A real operand is being used in a logical comparison
+-overloadrules W289+severity=Error
+
+-rules W292 // Comparison of Real operands is not recommended
+-overloadrules W292+severity=Error
+
+-rules W293 // A function returns a real value, which is unsynthesizable
+-overloadrules W293+severity=Error
+
+-rules W314 // Converting multi-bit reg type to single bit
+-overloadrules W314+severity=Error
+
+-rules W316 // Reports extension of extra bits in integer conversion
+-overloadrules W316+severity=Error
+
+-rules W317 // Assignment to a supply net
+-overloadrules W317+severity=Error
+
+-rules W336 // Blocking assignment should not be used in a sequential block (may lead to shoot through)
+-overloadrules W336+severity=Error
+
+-rules W337 // Illegal value (e.g. real) being used or X, Z or ? being used inappropriately asa case item
+-overloadrules W337+severity=Error
+
+-rules W339 // Identity operators and non-constant divisors are not synthesizable.
+-overloadrules W339+severity=Error
+
+-rules W342 // Reports constant assignments that are X-extended
+-overloadrules W342+severity=Error
+
+-rules W343 // Reports constant assignments that are Z-extended
+-overloadrules W343+severity=Error
+
+-rules W352 // The condition inside a "for" statement is constant
+-overloadrules W352+severity=Error
+
+-rules W362 // Unequal length in arithmetic comparison operator
+-overloadrules W362+severity=Error
+-nocheckoverflow="W362" //If nocheckoverflow is set to yes then width of an expression is calculated as per LRM
+
+-rules W391	// Design has a clock driving it on both edges
+-overloadrules W391+severity=Error
+
+-rules W392 // Do not use a reset or set with both positive and negative polarity within the samedesign unit
+-overloadrules W392+severity=Error
+
+-rules W398	 // A case choice is covered more than once in a case statement
+-overloadrules W398+severity=Error
+
+-rules W401	// Clock signal is not an input to the design unit
+-overloadrules W401+severity=Error
+
+-rules W402b // Asynchronous set/reset signal is not an input to the module
+-overloadrules W402b+severity=Warning
+
+-rules W414	// Use of non-blocking assignment in a combinational block
+-overloadrules W414+severity=Error
+-treat_latch_as_combinational="yes" // rule W336 and W414 will treat combinational block inferring latch as combinational block
+
+-rules W415 // Variable/signal that does not infer a tristate and has multiple simultaneous drivers
+-overloadrules W415+severity=Error
+-assume_driver_load="yes"
+-checkconstassign="yes"
+-handle_equivalent_drivers="yes" // rule W415 will report violations when a net is simultaneously driven by two identical instances of basic two input gates of type OR/NOR/AND/NAND and both instances are driven by same input signa
+
+-rules W416	// Range of return type and return value of a function should be same 
+-overloadrules W416+severity=Error
+
+-rules W421	// Always block/process does not have event control
+-overloadrules W421+severity=Error
+
+-rules W422	// Unsynthesizable process: event control has more than one clock
+-overloadrules W422+severity=Error
+
+-rules W423 // A port with a range is redeclared with a different range
+-overloadrules W423+severity=Error
+
+-rules W424	// Function or subprogram sets a global signal/variable
+-overloadrules W424+severity=Error
+
+-rules W426	// Task sets a global variable
+-overloadrules W426+severity=Error
+
+-rules W438	// Ensure that a tristate is not used below top-level of design
+-overloadrules W438+severity=Error
+
+-rules W442a // Reset sequence may not be synthesizable. First statement in block mustbe an if statement
+-overloadrules W442a+severity=Error
+
+-rules W442b // Reset sequence may not be synthesizable. The reset condition is too complex
+-overloadrules W442b+severity=Error
+
+-rules W442c // Reset sequence may not be synthesizable. Reset can only be modified by! or ~ in the if condition
+-overloadrules W442c+severity=Error
+
+-rules W442f // The specified reset sequence may not be synthesizable. Only binary operators that canbe used in 'if' are '==' and '!='
+-overloadrules W442f+severity=Error
+
+-rules W443 // 'X' value used
+-overloadrules W443+severity=Error
+
+-rules W444 // 'Z' or '?' value used
+-overloadrules W444+severity=Error
+
+-rules W450L // Multi-bit expression used as latch enable may not be synthesizable
+-overloadrules W450L+severity=Error
+
+-rules W464	// Unrecognized synthesis directive used in the design.
+-overloadrules W464+severity=Error
+
+-rules W467	// Use of don't-care except in case labels may lead to simulation/synthesis mismatch
+-overloadrules W467+severity=Error
+
+-rules W479 // Loop step statement is incorrect
+-overloadrules W479+severity=Error
+
+-rules W480 // Loop index is not of type integer
+-overloadrules W480+severity=Error
+
+-rules W481a // Possibly unsynthesizable loop: step variable differs from variable used in condition
+-overloadrules W481a+severity=Error
+
+-rules W481b // Unsynthesizable loop: step variable differs from variable used in initialization
+-overloadrules W481b+severity=Error
+
+-rules W486 // Shift overflow - some bits may be lost
+-overloadrules W486+severity=Warning
+
+-rules W494 // Inout port is not used
+-overloadrules W494+severity=Error
+
+-rules W496a // Comparison to a tristate in a condition expression is treated as false in synthesis.
+-overloadrules W496a+severity=Error
+
+-rules W496b // Comparison to a tristate in a case statement is treated as false in synthesis.
+-overloadrules W496b+severity=Error
+
+-rules W499	// Not all bits of a function are set in the function
+-overloadrules W499+severity=Error
+
+-rules W502	// A variable in sensitivity list is modified inside the always block
+-overloadrules W502+severity=Error
+
+-rules W505	// Value assigned inconsistently - may not be synthesizable
+-overloadrules W505+severity=Error
+
+-rules W527	// Dangling else in sequence of if conditions. Make sure nesting is correct
+-overloadrules W527+severity=Error
+
+-rules W552	// Different bits of a bus are driven in different sequential blocks.
+-overloadrules W552+severity=Warning
+
+-rules W561	// A zero-width-based number may be evaluated as 32-bit number
+-overloadrules W561+severity=Error
+
+-rules W575	// Logical NOT operating on a vector
+-overloadrules W575+severity=Error
+
+-rules W576	// Logical operation on a vector
+-overloadrules W576+severity=Error
+
+-rules W66 // Unsynthesizable repeat loop because repeat expression is not constant
+-overloadrules W66+severity=Error
+
+-rules W71 // A case statement(or selected signal assignment) does not have a default orOTHERS clause
+-overloadrules W71+severity=Error
+
+-rules W553	// Different bits of a bus are driven in different combinational blocks
+-overloadrules W553+severity=Warning

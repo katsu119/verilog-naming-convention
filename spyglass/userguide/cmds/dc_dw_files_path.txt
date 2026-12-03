@@ -1,0 +1,26 @@
+dc_dw_files_path(1)     sg_shell options documentation     dc_dw_files_path(1)
+
+
+
+NAME
+       dc_dw_files_path     -    This option is used to specify path for dw
+       files.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option dc_dw_files_path <path>
+
+DESCRIPTION
+       This option is used to specify path for dw files
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29               dc_dw_files_path(1)

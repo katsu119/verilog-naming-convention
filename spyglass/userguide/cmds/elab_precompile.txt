@@ -1,0 +1,33 @@
+elab_precompile(1)      sg_shell options documentation      elab_precompile(1)
+
+
+
+NAME
+       elab_precompile    -    Enables elaboration in single step
+       precompilation.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option elab_precompile true
+
+DESCRIPTION
+       This option is used to enable elaboration in single step precompilation
+       flow.
+
+       For example :
+
+           sg_shell> set_option libhdlfiles L1"rtl_dir/*"
+           sg_shell> set_option lib L1 lib1
+           sg_shell> set_option elab_precompile true
+
+SEE ALSO
+        libhdlfiles, libhdlf, enable_precompile_vlog, noelab, norules
+
+
+
+sg_shell 5.6                      2025-05-29                elab_precompile(1)

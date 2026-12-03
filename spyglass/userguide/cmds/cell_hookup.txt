@@ -1,0 +1,51 @@
+cell_hookup(1)          sg_shell commands documentation         cell_hookup(1)
+
+
+
+NAME
+       cell_hookup
+           specifies cell_hookup constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This constraint is used to specify list of 'cell pin' pairs and a
+       signal name that connects to pins of specified cells.This ADC command
+       corresponds to the 'cell_hookup' SGDC command.
+
+Policy
+       Low Power
+
+Syntax
+       cell_hookup -signame <sig-name> [ -names <cell-pin-name-list> ] [
+       -ignorecells <ignorecell-name-list> ]
+
+Arguments
+       -signame
+           Use this argument to specify the name of the signal to be checked
+           for connections. This argument is mandatory.
+
+       -names
+           Use this argument to specify the space separated cell-pin pair name
+           list of special cells and their pins. Wildcard is also supported.
+
+       -ignorecells
+           Use this argument to specify the space separated list of cells to
+           be skipped while traversing the fan-out of specified signal.
+           Wildcard is also supported.
+
+Rules
+       LPSVM44
+
+Examples
+       1)  The cell_hookup command can be used as follows:
+
+              sg_shell> cell_hookup -signame vdd -names FD1 D
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    cell_hookup(1)

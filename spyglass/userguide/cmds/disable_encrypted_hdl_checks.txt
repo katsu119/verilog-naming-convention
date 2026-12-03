@@ -1,0 +1,33 @@
+disable_encrypted_hdl_chsg_shell options documedisable_encrypted_hdl_checks(1)
+
+
+
+NAME
+       disable_encrypted_hdl_checks    -     Disables RTL rule-checking on the
+       encrypted design units.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option disable_encrypted_hdl_checks
+       <true|false|on|off|yes|no|1|0>
+
+       sg_shell> set_goal_option disable_encrypted_hdl_checks true
+
+DESCRIPTION
+       Disables RTL rule-checking on the encrypted design units.
+
+       If you specify this option, SpyGlass internally removes the messages
+       coming from post-flattening rules that do not provide any highlighting
+       information in the schematic.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29   disable_encrypted_hdl_checks(1)

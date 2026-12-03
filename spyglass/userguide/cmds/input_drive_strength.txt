@@ -1,0 +1,25 @@
+input_drive_strength(1) sg_shell commands documentationinput_drive_strength(1)
+
+
+
+NAME
+       input_drive_strength
+           specifies input_drive_strength constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         Specifies the maximum capacitance (in picofarads) that any input port
+         can drive . In case this constraint is not specified, the primary ports
+         of the design will be considered to have infinite drive strength. The
+         value of input_drive_strength is used to estimate the buffers for ports
+         nets
+         that have a high load
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29           input_drive_strength(1)

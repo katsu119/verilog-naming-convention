@@ -1,0 +1,52 @@
+   
+C-PRIMITIVE NAME     :  vhNoWait
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function to disallow use of wait statements.
+
+DESIGN VIEW          :  RTLDULIST
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  wait construct  
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks use of wait statements, which are not synthesizable.
+    It reports violation if a wait statement is used.
+          
+C-PRIMITIVE ARGUMENTS :
+    None 
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+
+OUTPUT MESSAGE LOCATION :
+    At the line where the wait statements are used.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check if wait statements are used.
+        
+        $msg = "%s statement may not be synthesizable";
+        spyRegisterRule(
+              "vhdl", "W43", "", "", "vhNoWait",
+              "Warning", $msg, 5, "", 1);
+
+    (2)  Refer Atrenta Policy : lint, rule W43
+                   
+                                                    
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+   

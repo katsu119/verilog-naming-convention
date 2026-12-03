@@ -1,0 +1,27 @@
+link_dump_report_dir_consg_shell options documelink_dump_report_dir_content(1)
+
+
+
+NAME
+       link_dump_report_dir_content    -    link_dump_report_dir_content
+       option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option link_dump_report_dir_content 1
+
+DESCRIPTION
+       Create soft links from consolidated reports to dump_report_dir report
+       content
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29   link_dump_report_dir_content(1)

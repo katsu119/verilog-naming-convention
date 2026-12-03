@@ -1,0 +1,93 @@
+sort(1)                 sg_shell options documentation                 sort(1)
+
+
+
+NAME
+       sort    -    Sorts & prints the design files before analyzing.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sort true
+
+DESCRIPTION
+       Sorts the design files before analyzing and prints the sorted file
+       order to the log file.
+
+       For a VHDL design to compile correctly, it must be analyzed in the
+       correct order (that is, lower-level dependent design units and
+       libraries must be analyzed before the top-level or primary units). You
+       can tell SpyGlass to sort your design files, or explicitly specify
+       their order yourself. You can also define the specific configuration to
+       be used for design.
+
+       NOTE: You should use the sort option only if you do not know the
+       correct design order. However, there are design configurations in which
+       the sort option cannot reliably infer the correct order, no matter how
+       good the sort algorithm is.
+
+       To have SpyGlass sort your design units automatically, use the sort
+       option before you begin your analysis. This is particularly useful if
+       you are analyzing all your VHDL files. If you use the *.vhd wild card
+       without the sort option, SpyGlass compiles the files in the order they
+       are returned from the shell (that is, alphabetically). The dependency
+       order determined by SpyGlass for the design is printed in the log file.
+
+       NOTE: If a sort operation becomes confused as to which files need to be
+       updated, SpyGlass issues an error message saying one or more files need
+       to be recompiled. To resolve the issue, delete your work directory and
+       any library directories and rebuild them.
+
+       The required VHDL libraries are checked for existence before SpyGlass
+       attempts to determine the dependency. If any such libraries do not
+       exist, a suitable error is generated and SpyGlass exits.
+
+   To have SpyGlass order your design units automatically
+       To have SpyGlass automatically order the design units, use the sort
+       option.
+
+       For example, to sort all design units within your design, enter:
+
+       sg_shell> set_option sort true
+
+   To display your sorted VHDL files
+       To see the results of the sort, specify the print option following the
+       sort option. Note that SpyGlass now prints the order automatically in
+       the log file if the sort option is used. The print option is retained
+       for backwards compatibility.
+
+       NOTE: The print option works only in conjunction with the sort option.
+
+       For example, to display a listing of the sorted design units, enter:
+
+       sg_shell> set_option sort true
+
+       sg_shell> set_option print true
+
+   Not using the Automatic VHDL Sorting
+       If you do not use this option, you will have to specify the source
+       files in correct order for VHDL compilation.
+
+       If you are not going to use the sort option, you will have to specify
+       the source files in correct order in a command line (or in a
+       multicommand sourcelist file). The order must have design unit
+       definitions preceding any VHDL files that use the design units, which
+       is standard VHDL ordering. An example of an explicitly defined order
+       would be:
+
+       sg_shell> read_file -type hdl bottom-ent.vhd bottom_arch.vhd
+       upper-ent.vhd upper_arch.vhd
+
+       where the upper design unit contains instances of the bottom design
+       unit.
+
+SEE ALSO
+       print
+
+
+
+sg_shell 5.6                      2025-05-29                           sort(1)

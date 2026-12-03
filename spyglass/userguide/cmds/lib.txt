@@ -1,0 +1,103 @@
+lib(1)                  sg_shell options documentation                  lib(1)
+
+
+
+NAME
+       lib    -    Defines the logical to physical mapping for referenced
+       libraries.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option lib L1 ./L1
+
+DESCRIPTION
+       This option is used to define the logical to physical mapping for
+       referenced libraries.
+
+       NOTE: The physical location must be an existing directory.
+
+   Precompiled VHDL Libraries
+       The SpyGlass VHDL environment comes with the following precompiled
+       libraries: X IEEE X STD X SYNOPSYS By default, these libraries are
+       visible SpyGlass.  VHDL also requires a working library into which the
+       design units need to be compiled. SpyGlass assumes by default it will
+       find this working library in the WORK directory in the current context.
+       If you create your own library directory so you can use other libraries
+       in your HDL design, or if you define a different name for the working
+       library, you need to tell SpyGlass how to locate them. You do this with
+       the lib option.
+
+       NOTE: Before they can be used in a SpyGlass analysis, VHDL libraries
+       must be compiled into a SpyGlass format (which is architecture-specific
+       X 32-bit or 64-bit).
+
+       To compile a VHDL library in the SpyGlass environment, you must tell
+       SpyGlass the name of the working directory into which the library is to
+       be compiled (using the work option), the physical location of this
+       library (using lib to set the logical to physical mapping), and the
+       names of the VHDL files to be compiled. If the libraries are fully
+       debugged, there should be no need to run SpyGlass rule checks on them
+       and the norules option should also be used.
+
+       For example, to compile the math package (consisting of math_pkg.vhd
+       and math_pkb.vhd) into a library called MATH and located in the
+       directory ../lib/ MATH, enter:
+
+       sg_shell> set_option lib MATH ../lib/MATH
+
+       Once compiled, the library can then be used in a normal SpyGlass run.
+
+   Mapping VHDL libraries
+       To tell SpyGlass where to find a VHDL library, you must map the
+       libraryXs logical name (the name used in your HDL design) to its actual
+       physical location (the directory where the compile library is stored).
+       You can do so using the lib option.
+
+       In case of incorrect library path specifications, SpyGlass behavior is
+       as follows:
+
+       1. If a library path is not specified and the library is used only in
+       the use clause and not used in any design unit, then SpyGlass generates
+       a warning message and continues. If the library is being used in a
+       design unit, then SpyGlass generates additional error message and may
+       abort depending on the criticality of library usage.
+       2. If the library path does not exist, then SpyGlass generates an error
+       message and aborts before analysis. This is irrespective of whether the
+       specified library is used or not.
+
+       NOTE: The 32-bit version of user-compiled libraries is created in a
+       sub-directory named 32 under the specified working directory. The
+       64-bit version of user-compiled libraries is created in a sub-directory
+       named 64 under the specified working directory.
+
+   To map a single logical name to a single physical location
+       To map a single logical library name to its physical location, enter
+       the lib option followed by the logical name.
+
+       sg_shell> set_option lib { "alu" "~libs/mylibs" }
+
+   To map multiple logical names to multiple physical locations
+       You can map multiple VHDL libraries to their physical locations by
+       entering more than one lib option in a single SpyGlass run.
+
+       For example, to map the NEW and MATH libraries to their physical VHDL
+       files, enter:
+
+       sg_shell> set_option lib { "NEW" "~libs/new" }
+
+       sg_shell> set_option lib { "MATH" "~libs/math" }
+
+       NOTE: If you map a single logical library to multiple physical
+       locations, the last specified location is used.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                            lib(1)

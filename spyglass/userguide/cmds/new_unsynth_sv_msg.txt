@@ -1,0 +1,23 @@
+new_unsynth_sv_msg(1)   sg_shell options documentation   new_unsynth_sv_msg(1)
+
+
+
+NAME
+       new_unsynth_sv_msg    -    for reporting new message for unsynth
+       violation due to unsupported system verilog construct.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       new_unsynth_sv_msg    -    for reporting new message for unsynth
+       violation due to unsupported system verilog construct.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29             new_unsynth_sv_msg(1)

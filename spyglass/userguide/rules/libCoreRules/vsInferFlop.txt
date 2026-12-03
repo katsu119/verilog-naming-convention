@@ -1,0 +1,68 @@
+
+C-PRIMITIVE NAME     :  vsInferFlop
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Check for and report inferred flops and runs 
+                        post-synthesis
+
+DESIGN VIEW          :  VSDU (Hierarchical netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  Infer Flip Flops post synthesis
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+   Check for and report inferred flops and runs post-synthesis. 
+
+C-PRIMITIVE ARGUMENTS :
+    None 
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the flop output signal
+
+OUTPUT MESSAGE LOCATION :
+    At the first place the flop output signal is assigned
+   
+OUTPUT SCHEMATIC :
+    None
+   
+EXAMPLES :
+    
+    1. This example illustrates how to infer flip flops.
+       $msg = "Flip Flop inferred at (%s)";
+       spyRegisterRule(
+              "verilog+vhdl", "FF",  "",  
+              "vsInferFlopInit", "vsInferFlop",
+              "Guideline", $msg, 10, "", 1);
+
+       The following VHDL code will give violation in this case: 
+       
+       entity dff is
+       port (d,tst_clk,reset : in bit ; q : out bit ) ;
+       end dff ;
+
+       architecture behav of dff is
+       signal s1,s2,s3: bit_vector(3 downto 0);
+       begin
+       process(tst_clk,reset,s2(2))
+       begin
+       if (reset='1') then
+       q <= '0';
+       elsif( tst_clk='1' and tst_clk'event) then
+       q<=d;         -- Flop inferred
+       end if ;
+       end process ;
+       end behav ;
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 : 
+              Initial Draft

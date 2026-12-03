@@ -1,0 +1,27 @@
+dw(1)                   sg_shell options documentation                   dw(1)
+
+
+
+NAME
+       dw    -    Enables DesignWare component support in console/batch
+       console/sg_shell.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option dw yes
+
+DESCRIPTION
+       This option is used to enable DesignWare component support in
+       console/batch console/sg_shell.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                             dw(1)

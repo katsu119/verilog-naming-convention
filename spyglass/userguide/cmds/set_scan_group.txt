@@ -1,0 +1,72 @@
+set_scan_group(1)       sg_shell commands documentation      set_scan_group(1)
+
+
+
+NAME
+       set_scan_group
+                     Specifies  an  unordered  group  of  cells that are not
+       yet con-
+                     nected, but should be kept together within a  scan
+       chain.  Also
+                     identifies  existing  logic  in the current design that
+       is to be
+                     designated as a scan segment.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Identifies  existing  logic  in the current design that is to be
+       designated as a scan group.
+
+Syntax
+              int set_scan_group
+                     scan_group_name
+                     [-access signal_type_pin_pairs]
+                     [-include_elements member_list]
+                     [-serial_routed true | false]
+
+Arguments
+       scan_group_name
+           Specifies the name of the scan group.
+
+       -access signal_type_pin_pairs
+           Lists ordered pairs, each consisting of a scan signal type and
+           design  pin.
+
+       -include_elements member_list
+           Displays an unordered list of scan group components.  This  list
+           can   include   sequential   cells,  segment  names  and  design
+           instances.
+
+       -serial_routed true | false
+           Identifies whether the scan group is composed of serially routed
+           sequential  cells  or that you are specifying unordered group of
+           sequential cells.  The default value is false.
+
+Examples
+       The following example identifies an embedded shift register in the mul
+       tiplexed flip-flop scan style. This specification can be completed in a
+       single  set_scan_group execution by including the identification of the
+       ScanEnable access pin in the first -access option specification.
+
+                sg_shell> set_scan_group my_shift_reg \
+                   -access [list ScanDataIn P/B/U7/si ScanDataOut P/B/U9/QN] \
+                   -include_elements [list P/B/U7 P/B/U8 P/B/U9] \
+          -serial_routed true
+
+                sg_shell> set_scan_group my_unconnected_group \
+                            -include_elements [list U1 U2]
+
+                sg_shell> set_scan_group virtual_scan_segment \
+                            -access [list ScanDataIn P/B/U7/si ScanDataOut P/B/U9/QN] \
+                            -segment_length 20 \
+                            -clock tck \
+                            -serial_routed true
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 set_scan_group(1)

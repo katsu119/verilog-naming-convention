@@ -1,0 +1,19 @@
+gen_vcs_enc_files(1)    sg_shell options documentation    gen_vcs_enc_files(1)
+
+
+
+NAME
+       gen_vcs_enc_files    -    Specifies the file which will have list of
+       design files for which corresponding vcs encrypted files will be
+       generated.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+SEE ALSO
+sg_shell 5.6                      2025-05-29              gen_vcs_enc_files(1)

@@ -1,0 +1,28 @@
+propagate_resets(1)     sg_shell commands documentation    propagate_resets(1)
+
+
+
+NAME
+       propagate_resets
+           propagates user defined resets
+
+SCOPE
+       PROJECT
+
+USAGE
+       propagate_resets
+
+DESCRIPTION
+       The "propagate_resets" command propagates user defined resets. The
+       resets specified in the sgdc constraints file are propagated across the
+       design.
+
+RETURN VALUE
+       None
+
+SEE ALSO
+       get_resets(1),report_resets(1),get_registers(1)
+
+
+
+sg_shell 5.6                      2025-05-29               propagate_resets(1)

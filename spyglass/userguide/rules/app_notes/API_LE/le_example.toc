@@ -1,0 +1,4 @@
+CPRIM leSampleRule1 T=FLATDU  EF=leExampleRule1 
+CPRIM leSampleRule2 T=FLATDU  EF=leExampleRule2 
+CPRIM leExampleRuleWithCCallBack T=FLATDU  EF=leExampleRuleWithCCallBack
+CPRIM leExampleRuleWithPerlCallBack T=FLATDU  EF=leExampleRuleWithPerlCallBack

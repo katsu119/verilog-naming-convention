@@ -1,0 +1,129 @@
+ignoredu(1)             sg_shell options documentation             ignoredu(1)
+
+
+
+NAME
+       ignoredu    -    Ignores specified VHDL design unit or Verilog Module
+       at design read (parsing) stage
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option ignoredu <du_name>
+
+DESCRIPTION
+       Ignores specified VHDL design unit or Verilog Module at design read
+       (parsing) stage.  The design unit names can be specified in any of the
+       following formats:
+
+       VHDL
+                   <entity-name>           Ignores specified entity and all
+                                           its architectures (in all logical
+                                           libraries)
+
+                   <entity-name>.<arch-name>
+                                           Ignores specified architecture of
+                                           the specified entity (in all
+                                           logical libraries)
+
+                   <lib-name>.<ent-name>   Ignores specified entity and all
+                                           its architectures (for the
+                                           specified logical library)
+
+                   <lib-name>.<ent-name>.<arch.name>
+                                           Ignores specified architecture of
+                                           the specified entity in the
+                                           specified logical library
+
+                   <lib-name>              Ignores the specified logical
+                                           library
+
+                   ALL.<arch-name>         Ignores all architectures with name
+                                           <archname> in all logical libraries
+
+       VERILOG
+                   <module-udp-name>       Ignores the specified module or UDP
+
+                   <lib-name>.<module-udp-name>
+                                           Ignores the specified module or UDP
+                                           from the specified logical library
+
+       Some design units may be placeholders for information to be added
+       later, for blocks being worked on by another member of the project, or
+       for pre-designed code or Intellectual Property yet to be provided.
+       Since no information is available yet to do detail internal checking
+       with SpyGlass, you need to stop SpyGlass from processing these design
+       units. You can do so using the ignoredu/stop option and listing the
+       unit(s) you want SpyGlass to skip.  The design units specified with the
+       ignoredu/stop option are assumed to be blackboxes for the purpose of
+       SpyGlass analysis. There is a sublte difference behavior of stop and
+       ignoredu. If stop is specified for a design unit, SpyGlass skips rule
+       checking on that design unit, on the other hand if ignoredu is
+       specified for same design, SpyGlass ignores the design unit completely
+       during design parsing stage.
+
+   To ignore a single design unit at design read
+       To specify the name of a single design unit you want SpyGlass to ignore
+       during design read, use the ignoredu option followed by the unit name,
+       the language option, the policy, your design file name and any other
+       SpyGlass options you require.
+
+       For example, to ignore the VHDL module alu, enter:
+
+       sg_shell> set_option ignoredu alu
+
+       To ignore the Verilog module block1, enter:
+
+       sg_shell> set_option ignore block1
+
+   To ignore more than one modules at design read
+       To specify the names of two or more design units you want to ignore,
+       use the ignoredu option followed by the list of design unit names in
+       quotes and separated by spaces, followed by the unit name, the language
+       option, the policy, your design file name and any other SpyGlass
+       options you require.
+
+       For example, to ignore the Verilog modules alu and control, enter:
+
+       sg_shell> set_option ignoredu {alu control}
+
+       To ignore the Verilog modules block1 and block2, enter:
+
+       sg_shell> set_option ignoredu {block1 block2}
+
+       NOTE: You can specify the ignore option with ignorefile option also.
+
+   Wildcard and Regular Expression Support
+       You can specify the design unit names with the ignoredu option using
+       SpyGlass Pattern Matching Support. For example:
+
+       ignoredu        "lib1.*"           Ignores all the design units picked
+       from logical library lib1
+
+       ignoredu        "e.*"              Ignores all architectures of entity
+       e
+
+       ignoredu        "*.e"              Ignores all entities named e from
+       any library
+
+       NOTE: It is mandatory to escape the wildcard characters when present in
+       an escaped name. For example, \a123* should be specified as
+       stop="\a123\*". Otherwise, unexpected matches may occur. Also, the
+       following examples have different meanings (first example matches a11,
+       a12, and a13 while the second example matches \a1* with literal
+       meaning.
+
+       For Example:
+           sg_shell> set_option ignoredu {a1*}
+           sg_shell> set_option ignoredu {\a1\*}
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                       ignoredu(1)

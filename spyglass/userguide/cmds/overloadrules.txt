@@ -1,0 +1,102 @@
+overloadrules(1)        sg_shell options documentation        overloadrules(1)
+
+
+
+NAME
+       overloadrules    -    Overloads the severity or weight of a rule
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option overloadrules
+       <rule-name>+<lang>+severity=<severity-label>+weight=<value>
+
+       sg_shell> set_goal_option overloadrules
+       <rule-name>+<lang>+severity=<severity-label>+weight=<value>
+
+DESCRIPTION
+       This option overloads the severity or weight of a rule in current
+       SpyGlass run.
+
+       The formats of using the overloadrules option are as follows:
+
+   sg_shell> set_goal_option overloadrules
+       <rule-name>+<lang>+severity=<severity-label>+weight=<value>
+       Where: <rule-name> is the name of the rule being overloaded.
+
+       <lang> is the language for which you want to overload the rule. The
+       allowed values are VHDL, Verilog, Verilog+VHDL (caseinsensitive).
+
+       The <+lang> setting is optional. Thus, when it is not specified, the
+       overload values are applicable to all language variations of the rule.
+
+       <severity-label> is the overloaded severity label. The severity label
+       can be one of the SpyGlass predefined severity labels (Fatal, Error,
+       Warning, Info, and Data), one of the severity labels defined in the
+       corresponding policy, or a user-specified severity label defined using
+       the define_severity option. If the specified severity label is not any
+       of these labels, SpyGlass autoregisters the severity label under the
+       severity class ERROR.
+
+       NOTE: As you overload a ruleXs severity label, the SpyGlass processing
+       of the rule will be governed by the severity class of the overloaded
+       severity label. For example, when you overload a rule with a severity
+       label of severity class FATAL, SpyGlass aborts when a rule-violation of
+       this rule is encountered.
+
+       <value> is the overloaded rule weight value.
+
+       You can specify the <rule-name> followed by any combination of the
+       other settings.
+
+       NOTE: All settings and the intervening + characters must be specified
+       without any spaces.
+
+       The following example indicates that the severity label for the Verilog
+       version of the W402b rule (of SpyGlass Lint policy) should be Warning
+       (one of the SpyGlass predefined severity labels) for the current
+       SpyGlass run:
+
+       sg_shell> set_goal_option overloadrules W402b+Verilog+severity=Warning
+
+       The following example indicates that the severity label for all
+       language versions of the Clk_Gen03a rule (of SpyGlass Constraints
+       policy) should be Error (one of the SpyGlass predefined severity
+       labels) for the current SpyGlass run:
+
+       sg_shell> set_goal_option overloadrules Clk_Gen03a+severity=Error
+
+       The following example indicates that the rule weight for the Verilog
+       version of the InstNameLength rule (of SpyGlass OpenMORE policy) should
+       be 10 (the default weight is 5) for the current SpyGlass run:
+
+       sg_shell> set_goal_option overloadrules
+       InstNameLength+Verilog+weight=10
+
+       The following example indicates that the severity label for the VHDL
+       version of the W116 rule (of SpyGlass Lint policy) should be myERROR1
+       (defined using the define_severity option) under the severity class
+       ERROR for the current SpyGlass run:
+
+       sg_shell> set_goal_option define_severity lint+myERROR1+ERROR sg_shell>
+       set_goal_option overloadrules W116+VHDL+severity=myERROR1
+
+       The following example indicates that the severity label for the TA_01
+       rule (of SpyGlass DFT policy) should be Info (one of the SpyGlass
+       predefined severity labels) and the rule weight should be 10 (the
+       default weight is 1) for the current SpyGlass run:
+
+       sg_shell> set_goal_option overloadrules TA_01+severity=Info+weight=10
+
+       NOTE:  The overloadrules option is not applicable for rule aliases.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                  overloadrules(1)

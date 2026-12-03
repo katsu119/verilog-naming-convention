@@ -1,0 +1,71 @@
+get_adc(1)              sg_shell commands documentation             get_adc(1)
+
+
+
+NAME
+       get_adc
+           Used to get list of adc command(s) on the basis of filtering
+       criteria if specified
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_adc [<constr_name>] [-filter expression] [-exact]
+
+DESCRIPTION
+       The "get_adc" command is used to get list of user specified adc
+       command(s) on the basis of filtering criteria if specified. The command
+       returns a collection if any adc command passes the filtering criteria
+       (if specified). If no match is found then empty string is returned.
+
+       Following inputs can be provided to this command
+
+       1. [constr_name] Name of constraint to get adc command(s) else adc
+       commands of all constraints will be reported on basis of filter
+       criteria if any.
+       2.
+        [ -filter expression ] Filters group with expression. Supported
+        criteria in filter for this command is file_name and current_design
+        e.g. -filter file_name==s.adc -filter current_design==c1
+
+       3. [-exact] If -exact is specified then wildcards are considered as
+       plain characters for constraint name o.w. treated as wildcard
+       characters.
+
+RETURN VALUE
+       Returns an empty string or a collection of adc commands in case of
+       successful execution. The empty string is returned if nothing matched
+       the filtering criterion. In case of unsuccessful execution an error is
+       returned which can be trapped using catch command.
+
+EXAMPLES
+                    Example 1) without -filter
+                    sg_shell> get_adc
+                    _sggrp6
+
+                    Example 2) with -filter
+                    sg_shell> get_adc -filter current_design==upper
+                    _sggrp7
+
+                    Example 3) get_adc usage in report_adc
+                    sg_shell> report_adc [get_adc -filter current_design==upper]
+
+
+                    *************************************************
+                    Report : ADC command(s) for goal Design_Read
+                    *************************************************
+
+                    +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                    ID     Command
+                    ===============================================================================
+                    3      test_mode -name {upper.clk} -value { 011 }
+                    7      test_mode -name {upper.tm} -value { 1 }
+                    +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+SEE ALSO
+       report_adc(1), remove_adc(1), report_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                        get_adc(1)

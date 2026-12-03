@@ -1,0 +1,556 @@
+// ----------------------------------------------------------------------------
+// SpyGlass Methodology2.0 Goal File
+// 
+// Goal Name :  lint_rtl
+// Version: 5.6.0
+// 
+// Revision History:
+// Ver      Date			SG Ver  Comments
+// 1.0.0     18-Feb-2013	5.0     Initial version
+// 1.1.0     31-May-2013    5.1		Severity of following rules changed to Data:
+// 									 PragmaComments-ML
+//									 ReportPortInfo-ML
+//									 RegInputOutput-ML
+// 2.0.0     30-May-2014	5.3     Guidware 2.0 Content Consistency
+// 2.1.0     30-Sep-2014	5.4     Removed rule ArrayEnumIndex
+// 5.4.1     26-Feb-2015	5.4.1   Added enable_fast_traversal switch for better performance of synthesis based rules.
+// 
+// 5.6.0    18-Nov-2015     5.6     Added Following Rules
+//              Rule Name                 Policy       GW Type
+//              ===============================================
+//              STARC05-2.10.1.4a         starc2005    MUST
+//              STARC05-2.10.1.4b         starc2005    MUST
+//              W156                      lint         MUST
+//              STARC05-2.3.3.1           starc2005    MUST
+//              W415a                     lint         OPTIONAL
+//              W287b                     lint         OPTIONAL
+//              W224                      lint         OPTIONAL
+//              W287a                     lint         OPTIONAL
+//              W528                      lint         OPTIONAL
+//              mixedsenselist            lint         OPTIONAL
+//              W339a                     lint         OPTIONAL
+//              STARC05-2.10.3.2a         starc2005    OPTIONAL
+//        Removed Following Rules
+//              Rule Name                 Policy       GW Type
+//              ===============================================
+//              DuplicateCaseLabel-ML     morelint     MUST
+//              STARC05-2.3.4.2           starc2005    OPTIONAL
+// 
+// Copyright Atrenta Inc, 2015.  All rights reserved.
+// ----------------------------------------------------------------------------
+
+
+=template+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+lint_rtl
+*
+Checks the design for basic Connectivity issues
+Checks the design for basic Simulation issues
+Checks the design for recommended design practices and Structural issues
+Checks the design for basic Synthesis issues
+
+*
+This goal checks basic connectivity issues in the design, such as floating
+input, width mismatch, etc. These checks should be run after every change in
+RTL code prior to code check-in.
+This goal checks simulation issues in the design, such as
+ - incomplete sensitivity list
+ - incorrect use of blocking/ non-blocking assignments
+ - potential functional errors
+ - possible simulation hang cases, and
+ - simulation race cases
+These checks should be run, and reported messages should be reviewed prior to
+all simulation runs. 
+This goal identifies the structural issues in the design that affect the
+post-implementation functionality or performance of the design. Examples include
+multiple drivers, high fan-in mux, and synchronous/asynchronous use of resets.
+These checks should be run once every week and before handoff to implementation.
+This goal reports unsynthesizable constructs in the design and code which can 
+cause RTL vs. gate simulation mismatch. These checks should be run twice a week,
+and before handoff to synthesis team.
+
+=cut+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+//------------------------------------------------
+// Policy Registration
+//------------------------------------------------
+
+-policy=openmore,starc,starc2005,erc,simulation,lint,latch,spyglass,morelint,timing
+
+//------------------------------------------------
+// General Setup commands
+//------------------------------------------------
+-enable_fast_traversal
+
+//------------------------------------------------
+// Policy Specific Parameter Setting
+//------------------------------------------------
+
+-strict=W342,W343 // Rules will do strict checking
+-new_flow_width='yes' // Enable all nex fixes made in width rules
+-nocheckoverflow='yes' // Width will be calculated as per LRM rather best fit.
+-report_inferred_cell="yes" // if parameter set to "yes" then rules will flag for  only inferred flops and not for instantiated flops.
+
+//------------------------------------------------
+// Rule Registration
+//------------------------------------------------
+
+//-rules AllocExpr // Allocator expression may not be synthesizable
+
+-rules badimplicitSM1 // Unsynthesizable modeling style for a sequential logic. Clock and reset cannot be inferred
+
+-rules badimplicitSM2 // Unsynthesizable implicit sequential logic: states can only be updated on same clock phase
+
+-rules badimplicitSM4 // Unsynthesizable implicit sequential logic: event control expression may not have more than one edge
+
+-rules BlockHeader // PORT/GENERIC used in block statement header may be unsynthesizable
+
+-rules bothedges // Both edges of the same variable are not allowed in the event control list
+
+//-rules DisconnSpec // Disconnect specification is ignored by synthesis tools.
+
+//-rules ForLoopWait // WAIT statements used inside a FOR-loop may be unsynthesizable
+
+//-rules IncompleteType // Incomplete type declaration may not be synthesizable
+
+//-rules Info_Case_Analysis // Highlights case-analysis settings
+
+//-rules IntGeneric // Non-integer type used in the declaration of a generic may be unsynthesizable
+
+//-rules LinkagePort // Linkage port may not be synthesizable
+
+//-rules LoopBound // For loop range bounds should either be locally static or globally static 
+//-rules NoTimeOut // Timeout expression in wait statement may not be synthesizable
+
+//-rules PortType // Port of unconstrained type detected. This may not be synthesizable
+
+//-rules PreDefAttr // Use of certain pre-defined attributes may not be synthesizable
+
+//-rules ResFunction // Resolution functions may not be synthesizable
+
+-rules STARC05-2.1.6.5 // For an array index x and z should not be used
+-overloadrules STARC05-2.1.6.5+severity=Warning
+
+-rules STARC05-2.3.1.2c // Do not use unsynthesizable User-Defined Primitives (UDPs).
+-overloadrules STARC05-2.3.1.2c+severity=Error
+
+//-rules UserDefAttr // Use of user-defined attribute may not be synthesizable
+
+//-rules W182g // tri0 declarations may not be synthesizable
+
+//-rules W182h // tri1 declarations are not synthesizable
+
+//-rules W182k // trireg declarations are not synthesizable
+
+//-rules W182n // Switches such as cmos, pmos & nmos are not synthesizable
+
+-rules W421 // Always block/process does not have event control
+-overloadrules W421+severity=Error
+
+-rules W442a // Reset sequence may not be synthesizable. First statement in block mustbe an if statement
+
+-rules W442b // Reset sequence may not be synthesizable. The reset condition is too complex
+
+-rules W442c // Reset sequence may not be synthesizable. Reset can only be modified by! or ~ in the if condition
+
+-rules W442f // The specified reset sequence may not be synthesizable. Only binary operators that canbe used in 'if' are '==' and '!='
+
+//-rules SignedUnsignedExpr-ML // Do not mix signed & unsigned variables/constants in expressions, assignment statements or in comparisons.
+
+//-rules sim_race01 // Assignment and use of signal in same simulation cycle (Read-Write Race)
+//-overloadrules sim_race01+severity=Warning
+
+-rules sim_race02 // Multiple assignments to a signal
+-overloadrules sim_race02+severity=Warning
+
+-rules W110a // Use same port index bounds in component instantiation and entity declaration
+
+//-rules W239 // Hierarchical references may not be synthesizable
+
+-rules W416 // Range of return type and return value of a function should be same 
+-overloadrules W416+severity=Error
+
+//-rules BothPhase // Process has a clock driving it on both edges - may not be synthesizable
+
+-rules CheckDelayTimescale-ML // Delay used without timescale compiler directive
+
+//-rules ClockStyle // A clocking style is used which may not be synthesizable
+
+//-rules DiffTimescaleUsed-ML // Design should not have different timescales for different modules
+
+//-rules MultipleWait // Multiple wait statements having same clock expression may not be synthesizableby some synthesis tools
+
+//-rules NoSigCaseX-ML // Design should not use signals in casex and casez constructs
+
+-rules PragmaComments-ML // Pragma Comments have been detected.
+-overloadrules PragmaComments-ML+severity=Data
+
+//-rules SetBeforeRead-ML // Variable may not be set before being read
+
+//-rules SigVarInit // Initial values of signals and variables will be ignored by some synthesis tools
+
+//-rules STARC05-2.1.2.5v // Do not use attribute enum_encoding
+
+//-rules STARC05-2.1.8.6 // Global signals must not be read in a subprogram description
+
+-rules STARC05-2.10.2.3 // Do not perform logical negation on vectors
+-overloadrules STARC05-2.10.2.3+severity=Warning
+
+//-rules STARC05-2.10.3.7 // Match the bit width with the base number part
+
+-rules STARC05-2.11.3.1 // Sequential and combinational parts of an FSM description should be in separate always/process blocks
+-overloadrules STARC05-2.11.3.1+severity=Warning
+
+//-rules STARC05-2.3.1.4 // Paths other than flip-flop data paths must not have delays
+
+-rules STARC05-2.3.1.5b // Delay values must be non-negative.
+-overloadrules STARC05-2.3.1.5b+severity=Error
+
+//-rules STARC05-2.3.2.4 // Variables if used, must be assigned to a signal before the end of the process
+
+//-rules SynthIfStmt // IF-statement may not be synthesizable
+
+//-rules W127 // Delay values should not contain X(unknown value) or Z(high-impedance state)
+
+//-rules W129 // Variable delay values should be avoided
+
+//-rules W182c // time declarations are not synthesizable
+
+//-rules W189 // Nested Synopsys translate_off comments 
+
+//-rules W190 // Task or procedure declared but not used
+
+//-rules W213 // PLI Task/Functions are not synthesizable
+
+-rules W215 // Inappropriate bit select for integer or time variable
+
+-rules W216 // Inappropriate range select for integer or time variable
+
+//-rules W226 // Case select expression is constant
+
+//-rules W245 // Probably intended "or", not "|" or "||" in sensitivity list
+
+//-rules W250 // The disable statement may not be synthesizable
+
+//-rules W253 // Data event has an edge
+
+//-rules W254 // Reference event does not have an edge
+
+//-rules W280 // A delay has been specified in a non-blocking assignment
+
+-rules W289 // A real operand is being used in a logical comparison
+-overloadrules W289+severity=Error
+
+-rules W292 // Comparison of Real operands is not recommended
+
+-rules W293 // A function returns a real value, which is unsynthesizable
+-overloadrules W293+severity=Error
+
+//-rules W294 // Real variables are unsynthesizable
+
+-rules W317 // Assignment to a supply net
+
+-rules W352 // The condition inside a "for" statement is constant
+-overloadrules W352+severity=Error
+
+-rules W398 // A case choice is covered more than once in a case statement
+-overloadrules W398+severity=Error
+
+-rules W422 // Unsynthesizable process: event control has more than one clock
+-overloadrules W422+severity=Error
+
+-rules W424 // Function or subprogram sets a global signal/variable
+
+//-rules W425 // Function or sub-program uses a global signal/variable
+
+-rules W426 // Task sets a global variable
+
+//-rules W427 // Task uses a global variable
+
+//-rules W430 // The "initial" statement is not synthesizable
+
+//-rules W443 // 'X' value used
+//-overloadrules W443+severity=Warning
+
+//-rules W444 // 'Z' or '?' value used
+//-overloadrules W444+severity=Warning
+
+//-rules W464 // Unrecognized synthesis directive used in the design
+
+-rules W467 // Use of don't-care except in case labels may lead to simulation/synthesis mismatch
+
+-rules W480 // Loop index is not of type integer
+
+-rules W481a // Possibly unsynthesizable loop: step variable differs from variable used in condition
+
+-rules W481b // Unsynthesizable loop: step variable differs from variable used in initialization
+
+-rules W496a // Comparison to a tristate in a condition expression is treated as false in synthesis.
+
+-rules W496b // Comparison to a tristate in a case statement is treated as false in synthesis.
+
+-rules W71 // A case statement(or selected signal assignment) does not have a default orOTHERS clause
+-overloadrules W71+severity=Error
+
+//-rules WhileInSubProg // While statements used inside subprograms may be unsynthesizable
+
+//-rules ArrayIndex // Bus signals are declared with low-order bit first
+-checkalldimension="yes" // Rule will check all dimensions of signal packed and unpacked.
+
+//-rules DisallowCaseX-ML // Design should not use casex constructs
+
+//-rules DisallowCaseZ-ML // Design should not use casez constructs
+
+//-rules DisallowXInCaseZ-ML // casez statement should not use "x" 
+
+-rules NoAssignX-ML // RHS of the assignment contains 'X'
+
+-rules NoXInCase-ML // Case expression and case choices should not have 'X' 
+
+//-rules ParamOverrideMismatch-ML // Mismatch in the number of parameter over-rides and number of parameters in theinstantiated module
+//-overloadrules ParamOverrideMismatch-ML+severity=Warning
+
+-rules ParamWidthMismatch-ML // Parameter width does not match with the value assigned
+-overloadrules ParamWidthMismatch-ML+severity=Warning
+
+-rules ReportPortInfo-ML // Generate a report of all ports of top level block and black-box instances.
+-overloadrules ReportPortInfo-ML+severity=Data
+
+-rules STARC05-2.1.3.1 // Bit-width of function arguments must match bit-width of the correspondingfunction inputs.
+-overloadrules STARC05-2.1.3.1+severity=Warning
+
+-rules STARC05-2.1.5.3 // Conditional expressions should evaluate to a scalar.
+-overloadrules STARC05-2.1.5.3+severity=Warning
+
+-rules STARC05-2.2.3.3 // Do not assign over the same signal in an always construct for sequential circuits
+-overloadrules STARC05-2.2.3.3+severity=Warning
+
+-rules STARC05-2.3.1.6 // Same logic level of reset signal must be checked as specified in the sensitivitylist of the always block.
+-overloadrules STARC05-2.3.1.6+severity=Warning
+
+//-rules STARC05-2.3.2.2 // Do not use blocking and non-blocking assignments together in same alwaysblock.
+
+-rules W110 // An instance port connection has incompatible width compared to the port definition
+-overloadrules W110+severity=Error
+
+//-rules W111 // Not all elements of an array are read
+
+-rules W116 // Unequal length operands in bit wise logical/arithmetic/relational operator
+
+-rules W122 // A signal is read inside a combinational process but is not included in the sensitivity list
+-overloadrules W122+severity=Error
+
+-rules W123 // A signal or variable has been read but is not set
+-overloadrules W123+severity=Error
+-ignoreModuleInstance="yes" // Ignore signals which are unset but used in port mapping.
+
+//-rules W159 // Condition contains a constant expression
+
+//-rules W164a // LHS width is less than RHS width of assignment (Truncation)
+//-overloadrules W164a+severity=Warning
+
+//-rules W164b // LHS width is greater than RHS width of assignment (Extension)
+
+-rules W19 // Truncation of extra bits
+-overloadrules W19+severity=Error
+
+//-rules W210 // Number of connections made to an instance does not match number of ports on master
+//-overloadrules W210+severity=Warning
+
+-rules W218 // Multi-bit signal used in sensitivity list
+-overloadrules W218+severity=Error
+
+-rules W240 // An input has been declared but is not read
+-checkfullbus="yes"
+-checkfullrecord="yes"
+
+//-rules W241 // Output is never set
+
+-rules W263 // A case expression width does not match case select expression width
+
+-rules W337 // Illegal value (e.g. real) being used or X, Z or ? being used inappropriately asa case item
+
+//-rules W342 // Constant will be X-extended
+
+//-rules W343 // Constant will be Z-extended
+
+-rules W362 // Unequal length in arithmetic comparison operator
+
+//-rules W423 // A port with a range is redeclared with a different range
+
+//-rules W446 // Output port signal is being read (within the module)
+//-overloadrules W446+severity=Error
+
+//-rules W456a // A signal is included in the sensitivity list of a combinational process blockbut none of its bits is read in that block
+
+-rules W486 // Shift overflow - some bits may be lost
+
+//-rules W491 // Constant will be ?-extended
+
+-rules W499 // Not all bits of a function are set in the function
+
+-rules W502 // A variable in sensitivity list is modified inside the always block
+
+-rules W505 // Value assigned inconsistently - may not be synthesizable
+-overloadrules W505+severity=Error
+
+//-rules W551 // A case statement marked full_case or a priority/unique case statement have a default clause.
+
+-rules W66 // Unsynthesizable repeat loop because repeat expression is not constant
+-overloadrules W66+severity=Error
+
+-rules InferLatch // Latch inferred
+-overloadrules InferLatch+severity=Error
+
+-rules RegInputOutput-ML // Module output and input port should be registered
+-overloadrules RegInputOutput-ML+severity=Data
+-chkTopModule="yes" // Rule checkign will be done only for top module
+
+-rules STARC05-2.3.4.1v // Flip-flop output must not have initial value in signal/variable declaration
+-overloadrules STARC05-2.3.4.1v+severity=Warning
+
+//-rules STARC05-2.3.6.1 // Do not mix descriptions of flip-flops with asynchronous reset and flip-flopswithout asynchronous reset in the same process/always block
+
+-rules STARC05-2.5.1.7 // Tri State output should not be used in the conditional expression of if statement
+-overloadrules STARC05-2.5.1.7+severity=Warning
+
+-rules STARC05-2.5.1.9 // Tri State output should not be entered in the selection expression of casex and casez statement 
+-overloadrules STARC05-2.5.1.9+severity=Warning
+
+-rules STARC05-2.10.3.2a // Bit-width of operands of a logical operator must match.
+
+//-rules UseMuxBusses // Tristate nets detected
+//-overloadrules UseMuxBusses+severity=Warning
+
+-rules W336 // Blocking assignment should not be used in a sequential block (may lead to shoot through)
+-overloadrules W336+severity=Error
+
+-rules W414 // Use of non-blocking assignment in a combinational block
+-overloadrules W414+severity=Error
+-treat_latch_as_combinational="yes" // Always block inferring latch will be treated as combinational block.
+
+//-rules W428 // Task called in a combinational block
+
+-rules W450L // Multi-bit expression used as latch enable may not be synthesizable
+-overloadrules W450L+severity=Warning
+
+-rules UndrivenInTerm-ML // Undriven but loaded input terminal of an instance detected
+-overloadrules UndrivenInTerm-ML+severity=Error
+-checkInHierarchy="yes" // Rule will dive down the hierarchy to look for driver
+-checkRTLCInst='yes' // Rule will report violation for RTLC instances
+
+//-rules UndrivenNUnloaded-ML // Undriven and Unloaded nets/terminals detected in the design
+
+//-rules UnloadedInPort-ML // Unloaded but driven input port of a module detected
+
+//-rules LogicDepth // Logic depth exceeds specified number of levels (using parameter delaymax/delaymax_memtoflop/delaymax_floptomem/delaymax_memtomem/delaymax_err/delaymax_inputtoflop/delaymax_floptoflop/delaymax_inputtooutput/delaymax_floptooutput)
+//-delaymax=500
+
+-rules BufClock // Clock buffer detected
+-overloadrules BufClock+severity=Warning
+
+-rules checkPinConnectedToSupply // IO-ports or Output ports of cells/modules may not be connected to supply signals.
+-overloadrules checkPinConnectedToSupply+severity=Error
+
+//-rules ClockEdges // Do not use both levels of the clock to drive latches
+
+-rules CombLoop // Combinational loop exists
+-overloadrules CombLoop+msgLabel=CombLoop+severity=Error
+-enableE2Q="yes" // Report comb loop from Enable to Q pin of flop.
+
+//-rules DisabledAnd // And/Nand gate is disabled
+
+//-rules DisabledOr // Or/Nor gate is disabled
+
+-rules FlopClockConstant // Flip-flop clock pin driven by a constant value
+-overloadrules FlopClockConstant+msgLabel=FlopClockConstant+severity=Error
+
+//-rules FlopDataConstant // Flip-flop data pin driven by a constant value
+
+-rules FlopEConst // Flip-flop enable pin is permanently disabled or enabled
+
+-rules FlopSRConst // Flip-flop set or reset pin is permanently enabled
+
+//-rules IntReset // Internally generated reset detected
+//-overloadrules IntReset+msgLabel=IntReset+severity=Warning
+
+//-rules LatchDataConstant // Latch data pin driven by a constant value
+
+//-rules LatchEnableConstant // Latch enable pin driven by a constant value
+
+-rules LatchFeedback // There should not be a combinational feedback path from a latch output to data or enable of the same latch.
+-overloadrules LatchFeedback+severity=Error
+
+//-rules LatchGatedClock // Do not use gated/internally generated clock to drive latches
+//-overloadrules LatchGatedClock+msgLabel=LatchGatedClock+severity=Warning
+
+//-rules LatchReset // Reset pin should not be used both synchronously and asynchronously 
+
+//-rules LogNMux // LogN mux with large number of inputs detected - potential performance problem
+//-logmux_max=5
+
+//-rules MuxSelConst // Mux select is constant.
+
+//-rules RegOutputs // Some outputs from a top module are not registered
+//-overloadrules RegOutputs+severity=Warning
+-reportundrivenout='no' // Rule will not report violation for undriven outputs.
+
+//-rules SetResetConverge-ML // Fanin cone of Set and Reset pin of a flop/latch converge
+
+-rules STARC05-1.2.1.2 // Do not create a RS latch using primitive cells such as AND, OR
+-overloadrules STARC05-1.2.1.2+severity=Error
+
+-rules STARC05-1.3.1.3 // Asynchronous reset/preset signals must not be used as non-reset/preset orsynchronous reset/preset signals  
+-overloadrules STARC05-1.3.1.3+severity=Warning
+
+//-rules STARC05-1.3.1.7 // A flip-flop must not have both asynchronous set and asynchronous reset
+
+-rules STARC05-1.4.3.4 // Flip-flop clock signals must not be used as non-clock signals
+-overloadrules STARC05-1.4.3.4+severity=Warning
+
+-rules STARC05-2.1.4.5 // Use bit-wise operators instead of logic operators in multi-bit operations
+-overloadrules STARC05-2.1.4.5+severity=Warning
+
+-rules STARC05-2.4.1.5 // Do not use two level latches in the same phase clock
+-overloadrules STARC05-2.4.1.5+severity=Error
+
+-rules STARC05-2.5.1.2 // Logic must not exist in tristate enable conditions
+
+//-rules STARC05-2.5.1.4 // A tristate bus should not be driven by more than the specified number of drivers
+//-overloadrules STARC05-2.5.1.4+severity=Warning
+
+//-rules TristateConst // Tristate gate enable is constant
+
+//-rules W391 // Design has a clock driving it on both edges
+
+-rules W392 // Do not use a reset or set with both positive and negative polarity within the samedesign unit
+
+-rules W415 // Variable/signal that does not infer a tristate and has multiple simultaneous drivers
+-overloadrules W415+msgLabel=W415+severity=Error
+-assume_driver_load="yes" // Rule will report violation for unloaded signals/variables.
+-checkconstassign="yes" // Rule will report violation for constant assignments
+
+//-rules W422L // Multiple clocks in the event control list of latch is not allowed
+//-overloadrules W422L+msgLabel=W422L+severity=Warning
+
+-rules STARC05-2.10.1.4a // Signals must not be compared with X or Z.
+
+-rules STARC05-2.10.1.4b // Signals must not be compared with values containing X or Z.
+
+-rules W156 // Do not connect buses in reverse order
+
+-rules STARC05-2.3.3.1 // Do not use multiple clock signals in a single process block
+
+-rules W415a // Signal may be multiply assigned (beside initialization) in the same scope.
+
+-rules W287b // Output port of an instance is not connected
+
+-rules W224 // Multi-bit expression found when one-bit expression expected
+
+-rules W287a // Some inputs to instance are not driven or unconnected
+
+-rules W528 // A signal or variable is set but never read
+
+-rules mixedsenselist // Mixed conditions in sensitivity list may not be synthesizable
+
+-rules W339a // Case equal operator (===) and case not equal (!==) operators may not be synthesizable
+

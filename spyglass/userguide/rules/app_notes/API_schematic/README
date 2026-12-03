@@ -1,0 +1,34 @@
+******************************************************************************
+* Copyright (c) Atrenta, Inc.
+* Any information contained in this file and any of the files in the current
+* directory is proprietery to Atrenta Inc.
+******************************************************************************
+
+Purpose:
+=======
+
+  This directory contains example files to demonstrate C-API support for
+  annotating SpyGlass schematic view for individual rule messages.
+
+List of Files:
+=============
+1. sch_example.v         --  Example Verilog Design File
+2. sch_example.c         --  Example Rule-Primitive
+3. Makefile              --  Makefile to compile the example Rule-Primitive
+                            (GNU-make 3.79 or above should be used)
+4. sch_example-policy.pl --  Example policy file to run the compiled rule-primitive
+5. sch_example.toc       --  toc file need to compile the Example rule primitive
+
+Build/Run Instructions:
+=======================
+
+1. to compile   : > 32bit platforms : make
+                  > 64bit platforms : make 64bit=yes
+
+2. to run       : > spyglass -policies=sch_example -I ./ -verilog sch_example.v 
+
+3. to recompile : > 32bit platforms : make clean; make
+                    64bit platforms : make clean 64bit=yes; make 64bit=yes
+
+Please refer to section "Example of Using Schematic Back-Annotation API" of
+"SPYGLASS_HOME/docs/BuilderGuide.pdf" for further details.

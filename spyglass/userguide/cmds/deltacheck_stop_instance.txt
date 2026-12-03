@@ -1,0 +1,63 @@
+deltacheck_stop_instancesg_shell commands documentadeltacheck_stop_instance(1)
+
+
+
+NAME
+       deltacheck_stop_instance
+           specifies deltacheck_stop_instance constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the instance where the DeltaDelay01 rule should stop further
+       traversal along the clock tree when the clock pin of the specified
+       instance is hit.
+
+Policy
+       Clock-Reset
+
+Syntax
+               current_design <du-name>
+               deltacheck_stop_instance -name <inst-name>
+
+Arguments
+       <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs) under which you
+           are specifying the stop point instance.
+
+       <inst-name>
+           The hierarchical name of the stop point instance.
+
+           You can specify multiple stop point instances using multiple
+           deltacheck_stop_instance constraints.
+
+           NOTE: For VHDL design units, instance names are case-insensitive.
+
+Example
+       The following example specifies instance I21 as the stop point instance
+       under the design unit top:
+
+               current_design top
+               deltacheck_stop_instance -name top.I21
+
+       Here, the DeltaDelay01 rule stops further traversal along the clock
+       tree when the clock pin of instance top.I21 is hit.
+
+       The clock traversal automatically stops at instances of a stopped
+       design unit (stopped using the set_option stop <du-name> command in the
+       project file or the equivalent in the GUI). Therefore, you need not
+       specify such design unit instances with the deltacheck_stop_instance
+       constraint.
+
+Rules
+       The deltacheck_stop_instance constraint is used by the DeltaDelay01
+       rule of the SpyGlass CDC product.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29       deltacheck_stop_instance(1)

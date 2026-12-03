@@ -1,0 +1,69 @@
+
+C-PRIMITIVE NAME     :  vhPortDefOrder
+
+SUPPORT              :  Production      
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function reports violation if ports are not defined in
+                        the order specified by the argument.
+
+DESIGN VIEW          :  RTLDULIST
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  port definition order  
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None  
+
+DETAILED DESCRIPTION :
+    Primitive requires ports be declared in order of functionality as clocks
+    resets others. Declaring ports in a consistent order aids understanding 
+    and reduces the likelihood of misconnects.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <list-type>
+
+    Argument Description :
+        <list-type> - Order of Ports. Allowed values are "clocks resets others"
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Port Name
+    (%s) Correct Port Order - the argument
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which port was defined.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates that order of ports should be
+        "clocks resets others"
+        
+        $PortDefOrder_msg = "Port '%s' not defined in correct order. Correct order is '%s'";
+        spyRegisterRule(
+              "vhdl", "PortDefOrder", "(OpenMORE 5.2.10.3)",
+              "vhPortDefOrder_Init", "vhPortDefOrder", "Guideline",
+              $PortDefOrder_msg, 2, "clocks resets others", 1);
+ 
+        The following VHDL code will give violation in this case:
+            entity test is
+             port(
+                  in1 : in integer;
+                  clk : in std_logic; 
+                  out1, out2 : out integer;
+                  reset : in std_logic 
+                 );
+            end;
+                             
+ 
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+  

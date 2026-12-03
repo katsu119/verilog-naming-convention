@@ -1,0 +1,53 @@
+
+C-PRIMITIVE NAME     :  vhIf_Init  
+ 
+SUPPORT              :  Obsolete
+                        USE NEW C-PRIMITIVE: vhBuiltInInit (with argument 1023)
+ 
+LANGUAGE             :  VHDL
+ 
+PURPOSE              :  Check if an IF-statement is used which does not conform
+                        to a synthesizable description style.
+ 
+DESIGN VIEW          :  SETUP (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+ 
+SEARCH KEYWORD LIST  :  
+ 
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive checks if an IF-statement is used which does not conform to
+    a synthesizable description style. This primitive is obsolete, so use new 
+    alternative primitive vhBuiltInInit (with argument 1023). Refer to its 
+    SPYDOC for details.
+    
+C-PRIMITIVE ARGUMENTS :
+    None 
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None
+   
+OUTPUT MESSAGE LOCATION :
+    Line number on which the statement is defined.
+    
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for unsynthesizable If-statement 
+        in the design.         
+        $msg = "unsynthesizable If-statement detected";
+        spyRegisterRule(
+                "vhdl", "Example", "", "", "vhIf_Init",
+                "Warning", $msg, 5, "", 1);
+        
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

@@ -1,0 +1,60 @@
+write_aggregate_report(1sg_shell commands documentatiwrite_aggregate_report(1)
+
+
+
+NAME
+       write_aggregate_report
+           Used to generate the specified aggregate report
+
+SCOPE
+       ANY
+
+USAGE
+       write_aggregate_report <report_name> [-config_file <file_path>]
+       [-reportdir <output_directory>]
+
+Return Values
+           None
+
+DESCRIPTION
+       The "write_aggregate_report" command is used to generate the specified
+       aggregate report.
+
+       The report name specified in "write_aggregate_report" command can be
+       one of the following -
+
+       1.  project_summary
+
+       2.  datasheet
+
+       3.  dashboard
+
+OPTIONS
+       -config_file <config_file>
+                   Specify a configuration file having project files path for
+                   which aggregate report needs to be generated. If option is
+                   not specified, then by default, aggregate report is
+                   generated for the current project.
+
+                   It is an error not to specifiy this option if there is no
+                   current active project.
+
+       -reportdir <output directory>
+                   The user can optionally redirect generated reports to a
+                   directory specified with '-reportdir".  By default, the
+                   report is generated in directory
+                   "<projectwdir>/<prj_name>/<top_name>/aggregated_report". If
+                   output directory is already present, it is overwritten.
+                   Further, this output directory should be present, else only
+                   the leaf level directorty is being created.
+
+EXAMPLES
+           # generate 'datasheet' report for current project 'project1.prj'
+           sg_shell> open_project project1.prj
+           sg_shell> write_aggregate_report datasheet
+
+           # generate 'project_summary' report in directory 'myreport' for current project 'project1.prj'
+           sg_shell> write_aggregate_report project_summary -reportdir myreport
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29         write_aggregate_report(1)

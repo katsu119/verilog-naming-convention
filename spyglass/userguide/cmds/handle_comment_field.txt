@@ -1,0 +1,17 @@
+handle_comment_field(1) sg_shell options documentation handle_comment_field(1)
+
+
+
+NAME
+       handle_comment_field    -    check for existence check of "-comment"
+       field of abstract_port and cdc_attribute constraints.
+
+TYPE
+       BOOLEAN
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           handle_comment_field(1)

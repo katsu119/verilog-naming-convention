@@ -1,0 +1,30 @@
+extractDomainInfo(1)    sg_shell options documentation    extractDomainInfo(1)
+
+
+
+NAME
+       extractDomainInfo    -    To enable/disable extraction of domain info
+       from sdc file during sdc to sgdc translation
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option extractDomainInfo 1
+
+       sg_shell> set_goal_option extractDomainInfo 1
+
+DESCRIPTION
+       This option when set to a false value disables traction of domain info
+       from sdc file when SDC-SGDC feaure is enabled. By default domain info
+       will be extracted. To extract domain info _domainInfo rule is run.
+
+SEE ALSO
+       sdc2sgdc
+
+
+
+sg_shell 5.6                      2025-05-29              extractDomainInfo(1)

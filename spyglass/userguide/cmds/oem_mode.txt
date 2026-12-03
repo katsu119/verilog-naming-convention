@@ -1,0 +1,25 @@
+oem_mode(1)             sg_shell options documentation             oem_mode(1)
+
+
+
+NAME
+       oem_mode    -    When specified on sg_shell command line, sg_shell
+       would run in oem_mode
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       GLOBAL
+
+SYNOPSIS
+DESCRIPTION
+       This option is supported on sg_shell command line only and when
+       specified, sg_shell would support oem policies only.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                       oem_mode(1)

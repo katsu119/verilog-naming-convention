@@ -1,0 +1,85 @@
+get_fanout_ports(1)     sg_shell commands documentation    get_fanout_ports(1)
+
+
+
+NAME
+       get_fanout_ports
+           creates a list of fanout ports in the design that match certain
+       criteria
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_fanout_ports < objects >
+
+DESCRIPTION
+       The "get_fanout_ports" command creates a collection of ports found in
+       fanout cone of the net, pin or port specified.  If no objects match the
+       criteria, an empty collection is returned.
+
+       Following input can be provided to this command
+
+       1. <object> Object specified could be flattened pin, port or net
+
+RETURN VALUE
+       get_fanout_ports returns a collection of fanout ports of specified net,
+       pin or port object. In case nothing matches specified object an error
+       is returned which can be trapped using catch command.
+
+EXAMPLES
+           sg_shell> set_pref dq_design_view_type flat
+           sg_shell> get_nets
+           {Xtop.AX, Xtop.BX, Xtop.CX, Xtop.ZX}
+           sg_shell> get_fanout_ports top.Z
+           {Xtop.ZX}
+           sg_shell> set_pref dq_design_view_type flat
+           flat
+           sg_shell> foreach_in_collection i [get_nets {top.crc* top.u_ctrl.U_CT.*}] {
+               if [catch {set var [get_fanout_ports $i]} msg] {
+                   puts "net_name = [get_attribute $i full_name]  fanout_ports = (no fanout port)"
+               } else {
+                   puts "net_name = [get_attribute $i full_name]  fanout_ports = ([get_attribute $var full_name])"
+               }
+           }
+           net_name = {top.crc_out[7]}  fanout_ports = ({top.crc_out[7]})
+           net_name = {top.crc_out[6]}  fanout_ports = ({top.crc_out[6]})
+           net_name = {top.crc_out[5]}  fanout_ports = ({top.crc_out[5]})
+           net_name = {top.crc_out[4]}  fanout_ports = ({top.crc_out[4]})
+           net_name = {top.crc_out[3]}  fanout_ports = ({top.crc_out[3]})
+           net_name = {top.crc_out[2]}  fanout_ports = ({top.crc_out[2]})
+           net_name = {top.crc_out[1]}  fanout_ports = ({top.crc_out[1]})
+           net_name = {top.crc_out[0]}  fanout_ports = ({top.crc_out[0]})
+           net_name = top.clk_1  fanout_ports = (no fanout port)
+           net_name = top.rst_n  fanout_ports = (no fanout port)
+           net_name = top.pkt_avl  fanout_ports = (no fanout port)
+           net_name = top.loop_cmp  fanout_ports = (no fanout port)
+           net_name = top.empty  fanout_ports = (no fanout port)
+           net_name = top.dload  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.U_CT.dclear  fanout_ports = (no fanout port)
+           net_name = top.cload  fanout_ports = (no fanout port)
+           net_name = top.cclear  fanout_ports = (no fanout port)
+           net_name = top.iload  fanout_ports = (no fanout port)
+           net_name = top.iclear  fanout_ports = (no fanout port)
+           net_name = top.read_n  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.out_dvl2  fanout_ports = (no fanout port)
+           net_name = {top.u_ctrl.U_CT.\cstate_r[1] }  fanout_ports = (no fanout port)
+           net_name = {top.u_ctrl.U_CT.\cstate_r[0] }  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.U_CT.N3  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.U_CT.N4  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.U_CT.n9  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.U_CT.n10  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.U_CT.n11  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.U_CT.n12  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.U_CT.n13  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.U_CT.n14  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.U_CT.n15  fanout_ports = (no fanout port)
+           net_name = top.u_ctrl.U_CT.VCC  fanout_ports = (no fanout port)
+
+SEE ALSO
+       get_fanin_pins(1), get_fanout_pins(1), get_fanin_ports(1), get_nets(1),
+       get_cells(1), get_pins(1), get_ports(1)
+
+
+
+sg_shell 5.6                      2025-05-29               get_fanout_ports(1)

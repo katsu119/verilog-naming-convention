@@ -1,0 +1,27 @@
+enable_sv_net_ports(1)  sg_shell options documentation  enable_sv_net_ports(1)
+
+
+
+NAME
+       enable_sv_net_ports    -    treats all input/inout ports with implicit
+       port kind as a net.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_sv_net_ports 1
+
+DESCRIPTION
+       This option treats all input/inout ports with implicit port kind as a
+       net.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            enable_sv_net_ports(1)

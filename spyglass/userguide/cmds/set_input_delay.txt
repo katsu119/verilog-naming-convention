@@ -1,0 +1,50 @@
+set_input_delay(1)      sg_shell commands documentation     set_input_delay(1)
+
+
+
+NAME
+       set_input_delay
+           specifies set_input_delay constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The set_input_delay command sets an input delay on the ports relative
+       to a clock. This ADC command corresponds to the input SGDC command.
+
+Policy
+       Clock-Reset
+
+Syntax
+       set_input_delay [-clock clock_name] [-reference_pin pin_port_name]
+       [-clock_fall]
+           [-level_sensitive] [-rise] [-fall] [-max] [-min] [-add_delay]
+           [-network_latency_included] [-source_latency_included]
+           delay_value port_pin_list
+
+Arguments
+       -clock
+           Use this argument to specify the clock to which the delay is
+           related.
+
+       port_pin_list
+           Use this argument to specify a list of ports and pins on which the
+           input delay needs to be set.
+
+           NOTE: Currently, sg_shell ignores other arguments of this command.
+
+Examples
+       1)  sg_shell> set_input_delay -clock {"clk1"} {"test.d1"}
+
+       2)  sg_shell> set_input_delay -clock {"clk1"} {"test.d1_typo"}
+                     set_input_delay: error: Rule `checkSGDC_existence':
+                     'test.d1_typo'[TopPort + Net + HierTerminal] not found
+           on/within module 'test'
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                set_input_delay(1)

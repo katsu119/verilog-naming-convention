@@ -1,0 +1,37 @@
+enable_abstract_blocks_ssg_shell(options doenable_abstract_blocks_schematic(1)
+
+
+
+NAME
+       enable_abstract_blocks_schematic    -    List of names of abstracted
+       modules for which schematic needs to be enabled.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT,GOAL
+
+SYNOPSIS
+       sg_shell> set_option enable_abstract_blocks_schematic
+       <abstracted_module_names>
+
+       sg_shell> set_goal_option enable_abstract_blocks_schematic
+       <abstracted_module_names>
+
+DESCRIPTION
+        To enable schematic debugging of abstracted modules. This option accepts abstracted module name(s),
+        for which user wants to view schematic to debug issues in the abstracted IP(s) of SoC.
+        We can provide wildcard in module names as a argument value of this option.
+
+        For eg., Consider a SoC having 'mtscore', 'mts_block1', 'mts_block2' and 'mts_blk' abstracted IPs.
+        To view schematic of abstracted blocks 'mtscore' and 'mts_blk' following space separated argument
+        values should be provided:
+
+        set_option enable_abstract_blocks_schematic { mtscore mts_blk }
+
+        To view schematic of abstracted blocks having prefix "mts_.." following argument value can be provided:
+
+        set_option enable_abstract_blocks_schematic { mts_* }
+
+sg_shell 5.6                      2025-05-2enable_abstract_blocks_schematic(1)

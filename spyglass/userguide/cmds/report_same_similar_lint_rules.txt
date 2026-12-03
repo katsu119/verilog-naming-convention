@@ -1,0 +1,26 @@
+report_same_similar_lintsg_shell)options docureport_same_similar_lint_rules(1)
+
+
+
+NAME
+       report_same_similar_lint_rules    -    report_same_similar_lint_rules
+       option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option report_same_similar_lint_rules 1
+
+DESCRIPTION
+       Enables reporting of same and similar Lint rules
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29 report_same_similar_lint_rules(1)

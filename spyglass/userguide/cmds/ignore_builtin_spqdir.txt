@@ -1,0 +1,37 @@
+ignore_builtin_spqdir(1)sg_shell options documentationignore_builtin_spqdir(1)
+
+
+
+NAME
+       ignore_builtin_spqdir    -    Specify ignore_builtin_spqdir directory.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option ignore_builtin_spqdir <Dir_path>
+
+DESCRIPTION
+       Use this option to specify directory where
+       ignore_builtin-<language>.spq files exists. When ignore_builtin_rules
+       option is set -ignorerule specification present in
+       ignore_builtin-<language>.spq file will be considered. The Directory
+       should contain ignore_builtin-<language>.spq files having -ignorerule
+       specification of spyglass built-in rules to be ignored.
+
+              sg_shell> set_option ignore_builtin_rules yes
+              sg_shell> set_option ignore_builtin_spqdir /u/john/spyglass/settings
+              set_option: error: option ignored as there is no "ignore_builtin-mixed.spq" file in the specified directory
+                                   please create a file with this name containing list of ignorerules for builtins to be ignored
+              sg_shell> set_option ignore_builtin_spqdir /u/john/spyglass/ignore_builtin
+              set_option: info: ignoring rules specified in /u/john/spyglass/ignore_builtin/ignore_builtin-mixed.spq
+
+SEE ALSO
+        ignore_builtin_rules(1)
+
+
+
+sg_shell 5.6                      2025-05-29          ignore_builtin_spqdir(1)

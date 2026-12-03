@@ -1,0 +1,25 @@
+enable_nested_comments_lsg_shell options documentaenable_nested_comments_lc(1)
+
+
+
+NAME
+       enable_nested_comments_lc    -    enable_nested_comments_lc option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_nested_comments_lc 1
+
+DESCRIPTION
+       Enable symmetrical nested commants in SLF .lib files
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29      enable_nested_comments_lc(1)

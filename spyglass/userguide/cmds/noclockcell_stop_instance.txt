@@ -1,0 +1,61 @@
+noclockcell_stop_instancsg_shell commands documentnoclockcell_stop_instance(1)
+
+
+
+NAME
+       noclockcell_stop_instance
+           specifies noclockcell_stop_instance constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the instance where the NoClockCell rule should stop further
+       traversal along the clock tree when the clock pin of the specified
+       instance is hit.
+
+Policy
+       Clock-Reset
+
+Syntax
+               current_design <du-name>
+               noclockcell_stop_instance -name <inst-name>
+
+Arguments
+       <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs) under which you
+           are specifying the stop point instance.
+
+       <inst-name>
+           The hierarchical name of the stop point instance.
+
+           You can specify multiple stop point instances using multiple
+           noclockcell_stop_instance constraints.
+
+Example
+       The following example specifies instance I21 as the stop point instance
+       under the design unit top:
+
+               current_design top
+               noclockcell_stop_instance -name top.I21
+
+       Here, the NoClockCell rule stops further traversal along the clock tree
+       when the clock pin of instance top.I21 is hit.
+
+       The clock traversal automatically stops at instances of a stopped
+       design unit (stopped using the set_option stop <du-name> command in the
+       project file or the equivalent option in Atrenta Console GUI).
+       Therefore, you need not specify such design unit instances with the
+       noclockcell_stop_instance constraint.
+
+Rules
+       The noclockcell_stop_instance constraint is used by the NoClockCell
+       rule of the SpyGlass CDC product.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29      noclockcell_stop_instance(1)

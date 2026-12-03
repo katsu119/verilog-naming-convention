@@ -1,0 +1,23 @@
+enable_sg_style_name(1) sg_shell options documentation enable_sg_style_name(1)
+
+
+
+NAME
+       enable_sg_style_name    -    for enable reading of sg style name
+       generated from VC for escape names.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       enable_sg_style_name    -    for enable reading of sg style name
+       generated from VC for escape names.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           enable_sg_style_name(1)

@@ -1,0 +1,26 @@
+memory_tristate(1)      sg_shell commands documentation     memory_tristate(1)
+
+
+
+NAME
+       memory_tristate
+           specifies memory_tristate constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         memory_tristate defines pins on memories and the values necessary to
+         prevent that
+         memories output from being a high impedance value.
+
+         Used by : TRB
+         Example : memory_tristate -memname <mem-name> -enableport <enable-pinlist>
+         -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                memory_tristate(1)

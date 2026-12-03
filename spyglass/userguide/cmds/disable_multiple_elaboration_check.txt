@@ -1,0 +1,28 @@
+disable_multiple_elaborasg_shellcoptions disable_multiple_elaboration_check(1)
+
+
+
+NAME
+       disable_multiple_elaboration_check    -    This option will waive
+       checkSGDC_existence fatals for non-existing constraint nodes which are
+       resolved from wildcards and migrated due to elaboration of
+       parameterized modules.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option disable_multiple_elaboration_check yes
+
+DESCRIPTION
+       disable_multiple_elaboration_check    -    This option will waive
+       checkSGDC_existence fatals for non-existing constraint nodes which are
+       resolved from wildcards and migrated due to elaboration of
+       parameterized modules.
+
+
+
+sg_shell 5.6                      2025-05disable_multiple_elaboration_check(1)

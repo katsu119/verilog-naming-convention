@@ -1,0 +1,73 @@
+stopdir(1)              sg_shell options documentation              stopdir(1)
+
+
+
+NAME
+       stopdir    -    Skips rule-checking on all design units located in a
+       specified directory.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option stopdir <dir_name>
+
+DESCRIPTION
+       Skips rule-checking on all design units described in all source files
+       located in a specified directory.
+
+       The design units described in all source files located in the directory
+       specified with the stopdir option are assumed to be greyboxes for the
+       purpose of SpyGlass analysis.
+
+       For example, to stop all modules described in all source files located
+       in the "myaddldir" directory, enter:
+
+       sg_shell> set_option stopdir myaddldir
+
+       Where the sources.f file lists a number of source files including
+       source files located in the "myaddldir" directory.
+
+       NOTE: If your directory name includes wildcard characters (*, or ?),
+       the name should be enclosed in curly braces, and the wildcard
+       characters should be preceded by a backslash (\) to treate them as
+       literal. For example, if your directory name is "abc*d", you need to
+       refer to it as {{abc\*d}}. However, if you want to refer to two
+       directories, for example "abc1d" and "abc2d", you can specify them
+       using SpyGlass pattern matching support, that is, you can specify
+       {{abc*d}} in this case.
+
+       NOTE: You can specify the stopdir option with the stop and the stopfile
+       options.
+
+       NOTE: The stopdir option works recursively in the specified directory.
+       Thus, the following example stops all design units in all source files
+       in the directory, mydir, and all files in all sub-directories (all
+       levels) under the mydir directory:
+
+       sg_shell> set_option stopdir mydir
+
+   Wildcard Support
+       You can specify the directory/file names with the stopdir option by
+       using SpyGlass Pattern Matching Support.
+
+       For example:
+
+       stopdir    "dir1/*"       Stop all files in directory dir1 and all
+       files in subdirectories (all levels)
+                                 under directory dir1 recursively (as in UNIX
+       Shell expansion)
+
+       stopdir    "dir1/*/"      Stop all files in sub-directories (all
+       levels) under directory dir1 recursively
+                                 (as in UNIX Shell expansion)
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                        stopdir(1)

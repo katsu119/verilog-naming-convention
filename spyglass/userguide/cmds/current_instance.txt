@@ -1,0 +1,90 @@
+current_instance(1)     sg_shell commands documentation    current_instance(1)
+
+
+
+NAME
+       current_instance
+           Used to select a scope (instance) for design query on
+       hierarchically flattened netlist.
+
+SCOPE
+       PROJECT
+
+USAGE
+        current_instance <pattern>
+
+        current_instance <collection>
+
+        current_instance .
+
+        current_instance
+
+DESCRIPTION
+       The "current_instance" command sets the scope of design query in
+       hier_flat(dq_design_view_type) mode. It enables all design query
+       commands to be used relative to the current_instance in the design
+       hierarchy.
+
+       There are four flavors of "current_instance" specification -
+
+       1.
+         current_instance <pattern> - set the current_instance which matches
+         the provided pattern. The number of matches should be one. The
+         matched instance should be an hierarchical instance. Otherwise it is
+         an error. If the pattern is an empty string (""), the
+         current_instance is reset and the scope is set to top.
+
+       2.
+         current_instance <collection> - set the current_instance with the
+         hierarchical cell object contained in the argument collection. The
+         collection should be a single object collection. The object contained
+         should be a hierarchical cell. Otherwise it is an error. If the
+         collection is empty (""), the current_instance is reset and the scope
+         is set to top.
+
+       3.
+         current_instance . - query mode of operation. Returns the current
+         instance that is set in the form of a single object collection.
+         Returns nothing if the scope is set to top.
+
+       4.
+         current_instance - resets the current_instance. The scope of query
+         returns to top. Returns nothing.
+
+         Note : Setting the current_design or changing the preference variable
+         dq_design_view_type resets the current_instance.
+
+RETURN VALUE
+       For usages 1,2 and 3 - on successful execution returns a new single
+       object collection containing the current_instance object. Returns
+       nothing in usage 4. In case of unsuccessful execution an error is
+       returned which can be trapped using catch command.
+
+EXAMPLES
+           sg_shell> current_instance
+           current_instance: info: current instance is the top-level of design `SISO'.
+           sg_shell> current_instance sf_inst_1
+           {"SISO.sf_inst_1"}
+           sg_shell> current_instance .
+           {"SISO.sf_inst_1"}
+           sg_shell> get_cells
+           {"SISO.sf_inst_1.bbox_inst", "SISO.sf_inst_1.flop_inst_sf", "SISO.sf_inst_1.mux_inst_sf"}
+           sg_shell> current_instance mux_inst_sf
+           {"SISO.sf_inst_1.mux_inst_sf"}
+           sg_shell> get_cells
+           {"SISO.sf_inst_1.mux_inst_sf.leaf_mux_inst"}
+           sg_shell> current_instance
+           current_instance: info: current instance is the top-level of design `SISO'.
+           sg_shell> current_instance comb_cloud_inst_1
+           current_instance: error: cannot set current instance to leaf cell `SISO.comb_cloud_inst_1'
+           sg_shell> set cell [get_cells ic*]
+           {"SISO.icgc_inst"}
+           sg_shell> current_instance $cell
+           {"SISO.icgc_inst"}
+           sg_shell> current_instance .
+           {"SISO.icgc_inst"}
+           sg_shell> get_cells
+           {"SISO.icgc_inst.and_inst_icgc", "SISO.icgc_inst.latch_inst_icgc"}
+
+SEE ALSO current_design(1), get_cells(1)
+sg_shell 5.6                      2025-05-29               current_instance(1)

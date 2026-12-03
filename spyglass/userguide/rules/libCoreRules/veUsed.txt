@@ -1,0 +1,156 @@
+    
+C-PRIMITIVE NAME     :  veUsed
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General purpose function for checking usage of
+                        assorted objects.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  usage of signal variable
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks for usage of assorted objects.
+    For example, it can be used to check if a  signal is never read,
+    or never written. The global variable $fail_reason can be set to
+    a string value to indicate the reason for a mismatch. This reason
+    will be passed as the second message arg. However, this primitive
+    doesn't support memory elements and vectors. For all such cases
+    use C-PRIMITIVE veLintUnused.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        <perl-fn> <type> [-ignoremoduleport] [1/0]
+      
+    Argument Description:
+        <perl-fn>   : A user-defined Perl callback. Name of perl call-back
+                      sub-routine. (see section 'PERL CALLBACK SUBROUTINE 
+                      CUSTOMIZATION' for more detail)
+        
+        <type> : A list of any of the following names:
+            signal 
+                call the perl function on all signals, with args: 
+                name of signal, "signal"/"supply", number of times signal
+                is read, number of times signal is written. Signal type will 
+                be "supply" if it is a supply net otherwise type will be 
+                "signal". Signal refers to all non-port nets.    
+            task   
+                call the perl function on all tasks, with args: name of task,
+                "task",number of times task is used.
+            function 
+                call the perl function on all functions, with args: name of
+                function, "function", number of times function is used
+            param 
+                call the perl function on all parameters, with args: name of 
+                parameter,"param", number of times parameter is read
+            var 
+                call the perl function on all variables, with args: name of 
+                variable, "var"/"supply", number of times variable is read, 
+                number of times variable is written. Variable type will be 
+                "supply" if it is a supply net otherwise type will be "var".
+            arg 
+                call the perl function on each task/function argument with
+                args: name of argument, "arg", number of times the argument
+                is read, number of times the argument is written. Arg will
+                include all signals and variables defined inside a module.    
+            input 
+                call the perl function on all inputs, with args: name of 
+                inputs, "input"/"supply", number of times input is read,
+                number of times input is written. Input type will be
+                "supply" if it is a supply net otherwise type will be 
+                "input".
+            output 
+                call the perl function on all outputs, with args: name
+                of outputs,"output"/"supply", number of times output is
+                read, number of times output is written. Output type will
+                be "supply" if it is a supply net otherwise type will be
+                "output".
+            inout 
+                call the perl function on all inout, with args: name of 
+                inout, "inout"/"supply", number of times inout is read, 
+                number of times inout is written. Inout type will be "supply"
+                if it is a supply net otherwise type will be "inout".
+            library 
+                It detects any unused file.
+            generatefor    
+                Used in stdc to traverse initial, step & cond expressions
+                of generatefor & for statements.
+                
+               
+        -ignoremoduleport 
+            is an optional argument which can be provided as the last 
+            argument. By default, veUsed assumes that all input and 
+            inout ports of a module are written atleast once. Similarly,
+            all output and inout ports are read atleast once.
+            To nullify this assumption you can specify this flag. 
+            With this option, this rule would also ignore scanchain constraint when 
+            top-level ports are specified as scan ports and are not used in 
+            the design.
+            With this option, this rule now also ignore testmode constraint when 
+            top-level ports are specified and not used by the design.
+
+            [1/0]
+            is an optional argument which can be provided as the last argument.
+            With this option, this rule would ignore scanchain constraint when
+            top-level ports are specified as scan ports or test mode in sgdc file 
+            and are not used in the design.
+            With this option, this rule also ignore testmode constraint when
+            top-level ports are specified and not used by the design.
+
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Arguments passed to perl callback:
+    i    Name of the object
+    ii   Type of the object
+    iii  Number of times the object is read
+    iv   Number of times the object is written
+
+    The Perl function should return 0 for violation case, 1 for no
+    violation.
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the violating object
+    (%s) Value of $fail_reason, if set
+ 
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the place the object is declared
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check whether a task or
+        procedure declared is used or not
+        
+        sub sub_not_used {
+            my $name = shift;
+            my $type = shift;
+            my $nread = shift;
+            my $nwrite = shift;
+            return 0 if ($nread==0 && $nwrite==0);
+            return 1;
+        }
+
+        $msg = "Task '%s' declared but not used";
+        spyRegisterRule(
+                "Verilog", "tasknotused", "", 
+                "", "veUsed", "Warning",
+                $msg, 2, "sub_not_used task", 1);
+
+    2.  Refer Atrenta Policy : lint, rule W191
+
+
+REVISION HISTORY :
+    Jan-24-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+    Feb-27-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Enhanced so that it can detect feed through
+                

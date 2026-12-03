@@ -1,0 +1,32 @@
+show_domain_in_matrix_visg_shell options documentshow_domain_in_matrix_view(1)
+
+
+
+NAME
+       show_domain_in_matrix_view    -    This parameter is used to make the
+       domain matrix spreadsheet symetrical.
+
+TYPE
+       SGCL_STR
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option show_domain_in_matrix_view yes
+
+DESCRIPTION
+       Domain_Matrix01 rule dumps domain matrix spreadsheet to show the clocks
+       relationship and the inferred domain depending upon the mode specified
+       in 'sdc_domain_mode' parameter.  In the domain matrix,  where both rows
+       and columns represent clocks, by default, clock domains are shown only
+       on column's side.  This parameter is used to make it symetrical where
+       clock domain will also be shown in second row for each clock shown in
+       first row.
+
+SEE ALSO
+       sdc_generated_clocks.dat
+
+
+
+sg_shell 5.6                      2025-05-29     show_domain_in_matrix_view(1)

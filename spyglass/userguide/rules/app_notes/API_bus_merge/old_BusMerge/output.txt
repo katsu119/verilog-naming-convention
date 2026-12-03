@@ -1,0 +1,254 @@
+################################################################################
+# Following is the SpyGlass output for the example container in the current
+# directory. The lines starting with ">>>>" are annotations, and not the
+# spyglass output.
+################################################################################
+SpyGlass(R) Predictive Analyzer - Version 3.8.3
+Last compiled on Jan 30 2007
+
+All Rights Reserved. Use, disclosure or duplication
+without prior written permission of Atrenta Inc. is prohibited.
+Technical support: email support@atrenta.com.
+
+RULE-CHECKING IN VERILOG MODE
+Loading spyglass (3.8.3)
+Checking Rule checkDupCell (Rule 1 of total 178) .... done (Time = 0s)
+Checking Rule ZeroSizeFile (Rule 2 of total 178) .... done (Time = 0s)
+Checking Rule PrecompileLibCheck01 (Rule 3 of total 178) .... done (Time = 0s)
+Checking Rule PrecompileLibCheck02 (Rule 4 of total 178) .... done (Time = 0s)
+Checking Rule PrecompileLibCheck03 (Rule 5 of total 178) .... done (Time = 0s)
+Checking Rule PrecompileLibCheck04 (Rule 6 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_asyncdisable01 (Rule 7 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_asyncdisable02 (Rule 8 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_assume_path01 (Rule 9 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_assume_path02 (Rule 10 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_assume_path03 (Rule 11 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_assume_path04 (Rule 12 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_balancedClock01 (Rule 13 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_blackBox01 (Rule 14 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_bypass01 (Rule 15 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clock01 (Rule 16 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clock02 (Rule 17 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clock03 (Rule 18 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clock04 (Rule 19 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clock05 (Rule 20 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clock07 (Rule 21 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clock08 (Rule 22 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clock09 (Rule 23 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clock_pin01 (Rule 24 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clock_pin02 (Rule 25 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_define_tag01 (Rule 26 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_force_ta01 (Rule 27 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_force_ta02 (Rule 28 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_force_ta03 (Rule 29 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_force_ta04 (Rule 30 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_force_ta05 (Rule 31 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_initForBist01 (Rule 32 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_initForBist02 (Rule 33 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_keeper01 (Rule 34 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_keeper02 (Rule 35 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_keeper03 (Rule 36 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memorytype01 (Rule 37 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memoryforce01 (Rule 38 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memoryforce02 (Rule 39 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memoryreadpin01 (Rule 40 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memoryreadpin02 (Rule 41 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memoryreadpin03 (Rule 42 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memorywritedisable01 (Rule 43 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memorywritedisable02 (Rule 44 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memorywritepin01 (Rule 45 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memorywritepin02 (Rule 46 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memorywritepin04 (Rule 47 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memorywritepin03 (Rule 48 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memory3s01 (Rule 49 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memory3s02 (Rule 50 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_memory3s03 (Rule 51 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_moduleByPass01 (Rule 52 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_moduleByPass02 (Rule 53 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_moduleByPass03 (Rule 54 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_moduleByPass04 (Rule 55 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_moduleByPass05 (Rule 56 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_nofault01 (Rule 57 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_noScan01 (Rule 58 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_noScan02 (Rule 59 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scan01 (Rule 60 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scan02 (Rule 61 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_pullDown01 (Rule 62 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_pullDown02 (Rule 63 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_pullDown03 (Rule 64 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_pullUp01 (Rule 65 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_pullUp02 (Rule 66 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_pullUp03 (Rule 67 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_allowedPath01 (Rule 68 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_allowedPath02 (Rule 69 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_allowedPath03 (Rule 70 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_require_path01 (Rule 71 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_require_path02 (Rule 72 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_require_path03 (Rule 73 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_require_value01 (Rule 74 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_require_value02 (Rule 75 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_require_value03 (Rule 76 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_reset01 (Rule 77 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_reset02 (Rule 78 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_reset03 (Rule 79 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_reset04 (Rule 80 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_reset_pin01 (Rule 81 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_reset_pin02 (Rule 82 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanchain01 (Rule 83 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanchain02 (Rule 84 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanenable01 (Rule 85 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanin01 (Rule 86 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanin02 (Rule 87 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanin03 (Rule 88 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanin04 (Rule 89 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanout01 (Rule 90 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanout02 (Rule 91 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanout03 (Rule 92 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanout04 (Rule 93 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanratio01 (Rule 94 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanwrap01 (Rule 95 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanwrap03 (Rule 96 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_scanwrap02 (Rule 97 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_set01 (Rule 98 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_set02 (Rule 99 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_set_pin01 (Rule 100 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_set_pin02 (Rule 101 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_shiftmode01 (Rule 102 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_shiftmode02 (Rule 103 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_shiftmode03 (Rule 104 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_shiftmode04 (Rule 105 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_testmode01 (Rule 106 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_testmode03 (Rule 107 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_testpoint01 (Rule 108 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_testpoint02 (Rule 109 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_testpoint03 (Rule 110 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_set_case_analysis01 (Rule 111 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_block01 (Rule 112 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_syncclock01 (Rule 113 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_syncclock02 (Rule 114 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clockgating01 (Rule 115 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clockgating02 (Rule 116 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_clockgating03 (Rule 117 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_domain_override01 (Rule 118 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_domain_override02 (Rule 119 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_domain_override03 (Rule 120 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_domain_override04 (Rule 121 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_define_rule_group01 (Rule 122 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_define_rule_group03 (Rule 123 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_voltagedomain01 (Rule 124 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_voltagedomain02 (Rule 125 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_voltagedomain03 (Rule 126 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_voltagedomain04 (Rule 127 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_voltagedomain05 (Rule 128 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_voltagedomain06 (Rule 129 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_voltagedomain07 (Rule 130 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_voltagedomain08 (Rule 131 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_powerdomainoutputs01 (Rule 132 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_powerdomainoutputs02 (Rule 133 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_powerswitch01 (Rule 134 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_supply01 (Rule 135 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive01 (Rule 136 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive02 (Rule 137 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive03 (Rule 138 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive04 (Rule 139 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive05 (Rule 140 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive06 (Rule 141 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive07 (Rule 142 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive08 (Rule 143 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive09 (Rule 144 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive10 (Rule 145 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive11 (Rule 146 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive12 (Rule 147 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive13 (Rule 148 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive21 (Rule 149 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive22 (Rule 150 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive30 (Rule 151 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive32 (Rule 152 of total 178) .... done (Time = 0s)
+Checking Rule TargetLibraryCheck (Rule 153 of total 178) .... done (Time = 0s)
+INFO: Higher Capacity Mode enabled
+Checking Rule ReportStopSummary (Rule 154 of total 178) .... done (Time = 0s)
+ Analyzing source file "test.v" ....
+ Elaborating Top Verilog Design Unit 'top' ..... done
+ Generating SGDC file "z/spyglass_spysch/constraint/pragma2Constraint.sgdc" from pragmas in HDL source files ....
+ Reading SGDC file "z/spyglass_spysch/constraint/pragma2Constraint.sgdc" ...
+Checking Rule DetectTopDesignUnits (Rule 155 of total 178)
+ Detected 1 top level design units:
+     top
+ .... done (Time = 0s)
+Performing semantic checks on SGDC contents
+..... SGDC semantic checks completed.
+Checking Rule DetectBlackBoxes (Rule 156 of total 178) .... done (Time = 0s)
+Checking Rule DetectLibInstances (Rule 157 of total 178) .... done (Time = 0s)
+Checking Rule RtlDesignInfo (Rule 158 of total 178) .... done (Time = 0s)
+Checking Rule ReportUDP_01 (Rule 159 of total 178) .... done (Time = 0s)
+Checking Rule ReportUDP_02 (Rule 160 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive23 (Rule 161 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive26 (Rule 162 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive27 (Rule 163 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive29 (Rule 164 of total 178) .... done (Time = 0s)
+ Synthesizing module: top (elaborated name: top) ... (Module 1 of total 1)  done 
+ Synthesis completed.
+Checking Rule InferBlackBox (Rule 165 of total 178) .... done (Time = 0s)
+Checking Rule ReportUnsynthesizedDU (Rule 166 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive24 (Rule 167 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive25 (Rule 168 of total 178) .... done (Time = 0s)
+Checking Rule SGDC_waive31 (Rule 169 of total 178) .... done (Time = 0s)
+Checking Rule ReportSglibSummary (Rule 170 of total 178) .... done (Time = 0s)
+ Flattening top ....
+ Flattening completed
+Checking Rule InfoFF (Rule 171 of total 178) .... done (Time = 0s)
+Checking Rule BusMergedInfoFF (Rule 172 of total 178) .... done (Time = 0s)
+
+
+SpyGlass Rule Checking Complete.
+
+-------------------------------------------------------------------------
+Results Summary:
+-------------------------------------------------------------------------
+   14 INFO Severity Messages
+              1 SpyGlass Info
+                    1 DetectTopDesignUnits message(s)
+             13 'old_BusMerge' [Info]
+
+  Total Number of Generated Messages     :        14
+  Number of Reported Messages            :        14
+
+Note: 1. For Rule messages:              Count 'Policy' [Severity Label]
+      2. For SpyGlass messages:          Count SpyGlass Message-Type
+      3. For High-Profile Rule messages: Count RuleName message(s)
+-------------------------------------------------------------------------
+
+
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+MORESIMPLE REPORT:
+############### NON-BUILTIN ###############
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Rule                 Alias                Severity File   Line Wt Message
+=======================================================================================================
+DetectTopDesignUnits DetectTopDesignUnits Info     test.v 6    2  Module top is a top level design unit
+
+>>>>>>>> Violations of BusMergedInfoFF rule:  Count = 5
+>>>>>>>> ----------------------------------------------
+>>>>>>>>   Note that:
+>>>>>>>>   1) q[0] and q[1:2] was not merged because the tag name (clock net
+>>>>>>>>      name) was different for them (clk1 and  clk2 respectively)
+>>>>>>>>   2) count_0 and count_1 was not merged as they are scalar nets,
+>>>>>>>>      though they have a common prefix in their base name.
+>>>>>>>>
+BusMergedInfoFF                           Info     test.v 20   10 Inferred flop for signal 'count_0' with clock signal 'clk1'
+BusMergedInfoFF                           Info     test.v 28   10 Inferred flop for signal 'count_1' with clock signal 'clk1'
+BusMergedInfoFF                           Info     test.v 34   10 Inferred flop for signal 'q[0]' with clock signal 'clk1'
+BusMergedInfoFF                           Info     test.v 43   10 Inferred flop for signal 'q[1:2]' with clock signal 'clk2'
+BusMergedInfoFF                           Info     test.v 54   10 Inferred flop for signal 'q[5:7]' with clock signal 'clk2'
+
+>>>>>>>> Violations of InfoFF rule:  Count = 8
+>>>>>>>> --------------------------------------
+InfoFF                                    Info     test.v 20   10 Inferred flop for signal 'count_0' with clock signal 'clk1'
+InfoFF                                    Info     test.v 28   10 Inferred flop for signal 'count_1' with clock signal 'clk1'
+InfoFF                                    Info     test.v 34   10 Inferred flop for signal 'q[0]' with clock signal 'clk1'
+InfoFF                                    Info     test.v 43   10 Inferred flop for signal 'q[1]' with clock signal 'clk2'
+InfoFF                                    Info     test.v 43   10 Inferred flop for signal 'q[2]' with clock signal 'clk2'
+InfoFF                                    Info     test.v 54   10 Inferred flop for signal 'q[5]' with clock signal 'clk2'
+InfoFF                                    Info     test.v 54   10 Inferred flop for signal 'q[6]' with clock signal 'clk2'
+InfoFF                                    Info     test.v 54   10 Inferred flop for signal 'q[7]' with clock signal 'clk2'
++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

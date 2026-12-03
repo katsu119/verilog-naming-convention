@@ -1,0 +1,44 @@
+auto_save(1)            sg_shell options documentation            auto_save(1)
+
+
+
+NAME
+       auto_save    -    Enables save of design query data as part of run_goal
+       command
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option auto_save [yes|no]
+
+DESCRIPTION
+       This option is used to enable save of design query data as part of
+       'run_goal', 'current_goal', 'close_project' and 'exit' commands.
+
+       The saved data can then be queried in a different/same session if user
+       comes back to the same goal again. This option is disabled by default,
+       and design query data is not saved in any of the above commands. User
+       needs to enable this option to save design query data as part of these
+       commands.
+
+       Apart from using this option, there is another way to save design query
+       data for a specific goal. User can specify 'save_goal' command to save
+       this data for the currently active goal. However, it is recommended
+       that you set this option for design query data to be available on
+       coming back to an earlier analyzed goal in the same or different
+       session.
+
+       If this option is enabled, then besides saving the design query data,
+       project file is also saved at part of 'close_project' and 'exit'
+       commands.
+
+SEE ALSO
+       auto_restore(1), save_goal(1), restore_goal(1), run_goal(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      auto_save(1)

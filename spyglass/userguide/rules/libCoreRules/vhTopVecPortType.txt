@@ -1,0 +1,56 @@
+C-PRIMITIVE NAME     :  vhTopVecPortType
+ 
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL
+ 
+PURPOSE              :  Report violation, if vector port at top level is not of
+                        type or subtype std_logic_vector
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+ 
+SEARCH KEYWORD LIST  :  vector top level port, std_logic_vector
+ 
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive flags a violation if the vector port at top level is not
+    a type or subtype of std_logic_vector. The top level can be specified 
+    using the spyglass command line option -top.
+ 
+C-PRIMITIVE ARGUMENTS :
+    None
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the Port
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the port was defined
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check top level vector  ports which are 
+        not type or subtype of std_logic_vector.
+        $msg = "Top level vector port %s is not type or subtype of std_logic_vector";
+        spyRegisterRule(
+              "vhdl", "TopVecPortType", "",
+              "","vhTopVecPortType",
+              "Guideline", $msg, 10, "", 1);
+
+        The following VHDL code will give violation in this case:
+        entity andgate is
+           port(a,b : in bit_vector(1 to 3);                --violation
+                c :out bit);
+        end andgate;
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

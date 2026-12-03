@@ -1,0 +1,42 @@
+define_sl_module(1)     sg_shell commands documentation    define_sl_module(1)
+
+
+
+NAME
+       define_sl_module
+           specifies define_sl_module constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         Using this constraint user can replace a function call in a module with
+         another module. The information about which module, how the module ports
+         map with the function parameter, and the generic values is provided using
+         SGDC command. Please note that information provided through this SGDC
+         command is NOT instantiation specific. It is generic. Instantiation
+         specific information, namely the new instance's name, is provided in the
+         RTL itself.
+
+         Example: define_sl_module -func func_Call  -rtl WORK.replace.struct  \
+                -portmap replaceY:funcY replaceX:funcX replaceQ:FUNC_RETURN \
+                -genericmap replaceGen:width(funcX)-1
+         Where:
+         The -portmap clause tells the following:
+         replaceY maps to the actual whose formal is funcY in the function-call
+         replaceX maps to the actual whose formal is funcX in the function-call
+         replaceQ maps to the target of the function call (that is the LHS).
+
+         The -generic map tells SpyGlass the following:
+         The generic value to be passed when instantiating the replacement module
+         is 1 less than the width of actual whose formal is funcX. Note: This
+         expression can be more complex. It could be, say, width(funcX)+width(Y)-34.
+         But if this expression evaluates to less than the width of the
+         function-parameter, then there would elaboration errors.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29               define_sl_module(1)

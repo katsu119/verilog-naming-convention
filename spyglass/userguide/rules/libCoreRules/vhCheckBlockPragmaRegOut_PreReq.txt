@@ -1,0 +1,55 @@
+
+C-PRIMITIVE NAME     :  vhCheckBlockPragmaRegOut_PreReq
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  This primitive is pre-requisite required to extract 
+                        block pragmas specified in the modules. 
+                       
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  pre-requisite for vsRegOutputs, extract block pragma
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This primitive is pre-requisite that is required to extract block pragmas 
+    specified in the modules. This is used by vsRegOutputs primitive. For more 
+    details about vsRegOutputs refer to the SPYDOC of vsRegOutputs. 
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None  
+
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    Not Applicable
+ 
+OUTPUT MESSAGE LOCATION:
+    Not Applicable
+    
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to register a rule using this primitive
+        spyRegisterRule(
+                "Verilog+Vhdl", "Prereqs_RegOutputs", "", 
+                "", "vhCheckBlockPragmaRegOut_PreReq", "Data", 
+                "", 10, "", 2); 
+        
+    2.  Refer Atrenta Policy : openmore, rule Prereqs_RegOutputs
+
+REVISION HISTORY :
+    Jan-24-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft

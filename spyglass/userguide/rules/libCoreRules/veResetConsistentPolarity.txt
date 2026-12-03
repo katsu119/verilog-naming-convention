@@ -1,0 +1,57 @@
+
+C-PRIMITIVE NAME     :  veResetConsistentPolarity
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is vnOneResetModule
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks that polarity of reset is consistent in a module
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive checks the polarity of all resets used in a module. It 
+    flags violation for cases where the same signal is used as reset with 
+    different polarities in a module.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+
+    Argument Description:
+        None
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the reset being used with different polarites
+
+
+OUTPUT MESSAGE LOCATION :
+    At the line where the second polarity is detected
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check for the usage of both polarites
+        of a reset in a module.
+        $msg = "Reset '%s' used with a different polarity in same module";
+        spyRegisterRule(
+            "Verilog", "checkResPolarity", "",
+            "veResetConsistentPolarityInit", "veResetConsistentPolarity",
+            "Guideline",$msg, 2, "", 1);
+
+REVISION HISTORY :
+    Jan-22-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

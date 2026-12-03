@@ -1,0 +1,26 @@
+treat_import_as_ip_blocksg_shell options documentattreat_import_as_ip_block(1)
+
+
+
+NAME
+       turbo    -    treat_import_as_ip_block option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option treat_import_as_ip_block yes
+
+DESCRIPTION
+       Perform contraint scoping without black boxing when specified with
+       "sgdc -import <blk> <blk.sgdc> -instance_list <inst_list>
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29       treat_import_as_ip_block(1)

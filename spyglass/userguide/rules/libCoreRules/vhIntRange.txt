@@ -1,0 +1,60 @@
+  
+C-PRIMITIVE NAME     :  vhIntRange
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive check range for integer and real numbers 
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  integer range 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks all the signal, variables or subtype which
+    is of integer type. If any of signals , variables or subtype of integer type
+    does not have range , it flags violation.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None
+      
+    Argument Description:
+       Not applicable 
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Type of the object: "Signal", "Variable" or "Subtype"
+    (%s) Object's base type name
+
+OUTPUT MESSAGE LOCATION:
+    Line on which number is declared.
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.This example illustrates how to check whether integer or real number has 
+      range or not .
+
+         $msg = " %s %s does not have range";
+         spyRegisterRule(
+                 "vhdl", "IntRange", "",  "", "vhIntRange",
+                 "Guideline", $msg, 2, "", 1);
+
+      The following VHDL code will give violation in this case:
+              
+           signal sig:integer ;
+
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

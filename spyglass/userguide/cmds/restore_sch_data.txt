@@ -1,0 +1,25 @@
+restore_sch_data(1)     sg_shell options documentation     restore_sch_data(1)
+
+
+
+NAME
+       restore_sch_data    -    restore_sch_data option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option restore_sch_data 1
+
+DESCRIPTION
+       Enable restore schematic data
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29               restore_sch_data(1)

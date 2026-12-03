@@ -1,0 +1,140 @@
+get_message_arg(1)      sg_shell commands documentation     get_message_arg(1)
+
+
+
+NAME
+       get_message_arg
+             creates a list of message arguments for a message object(s)
+       collection
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_message_arg  [-label <arg_label>] [-as_object] < objects >
+
+   Invocations
+           get_message_arg command can be used in the following three ways:
+
+           1. get_message_arg < objects >
+
+              o Shows a list of message arguments in input message collection object
+              o Returns string list of message arguments in input message collection object
+
+           2. get_message_arg < objects > -label <arg_label>
+
+              o Shows a message argument string corresponding to message argument label of the message collection object
+              o Returns string of the  message argument corresponding to message argument label of the message collection object
+
+           3. get_message_arg < objects > -label <arg_label> -as_object
+
+              o Shows nothing
+              o Returns a collection of design object referred by message argument label of the message collection object
+
+   Return Values
+           Invocation #1                        returns string list of message arguments
+           Invocation #2                        returns string of message argument for the message argument label
+           Invocation #3                        returns collection of design object referred by the message argument label
+
+DESCRIPTION
+       The "get_message_arg" command returns list of message arguments for a
+       message object(s) collection.
+
+       Following inputs can be provided to this command
+
+       1.  < objects > Input collection of message object(s) retuned by
+           get_messages command.
+
+       2.  < -label arg_label > Message argument's label(logical name) for
+           which message argument is being queried.
+
+       3.  < -as_object > Specify to get collection of design object
+           corresponding to a message argument label (which refers some design
+           object of the current design).
+               NOTE: -label <arg_label> command argument is mandatory to be
+           specified with this argument.
+
+EXAMPLES
+           ## set rule_col [get_rules <RULE NAMES> ]
+           sg_shell> set rule_col [get_rules Ar_syncrst_setupcheck01]
+           sg_shell> set msg_col [get_messages -of_rule $rule_col ]
+
+           sg_shell> foreach_in_collection m $msg_col {
+
+               #Print static string of the flagged message
+               #NOTICE: the message argument position should not refer logical labels
+               puts "================ message static parts =================="
+               puts [ get_attribute $m static_message ]
+
+               #Now Print the exact violation message of this msg collection object
+               puts "================ rule messages =================="
+               puts [ get_attribute $m msg ]
+
+               #Check if a rule message has logical labels associated?
+               puts "================ has message labels =================="
+               puts [ get_attribute $m has_arglabels ]
+               if { [get_attribute $m has_arglabels ] } {
+
+                   puts "================ get message All labels =================="
+                   puts [ get_message_labels $m ]
+                   set myLabels [ get_message_labels $m ]
+
+                   puts "================ get_message_arg All arguments =================="
+                   puts [ get_message_arg $m ]
+
+                   #Iterate over various labels
+                   foreach mylabel "$myLabels" {
+                       puts "================ get_message_arg =================="
+                       #Get string values of the message argument corresponding to a label
+                       puts "with mylabel: $mylabel :  [ get_message_arg $m -label $mylabel ]"
+
+                       #Get design object corresponding to a label
+                       set obj [ get_message_arg $m -label $mylabel -as_object ]
+                       if {[sizeof_collection $obj] != 0} {
+                           #Yeah! we have design object.. so we can run any design query command
+                           #on this object now!!
+                           puts "Full Name of Obj with label <$mylabel>:  [ get_attribute $obj full_name ] "
+                           #lets try to print object_type of the object ..
+                           puts "Type of object found with label <$mylabel>:  [ get_attribute $obj object_class ] "
+                       } else {
+                           puts "Info: Design object not found or argument is of string type."
+                       }
+                   }
+               } else {
+                   puts "No labels associated with the message"
+               }
+           }
+
+           ================ message static parts ==================
+           {At deassertion of synchronous reset '<RESET>','<TYPE>' pin of '<FLOP>' is held constant at '<BIT_VAL>'}
+           ================ rule messages ==================
+           {At deassertion of synchronous reset 'top.inst1.rst1','data' pin of 'top.q2' is held constant at '0'}
+           ================ has message labels ==================
+           true
+           ================ get message All labels ==================
+           RESET TYPE FLOP BIT_VAL
+           ================ get_message_arg All arguments ==================
+           top.inst1.rst1 data top.q2 0
+           ================ get_message_arg ==================
+           with mylabel: RESET :  top.inst1.rst1
+           Full Name of Obj with label <RESET>:  top.r1
+           Type of object found with label <RESET>:  flat_net
+           ================ get_message_arg ==================
+           with mylabel: TYPE :  data
+           get_message_arg: error: object not found for label 'TYPE'!
+           Info: Design object not found or argument is of string type.
+           ================ get_message_arg ==================
+           with mylabel: FLOP :  top.q2
+           Full Name of Obj with label <FLOP>:  top.q2
+           Type of object found with label <FLOP>:  flat_net
+           ================ get_message_arg ==================
+           with mylabel: BIT_VAL :  0
+           get_message_arg: error: object not found for label 'BIT_VAL'!
+           Info: Design object not found or argument is of string type.
+
+SEE ALSO
+       get_messages(1), get_message_labels(1), get_attribute(1)
+
+
+
+sg_shell 5.6                      2025-05-29                get_message_arg(1)

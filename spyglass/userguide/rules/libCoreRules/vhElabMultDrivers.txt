@@ -1,0 +1,66 @@
+
+C-PRIMITIVE NAME     :  vhElabMultDrivers
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This function reports violation, if a Non-resolved 
+                        signal is driven by multiple sources.
+
+DESIGN VIEW          :  ELABDU (elaborated RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  multiple driver
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    Sources which drive the signal may be either driver or one of the  
+    OUT, INOUT, LINKAGE and BUFFER port of the component instance and  
+    of the block statement. Drivers can be associated with Signal      
+    Assignment Statement with or without project waveform. And, can be 
+    in Conditional or Select Signal Assignment statements.             
+    All of the rule checking is done over the Elaborated design.       
+    A signal is to be said multiply driven if more than one concurrent 
+    statements(Process, Instance, Conditional and Select Signal Assign 
+    statements etc.) contains signal transform for the same signal.
+    Multi dimensional arrays are not being handled as of now. 
+    Records are also handled and considered as SCALAR types
+
+C-PRIMITIVE ARGUMENTS:
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not applicable
+        
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the Target Signal 
+    (%s) Hierarchical path of the target signal 
+
+OUTPUT MESSAGE LOCATION:
+    At the place where the signal is driven by other than first source.
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check if a Non-resolved signal is 
+        driven by multiple sources. 
+
+        $msg = "Non-resolved signal '%s' has multiple drivers [Hierarchy: %s]";
+        spyRegisterRule(
+                "vhdl", "W259", "", "", "vhElabMultDrivers", "Warning",
+                $msg, 10, "", 1);
+
+    2. Refer Atrenta Policy : lint, rule W259 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

@@ -1,0 +1,31 @@
+sdc2sgdc(1)             sg_shell options documentation             sdc2sgdc(1)
+
+
+
+NAME
+       sdc2sgdc    -    Enables SDC-to-SGDC feature
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option sdc2sgdc 1
+
+       sg_shell> set_goal_option sdc2sgdc 1
+
+DESCRIPTION
+       This option enables SDC-to-SGDC feature
+
+       By enabling this feature, user can translate the SDC commands and
+       generate the corresponding SpyGlass Design Constraints commands,which
+       are then used by SpyGlass in the same run.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                       sdc2sgdc(1)

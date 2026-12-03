@@ -1,0 +1,89 @@
+get_parameter(1)        sg_shell commands documentation       get_parameter(1)
+
+
+
+NAME
+       get_parameter
+           Used for getting rule parameter value
+
+SCOPE
+       METHODOLOGY, GOAL
+
+USAGE
+       get_parameter <param_name>
+
+SYNOPSIS
+   Mutually Exclusive Invocations
+           get_parameter command can be used in the following two ways:
+
+           1. get_parameter
+
+              o Returns list of option/(value/default-value) pairs
+
+           2. get_parameter  <param_name>
+
+              o Returns value set for the <param_name> specified.
+
+
+           <param_name>                         string specifying parameter whose value is to be fetched
+
+   Return Values
+           Invocation #1                        returns list of option/(value/default-value) pairs
+           Invocation #2                        returns value set for the <param_name> specified
+
+DESCRIPTION
+       The "get_parameter" command is used to get a parameter value in current
+       scope (methodology or goal). "get_parameter" in methodology scope
+       returns parameter value as applicable to all goals of the methodology,
+       while in goal scope it returns parameter value as applicable to current
+       goal. If a parameter is not set in current goal, it's value is
+       inherited from methodology scope. If param_name is not given
+       get_parameter will returns value for all the parameters applicable in
+       current scope.
+
+       In case the parameter value is not set by using "set_parameter"
+       command, it would return the default value, if present, for the
+       parameter specified. If there is no default, then nothing is printed on
+       the screen, and control comes back to sg_shell prompt. The same happens
+       if wrong <param_name> is specified in methodology scope, as when in
+       methodology scope, no sanity check is done on <param_name>. However,
+       user is appropriately informed when an unregistered or obsolete
+       parameter is specified after selecting a goal.
+
+EXAMPLES
+           sg_shell> new_project new
+
+           sg_shell> current_methodology $::env(SPYGLASS_HOME)/GuideWare/New_RTL
+           sg_shell> set_parameter clock_reduce_pessimism mux_sel
+           sg_shell> get_parameter clock_reduce_pessimism
+           mux_sel
+
+           sg_shell> current_goal initial_rtl/cdc_exhaustive/cdc_verif_base_strict
+           sg_shell> get_parameter clock_reduce_pessimism    # inherits settings from the methodology scope
+           mux_sel
+           sg_shell> set_parameter clock_reduce_pessimism latch_en
+           sg_shell> get_parameter clock_reduce_pessimism
+           latch_en
+
+           sg_shell> current_goal none
+           sg_shell> get_parameter clock_reduce_pessimism    # value in methodology scope
+           mux_sel
+
+           sg_shell> current_goal initial_rtl/cdc_exhaustive/cdc_verif_base_strict
+           sg_shell> get_parameter clock_reduce_pessimism
+           latch_en
+           sg_shell> set_parameter clock_reduce_pessimism -default   # default setting as part of goal, which
+                                                                     # is "all" for clock_reduce_pessimism
+           sg_shell> get_parameter clock_reduce_pessimism
+           all
+
+           sg_shell> current_goal none
+           sg_shell> get_parameter clock_reduce_pessimism    # value in methodology scope
+           mux_sel
+
+SEE ALSO
+       set_parameter(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  get_parameter(1)

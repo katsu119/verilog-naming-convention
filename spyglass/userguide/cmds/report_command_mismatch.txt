@@ -1,0 +1,26 @@
+report_command_mismatch(sg_shell options documentatireport_command_mismatch(1)
+
+
+
+NAME
+       report_command_mismatch    -    Enables reporting of mismatched
+       commands.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option report_command_mismatch 1
+
+DESCRIPTION
+       This option enables the reporting of mismatch commands.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29        report_command_mismatch(1)

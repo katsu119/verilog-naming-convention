@@ -1,0 +1,25 @@
+scanenable(1)           sg_shell commands documentation          scanenable(1)
+
+
+
+NAME
+       scanenable
+           specifies scanenable constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         This constraint is used by LV policy to declare the scanenable signals.
+         This signal should not be connected to multiple clock domains that will
+         be operated at different clock periods.
+
+         Used by : DedicatedScanEnable, Info_Scanenable
+         Syntax: scanenable -name <port-name>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     scanenable(1)

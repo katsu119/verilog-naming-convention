@@ -1,0 +1,25 @@
+dump_no_viol_in_abstractsg_shell options documentatdump_no_viol_in_abstract(1)
+
+
+
+NAME
+       dump_no_viol_in_abstract    -    for dumping the zero violations rule
+       also for abstract_block_violation constraint in abstract model.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+       dump_no_viol_in_abstract    -    for dumping the zero violations rule
+       also for abstract_block_violation constraint in abstract model.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29       dump_no_viol_in_abstract(1)

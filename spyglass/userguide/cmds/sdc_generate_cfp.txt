@@ -1,0 +1,28 @@
+sdc_generate_cfp(1)     sg_shell options documentation     sdc_generate_cfp(1)
+
+
+
+NAME
+       sdc_generate_cfp    -   used to infer cdc_false_path while doing
+       sdc2sgdc translation
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option sdc_generate_cfp yes
+
+       sg_shell> set_goal_option sdc_generate_cfp yes
+
+DESCRIPTION This option is used to infer cdc_false_path while doing sdc2sgdc
+       translation in case different frequencies are assigned to clocks but no
+       async relationship is given between them
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29               sdc_generate_cfp(1)

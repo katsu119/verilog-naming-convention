@@ -1,0 +1,25 @@
+handle_wildcard_import(1sg_shell options documentatiohandle_wildcard_import(1)
+
+
+
+NAME
+       handle_wildcard_import -  to enable wildcard support in sgdc -import
+       constraint.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+       handle_wildcard_import -  to enable wildcard support in sgdc -import
+       constraint.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         handle_wildcard_import(1)

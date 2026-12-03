@@ -1,0 +1,51 @@
+define_legal_input_valuesg_shell commands documentdefine_legal_input_values(1)
+
+
+
+NAME
+       define_legal_input_values
+           specifies define_legal_input_values constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       define_legal_input_values constraint is used to select the set of legal
+       input simulation values. If legal input values are specified for a set
+       of inputs, all input values, not specified for that set of inputs, are
+       considered illegal.
+
+Policy dft, dft_dsm
+   Syntax
+       The syntax of the define_legal_input_values constraint is as follows:
+           define_legal_input_values
+               -name  <node_names>
+               -value <values>
+
+   Arguments
+        -name <node_names>
+           Specifies the list of node names. The names may refer to internal
+           nodes or top-level ports.
+
+        -value <values>
+           Specifies the list of legal value combinations. It is the set of
+           valid simulation sequence.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> define_legal_input_values -name {{I1} {I2}} -values {{10} {01}}
+               In the above example, for nodes, I1 and I2, only the value combinations,
+               10 or 01, are allowed. All the values except 10 and 01 are considered
+               invalid.
+
+   Rules
+        The define_legal_input_values constraint is used by Async_06 of dft policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29      define_legal_input_values(1)

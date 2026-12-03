@@ -1,0 +1,41 @@
+switchoff_wrapper_instansg_shell commands documenswitchoff_wrapper_instance(1)
+
+
+
+NAME
+       switchoff_wrapper_instance
+           specifies switchoff_wrapper_instance constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       switchoff_wrapper_instance constraint is used to specify the switch-off
+       wrapper instances.  Full hierarchy should be given to specify the
+       instance name in '-name' argument.
+
+Policy
+       Low Power
+
+Syntax
+       switchoff_wrapper_instance -name <hier-list>
+
+Arguments
+       -name
+           Use this argument to specify a space separated list of hierarchical
+           references.
+
+Rules
+       LPSVM55
+
+Example
+       1)  The isolation_wrapper constraint can be used as follows:
+
+                   switchoff_wrapper_instance -name top.SOW1 top.SOW2
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29     switchoff_wrapper_instance(1)

@@ -1,0 +1,46 @@
+map_mbist(1)            sg_shell commands documentation           map_mbist(1)
+
+
+
+NAME
+       map_mbist
+           specifies map_mbist constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This constraint is used to specify a mapping between memories in the
+       design and memories inside the BISTTOPCELL. This constraint also
+       specifies a mapping between the bist controllers/engines in the
+       BISTTOPCELL and the new bist instances to be inserted in the design.
+
+Policy
+       MBIST-DFT
+
+Syntax
+       map_mbist -cell <cell_name>
+           -memory_map <path_in_topcell> <path_in_design>
+           -controller_map <path_in_topcell> <path_in_design>
+
+Arguments
+       -cell
+           This is mandatory and specifies the name of the BISTTOPCELL.
+
+       -memory_map
+           This is mandatory and specifies a mapping between memories in the
+           bisttopcell and memories in the design.
+
+       -controller_map
+           This is optional and specifies a mapping betwen controllers in the
+           bisttopcell and those in the design.
+
+Example
+       sg_shell> map_mbist -cell asm_32 -memory_map i1.C1 i2.C1
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                      map_mbist(1)

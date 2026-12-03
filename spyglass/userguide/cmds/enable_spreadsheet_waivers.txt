@@ -1,0 +1,33 @@
+enable_spreadsheet_waivesg_shell options documentenable_spreadsheet_waivers(1)
+
+
+
+NAME
+       enable_spreadsheet_waivers  - This global option enables spreadsheet
+       based waiver support
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option enable_spreadsheet_waivers 1
+
+       sg_shell> set_goal_option enable_spreadsheet_waivers 1
+
+DESCRIPTION
+       This global option enables spreadsheet based waiver support.
+
+       By enabling this option call backs registered with SPREADSHEETCALLBACK
+       key in spyRegisterRuleMessage are getting called. These callbacks are
+       getting called after the first batch run and after waiving messages in
+       spreadsheet in GUI.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29     enable_spreadsheet_waivers(1)

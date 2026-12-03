@@ -1,0 +1,38 @@
+check_celldefine(1)     sg_shell options documentation     check_celldefine(1)
+
+
+
+NAME
+       check_celldefine    -    Turns on the rule-checking on all the
+       'celldefine modules.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option check_celldefine yes
+
+       sg_shell> set_goal_option check_celldefine yes
+
+DESCRIPTION
+       This option is used to turn on the rule-checking on all the 'celldefine
+       modules.
+
+       By default, the Verilog 'celldefine modules are not checked by SpyGlass
+       as they are leaf-level library cells, and any independent checks (such
+       as style checks like indentation) on these cells are not desired by
+       most of the users. However, if you still want to check for such
+       modules, specify the check_celldefine option.
+
+       If you do not specify this option, SpyGlass flags a warning specifying
+       that rule-checking for 'celldefine modules is off.
+
+SEE ALSO
+       allow_celldefine_as_top
+
+
+
+sg_shell 5.6                      2025-05-29               check_celldefine(1)

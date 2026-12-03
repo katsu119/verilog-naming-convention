@@ -1,0 +1,59 @@
+index_collection(1)     sg_shell commands documentation    index_collection(1)
+
+
+
+NAME
+       index_collection
+           Used to extract a single object from a collection based on its
+       index.
+
+SCOPE
+       PROJECT
+
+USAGE
+       index_collection  <collection>  <index>
+
+DESCRIPTION
+       The "index_collection" command is used to extract a single object from
+       a collection based on its index. The index should be within the range
+       of 0 to '[sizeof_collection $collection] - 1'. Any index outside this
+       range will result in an error. The result on a successful execution of
+       this command is a new collection containing only the single object.
+
+       You can use the empty string ("") for the <"collection"> argument.
+       However, an empty string means an empty collection. So any index into
+       the empty collection is invalid. Therefore, using the index_collection
+       command with the empty string will always result in an error.
+
+       NOTE: The index_collection command presently does not employ a constant
+       time algorithm, hence this command should be used judiciously when
+       working with large indices.
+
+       Following inputs can be provided to this command
+
+       1. <collection>  Specifies the collection from which an object is to be
+          extracted.
+
+       2. <index>  Specifies the index of the collection. Allowed values are
+          integers from 0 to '[sizeof_collection $collection] - 1'.
+
+RETURN VALUE
+       Returns a single object collection containing the extracted object from
+       <collection> based on <index>. The base collection <collection> remains
+       unchanged. In case of an unsuccessful execution an error is returned
+       which can be trapped using the catch command.
+
+EXAMPLES
+           sg_shell> set or_cells [get_lib_cells mylib_20c.OR*]
+           {"mylib_20c.OR2", "mylib_20c.OR3", "mylib_20c.OR2P", "mylib_20c.OR3P", "mylib_20c.OR4", "mylib_20c.OR4P"}
+           sg_shell> index_collection $or_cells 2
+           {"mylib_20c.OR2P"}
+           sg_shell> index_collection "" 4
+           index_collection: error: Invalid index 4 for collection `'
+
+SEE ALSO
+       foreach_in_collection(1), sizeof_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29               index_collection(1)

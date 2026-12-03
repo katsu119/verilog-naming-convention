@@ -1,0 +1,66 @@
+
+C-PRIMITIVE NAME     :  vhNotReqSens_Init
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function to check if unnecessary signals are in the
+                        process sensitivity list.
+
+DESIGN VIEW          :  SETUP
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  overspecified sensitivity list 
+
+SPYGLASS CONSTRAINT INFORMATION:
+    None 
+
+DETAILED DESCRIPTION :  
+    This primitive flags a violation if a signal is included in the sensitivity
+    list but not read in the process. 
+    This error is potentially important in two ways:
+    (a) if the signal is really not required in the process, including it in
+        the sensitivity list unnecessarily slows simulation; however it will
+        not lead to functional errors.
+    (b) perhaps this signal should be read in the process and was accidentally
+        removed; this may signal a functional error.
+
+C-PRIMITIVE ARGUMENTS : 
+    None     
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) List of extra signals.
+
+OUTPUT MESSAGE LOCATION :
+    Line on which the process was used.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check signals in the process
+        sensitivity list.
+        
+        $NotReqSens_msg = "The %s '%s' (or some of its bits as specified in the sensitivity list) is/are not needed in the process sensitivity list";
+        spyRegisterRule(
+              "vhdl", "NotReqSens", "(OpenMORE 5.5.5.2)",
+              "", "vhLintArray", "Guideline", $NotReqSens_msg,
+              2, "all_bits sens_list; signal port ;
+              ; array scalar; read", 1);
+
+        The following VHDL code will give violation in this case:
+            P2: process(in1, in2)
+             begin
+              out1 = &in2;
+            end process 
+                           
+                               
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+  

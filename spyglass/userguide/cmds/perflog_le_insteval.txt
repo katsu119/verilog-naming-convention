@@ -1,0 +1,34 @@
+perflog_le_insteval(1)  sg_shell options documentation  perflog_le_insteval(1)
+
+
+
+NAME
+       perflog_le_insteval    -    generates perflog information for instance
+       evaluation during LE call
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option perflog_le_insteval yes
+
+DESCRIPTION
+       This option decompiles perflog data for instance evaluation during LE
+       call.  There are different instance evaluation APIs for LE engine based
+       on the instance type, and this option decompiles the total time taken
+       by all these instance evaluation APIs during a LE call.
+
+       This option is effective iff 'perflog_flat_engine' option is set. This
+       entry comes with "SG.LE.INSTEVAL". Please note that only the
+       incremental CPU time is tracked currently under this entry, and rest of
+       the data for this entry is not computed.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            perflog_le_insteval(1)

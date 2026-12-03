@@ -1,0 +1,37 @@
+enable_childarray(1)    sg_shell options documentation    enable_childarray(1)
+
+
+
+NAME
+       enable_childarray    -    force creation of array to store child
+       handles during flat engines execution
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option enable_childarray yes
+
+DESCRIPTION
+       During flat engines execution, child handles are stored either in
+       RBTree or Array.  RBTree is used either when 'enable_rbtree' option is
+       set, or number of .lib instances are below a threshold limit (currently
+       set as 20% of total instance count).
+
+       This option forces array to be used immaterial of whether
+       'enable_rbtree' is set or .lib instances are below the threshold limit.
+
+       Array lookup for child handles provides a faster lookup, but array
+       initialization (using memset) is slightly costly if .lib instances are
+       very few. In future, we can probably have this option ON by default,
+       after some bechmarking on RTL designs with very few .lib instances.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29              enable_childarray(1)

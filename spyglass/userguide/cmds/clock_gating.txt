@@ -1,0 +1,28 @@
+clock_gating(1)         sg_shell commands documentation        clock_gating(1)
+
+
+
+NAME
+       clock_gating
+           specifies clock_gating constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The clock_gating constraint is used to specify enabling condition for a
+         clock
+         specified in -name field. A primary pin as well as an internal pin can be
+         specified in -name field. The user can specify a single pin name or a
+         space-separated list of pin names for both -name and -pin fields.
+
+         Used by : All DFT Clock Rules
+         Example : clock_gating -name <clock name> -pin <pin-name> -value
+         <simulation pattern>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   clock_gating(1)

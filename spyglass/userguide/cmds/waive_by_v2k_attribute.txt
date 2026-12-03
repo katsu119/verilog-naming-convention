@@ -1,0 +1,25 @@
+waive_by_v2k_attribute(1sg_shell options documentatiowaive_by_v2k_attribute(1)
+
+
+
+NAME
+       waive_by_v2k_attribute    -    waive_by_v2k_attribute option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option waive_by_v2k_attribute 1
+
+DESCRIPTION
+       Enable V2K based attribute support to waive the violation
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         waive_by_v2k_attribute(1)

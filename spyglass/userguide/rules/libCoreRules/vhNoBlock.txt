@@ -1,0 +1,57 @@
+
+C-PRIMITIVE NAME     :  vhNoBlock
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Report violation, if Block statement is used in the 
+                        design.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  block statement
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-Primitive performs checks for block statement in the design.If 
+    primitive found any block statement it reports violation. 
+
+C-PRIMITIVE ARGUMENTS:
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    None
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which the Block was used 
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for block statement in the design.
+
+          $NoBlock_msg = "Avoid block statements. They are not portable to 
+                          Verilog";
+          spyRegisterRule(
+                   "vhdl", "NoBlock",  "(OpenMORE 5.3.7.2)", "",
+                   "vhNoBlock", "Guideline",
+                    $NoBlock_msg, 2, "", 1);
+
+    2. Refer Atrenta Policy : openmore, rule NoBlock 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

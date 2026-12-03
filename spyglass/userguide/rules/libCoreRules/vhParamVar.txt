@@ -1,0 +1,68 @@
+
+C-PRIMITIVE NAME     :  vhParamVar
+
+SUPPORT              :  Obsolete 
+                        New alternative Primitive is vhNames
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function checks that parameterized variable names 
+                        should follow allowed convention.       
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  parameterized variable names, naming conventions  
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None 
+
+DETAILED DESCRIPTION :
+    Report violation, if parameterized variable names don't follow the naming
+    convention.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format :
+        <perl-fn>
+    
+    Argument Description :
+        <perl-fn> - is a user defined perl function that returns 1 on success
+                    and 0 on failure.
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    (%s) Name of the parameterized variable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the parameterized variable
+  
+OUTPUT MESSAGE LOCATION :
+    Line on which parameterized variable is defined.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES : 
+    (1) This example illustrates that parameterized variable names should
+        follow naming convention. 
+        
+        sub ParamVar_check {
+            my $name = shift;
+            return 1 if ($name = "");
+            return 0 if ($name !~ /_param$/i);
+            return 1;
+        }
+
+        $msg = "Parameterized variable %s doesnot follow naming convention";
+        spyRegisterRule(
+              "vhdl", "ParamVar", "(OpenMORE 5.2.6.1)",
+              "", "vhParamVar", "Rule", $msg, 5, "ParamVar_check", 1);  
+
+        The following VHDL code will give violation in this case:
+          parameter _abc = 0;
+                   
+                                                        
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+  

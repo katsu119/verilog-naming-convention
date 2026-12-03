@@ -1,0 +1,145 @@
+remove_file(1)          sg_shell commands documentation         remove_file(1)
+
+
+
+NAME
+       remove_file
+           Used for removing various types of files
+
+SCOPE
+       PROJECT, GOAL
+
+USAGE
+       remove_file [-type <type>]
+
+SYNOPSIS
+   Invocations
+           1. remove_file -type <file_type>
+
+           <file_type>                          string specifying type of file to be removed
+
+           2. remove_file -type sgdc <file_list>
+
+           <file_list>                          list of sgdc files to be removed
+
+   Return Values
+           return list of files removed
+
+DESCRIPTION
+       The "remove_file" command is used to remove various type of files that
+       have been added by "read_file" command. Except for file type 'sgdc',
+       "remove_file" command removes all the files of given type from the
+       project, and is not context sensitive.
+
+       In case of 'sgdc' and adc files, a list of files to be specifically
+       removed can be optionally provided. Behavior of "remove_file -type
+       sgdc/adc" command is context sensitive, depending upon whether it is
+       specified outside a goal or within a goal. If specified after selecting
+       a goal, this command removes all or given sgdc/adc files from selected
+       goal only (removed files can be both inherited from the project or
+       added locally to a goal). However, if specified outside a goal and
+       without a list of files, it removes all the sgdc/adc files in the
+       project that have been added globally (i.e  sgdc/adc files added
+       locally to a goal are not removed). If specified outside a goal with a
+       list of files, it removes specified sgdc/adc files from the whole
+       project as well from all its goals even if these sgdc/adc files were
+       added locally to a goal. Following is the complete list of file types
+       that can be specified in "remove_file" command:
+
+       NOTE: Impact of removing the adc/awl file will be seen immediately,
+       while impact of removing SGDC/ADC files will be seen during/after the
+       run_goal time
+
+       o hdl           removes all hdl files (verilog/vhdl/def). Please note
+                       that you can't remove individual hdl file types like
+                       only verilog or vhdl files, the complete hdl file set
+                       is removed
+
+       o gateslib      removes gateslib files
+
+       o sglib         removes sglib files
+
+       o lef           removes lef files
+
+       o plib          removes plib files
+
+       o sgdc          removes all or given sgdc files during/after run_goal
+
+       o adc           removes all or given adc files
+
+       o waiver        removes waiver files  during/after run_goal
+
+       o awl           removes awl files
+
+OPTIONS
+       -type <file_type>
+                   specifies type of file to be removed. This option is
+                   mandatory.
+
+       <file_list> list of sgdc/adc files to be removed. List of files is not
+                   allowed with any other file type. User is informed
+                   appropriately in case any file specified as part of above
+                   list has not been already added by corresponding
+                   "read_file" command.
+
+                   The <file_list> can be specified as wildcard patterns
+                   containing wildcard characters (*, ?). If you want to refer
+                   to two files, for example "abc1d.sgdc" and "abc2d.sgdc",
+                   you can specify them using SpyGlass pattern matching
+                   support, that is, you can specify "remove_file -type sgdc
+                   abc*d.sgdc" in this case.
+
+                   NOTE: If your filename includes wildcard characters (*, or
+                   ?), the name should be enclosed in curly braces, and the
+                   wildcard characters should be preceded by a backslash (\)
+                   to treate them as literal. For example, if your filename is
+                   "abc*d.sgdc", you need to specify it as "remove_file -type
+                   sgdc {{abc\*d.sgdc}}".
+
+EXAMPLES
+           sg_shell> read_file test.v
+           sg_shell> read_file test.vhd
+           sg_shell> remove_file -type hdl
+           sg_shell> read_file test.v
+           sg_shell> get_file -type hdl
+           test.v
+
+           sg_shell> read_file -type sgdc global1.sgdc  # global sgdc file
+           sg_shell> read_file -type sgdc global2.sgdc  # global sgdc file
+           sg_shell> get_file -type sgdc
+           global1.sgdc global2.sgdc
+
+           sg_shell> current_goal initial_rtl/lint/structure
+           sg_shell> read_file -type sgdc local1.sgdc   # local sgdc file
+           sg_shell> read_file -type sgdc local2.sgdc   # local sgdc file
+           sg_shell> get_file -type sgdc
+           global1.sgdc global2.sgdc local1.sgdc local2.sgdc          # both global and local sgdc files
+           sg_shell> remove_file -type sgdc global2.sgdc local2.sgdc  # global2.sgdc removed from current goal
+           sg_shell> get_file -type sgdc
+           global1.sgdc local1.sgdc
+
+           sg_shell> current_goal none
+           sg_shell> get_file -type sgdc
+           global1.sgdc global2.sgdc
+           sg_shell> remove_file -type sgdc             # removes global sgdc files
+           sg_shell> read_file -type sgdc global3.sgdc
+           sg_shell> get_file -type sgdc
+           global3.sgdc
+
+           sg_shell> current_goal initial_rtl/lint/structure
+           sg_shell> get_file -type sgdc
+           global3.sgdc local1.sgdc
+
+           sg_shell> current_goal none
+           sg_shell> remove_file -type sgdc local1.sgdc # removed local1.sgdc from goal 'initial_rtl/lint/structure' as well
+
+           sg_shell> current_goal initial_rtl/lint/structure
+           sg_shell> get_file -type sgdc
+           global3.sgdc
+
+SEE ALSO
+       read_file(1), get_file(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    remove_file(1)

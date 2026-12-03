@@ -1,0 +1,25 @@
+compressor(1)           sg_shell commands documentation          compressor(1)
+
+
+
+NAME
+       compressor
+           specifies compressor constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         A compressor is used to specify test data compressors and its data output
+         pins.
+
+         A module must be declared as a compressor and proper constraint
+         options must be given for proper functioning in this way.
+         Compressors can both be black-boxes and white-boxes.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     compressor(1)

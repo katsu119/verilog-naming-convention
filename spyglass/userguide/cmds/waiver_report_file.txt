@@ -1,0 +1,18 @@
+waiver_report_file(1)   sg_shell options documentation   waiver_report_file(1)
+
+
+
+NAME
+       waiver_report_file    -    Specifies the waiver report file to be used
+       during waiver migration.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+SEE ALSO
+sg_shell 5.6                      2025-05-29             waiver_report_file(1)

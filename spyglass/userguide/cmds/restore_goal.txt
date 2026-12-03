@@ -1,0 +1,69 @@
+restore_goal(1)         sg_shell commands documentation        restore_goal(1)
+
+
+
+NAME
+       restore_goal
+           Used to restore design query data for the currently selected goal.
+
+SCOPE
+       GOAL
+
+USAGE
+       restore_goal
+
+DESCRIPTION
+       The "restore_goal" command is used to restore design query data for the
+       currently selected goal. In general, product attributes are restored
+       when user queries for a specific attribute. However, if this command is
+       given with -attributes_also option, then all the product attributes are
+       also restored.
+
+       It is required that user should have saved the product attributes
+       earlier while working on the currently selected goal. This command
+       allows to restore the previously saved design query data including all
+       the product attributes on object classes - design, du_cell, du_port,
+       du_net, du_pin, flat_pin, flat_port, flat_cell, flat_net.
+
+       If "auto_restore" option is enabled, then the design query data for the
+       active goal is restored as part of "current_goal" and "open_project"
+       commands itself. In this case, only design data is restored, and the
+       product attributes are restored when user queries for a specific
+       attribute.
+
+       Following inputs can be provided to this command
+
+       1.
+         -attributes_also  Enables restore of product attributes also
+
+       2.
+         -quiet  Turns on silent mode, and no progress information is
+         displayed while the attributes are being restored.
+
+RETURN VALUE
+       Returns an empty string when the restore of design query data is
+       successful. In case of an unsuccessful execution an error is returned
+       which can be trapped using the catch command.
+
+EXAMPLES
+           sg_shell> current_methodology $SPYGLASS_HOME/Methodology/DFT
+           sg_shell> current_goal dft_scan_ready -top top
+           sg_shell> restore_goal -attributes_also
+           restore_goal: info: restoring synthesized design view from saved design database ...
+           restore_goal: info: synthesized design view restored successfully (Time = 5.52s, Memory = 234.5K)
+           restore_goal: info: creating flat root from saved information for module `top' ...
+            Flattening top ....
+            Flattening completed
+           restore_goal: info: flat root created successfully for module `top' (Time = 13.25s, Memory = 402.6K)
+           restore_goal: info: restoring attribute `static_controllability' of product `dft' ...
+           restore_goal: info: attribute `static_controllability' restored successfully (Time = 0.90s, Memory = 9.8K)
+           restore_goal: info: restoring attribute `static_observability' of product `dft' ...
+           restore_goal: info: attribute `static_observability' restored successfully (Time = 0.10s, Memory = 0.8K)
+
+SEE ALSO
+       save_goal(1), auto_save(1), auto_restore(1), current_goal(1),
+       open_project(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   restore_goal(1)

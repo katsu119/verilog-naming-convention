@@ -1,0 +1,80 @@
+DEBUG(1)                sg_shell options documentation                DEBUG(1)
+
+
+
+NAME
+       DEBUG    -    Decompiles debug information about various stages during
+       a SpyGlass run.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option DEBUG  <stage>
+
+       sg_shell> set_goal_option DEBUG <stage>
+
+DESCRIPTION
+       This option allows to decompile debug information about various stages
+       during a given SpyGlass run. The stage(s) to be debugged are specified
+       as value for this option.
+
+       It is allowed to specify one or more of following values for this
+       option:
+
+           default
+               This value turns on generation of warnings for PERL-level
+               compilation. It gives behavior similar to w(warning) option,
+               and provides additional insight into the problem. This debug
+               information is dumped on screen during run_goal.
+
+               It is recommended that you capture output of run_goal command
+               via 'capture' tcl command as follows, and send this file to
+               Atrenta Customer support while reporting the problem.
+
+               sg_shell> current_goal initial_rtl/lint/structure
+
+               sg_shell> capture goal.out [run_goal]  # goal.out captures the
+               screen dump of run_goal command
+
+           analysis
+               This value turns on debugging of design analysis information.
+               This information is stored by default in _spg_analyzer.debug
+               file as part of goal output area.
+
+               Please note that goal output is dumped inside project work
+               directory, followed by goalname directory. If top is selected
+               while running the goal, then the goal output directory is -
+
+                 <project_working_directory>/<top_name>/<goal_name>
+
+           elaborator
+               This value turns on debugging of design elaboration
+               information. This information is stored by default in
+               _spg_elaborator.debug file inside the same area where
+               _spg_analyzer.debug is created (as explained above).
+
+           sgom
+               This value turns on debugging of spyglass gates library object
+               model information. This information is stored by default in
+               _spg_sgom.debug file inside goal output area.
+
+           sgdc
+               This value turns on debugging of spyglass design constraint
+               information. This information is stored by default in
+               _spg_sgdc.debug file inside goal output area.
+
+       For example to generate debug information for elaborator, sgom & sgdc
+       set the following option :
+
+       sg_shell> set_option DEBUG { "elaborator" "sgom" "sgdc" }
+
+SEE ALSO
+       w
+
+
+
+sg_shell 5.6                      2025-05-29                          DEBUG(1)

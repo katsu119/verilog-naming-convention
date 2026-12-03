@@ -1,0 +1,65 @@
+set_wire_load_mode(1)   sg_shell commands documentation  set_wire_load_mode(1)
+
+
+
+NAME
+       set_wire_load_mode
+                     Sets  the  wire_load_model_mode attribute on the current
+       design,
+                     specifying how wire load models are to be used to
+       calculate wire
+                     capacitance in nets.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The  set_wire_load_mode command sets the wire_load_model_mode attribute
+       on the current design, specifying how hierarchical wire load models are
+       to be  used to calculate wire capacitance of nets in the current
+       design.
+
+Syntax
+       status set_wire_load_mode
+                     mode_name
+
+Arguments
+       mode_name
+                     Specifies  the  value with which to set the
+       wire_load_model_mode
+                     attribute, thus specifying the mode to be used to handle
+       hierar-
+                     chical wire load models.  Allowed values are as follows:
+
+                      o The value of top (the default) specifies that the wire capac-
+                       itance of all nets is calculated using the wire load model set
+                       on the top-level design.
+
+                      o  The value of enclosed specifies that the wire capacitance of
+                       each net is calculated using the wire load model  set  on  the
+                       smallest  subdesign  that  completely  encloses that net.  You
+                       must   specify   this   mode   in    order    to    use    the
+                       set_wire_load_selection_group and set_wire_load_min_block_size
+                       commands.
+
+                      o The value of segmented  specifies  that  for  each  net  that
+                       crosses  hierarchical subdesigns, the wire capacitance is cal-
+                       culated for each segment of the net based  on  the  wire  load
+                       model  set  on  the subdesign that contains that segment.  The
+                       total wire capacitance of the net  is  the  sum  of  the  wire
+                       capacitances of its segments.
+
+Examples
+       The following example sets the wire_load_mode attribute to enclosed for
+              the top-level design named TOP:
+
+                sg_shell> current_design TOP
+
+                sg_shell> set_wire_load_mode enclosed
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29             set_wire_load_mode(1)

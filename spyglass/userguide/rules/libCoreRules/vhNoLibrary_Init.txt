@@ -1,0 +1,60 @@
+
+C-PRIMITIVE NAME     :  vhNoLibrary_Init 
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive reports violation if referenced libraries
+                        are not used in design.
+
+DESIGN VIEW          :  SETUP
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  referenced libraries used in design
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks the use clause used for package, entity,
+    architecture and package body. If this primitive found the library is not
+    used in that package , entity , package body or architecture , it flags
+    violation.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        none        
+      
+    Argument Description:
+        Not applicable 
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    None
+ 
+OUTPUT MESSAGE LOCATION:
+    Line number on which use clause is given.
+ 
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example shows how we check unused library in the design,
+        
+           $msg = "use clause  not needed ";
+           spyRegisterRule(
+                     "vhdl", "CheckLibrary", "", "vhNoLibrary_Init",
+                     "",  "Warning", $msg,10, "", 1);
+
+       Following VHDL will violate for this ,
+
+        library ieee;
+        use ieee.std_logic_1164.all; -- anything not used from the package std_logic_1164
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

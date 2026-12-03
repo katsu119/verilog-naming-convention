@@ -1,0 +1,39 @@
+module_name_mapping_filesg_shell options documentatmodule_name_mapping_file(1)
+
+
+
+NAME
+       module_name_mapping_file    -    Specifies the file used to give
+       mapping informationt to update waiver commands if RTL module or file
+       name changes were done after creating the waiver.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option module_name_mapping_file {
+       <module_name_mapping_file_path> }
+
+DESCRIPTION
+       This option will enable and set the file to be read when updating
+       module and file name in exisiting waivers if changes are done to the
+       RTL after waiver creation.
+
+       NOTE: The file given must have the format as below
+
+       #Files MODIFIED;<original-file-path1>;<new-file-path1>
+       MODIFIED;<original-file-path2>;<new-file-path2> .  .
+       GENERATED;<original-file-path1>;<new-file-path3>
+       GENERATED;<original-file-path1>;<new-file-path4> .  .  #Modules
+       GENERATED;<original-module-name1>;<new-module-name1>
+       GENERATED;<original-module-name1>;<new-module-name2>
+
+       The designModificationSummary.rpt dumped after mbist insertion is in
+       this format and can be used to update and use waivers created before
+       mbist insertion.
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29       module_name_mapping_file(1)

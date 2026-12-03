@@ -1,0 +1,47 @@
+support_sdc_style_escapesg_shell)options docusupport_sdc_style_escaped_name(1)
+
+
+
+NAME
+       support_sdc_style_escaped_name    -    Enable Synopsys-style escaped
+       names in SpyGlass Design Constraints files.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option support_sdc_style_escaped_name 1
+
+       sg_shell> set_goal_option support_sdc_style_escaped_name 1
+
+DESCRIPTION
+       Causes SpyGlass to recognize Synopsys-style escaped names in SpyGlass
+       Design Constraints files.
+
+       By default, SpyGlass recognizes names that start with a backslash
+       character and end with a space (Verilog) or a backslash character
+       (VHDL) as escaped names as per respective HDL conventions. Thus, you
+       need to specify such escaped names in the set format in SpyGlass Design
+       Constraints files also.
+
+       When you set the support_sdc_style_escaped_name option, you can specify
+       object names without the escaped delimiters in the SpyGlass Design
+       Constraints files. Thus, you can specify 'ab%c' instead of '\ab%c ' or
+       '\ab%c\'.
+
+       You can specify Synopsys-style escaped names at all levels in a
+       hierarchical name. For example, you can specify 'top.e.&f%g' instead of
+       '\top .\e.&f%g ' or '\top\.\e.&f%g\'.
+
+       You can use both the default format escaped names and the Synopsysstyle
+       escaped names in the same SpyGlass Design Constraints file.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29 support_sdc_style_escaped_name(1)

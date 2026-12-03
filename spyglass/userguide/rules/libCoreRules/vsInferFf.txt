@@ -1,0 +1,53 @@
+  
+C-PRIMITIVE NAME     :  vsInferFf
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Check for and report inferred flops and runs 
+                        post-synthesis
+
+DESIGN VIEW          :  VSDU (Hierarchical netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  Infer Flip Flops post synthesis
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-Primitive checks for and reports inferred flops and runs 
+    post-synthesis. 
+
+C-PRIMITIVE ARGUMENTS :
+    None 
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s)  Name of the flop output signal
+
+OUTPUT MESSAGE LOCATION :
+    At the first place the flop output signal is assigned
+   
+OUTPUT SCHEMATIC :
+    The flip flop inferred will be highlighted 
+   
+EXAMPLES :
+    
+    1. This example illustrates how to infer flip flops.
+       $msg = "Flip Flop inferred for signal %s";
+       spyRegisterRule(
+              "verilog+vhdl", "FF",  "",  
+              "vsInferFfInit", "vsInferFf",
+              "Guideline", $msg, 10, "", 1);
+
+    2. Refer Atrenta Policy : openmore, rule InferFF
+   
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 : 
+             Initial Draft 
+

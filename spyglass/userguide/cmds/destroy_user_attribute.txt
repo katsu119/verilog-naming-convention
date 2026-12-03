@@ -1,0 +1,39 @@
+destroy_user_attribute(1sg_shell commands documentatidestroy_user_attribute(1)
+
+
+
+NAME
+       destroy_user_attribute
+           Used to destroy an attribute.
+
+SCOPE
+       ANY
+
+USAGE
+       destroy_user_attribute  attr_name
+
+DESCRIPTION
+       The "destroy_user_attribute" command destroys the attribute attr_name
+       defined using command define_user_attribute. Any further query about
+       this attribute would indicate an unknown attribute error.
+
+       Following input can be provided to this command
+
+       1. attr_name  Specifies the name of the attribute to be destroyed.
+
+RETURN VALUE
+       Returns an empty string when the attribute is destroyed successfully.In
+       case of an unsuccessful execution an error is returned which can be
+       trapped using the catch command.
+
+EXAMPLES
+           sg_shell> destroy_user_attribute srtattr
+           destroy_user_attribute: info: destroying user attribute `srtattr'
+
+SEE ALSO
+       get_attribute(1), set_user_attribute(1), define_user_attribute(1),
+       remove_user_attribute(1), list_attributes(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29         destroy_user_attribute(1)

@@ -1,0 +1,29 @@
+mapped_pin_map(1)       sg_shell commands documentation      mapped_pin_map(1)
+
+
+
+NAME
+       mapped_pin_map
+           specifies mapped_pin_map constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         When SpyGlass analyzes the RTL description there is no knowledge about
+         post-synthesis pin names and design is synthesized internally using the
+         SpyGlass's own synthesis library that may use different pin names. So to
+         define a pin name mapping for the different types of pins, mapped_pin_map
+         is used.
+         Example     : current_design top
+                     mapped_pin_map -clock CK CP -enable EN EX -data D -out Q QN.
+         it indicates that pins CK, CP are clock pins in the user-specified
+         technology library cells, pins EN, EX are enable pins and Q & QN are output
+         pins.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 mapped_pin_map(1)

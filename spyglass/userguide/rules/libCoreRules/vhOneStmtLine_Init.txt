@@ -1,0 +1,53 @@
+
+C-PRIMITIVE NAME     :  vhOneStmtLine_Init
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function checks that only one HDL statement is
+                        specified per line.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  one statement per line   
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None 
+
+DETAILED DESCRIPTION : 
+    Function checks that only one HDL statement is specified per line.
+
+C-PRIMITIVE ARGUMENTS :
+    None
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable       
+
+OUTPUT MESSAGE ARGUMENTS :
+    None          
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which more than one statement is found.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :This example illustrates how to check for more than one HDL statement
+          on a line.
+          
+          $msg = "More than one HDL statement on a line";
+          spyRegisterRule(
+              "vhdl", "OneStmt", "", "vhOneStmtLine_Init",
+              "", "Guideline", $msg, 10, "1", 1);
+
+          The following VHDL code will give violation in this case:
+             c <= a ; d := b; e := a; f:=b; g := f;
+
+
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+

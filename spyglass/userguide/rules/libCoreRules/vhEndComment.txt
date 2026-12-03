@@ -1,0 +1,96 @@
+
+C-PRIMITIVE NAME     :  vhEndComment
+
+SUPPORT              :  Obsolete 
+                        New alternative Primitive is vhNames
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This is a general function for checking the end 
+                        comments.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  end comment 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks if the various objects are properly 
+    commented or not.It uses a perl-subroutine return 0 if that object 
+    does not have end comments.Depending upon it's return value, it flags 
+    violation. 
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        <perl-fn> <type> 
+      
+    Argument Description:
+        <perl-fn>   : A user-defined Perl callback. It checks whether type
+                      has end comments.(see section 'PERL CALLBACK SUBROUTINE
+              CUSTOMIZATION' for more detail)
+
+        <type>      : It can be any of the following, 
+
+                       entity - check for entity end comments
+                       architecture - check for architecture end comments
+                       configuration - check for architecture end comments
+                       component - check for architecture end comments
+                       subprogram - check for subprogram comments
+                       package - check for package comments
+                       process - check for process comments
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Arguments passed to perl callback:
+    i   Text of end comments 
+    ii  Type of the Object, which can be one of the <type> listed
+        above
+
+    The Perl function should return 0 for violation case, 1 for no
+    violation.
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Error cause as returned by perl variable fail_reason in the
+         perl function
+
+OUTPUT MESSAGE LOCATION:
+    Line on which <type> is defined
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check end comment. 
+        Suppose we want to check if 'entity' has end comment. Then we
+        can register a rule and write perl subroutine as below,
+
+        sub commentExists{
+            # line up on header start
+            $::fail_line = 0;
+            $::fail_reason = "Could not find entity header. 
+                              Expecting -- entity name:";
+ 
+            # now check entity header
+            $::fail_line++;
+            $::fail_reason = "Expecting End comment for entity ";
+            return 0 if $header[$::fail_line] !~ m@^-- end: .*$@;
+            return 1
+            } 
+        $msg = "%s ";
+        spyRegisterRule(
+                    "VHDL", "EntityEndComment", "",  "", 
+                    "vhEndComment", "Guideline", $msg, 10, 
+                    "commentExists entity", 1); 
+
+        Following VHDL code will give violation for this:
+
+        entity e is
+        end e;
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+            Initial Draft
+

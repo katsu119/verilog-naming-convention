@@ -1,0 +1,61 @@
+    
+C-PRIMITIVE NAME     :  vePortGroups
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to check that there exists a blank line
+                        between ports of different I/O type when an 
+                        instance of a module is declared
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  port group 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks that when an instance of a module is 
+    declared, one must leave atleast 1 blank line(s) between
+    ports of different I/O type.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        None 
+      
+    Argument Description:
+        Not Applicable
+    
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of (formal) port that should be preceeded by a
+         blank line
+    
+OUTPUT MESSAGE LOCATION :
+    Violation is reported at the actual port connection on
+    the instance
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check that at least
+        1 blank line(s) exists between input and output ports
+        $msg = "At least 1 blank line(s) must exist between input and output ports";
+        spyRegisterRule(
+                "Verilog", "portgroups", "",
+                "vePortGroupsInit","vePortGroups", 
+                "Guideline", $msg, 2, "", 1);
+        
+    2.  Refer Atrenta Policy : openmore, rule PortGroups
+
+REVISION HISTORY :
+    Jan-21-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+   

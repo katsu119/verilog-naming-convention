@@ -1,0 +1,71 @@
+y(1)                    sg_shell options documentation                    y(1)
+
+
+
+NAME
+       y    -    Specifies the library directory containing libraries.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option y <dir_path>
+
+DESCRIPTION
+       Specifies the library directory containing libraries used in the source
+       design.
+
+       NOTE: You must also specify the library file extensions using the
+       libext option for SpyGlass to read the library files.
+
+       Modules or User-Defined Primitives (UDPs) missing from your Verilog
+       source code are normally found either in a single library file or in
+       files stored in a library directory. You need to tell SpyGlass where to
+       find the library (using the v option) or directory (using the y option)
+       so it can compile your Verilog design correctly. SpyGlass checks the
+       current directory for such libraries first, then, if it cannot find
+       them, searches the path you specify with these options.
+
+       Like all standard Verilog EDA tools, SpyGlass requires you to specify
+       the file extension for files located in library directories specified
+       by the y option. Use the +libext option to specify one or more file
+       extensions of library files.
+
+       NOTE: If your directory name includes wildcard characters (*, or ?),
+       the name should be enclosed in curly braces, and the wildcard
+       characters should be preceded by a backslash (\) to treate them as
+       literal. For example, if your directory name is "abc*d", you need to
+       refer to it as {{abc\*d}}. However, if you want to refer to two
+       directories, for example "abc1d" and "abc2d", you can specify them
+       using SpyGlass pattern matching support, that is, you can specify
+       {{abc*d}} in this case.
+
+       NOTE: By default, SpyGlass performs rule-checking on all the cells
+       specified by the y option. To disable rule-checking on such cells,
+       specify the ignorelibs option.
+
+   To name and map a library directory
+       To specify the name of a directory of library files, enter the y option
+       followed by the path to the directory.
+
+       For example, to specify the library directory "/mypath/libdir", enter:
+
+       sg_shell> set_option y /mypath/libdir
+
+   To specify a single/multiple file name extension
+       To specify one or more extensions, simply list all the extensions in
+       space separated form.
+
+       For example, to specify the extensions ".v" and ".vlib", enter:
+
+       sg_shell> set_option libext ".v .vlib"
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                              y(1)

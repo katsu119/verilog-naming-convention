@@ -1,0 +1,62 @@
+   
+C-PRIMITIVE NAME     :  vePartAsynch
+
+SUPPORT              :  Production
+                        
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to partition synchronous from asynchronous
+                        logic.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :   
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks for mixed synchronous and asynchronous logic. 
+    Synchronous logic is defined as logic in edge-triggered blocks with no
+    asynchronous inputs and asynchronous logic is defined as logic in any 
+    other edge-triggered block.
+    The first edge-triggered block in a module defines the expectation for the
+    rest of the module (eg. if the first block is synchronous, the rest must be
+    synchronous). 
+    The primitive reports a violation on each block that does not match the
+    expectation.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        None 
+      
+    Argument Description:
+        Not Applicable
+    
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+    
+OUTPUT MESSAGE LOCATION :
+    Violation is reported on each block that does not match the expectation
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for mixed synchronous and 
+        asynchronous logic
+        $msg = "Avoid mixing synchronous and asynchronous logic in one module";
+        spyRegisterRule(
+                "Verilog", "partasynch", "",
+                "vePartAsynchInit","vePartAsynch",
+                "Guideline", $msg, 2, "", 1);
+        
+REVISION HISTORY :
+    Jan-21-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

@@ -1,0 +1,27 @@
+overload(1)             sg_shell options documentation             overload(1)
+
+
+
+NAME
+       overload     -     Runs the specified named overloads for all specified
+       policies.
+
+TYPE
+       LIST
+
+SCOPE
+       GOAL
+
+SYNOPSIS
+       sg_shell> set_goal_option overload <named_overload>
+
+DESCRIPTION
+       This option runs the specified named overloads for all specified
+       policies in current goal.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                       overload(1)

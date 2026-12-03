@@ -1,0 +1,93 @@
+write_report(1)         sg_shell commands documentation        write_report(1)
+
+
+
+NAME
+       write_report
+           Used to generate the specified report
+
+SCOPE
+       GOAL
+
+USAGE
+       write_report <report_name> [-config_file <file_path>] [-reportdir
+       <output_directory>]
+
+DESCRIPTION
+       The "write_report" command is used to generate the named report. By
+       default, the report is output on the screen. The user can optionally
+       re-direct the output to any file using shell re-direction operator ">",
+       or capture it in some file using "capture" command.
+
+       The report name specified in "write_report" command can be a -
+
+       1.  spyglass standard report like moresimple, simple, waiver etc.
+
+       2.  policy report like Audit-Structure, CDC-report, CKSync01 etc.
+
+       3.  any custom report defined using define_report command
+
+       4.  goal_summary report which has information above all goals in the
+           currently selected methodology
+
+       5.  goal_setup report having information about rules and their
+           parameters in the currently selected goal
+
+       6.  aggregate report which can be one of - project_summary, datasheet
+           and dashboard
+
+       7.  -config_file <config_file>
+
+           Specify a configuration file having project files path for which
+           aggregate report needs to be generated. If option is not specified,
+           then by default, aggregate report is generated for the current
+           project.
+
+           It is an error not to specifiy this option if there is no current
+           active project.
+
+       8.  -reportdir <output directory>
+
+           The user can optionally redirect generated reports to a directory
+           specified with '-reportdir".  By default, the report is generated
+           in directory
+           "<projectwdir>/<prj_name>/<top_name>/aggregated_report". If output
+           directory is already present, it is overwritten. Further, this
+           output directory should be present, else only the leaf level
+           directorty is being created.
+
+           Please note that "help -report" provides listing of all reports
+           available in the current scope. For e.g. "goal_setup" is available
+           in goal scope only etc.
+
+           The invocation of "write_report" does not return anything.
+
+           The waived messages are not shown in any report except for "waiver"
+           report. Further, waivers are applied at the time of the "run_goal"
+           command. Therefore, if you change waivers and regenerate the
+           report, the waived messages would still appear in the report unless
+           you issue the "run_goal" command again.
+
+EXAMPLES
+           sg_shell> write_report goal_summary             # methodology goal summary report
+
+           sg_shell> current_goal initial_rtl/clock_reset_integrity/clock_reset_integrity
+           sg_shell> write_report goal_setup               # goal setup report
+
+           sg_shell> write_report summary > summary.rpt    # standard report
+
+           sg_shell> capture moresimple.rpt {write_report moresimple}
+
+           sg_shell> write_report onlyFiltered             # custom report defined using define_report
+
+           sg_shell> write_report Clock-Reset-Detail       # policy specific report
+
+           sg_shell> write_aggregate_report datasheet      # aggregare report
+
+SEE ALSO
+       define_filter(1), define_view(1), define_report(1),
+       write_aggregate_report(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   write_report(1)

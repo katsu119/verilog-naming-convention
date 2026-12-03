@@ -1,0 +1,25 @@
+gen_nglint_tcl(1)       sg_shell options documentation       gen_nglint_tcl(1)
+
+
+
+NAME
+       gen_nglint_tcl    -    gen_nglint_tcl option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option gen_nglint_tcl 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                 gen_nglint_tcl(1)

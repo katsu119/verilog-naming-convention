@@ -1,0 +1,40 @@
+isolation_wrapper(1)    sg_shell commands documentation   isolation_wrapper(1)
+
+
+
+NAME
+       isolation_wrapper
+           specifies isolation_wrapper constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       isolation_wrapper constraint is used to specify the isolation wrapper
+       modules.
+
+Policy
+       Low Power
+
+Syntax
+       isolation_wrapper -name <isolation-wrapper-mod-name>
+
+Arguments
+       -name
+           Use this argument to specify wrapper module name. Wildcard
+           characters are also supported.
+
+Rules
+       LPSVM08 LPSVM22 LPSVM47 LPSVM60
+
+Example
+       1)  The isolation_wrapper constraint can be used as follows:
+
+                   isolation_wrapper -name "ISOLATION_WRAPPER_MODULE"
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              isolation_wrapper(1)

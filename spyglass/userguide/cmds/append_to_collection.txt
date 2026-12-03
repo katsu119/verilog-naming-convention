@@ -1,0 +1,99 @@
+append_to_collection(1) sg_shell commands documentationappend_to_collection(1)
+
+
+
+NAME
+       append_to_collection
+           Add object(s) to a collection, modifying the variable containing it
+
+SCOPE
+       PROJECT
+
+USAGE
+       append_to_collection  [-unique] <var_name> <objects>
+
+DESCRIPTION
+       The "append_to_collection" command is used to add elements to a
+       collection and at the same time modify the variable containing it. It
+       is similar to native Tcl's lappend command.
+
+       This command treats the variable name given by <"var_name"> as a
+       collection, and it appends all the objects in <"objects"> to that
+       collection. If the variable does not exist, it is created as a
+       collection with the objects of <"objects"> as its value. If the
+       variable does exist and it does not hold a collection, it is an error.
+
+       The arguments of the append_to_collection command has the same
+       restrictions and semantics as the add_to_collection command. For more
+       information about these restrictions, refer to the add_to_collection
+       man page.
+
+       An example of the use of add_to_collection command compared to the
+       append_to_collection command is provided below.
+
+           sg_shell> set base_col [add_to_collection $base_col $new_objs]
+
+           Using the append_to_collection command, the command becomes:
+
+           sg_shell> append_to_collection base_col $new_objs ;# Note base_col is used and not $base_col
+
+       The  append_to_collection command can be more efficient than the
+       add_to_collection command if you are building up a collection in
+       iterations (foreach_in_collection). Refer to examples in the EXAMPLES
+       section
+
+       Following inputs can be provided to this command
+
+       1. [-unique]  Indicates that duplicate objects are to be removed from
+          the resulting collection. By default, duplicate objects are not
+          removed.
+
+       2. <var_name>  Specifies a variable name. The design objects matching
+          <"objects"> are added into the collection referenced by this
+          variable. This variable can point to an empty collection (empty
+          string "") or a new variable. In case the variable is non-existent
+          or contains an empty string ("") it is subject to the same
+          restrictions as the add_to_collection command.
+
+       3. <objects>  Specifies a list of named objects or collections to add
+
+RETURN VALUE
+       Returns a collection containing the objects in <"objects"> added to the
+       objects in the collection referenced by variable specified in
+       <"var_name"> option. In case the <"var_name"> option variable does not
+       exist, it is created. In case of unsuccessful execution an error is
+       returned which can be trapped using catch command.
+
+EXAMPLES
+           sg_shell> append_to_collection objs [get_cells U*]
+           {"U0", "U1", "U2"}
+
+           sg_shell> append_to_collection objs [get_nets N*]
+           {"U0", "U1", "U2", "N0", "N1", "N2"}
+
+           sg_shell> foreach_in_collection cell [get_lib_cells *.*] {
+                         if { [get_attribute $cell is_sequential] } {
+                             append_to_collection seq_cell_list $cell
+                         } else {
+                             append_to_collection comb_cell_list $cell
+                         }
+                     }
+
+           sg_shell> set var 10
+           sg_shell> append_to_collection var [get_ports P*]
+           append_to_collection: error: variable `var' does not hold a collection.
+
+           sg_shell> append_to_collection nets [get_nets N*]
+           {"N0", "N1", "N2"}
+           sg_shell> append_to_collection nets [get_nets N*]
+           {"N0", "N1", "N2", "N0", "N1", "N2"}
+           sg_shell> append_to_collection nets "" -unique
+           {"N0", "N1", "N2"}
+
+SEE ALSO
+       add_to_collection(1), remove_from_collection(1), sizeof_collection(1),
+       filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29           append_to_collection(1)

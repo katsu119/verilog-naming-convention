@@ -1,0 +1,73 @@
+    
+C-PRIMITIVE NAME     :  veNestedIfdef
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General Purpose Function to check for the presence of
+                        nested `ifdefs in a file.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  nested if-def 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+   This primitive disallows nesting of `ifdefs. The integer value 
+   passed as an argument to the C-PRIMITIVE specifies the level 
+   upto which the primitive should check for violations. If no value
+   is given, then this C-Primitive will check for violations if nesting
+   is more than one. But if a level is given then it will check for
+   violations greater then the supplied value.
+
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        [<integer_value>] 
+      
+    Argument Description:
+        <integer_value> :
+            If no value is given, then this C-Primitive will check for 
+            violations if nesting is more than one. But if a level is
+            given then it will check for violations greater then the 
+            supplied value.
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the file containing the nested directives
+
+OUTPUT MESSAGE LOCATION :
+    At the line containing the nested `ifdef
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (a) This example illustrates how to check for the presence of nested 
+        `ifdefs 
+        $msg = "File '%s' contains nested ifdef's";
+        spyRegisterRule(
+              "Verilog", "nestedIfdef", "",
+              "veNestedIfdefInit", "veNestedIfdef",
+              "Guideline",$msg, 2, "", 1);
+        
+        The following Verilog code will give violation in this case:
+      
+           `ifdef ONE
+              //DO SOMETHING
+           `ifdef TEN
+              //DO SOMETHING
+           `endif
+           `endif
+
+REVISION HISTORY :
+    Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

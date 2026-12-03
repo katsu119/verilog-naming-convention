@@ -1,0 +1,25 @@
+sort_waiver_rpt_by_sev(1sg_shell options documentatiosort_waiver_rpt_by_sev(1)
+
+
+
+NAME
+       sort_waiver_rpt_by_sev    -    sort_waiver_rpt_by_sev option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sort_waiver_rpt_by_sev 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         sort_waiver_rpt_by_sev(1)

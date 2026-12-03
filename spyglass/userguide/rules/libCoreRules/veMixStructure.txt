@@ -1,0 +1,65 @@
+    
+C-PRIMITIVE NAME     :  veMixStructure
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to check for mixed structure and behavior in 
+                        a module.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  mixed structure 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive reports a violation if a module contains both behavioral and
+    structural (instance) definitions. The first type (behavioral or structural)
+    found in the module defines what the rest of the module should contain. A
+    violation is reported on the next object that is not in synchronism with
+    this expectation.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None 
+      
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+
+OUTPUT MESSAGE LOCATION :
+    Violation is reported at the first object which is not in synchronism with 
+    the type of definitions that the module is expected to contain.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (a) This example illustrates how to check for mixed structure and behavior.
+        
+        $msg = "Mixed structure and behavior inferred";
+        spyRegisterRule(
+             "Verilog", "MixStructure", "",
+             "veMixStructureInit", "veMixStructure",
+             "Guideline", $msg, 5, "", 1);
+        
+        The following Verilog code will give violation in this case:
+        
+        B1I buff (.A(clk),.Z(bufclk));
+        always @(posedge bufclk)
+          srout <= srin;
+        
+REVISION HISTORY :
+    Jan-17-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+   

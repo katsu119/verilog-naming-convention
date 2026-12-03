@@ -1,0 +1,28 @@
+enable_rbtree(1)        sg_shell options documentation        enable_rbtree(1)
+
+
+
+NAME
+       enable_rbtree    -    enable use of RBTree to store child handles
+       during flat engines execution
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option enable_rbtree yes
+
+DESCRIPTION
+       During flat engines execution, child handles are stored by default in
+       an array for faster lookup. This option is provided to restore the
+       earlier behavior where these child handles are stored in an RBTree.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                  enable_rbtree(1)

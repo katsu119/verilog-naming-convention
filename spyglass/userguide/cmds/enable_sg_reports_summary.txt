@@ -1,0 +1,25 @@
+enable_sg_reports_summarsg_shell options documentaenable_sg_reports_summary(1)
+
+
+
+NAME
+       enable_sg_reports_summary    -    enable_sg_reports_summary option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_sg_reports_summary 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29      enable_sg_reports_summary(1)

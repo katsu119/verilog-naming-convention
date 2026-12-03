@@ -1,0 +1,49 @@
+set_cdc_glitch_diff_attrsg_shell commands docuset_cdc_glitch_diff_attribute(1)
+
+
+
+NAME
+       set_cdc_glitch_diff_attribute
+           update filter attribute of a collection of glitch related crossings
+
+SCOPE
+       GOAL
+
+USAGE
+       set_cdc_glitch_diff_attribut [-of_objects <objs>] [-GLITCH_RISK_SCORE
+       <score>]
+
+DESCRIPTION
+       The "set_cdc_glitch_diff_attribute" TCL command will update/assign
+       filter attribute (such as risk_score) to a collection of glitch related
+       crossings
+
+       Following fields are supported with the command:
+
+       1. [-of_objects <objs>] Collection of cdc glitch crossing returned by
+          get_cdc_glitch_diff
+
+       2. [-GLITCH_RISK_SCORE <score>] new risk score value
+
+RETURN VALUE
+       Returns nothing.
+
+       report_cdc_glitch command fails in case of following situations if
+           -If no collection is specified through -of_objects
+           -An improper collection (a collection which is not of crossings
+       i.e. collection returned by command other than get_cdc_glitch_diff) has
+       been provided through -of_objects.
+
+EXAMPLES
+               sg_shell> set_cdc_glitch_diff_attribute -of_objects [get_cdc_glitch_diff -filter SRC_NETLIST==test.a1] -GLITCH_RISK_SCORE 4 //update the risk score values of the glitch crossing collection received
+
+           Before filter: 10 crossings
+           After filter: 1 crossings
+           GLITCH_RISK_SCORE of 1 crossings updated to 4
+
+SEE ALSO
+       get_cdc_glitch_diff(1),report_cdc_glitch_diff(1)
+
+
+
+sg_shell 5.6                      2025-05-29  set_cdc_glitch_diff_attribute(1)

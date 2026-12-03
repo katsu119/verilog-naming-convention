@@ -1,0 +1,93 @@
+module_bypass(1)        sg_shell commands documentation       module_bypass(1)
+
+
+
+NAME
+       module_bypass
+           specifies module_bypass constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The module_bypass constraint is used to specify modules such as
+       memories that are designed with a bypass between data-in port and
+       dataout port.
+
+       The module_bypass constraint is used to propagate the test signals
+       through the instance of a module, such as, an analog level shifter.
+       This constraint is used by the testability analysis engine. It helps
+       transfer the controllability values from the input side to the output
+       side and observable figures in the reverse direction.
+
+Policy dft, dft_dsm
+   Syntax
+       The syntax of the module_bypass constraint is as follows:
+           module_bypass
+               -name <du-name>
+               [-bpin <bpin-name> -value <value>]
+               -iport <port-name-list>
+               -oport <port-name-list>
+
+           NOTE: The module_bypass constraint supports wildcard characters.
+
+   Arguments
+        -name <du-name>
+           The name of the design unit (black box) to be bypassed.  The design
+           unit must be a black box that is, its definition must not exist in
+           the design or in the specified libraries, if any.
+
+        -bpin <bpin-name>
+           (Optional) Name of the bypass pin on a design unit (black box).
+           You can specify only a single pin name.
+
+        -value <bypass value>
+           (Optional) The active value (0 or 1) for this bypass pin
+           <bpin-name>.
+
+        -iport <port-name-list>
+           Input port name list of the module being bypassed.
+
+           The specified input ports and output ports are assumed to be
+           directly connected on one-to-one basis. The mapped ports transfers
+           the controllability and simulation values from the input ports to
+           the output ports and the observable values from the output ports to
+           the input ports.
+
+           You need to specify the exact same number of ports with both the
+           -iport and -oport arguments. In case, the number of ports with two
+           arguments are different, the extra ports are ignored as they do not
+           have corresponding elements to map and transfer values.
+
+        -oport <port-name-list>
+           Output port name list of the module being bypassed.
+
+           The specified input ports and output ports are assumed to be
+           directly connected on one-to-one basis. The mapped ports transfers
+           the controllability and simulation values from the input ports to
+           the output ports and the observable values from the output ports to
+           the input ports.
+
+           You need to specify the exact same number of ports with both the
+           -iport and -oport arguments. In case, the number of ports with two
+           arguments are different, the extra ports are ignored as they do not
+           have corresponding elements to map and transfer values.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> module_bypass -name mod_1 -bpin en -value 1 -iport {{i1} {i2}} -oport {{o1} {o2}}
+               If 'en' pin of block mod_1 (any of its instantiation) has  a value '1'
+               then this instance will be considered bypass. As if i1 is directly connected to o1
+               and i2 is directly connected to o2.
+
+   Rules
+        The module_bypass constraint is used by all dft and dft_dsm policy rules.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  module_bypass(1)

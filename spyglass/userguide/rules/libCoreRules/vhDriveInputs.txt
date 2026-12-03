@@ -1,0 +1,64 @@
+
+C-PRIMITIVE NAME     :  vhDriveInputs
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Report violation, if instantiation has inputs signals 
+                        that are not driven
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  undriven input signal
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-Primitive checks the inputs ports of the instantiation.If it is not 
+    driven it flags violation.
+
+C-PRIMITIVE ARGUMENTS:
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the signal
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which signal is instantiated
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for inputs of instantiation which 
+        are undriven.
+
+          $msg = "Signal %s is undriven ";
+          spyRegisterRule(
+                   "vhdl", "DriveInputs",  "", "",
+                   "vhDriveInputs ", "Guideline",
+                    $msg, 2, "", 1);
+
+          Following VHDL code will flag for this;
+
+           architecture ent of ent is
+            signal s1:bit;
+           begin
+             inst: mod port map ( s1);
+           end architecture;
+
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

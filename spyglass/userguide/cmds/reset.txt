@@ -1,0 +1,123 @@
+reset(1)                sg_shell commands documentation               reset(1)
+
+
+
+NAME
+       reset
+           specifies reset constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Rules that check for resets require you to specify the names of reset
+       signals using the reset keyword in a SpyGlass Design Constraints file.
+
+Policy
+       Auto-Verify, Clock-Reset, DFT_DSM, Txv and ERC
+
+Syntax
+       current_design <du_name>
+            reset -name <rst-name>
+            [ -async | -sync ]
+            [ -value 0 | 1 ]
+            [ -soft ]
+
+Arguments
+        <du_name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs)
+
+        <rst_name>
+           The reset port/pin name.
+
+           The pin can be a top-level port/pin/net as well as an internal pin.
+
+           You can specify a single port/pin/net name or a space-separated
+           list of port/pin/net names.
+
+           For top-level port/pin/nets, <rst-name> can be the port/pin/netXs
+           full hierarchical name or its simple name. For internal pins,
+           <rst-name> must be the pinXs full hierarchical name.
+
+        -async, -sync
+           (Optional) Specifies the reset type as asynchronous or synchronous.
+
+           If neither the -async argument nor the -sync argument is specified,
+           the reset is assumed to be an asynchronous reset.
+
+           Any combinational gate in the data transfer path between flip-flops
+           at the clock domain crossing or the data paths around the
+           synchronizing flip-flops is allowed if one of the inputs to the
+           gate is a signal declared as synchronous reset using the reset
+           constraint with the -sync argument.
+
+           All advanced clock rules and the Reset_Check03 and Reset_Check04
+           rules also work with synchronous resets and hence require you to
+           specify these signals using the reset constraint with the -sync
+           argument.
+
+        -value 0 | 1
+           (Optional) Specifies the reset value as 1 or 0.
+
+           If the value is specified as 0, then the reset is active low.
+           Otherwise, the reset is active high.
+
+           If the -value option is not specified, the Txv policy assumes the
+           reset to be active high for auto initialization.
+
+        -soft
+           NOTE: This option is not applicable for the DFT_DSM policy.
+
+           (Optional) Specifies if the reset is a soft reset.
+
+           If this option is specified in the reset constraint, the reset
+           signal is marked as soft otherwise it is marked as hard reset.
+           Active state of the reset is used during initialization
+           irrespective of hard or soft reset.
+
+           However, if reset is defined as hard, it will be deactivated during
+           functional analysis while soft reset will be used as other signals
+           during functional analysis.
+
+   For Txv policy
+       The Txv policy honors the SGDC reset constraint as follows:
+
+       If you do not provide the -soft option, the Txv policy deactivates the
+       corresponding reset signal during verification by placing
+       "~(active-value)" in it. You can specify the -soft option to stop the
+       deactivation so that the signal is considered during verification.
+
+       The -sync/-async options do not have any impact in the verification.
+       The Txv policy deactivates all reset signals unless the -soft option is
+       specified.
+
+Rules
+       The reset constraint is used by all rules of the Txv policy.
+
+       The reset constraint is used by the all the rules of the Auto-Verify
+       policy.
+
+       The reset constraint is used by the resetPinConnnectedToResetNet rule
+       of the ERC policy.
+
+       The reset constraint is used by the following rules of the Clock-Reset
+       policy :
+
+           Clock_Reset_check01
+           Clock_Reset_Info01
+           Propagate_resets Reset_check03
+           Reset_check04 Reset_check06 Reset_check10 Reset_check11
+           Reset_sync02 Reset_sync03 Reset_sync04 Reset_info02
+           Ac_cdc01a Ac_cdc01b Ac_cdc01c Ac_cdc08
+           Ac_fifo01 Ac_handshake01 Ac_handshake02 Ac_conv01
+           Ac_conv02 Ac_conv03 Clock_sync01 Reset_sync01
+
+       The reset constraint is used by the PLL_02 rule of the DFT_DSM policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                          reset(1)

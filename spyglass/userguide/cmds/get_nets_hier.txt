@@ -1,0 +1,60 @@
+get_nets_hier(1)        sg_shell commands documentation       get_nets_hier(1)
+
+
+
+NAME
+       get_nets_hier
+           creates a list of nets in the current design that match certain
+       criteria
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_nets_hier <patterns>
+
+DESCRIPTION
+       The "get_nets_hier" command creates a collection of nets in the current
+       design/instance that match certain criteria. The command returns a
+       collection if any of the nets matches the patterns. If no objects match
+       the criteria, the empty string is returned.
+
+       This design query command can only be used on hierarchically flattened
+       netlist.
+
+       Following inputs can be provided to this command
+
+       1. < patterns > Matches net names against patterns. Patterns can
+          include the wildcard characters "*" and "?" or regular expressions.
+          Patterns can also include collection of net type.
+
+RETURN VALUE
+       Returns an empty string or a collection of nets in case of successful
+       execution. The empty string is returned if nothing matched the pattern.
+       In case of unsuccessful execution an error is returned which can be
+       trapped using catch command.
+
+EXAMPLES
+           sg_shell> get_nets_hier
+           current_instance: error: dq_design_view_type is not set to `hier_flat'; this command works only on hierarchically flattened netlist.
+           sg_shell> set_pref dq_design_view_type hier_flat
+           preparing appropriate flattened view for design query
+           hier_flat
+           sg_shell> get_nets_hier
+           {"top.clk", "top.reset", "top.d", "top.a", "top.b", "top.y", "top.w1", "top.w2", "top.w3", "top.w4", "top.d1.data", "top.d1.en", "top.d1.reset",
+           "top.d1.q", "top.d1.VSS", "top.d1.rtlc_N0", "top.r1.a", "top.r1.b", "top.r1.y", "top.m1.reset", "top.m1.a", "top.m1.b", "top.m1.y", "top.m1.w1",
+           "top.m1.w3", "top.m1.w4", "top.m1.r1.clk", "top.m1.r1.reset", "top.m1.r1.d", "top.m1.r1.q", "top.m1.r2.clk", "top.m1.r2.reset", "top.m1.r2.d",
+           "top.m1.r2.q", "top.m1.b1.a", "top.m1.b1.b", "top.m1.b1.q", "top.m1.b1.w3", "top.m1.b1.w4", "top.m1.b1.r3.a", "top.m1.b1.r3.b", "top.m1.b1.r3.y",
+           "top.m1.b1.r2.a", "top.m1.b1.r2.b", "top.m1.b1.r2.y", "top.m1.b1.r1.a", "top.m1.b1.r1.b", "top.m1.b1.r1.y"}
+           sg_shell> get_nets_hier m1.*
+           {"top.m1.reset", "top.m1.a", "top.m1.b", "top.m1.y", "top.m1.w1", "top.m1.w3", "top.m1.w4"}
+           sg_shell> get_nets_hier {m1.* b1.*}
+           {"top.m1.reset", "top.m1.a", "top.m1.b", "top.m1.y", "top.m1.w1", "top.m1.w3", "top.m1.w4", "top.m1.b1.a", "top.m1.b1.b", "top.m1.b1.q",
+           "top.m1.b1.w3", "top.m1.b1.w4"}
+
+SEE ALSO
+       get_nets(1), get_pins_hier(1), get_cells_hier(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  get_nets_hier(1)

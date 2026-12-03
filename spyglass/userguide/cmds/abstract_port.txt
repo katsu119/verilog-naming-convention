@@ -1,0 +1,88 @@
+abstract_port(1)        sg_shell commands documentation       abstract_port(1)
+
+
+
+NAME
+       abstract_port
+           specifies abstract_port constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         This constraint is used to define the abstracted information for the
+         block ports.
+
+         Syntax : abstract_port
+                -module <module-name> -ports <port-name list>
+                -clock <clock-port list >
+                -reset <reset-port list >
+                [-combo yes | no | unknown ]
+                [ -sync active | inactive
+                        [-from <src-clk list>  -to <dest-clk list> ]
+                        [-delay <delay-value> ]
+                        [-seq <seq-value>]
+                        [-names <seq-names>]
+                ]
+                [-inputs <input-port list> ]
+
+         Where,
+             <module-name>:    The name of the module which is being abstracted.
+
+             <port-name list>: This is the space-separated list of port names of
+         the module
+                               being abstracted. The port names should belong to
+         the module
+                               specified in -module.
+
+             <clock-port list>:        Clock input, inout or output ports of a module.
+         This can be
+                               a virtual clock. This should be the clock by which
+         the port
+                               is being driven.
+
+             <reset-port list>:        Reset input, inout or output ports of a module.
+         This can be
+                               a virtual reset. This should be the reset by which
+         the port
+                               is being driven.
+
+            <src-clk list>:    The name of a clock (port or virtual) list which is
+         the source of
+                               the synchronizer.
+
+            <dest-clk list>:   Space-separated list of clock names that are
+         reaching to
+                               the destination of the synchronizer
+
+            <delay-value>:     It indicates the number of 'domain' clock cycles by
+         which
+                               input of synchronizer is delayed for metastability
+         to settle.
+                               The value should be >= 2.
+
+            <seq-value>:       Used to specify if the synchronizer drives the port
+         with
+                               sequential elements on the path.
+
+            <seq-names>:       Space-separated list of hierarchical net or
+         hierarchical pin names of
+                               the synchronizers.
+
+            <input-port list>: A list of the input ports that have a sequential
+         path to the abstracted output port.
+
+
+         Examples:
+
+               abstract_port -module MOD -ports P1 -clock Ck2 -reset R1 -combo no -sync
+         inactive -from Ck1 -to Ck2
+               abstract_port -module MOD -port P1 -clock Ck2 -combo yes -sync
+         active -from Ck1 -to Ck2 -names MOD.n1
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  abstract_port(1)

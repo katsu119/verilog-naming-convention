@@ -1,0 +1,62 @@
+C-PRIMITIVE NAME     :  vhProcess_Init
+ 
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL
+ 
+PURPOSE              :  Checks miscellaneous rules related to processes based 
+                        on argument passed. 
+ 
+DESIGN VIEW          :  SETUP (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+ 
+SEARCH KEYWORD LIST  :  process control, multiple wait
+ 
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+ 
+DETAILED DESCRIPTION :
+    Depending on the arguments passed it will flag for process blocks which
+    do not have either sensitivity list or wait statement, or flags processes
+    which have multiple wait statements on same clock.    
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <string>
+ 
+    Argument Description:
+        <string> : Can be one of the following strings.
+        "control"      Check if a process has either a sensitivity list or a 
+                       wait statement
+        "multiwait"    Check if a process has multiple wait statements on the
+                       same clock.
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the process is defined
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check process block which do not have
+        either wait statement or a sensitivity list.
+        $msg = "No wait statement or sensitivity list in process";
+        spyRegisterRule("vhdl", "W421", "", "vhProcess_Init", "",  "Warning",
+                         $msg, 5, "control", 1); 
+     
+        The following VHDL code will give violation in this case:
+        process
+        begin
+            z <= a or b;        -- process stmt has no event control
+        end process;
+        
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

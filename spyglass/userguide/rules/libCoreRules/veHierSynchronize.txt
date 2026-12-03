@@ -1,0 +1,58 @@
+
+C-PRIMITIVE NAME     :  veHierSynchronize
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is vnSynchronize
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks for synchronization logic across the hierarchy
+
+DESIGN VIEW          :  FLATDU (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive checks for incorrect synchronization between different
+    clock domains. It requires that a signal transferred from one clock domain
+    to another should pass through 2 successive flops clocked by the destination
+    clock before entering any other logic. 
+    Note that clocks which are (a) unrelated, (b) gated, buffered or internally
+    generated from other clocks are considered to be different. In particular,
+    posedge clk and negedge clk are also considered different clock domains.
+
+C-PRIMITIVE ARGUMENTS :
+    None
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Full path name of the signal to be synchronized
+    (%s) Full path name of the source clock
+    (%s) Full path name of the destination clock.
+
+OUTPUT MESSAGE LOCATION :
+    The always block for the first destination flop.
+
+OUTPUT SCHEMATIC :
+    In schematic path from gate source to one of the flop clock pin which is
+    triggered by the gated clock will be highlighted.
+
+EXAMPLES :
+    1.  This example illustrates how to check ifor synchronisation across clock
+        domains.
+        $msg = "Signal '%s' not synchronised between flops '%s' and '%s'";
+        spyRegisterRule(
+              "verilog", "checkSync",  "",
+              "veHierSynchronizeInit", "veHierSynchronize",
+              "Guideline", $msg, 10, "", 1);
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

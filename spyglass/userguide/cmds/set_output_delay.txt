@@ -1,0 +1,49 @@
+set_output_delay(1)     sg_shell commands documentation    set_output_delay(1)
+
+
+
+NAME
+       set_output_delay
+           specifies set_output_delay constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The set_output_delay command sets an output delay on the ports relative
+       to a clock. This ADC command corresponds to the output SGDC command.
+
+Policy
+       Clock-Reset
+
+Syntax
+       set_output_delay [-clock clock_name] [-reference_pin pin_port_name]
+           [-clock_fall] [-level_sensitive] [-rise] [-fall] [-max]
+           [-min] [-add_delay] [-network_latency_included]
+           [-source_latency_included] [-group_path group_name]
+           delay_value port_pin_list
+
+Arguments
+       -clock
+           Use this argument to specify the clock to which the delay is
+           related.
+
+       port_pin_list
+           Use this argument to specify a list of ports and pins on which the
+           output delay needs to be set.
+
+           NOTE: Currently, sg_shell ignores other arguments of this command.
+
+Examples
+       1)  sg_shell> set_output_delay -clock {"clk1"} {"test.d1"}
+
+       2)  sg_shell> set_output_delay -clock {"clk1"} {"test.d1_typo"}
+                set_output_delay: error: Rule `checkSGDC_existence':
+               'test.d1_typo'[TopPort + Net] not found on/withinmodule 'test'
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29               set_output_delay(1)

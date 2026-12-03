@@ -1,0 +1,69 @@
+allow_combo_logic(1)    sg_shell commands documentation   allow_combo_logic(1)
+
+
+
+NAME
+       allow_combo_logic
+           specifies allow_combo_logic constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The allow_combo_logic constraint allows combinational logic between
+       crossings only if the logic is within the modules specified using this
+       constraint.
+
+       NOTE: The allow_combo_logic constraint specifications will be
+       applicable to all the clock-domain crossings in the design.
+
+Syntax
+       The syntax to specify the allow_combo_logic constraint is as follows:
+
+               allow_combo_logic
+               [ -name <space-separated-list> ]
+               [ -all ]
+               [ -none ]
+
+Arguments
+       -name
+           (Optional) Specifies a space-separated list of modules and/or
+           library cells.  You can also use wildcard characters while
+           specifying module/library cell names. For example, you can specify
+           names, as shown in the following examples:
+
+           allow_combo_logic -name MD1 MD2 MD3
+
+           allow_combo_logic -name "MD*"
+
+           allow_combo_logic -name "MD*" "AB*" PQR
+
+       -all
+           (Optional) Specifies that all the combinational logic should be
+           allowed in a crossing path.
+
+       -none
+           (Optional) Specifies that no combinational logic should be allowed
+           in the crossing path.
+
+           If the allow_combo_logic constraint is specified multiple times,
+           the order of preference (starting from the highest priority) will
+           be as follows: 1. allow_combo_logic -all 2. allow_combo_logic -none
+           3. allow_combo_logic -name <list> NOTE: Do not use the -all and
+           -none arguments together in the same allow_combo_logic constraint.
+
+Examples
+       Lets say allow_combo_logic constraint, is given as below:
+
+       allow_combo_logic -name MOD
+
+       In the above case, the combinational logic will be allowed if it is
+       inside the module, MOD, between the crossing path. Therefore, the
+       crossing will be reported as synchronized by the Clock_sync02 rule.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              allow_combo_logic(1)

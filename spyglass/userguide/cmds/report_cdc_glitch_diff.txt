@@ -1,0 +1,57 @@
+report_cdc_glitch_diff(1sg_shell commands documentatireport_cdc_glitch_diff(1)
+
+
+
+NAME
+       report_cdc_glitch_diff
+           reports clock domain crossings with glitches
+
+SCOPE
+       GOAL
+
+USAGE
+       report_cdc_glitch_diff [-of_objects <objs>] [-out_csv <filepath>]
+
+DESCRIPTION
+       The "report_cdc_glitch_diff" command is used to report crossings which
+       may have glitches. Data will be dumped in the file specified through
+       -out_csv.
+
+       Following fields are supported with the command:
+
+       1. [-of_objects <objs>] Collection of cdc glitch crossing returned by
+          get_cdc_glitch_diff
+
+       2. [-out_csv <filepath>] Path to the csv file on which the data need to
+          be dumped
+
+RETURN VALUE
+       None.
+
+       report_cdc_glitch command fails in case of following situations if
+           -get_cdc_glitch_diff is not called with a valid csv file prior to
+       calling report_cdc_glitch_diff.
+           -An improper collection (a collection which is not of crossings
+       i.e. collection returned by command other than get_cdc_glitch_diff) has
+       been provided as input to report_cdc_glitch_diff.
+
+EXAMPLES
+               sg_shell> report_cdc_glitch_diff -out_csv output.csv           //reports all the crossings initially specified through csv file to the get_cdc_glitch_diff
+
+           10 crossings dumped into the file
+
+               sg_shell> report_cdc_glitch_diff -of_objects [get_cdc_glitch_diff -filter SRC_NETLIST==test.a1] -out_csv output.csv   //report all the glitchy crossings returned by get_cdc_glitch_diff command
+
+           Before filter: 10 crossings
+           After filter: 1 crossings
+           1 crossings dumped into the file
+
+               sg_shell> report_cdc_glitch -of_objects [get_clocks]                             //negative scenario where improper collection is provided as input
+               report_cdc_glitch_diff: error: collection type mismatch.
+
+SEE ALSO
+       get_cdc_glitch_diff(1), set_cdc_glitch_diff_attribute(1)
+
+
+
+sg_shell 5.6                      2025-05-29         report_cdc_glitch_diff(1)

@@ -1,0 +1,36 @@
+designread_synthesis_modsg_shell options documentadesignread_synthesis_mode(1)
+
+
+
+NAME
+       designread_synthesis_mode    -    Specifies mode in which synthesis
+       should be performed.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option designread_synthesis_mode <mode>
+
+DESCRIPTION
+       Using this option, you can specify the mode in which synthesis should
+       be performed. Following modes are supported in synthesis -
+
+       o base      Perform base (classical synthesis). This is equivalent to
+                   -classic_mode
+
+       o opt       Enable optimization during synthesis. This is equivalent to
+                   -opt_mode
+
+       o techmap   Enable mapping to technological cells. This is equivalent
+                   to -est_mode
+
+SEE ALSO
+       designread_enable_synthesis
+
+
+
+sg_shell 5.6                      2025-05-29      designread_synthesis_mode(1)

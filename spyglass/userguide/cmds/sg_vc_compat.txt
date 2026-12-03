@@ -1,0 +1,27 @@
+sg_vc_compat(1)         sg_shell options documentation         sg_vc_compat(1)
+
+
+
+NAME
+       sg_vc_compat    -    if this option is given then sg_vc_compat.tcl file
+       will be read.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sg_vc_compat 1
+
+DESCRIPTION
+       sg_vc_compat    -    if this option is given then sg_vc_compat.tcl file
+       will be read.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                   sg_vc_compat(1)

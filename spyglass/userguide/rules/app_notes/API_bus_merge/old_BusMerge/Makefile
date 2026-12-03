@@ -1,0 +1,148 @@
+# Copyright (c) Atrenta, Inc.
+#
+#=========================================================
+#
+# Makefile for Policy deminstrating use of Bus Merge APIs
+#
+# CAUTION: Please use GNU-make 3.79 or above.
+#
+#=========================================================
+
+#######################################################
+# Platform Specific
+#######################################################
+
+OS := $(shell uname -s)
+
+arch = 32
+
+ifeq ($(64bit),yes)
+	arch = 64
+endif
+
+#######################################################
+# Default Parameter Settings for 32bit platforms
+#######################################################
+
+ifeq ($(arch),32)
+	CC = gcc   # use gcc version 3.4.2
+	PICFLAGS   = -fPIC -m32
+	DEBUGFLAGS = -g
+	SPYFLAGS   = -DNO_OLD_PI -I. -I$(SPYGLASS_HOME)/include
+	SHLIBOPT   = -shared -m32
+	CCFLAGS    = $(PICFLAGS) \
+				 $(DEBUGFLAGS) \
+			 	 $(SPYFLAGS)
+
+	ifeq ($(OS), SunOS)
+                CC = cc
+                PICFLAGS = -KPIC
+                SHLIBOPT = -G
+                CCFLAGS += -xCC
+		plat=SunOS5
+	endif
+	
+	ifeq ($(OS), Linux)
+		plat=Linux2
+	endif
+	
+	ifeq ($(OS), HP-UX)
+		plat=HPUX10
+	endif
+	ARCH_ARG = -32bit 
+endif
+
+#######################################################
+# Default Parameter Settings for 64bit platforms
+#######################################################
+
+ifeq ($(arch),64)
+	ifeq ($(OS), SunOS)
+	SPYFLAGS   = -KPIC -DNO_OLD_PI -I. -I$(SPYGLASS_HOME)/include
+	CCFLAGS = $(DEBUGFLAGS) \
+			  $(SPYFLAGS)		
+	
+		CC = cc
+		plat=SunOS7
+		PICFLAGS = -KPIC
+		DEBUGFLAGS = -g
+		CCFLAGS += 	-xarch=v9 \
+					-xCC
+		SHLIBOPT   = -xarch=v9 -G -i
+	endif
+	
+	ifeq ($(OS), Linux)
+	SPYFLAGS   = -DNO_OLD_PI -I. -I$(SPYGLASS_HOME)/include
+	CCFLAGS = $(DEBUGFLAGS) \
+			  $(SPYFLAGS)		
+		plat=Linux4
+		CC = gcc
+		PICFLAGS   = -fPIC
+		DEBUGFLAGS = -g
+		SHLIBOPT   = -shared
+		CCFLAGS    += -m64 \
+					 $(PICFLAGS) \
+
+	endif
+	
+	ifeq ($(OS), HP-UX)
+		plat=HPUX11
+		CC = cc
+		DEBUGFLAGS =
+		CCFLAGS    += +DA2.0W -Ae
+		SHLIBOPT   = -b +DA2.0W
+	endif
+	ARCH_ARG =  -64bit
+endif
+
+
+#######################################################
+# C-Primitive TOC file
+#######################################################
+CPRIMTOC   = old_BusMergeRules.toc
+
+#######################################################
+# User Object files
+#######################################################
+ 
+OBJFILES = old_BusMergeRules.o
+
+#######################################################
+# User Object files
+#######################################################
+SOFILE     = libold_BusMergeRules-$(plat).so
+SPYSOFILE  = libold_BusMergeRules-$(plat).spyso
+
+#######################################################
+# Build SOFILE
+#######################################################
+all: $(SPYGLASS_HOME)/bin/spygenlib $(SOFILE)
+
+$(SPYGLASS_HOME)/bin/spygenlib:
+	@echo "SPYGLASS 3.2.0_BETA does not support NEW Bus Merge API."
+	@echo " hence, exiting before attempting compile"
+	@echo " "
+	@exit 1
+	@echo "ERROR: Environment variable SPYGLASS_HOME is not set"
+	@echo " "
+	@echo "   For csh/tcsh users: "
+	@echo "        setenv SPYGLASS_HOME spyglass_install_directory"
+	@echo " "
+	@echo "   For sh/ksh/bash users: "
+	@echo "        SPYGLASS_HOME=spyglass_install_directory"
+	@echo "        export SPYGLASS_HOME"
+	@exit 1
+
+
+$(SOFILE): $(OBJFILES) $(CPRIMTOC)
+	@echo "Building $(SOFILE) Dynamic Library..."
+	$(CC) $(PICFLAGS) $(SHLIBOPT) -o $(SOFILE) $(OBJFILES)
+	$(SPYGLASS_HOME)/bin/spygenlib -verilog -sorev 30000 -infile $(SOFILE) -cprimfile $(CPRIMTOC) $(ARCH_ARG)
+
+%.o : %.c
+	$(CC) -c $(CCFLAGS) $< -o $@
+
+clean:
+	rm -f $(OBJFILES) $(SOFILE) $(SPYSOFILE)
+
+

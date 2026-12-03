@@ -1,0 +1,67 @@
+   
+C-PRIMITIVE NAME     :  veForbidTopLogic
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to check whether logic is inferred at the 
+                        top level of the design.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  logic at top level 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks if logic is inferred at the top level. It will not
+    consider modules which have no module instances i.e if there is no
+    hierarchy within the top module then it will not check for violations.
+    Gate and UDP instances will not be treated as hierarchy. 
+
+C-PRIMITIVE ARGUMENTS :
+   Argument Format:
+     	[alllibcells] 
+
+   Argument Description:
+      [ignore_assign]
+        ignore_assign   : If passed then no violation will be reported for simple
+             assignement statements used in top level modules. e.g.
+             assign out = in;   // no violation
+     	[alllibcells] 
+	     allLibCells  : This is an optional argument. All design units belonging to 
+            gateslib/sglib, precompile lib and celldefine would be taken as lib cells
+            belonging to cell. Violation would also be reported for declaration like 
+            wire b = <named-object-use>, which is by default ignored[STDC policy - BB_DES720]
+     
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+
+OUTPUT MESSAGE LOCATION :
+    Violation is reported at the offending line.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1. This example illustrates how to check whether logic is inferred at the 
+        top level of the design.
+        
+        $msg = "Logic inferred at the top level of the design";
+        spyRegisterRule(
+             "Verilog", "LogicAtTop", "",
+             "veForbidTopLogicInit", "veForbidTopLogic",
+             "Guideline", $msg, 5, "", 1);
+
+    2.  Refer Atrenta Policy : openmore, rule NoTopLogic
+    
+REVISION HISTORY :
+    Jan-14-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

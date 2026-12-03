@@ -1,0 +1,25 @@
+enable_ng_hybrid_mode(1)sg_shell options documentationenable_ng_hybrid_mode(1)
+
+
+
+NAME
+       enable_ng_hybrid_mode    -    enable_ng_hybrid_mode option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_ng_hybrid_mode 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          enable_ng_hybrid_mode(1)

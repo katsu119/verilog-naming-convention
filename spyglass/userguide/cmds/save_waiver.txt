@@ -1,0 +1,35 @@
+save_waiver(1)          sg_shell commands documentation         save_waiver(1)
+
+
+
+NAME
+       save_waiver
+           Saves the active waivers
+
+SCOPE
+       PROJECT
+
+USAGE
+       save_waiver
+
+SYNOPSIS
+   Invocations
+           1. save_waiver
+
+   Return Values
+           None
+
+DESCRIPTION
+       The "save_waiver" command is used to save an active waivers used in the
+       project in tcl format. This can be used to save the changes made to
+       waivers on sg_shell through various commands like remove_waiver etc.
+       This will save the set active waivers to project.
+
+           sg_shell> save_waiver
+
+SEE ALSO
+       save_adc(1), save_project(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    save_waiver(1)

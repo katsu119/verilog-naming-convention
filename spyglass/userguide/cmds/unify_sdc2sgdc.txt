@@ -1,0 +1,35 @@
+unify_sdc2sgdc(1)       sg_shell options documentation       unify_sdc2sgdc(1)
+
+
+
+NAME
+       sdc2sgdc    -    This Global option enables unification of mutually
+       exclusive information from different sources - SDC & SGDC
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option unify_sdc2sgdc 1
+
+       sg_shell> set_goal_option unify_sdc2sgdc 1
+
+DESCRIPTION
+       This option enables unification of mutually exclusive information from
+       different sources - SDC & SGDC.
+
+       By enabling this option a unified SGDC constraints is created from user
+       provided SGDC and the SGDC generated during transalation of SDC to SGDC
+       using sdc2sgdc switch.  The constraints are generated when user opts to
+       run a goal using current_goal and run_goal. As soon as the user
+       switches to a new goal, the unified constraints are then not referred.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                 unify_sdc2sgdc(1)

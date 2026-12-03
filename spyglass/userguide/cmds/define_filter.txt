@@ -1,0 +1,181 @@
+define_filter(1)        sg_shell commands documentation       define_filter(1)
+
+
+
+NAME
+       define_filter
+           Used for defining the criteria to filter a set of messages from the
+           set of all generated non-waived messages.
+
+SCOPE
+       ANY
+
+USAGE
+       define_filter -name <filter_name> [-filter <list of filters>] [-du
+       <list of du>] [-ip <list of ip>] [-instance
+       <hierarchical-path-of-instance>] [-file <list of file>] [-file_line
+       <file> <line>] [-file_lineblock <file> <start_line> <end_line>]
+       [-severity <list of severity label/class>] [-rules <list of
+       rules/groups or keywords>] [-msg <message>] [-except <list of
+       rules/groups or keywords>] [-weight <weight>] [-weight_range
+       <weight_start> <weight_end>] [-regexp] [-invert]
+
+DESCRIPTION
+       The "define_filter" command is used to filter a set of messages from
+       the pool of all non-waived messages. The filter can be used to define
+       the schema of a report, or used as an input to consequent filter
+       definitions. It enables to define set of messages that user wants to
+       view in a specific report.
+
+       If there is no filtering criteria specified, and just "define_filter
+       -name <filter_name>" is specified, then the specified <filter_name>
+       holds all non-waived messages. Please note that the filtering works on
+       non-waived messages only. If there are any messages already waived at
+       the time of run_goal, then those are ignored by this command.
+
+       This command has many options which are identical to "waive" command,
+       for e.g. -du, -ip, -file, -file_line and others, behave in the same
+       manner as in the "waive" command. The only difference is, in
+       "define_filter", these options allow to get the message list to be
+       viewed, whereas it is opposite in context of the "waive" command.
+
+       The invocation of "define_filter" does not return anything. There is no
+       sanity check on various options specified in this command, so please
+       re-check your specification if there is any mismatch in the filtered
+       set.
+
+OPTIONS
+       -name <filter_name>
+                   specify name of filter. If the filter with same is already
+                   defined, then it is overwritten by the current definition.
+
+       -filter <list of filters>
+                   name of filters defined by earlier "define_filter"
+                   commands. If you want to start from a filtered set, then
+                   this option takes those previously defined filter names. In
+                   case multiple filter names are specified, union of messages
+                   filtered by them is taken as the starting point for further
+                   filtering. All generated messages are considered if this
+                   option is not specified.
+
+       -du <list of du>
+                   space-separated lists of design unit names (module names
+                   <module-name> for Verilog or architecture names in the
+                   format <entity-name> [for the entity and all its
+                   architectures], <entity-name>.<arch-name> [for the entity
+                   and the specified architecture], package names <pkg-name>,
+                   or configuration names <config-name> for VHDL) or the
+                   logical library name <logical-lib-name> of a pre-compiled
+                   Verilog/VHDL library. Use the -du option to filter the rule
+                   messages for the specified design units or all design units
+                   in the specified library. Please note that messages
+                   reported on the specified design units are filtered by this
+                   option.
+
+       -ip <list of ip>
+                   space-separated lists of design unit names (module names
+                   <module-name> for Verilog or architecture names in the
+                   format <entity-name> [for the entity and all its
+                   architectures], <entity-name>.<arch-name> [for the entity
+                   and the specified architecture], package names <pkg-name>,
+                   or configuration names <config-name> for VHDL) or the
+                   logical library name <logical-lib-name> of a pre-compiled
+                   Verilog/VHDL library. Use the -ip option to filter the rule
+                   messages for the specified design units (IP blocks) or all
+                   design units in the specified IP library.
+
+       -instance <hirearchical-path-of-instance>
+                   (Optional) Specifies space-separated list of hierarchical
+                   path of instances in the design. Use this argument to
+                   filter the rule messages for the specified hierarchical
+                   instances in the design. This argument cannot be specified
+                   with other arguments in the define_filter command.
+
+       -file <list of file>
+                   space-separated list of source file names. Use the -file
+                   option to filter all messages for the specified files.
+
+       -file_line <file> <line>
+                   space-separated pair of source file name and line number.
+                   Use the -file_line option to filter the rule messages for a
+                   particular line of a source file.
+
+       -file_lineblock <file> <start_line> <end_line>
+                   space-separated tuple of source file name, start line
+                   number, and end line number. Use the -file_lineblock option
+                   to filter the rule messages for a block of lines in a
+                   source file.
+
+       -severity <list of severity label/class>
+                   actual severity-label or a severity class.
+
+       -rules <list of rules/groups or keywords>
+                   space-separated list of rule names, rule group names, or
+                   policy mnemonics. Use the -rule/-rules option to filter
+                   messages of the specified rules, rule groups, policies or
+                   by rule type keywords. The allowed keywords are: ALL |
+                   ALL_INFO | ALL_WRN | ALL_ELAB | ALL_SYNTHERR | ALL_SYNTHWRN
+
+       -msg <message>
+                   actual rule message. Use the -msg option to filter a
+                   message. The <message> should be specified in curly braces
+                   {} to prevent any Tcl interpretation being applied on it.
+                   For e.g. a bit-select "top.i1.n1[0]" would be taken as
+                   command "0", so always enclose your message in {} for it to
+                   read verbatim.
+
+       -except <list of rules/groups or keywords>
+                   space-separated list of rule names, rule group names, or
+                   policy mnemonics. Use the -except option to exclude
+                   messages of the specified rules, rule groups, or policies
+                   or by rule type keywords from the filtered set. The allowed
+                   keywords are same as in -rules option.
+
+       -weight <weight>
+                   actual rule weight value. Use the -weight option to filter
+                   the messages of the rules with the specified weight.
+
+       -weight_range <weight_start> <weight_end>
+                   a weight range for message filtering. Use the -weight_range
+                   option to filter the messages of the rules with the weight
+                   within the specified range (both range values inclusive).
+
+        -regexp    turns on regular expression matching for various fields.
+                   The optional -regexp option allows use of regular
+                   expressions in many other options: -du, -ip, -file,
+                   -file_line, -file_lineblock, -msg
+
+        -invert    inverts the filtered selection. If the complete message set
+                   is 100 messages, and set without -invert has 20 messages,
+                   then there would be remaining 80 messages in the filtered
+                   set if -invert is specified.
+
+       Since most of the above options are there in "waive" command also, so
+       please refer "Waiving Messages" section in SpyGlass User Guide for more
+       details.
+
+EXAMPLES
+           sg_shell> define_filter -name f1 -msg {q/Module clcell is a top level design unit/} -regexp
+
+           sg_shell> define_filter -name f2 -msg {m/Module clcell is a top level.*/} -regexp
+
+           sg_shell> define_filter -name f3 -du {cl.* sr.*}  -regexp
+
+           sg_shell> define_filter -name f4 -severity {warning info} -except {DetectTopDesignUnits checkSGDC_01}
+
+           sg_shell> define_filter -name f5 -file_lineblock test.v 3 5 -file_lineblock test4.v 1 22 -file_lineblock abc.v 4 5
+
+           sg_shell> define_filter -name f6 -file_line test4.v 22 -file_line test4.v 4
+
+           sg_shell> define_filter -name f7 -weight 2
+
+           sg_shell> define_filter -name f8 -weight_range 2 10
+
+           sg_shell> define_filter -name f9 -filter {f6 f8}  # union of messages filtered by filters f6 & f8
+
+SEE ALSO
+       define_view(1), define_report(1), write_report(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  define_filter(1)

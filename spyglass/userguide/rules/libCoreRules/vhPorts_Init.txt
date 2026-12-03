@@ -1,0 +1,66 @@
+C-PRIMITIVE NAME     :  vhPorts_Init
+ 
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL
+ 
+PURPOSE              :  Checks if a port of unconstrained type is used or an
+                        out/inout port has been initialized
+ 
+DESIGN VIEW          :  SETUP (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+ 
+SEARCH KEYWORD LIST  :  unconstrained port, initialized port
+ 
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+ 
+DETAILED DESCRIPTION :
+    The primitive will check for ports of unconstrained type and the out/inout
+    ports that have been initialized, depending on the arguments passed.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <string>
+ 
+    Argument Description:
+        <string> : Can be one of the following strings.
+        "type"      Check if a port of unconstrained type is used
+        "init"      Check if an out/inout port has been initialized 
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the port 
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which port is declared 
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check ports of unconstrained type.
+        $msg = "Port %s of unconstrained type may not be synthesizable";
+        spyRegisterRule(
+              "vhdl", "UnconstrainedPort", "", "vhPorts_Init","",
+              "Warning", $msg, 5, "type", 1);
+ 
+        The following VHDL code will give violation in this case:
+        package temp is
+            type unconst_arr is array (integer range <>) of bit;
+        end temp ;
+ 
+        use WORK.temp.all ;
+ 
+        entity ent_PortType is
+            port(in1: in unconst_arr;    --violation
+                 in2: in bit;
+                 out1: out bit);
+        end ent_PortType;
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft 

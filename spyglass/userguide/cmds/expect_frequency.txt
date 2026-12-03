@@ -1,0 +1,56 @@
+expect_frequency(1)     sg_shell commands documentation    expect_frequency(1)
+
+
+
+NAME
+       expect_frequency
+           specifies expect_frequency constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The expect_frequency constraint is used to specify that a certain
+       frequency value is expected at a node in the design.
+
+       We could have a hard macro with no clockshaper inside the hard macro.
+       Therefore, a macro top-level pin directly connects to FFs. In such a
+       case, the macro designer has the expect_frequency constraint at this
+       macro-top-level pin.
+
+       NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was
+       expectFrequency.
+
+Policy dft_dsm
+   Syntax
+       The syntax of the expect_frequency constraint is as follows:
+           expect_frequency
+               -name <node-name>
+               -freqList <frequency-symbol-list>
+
+   Arguments
+        -name <node-name>
+           Path to the node where the given frequency is expected, otherwise
+           respective violation occurs.
+
+        -freqList <frequency-symbol-list>
+           List of frequency symbols with which the atspeed clock is
+           associated. These can be actual numbers like 100, 200 or
+           alphanumeric symbols like F1, f2, etc
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> expect_frequency -name u1.u7 -freqList F6
+               Node of interest in the design achieves expected frequency.
+
+   Rules
+        The expect_frequency constraint is used by Atspeed_13 rule of dft_dsm policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29               expect_frequency(1)

@@ -1,0 +1,34 @@
+
+1. OUTPUT GENERATED WHEN C-API BASED LE RULE "checkLeFlowInObjects" IS CALLED
+   ON test.v(hd) :
+=======================================================
+   SpyGlass C Rule-Primitive Based Rules Report
+=======================================================
+    Logic Evaluator Initialized Successfully.
+    Setting Event 1010 on: test.a
+    Setting Event 0011 on: test.b
+    Setting Watch on: test.a
+    Setting Watch on: test.b
+    Setting Watch on: test.c
+    Printing Watch Values of all Nets ...
+      test.a : 1010
+      test.b : 0011
+      test.c : 0010
+    Logic Evaluator Exited.
+=======================================================
+
+2. OUTPUT GENERATED WHEN OBJECTS BASED LE RULES "setEvent","setWatch","simulate"
+   and "getWatch" ARE CALLED ON test.v(hd) :
+========================================================
+    SpyGlass Objects Based Rules Report
+========================================================
+    Setting Event 1010 on test.a
+    Setting Event 0011 on test.b
+    Setting Watch on test.a
+    Setting Watch on test.b
+    Setting Watch on test.c
+    Printing Watch Values of all nets ...
+    test.a : 1010
+    test.b : 0011
+    test.c : 0010
+=======================================================

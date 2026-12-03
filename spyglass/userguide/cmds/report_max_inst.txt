@@ -1,0 +1,48 @@
+report_max_inst(1)      sg_shell options documentation      report_max_inst(1)
+
+
+
+NAME
+       report_max_inst    -    Specifies the maximum number of instances of
+       any design unit you want to dump in elab_summary.rpt
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option report_max_inst value
+
+DESCRIPTION
+       This option is used to specify the maximum number of instances of any
+       design unit you want to dump in elab_summary.rpt.
+
+       By default, the elab_summary.rpt file shows at maximum 5 instances per
+       design unit.
+
+       If you give value -1, then it means all instances of every design unit
+       will be reported in elab_summary.rpt.
+
+       If you give value less than -1, then at max default number (i.e. 5) of
+       instances per design-unit will be shown in elab_summary.rpt alongwith a
+       WARNING message stating that wrong value is given with this option.
+
+       To change the maximum number of instances per design unit in
+       elab_summary.rpt (say to 10 instances), specify the report_max_inst
+       option as follows:
+
+       sg_shell> set_option report_max_inst 10
+
+       Please use a white-space just after the brace for specifying -1
+       (negative values in general).
+
+       sg_shell> set_option report_max_inst { -1 }
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                report_max_inst(1)

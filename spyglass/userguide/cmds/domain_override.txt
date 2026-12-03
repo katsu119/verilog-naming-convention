@@ -1,0 +1,27 @@
+domain_override(1)      sg_shell commands documentation     domain_override(1)
+
+
+
+NAME
+       domain_override
+           specifies domain_override constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         domain_override constraint is used to select one  functional clock domain
+          for a flip-flop which is driven by multiple functional clocks.
+
+         Used by : ModuleRule_1
+         Example : domain_override -clock_name <full path name>
+               -du_list <list of modules> -block_list <instance name with full
+         path>
+               -node_list <net with full path name>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                domain_override(1)

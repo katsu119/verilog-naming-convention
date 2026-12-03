@@ -1,0 +1,77 @@
+C-PRIMITIVE NAME     :  veElabCase 
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Check miscellaneous rules relating to case statements
+ 
+DESIGN VIEW          :  ELABDU (Elaborated RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  case construct related checks
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    Depending upon the argument passed to the primitive the rule will
+    flag for various violations relating to case statement. In caseitem 
+    expression width of integers will be taken as natural width. 
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <check-type> [strict]
+ 
+    Argument Description:
+        <check-type> : This argument can have either of the following values:
+        missingnodefault [sequential (optional)]
+            Report if there are missing cases and there is no default. It will 
+            ignore cases which have pragma 'full_case'.
+
+          sequential
+              This is an optional argument, If passed, then primitive will
+              check for sequential circuits also. By default, primitive will
+              check only for combinational circuits.
+        
+        casewidth
+            Require the width of each label match the case selector width. The
+            primitive, by default, it will not report violations for constant
+            integer used in case-select expression, but if argument 'strict'
+            is given as last arguments then it will check for integers also.
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    If argument is 'casewidth':
+    (%d) width of label
+    (%d) width of selector
+    (%s) full hierarchical path of module
+
+    If argument is 'missingnodefault':
+    (%s) full hierarchical path of module
+ 
+OUTPUT MESSAGE LOCATION :
+    On the appropriate line in the case construct. On the case statement
+    itself otherwise.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for case statements that do not
+        specify all cases and do not have a default clause
+        $msg = "Case label width (%d) does not match selector width (%d).[Hier: %s]";
+        spyRegisterRule("Verilog", "caseWidth", "",  "", "veElabCase", "Warning",
+                $msg, 5, "casewidth", 1);
+
+    (b) Refer Atrenta Policy : lint, rules W69, W263 
+
+REVISION HISTORY :
+    March-22-2003/SPYSO 3.3/Spyglass 3.3.1 :
+                  Initial Draft
+    August-02-2004/SPYSO 3.5/Spyglass 3.5.1 :
+                   Added optional Argument 'sequential' under missingnodefault
+                   option.

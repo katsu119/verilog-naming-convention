@@ -1,0 +1,100 @@
+gating_cell(1)          sg_shell commands documentation         gating_cell(1)
+
+
+
+NAME
+       gating_cell
+           specifies gating_cell constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the user-defined clock-gating cell.
+
+       By default, a 2 input gate on the clock line or an integrated clock-
+       gating is detected as a clock-gating cell.
+
+       You should use the gating_cell constraint to specify complex
+       clockgating cells.
+
+       NOTE: For a whitebox model, gating_cell constraint specification takes
+       precedence over the synthesizable logic.
+
+       NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was
+       gatingcell.
+
+Policy
+        dft, dft_dsm
+
+   Syntax
+       The syntax of the gating_cell constraint is as follows:
+           gating_cell
+               -name <cell-name>
+               [-clkinTerm <clk-in-pin>]
+               [-clkoutTerm <clk-out-pin>]
+               [-enTerm <enable-pin>]
+               [-enValue <enable-value> ]
+               [-testenTerm <test-enable-pin>]
+               [-testenValue <test-enable-value>]
+               [-obsTerm <obs-pin>]
+
+               NOTE: The gating_cell constraint supports wildcard characters.
+
+   Arguments
+        -name <cell-name>
+           Module name (for Verilog designs) or design unit name in
+           <entityname>.<arch-name> format (for VHDL designs).
+
+        -clkinTerm <clk-in-pin>
+           Name of the clock input terminal, which is a single-bit pin.
+
+        -clkoutTerm <clk-out-pin>
+           Name of the output clock terminal, which can be either single-bit
+           or multibit.
+
+        -enTerm <enable-pin>
+           Name of the input enable terminal through which a clock-gating cell
+           can be enabled or disabled. This can be either a single-bit or a
+           multi-bit pin.
+
+           The size of <enable_pin> should match the size of <clk_out_pin>.
+           Also, if you want to enable the ith bit of the <clk_out_pin>,
+           ensure that the ith bit of the <enable_pin> is set.
+
+        -enValue <enable-value>
+           Value on the enable pin that disables the gating cell and allows a
+           clock reaching the input terminal to pass through the clock output
+           terminal.
+
+        -testenTerm <test-enable-pin>
+           Name of the input enable terminal in the test mode. The pin through
+           which a clock-gating cell can be enabled or disabled in the test
+           mode.
+
+        -testenValue <test-enable-value>
+           Value on the enable pin in the test mode that disables the gating
+           cell and allows a clock reaching the input terminal to pass through
+           the clock output terminal.
+
+        -obsTerm <obs-pin>
+           Name of the observation pin using which we observe the enable
+           signal of the cell.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+               sg_shell> gating_cell -name cgc -clkinTerm clkin -clkoutTerm clkout \
+                                               -obsTerm op1 -enTerm EN -enValue 1 \
+                                               -testenTerm TE -testenValue 1
+
+   Rules
+        The gating_cell constraint is used by all dft and dft_dsm policy rules.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    gating_cell(1)

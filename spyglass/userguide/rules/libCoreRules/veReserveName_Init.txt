@@ -1,0 +1,67 @@
+
+C-PRIMITIVE NAME     :  veReserveName_Init
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks names of constructs, that they donot contain
+                        prohibited words like VHDL keywords, etc
+
+DESIGN VIEW          :  SETUP (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  keyword, reserve name 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    The primitive checks if a name is a reserved word, such that it is present
+    as a VHDL keyword, or other prohibited words. This is done to ensure that
+    there is no problem when the Verilog code is instantiated into a mixed
+    design. The list of words is specified to the C-primitive with which the
+    comparision is made to find any violations.
+    
+C-PRIMITIVE ARGUMENTS :
+    Argument Format :
+        <check_type> <word_list>
+
+    Argument Description:
+        <check_type> : 
+            This argument specifies the type of name comparision. If the option
+            is 'sensitive', the comparsion is done in a case-sensitive manner.
+            If the option is 'insensitive', the  comparsion is done with the 
+            elements in 'word_list' in a case-in sensitive manner.
+
+        <word_list> :
+            This is the list of reserved words which are prohibited as use
+            as names of constructs in Verilog RTL.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s)  Name of offending construct 
+
+OUTPUT MESSAGE LOCATION :
+    At the line where the name is detected
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1. This example illustrates how to check if certain words have been used
+       as names of constructs. 
+           $msg = "Reserve name '%s' used"; 
+           spyRegisterRule
+               ("Verilog", "ReserveName",  "",  "veReserveName_Init",
+                "", "Guideline", $msg, 2, "", 1);
+
+    2.  Refer Atrenta Policy : openmore, rule ReserveName
+    
+REVISION HISTORY :
+    Jan-31-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

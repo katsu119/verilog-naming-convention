@@ -1,0 +1,56 @@
+run_constraints(1)      sg_shell commands documentation     run_constraints(1)
+
+
+
+NAME
+       run_constraints
+          Simplified usemodel to check the correctness, consistency and
+       completeness of the constraints
+
+SCOPE
+       GOAL
+
+USAGE
+       run_constraints run_constraints  [-checks {audit clocks}] [-quiet]
+       [<goals_list>]
+
+SYNOPSIS
+   Invocations
+           run_constraints -checks {audit clocks}
+
+   Return Values
+           return 0 on success 1 on any errors
+
+DESCRIPTION
+       The "run_constraints" command is used to check the correctness,
+       consistency and completeness of the constraint to factilitate
+       synthesis. This includes Consistency of Clocks and Generated clock,
+       Overwritten or Duplicate Constraints, Consistency of Input/Output
+       delays, clock latency, clock uncertainty, Analysis of Feedthrough
+       paths.
+
+OPTIONS
+       -checks audit
+                   Report health card for the SDC, which will include ports
+                   and registers that are not constrainted and the reason why
+                   constraints are missing on these design objects.
+
+       -checks clocks
+                   Detect the inconsistencies in specification of clocks,
+                   generated clocks, and perform basic checks on overwritten
+                   and conflicting constraints.
+
+       <goals_list>
+                   This option is intended for expert users who can can
+                   define/create and use goals of their interest using other
+                   sg_shell features.
+
+       -quiet      Provide minimal screen output. The details are redirected
+                   to a log file.
+
+SEE ALSO
+       precompile_design(1), read_design(1)
+
+
+
+sg_shell 5.6                      2025-05-29                run_constraints(1)

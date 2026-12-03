@@ -1,0 +1,4 @@
+CPRIM vnInferFFOneWay T=FLATDU  EF=vnInferFFOneWay 
+CPRIM vnInferFFWithOneWayBusMerge T=FLATDU  EF=vnInferFFWithOneWayBusMerge 
+CPRIM vnInferFFTwoWay T=FLATDU  EF=vnInferFFTwoWay 
+CPRIM vnInferFFWithTwoWayBusMerge T=FLATDU  EF=vnInferFFWithTwoWayBusMerge 

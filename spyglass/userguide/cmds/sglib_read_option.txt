@@ -1,0 +1,37 @@
+sglib_read_option(1)    sg_shell options documentation    sglib_read_option(1)
+
+
+
+NAME
+       sglib_read_option    -   Specifies whether to search for .lib source
+       while reading .sglib or not.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sglib_read_option <option>
+
+DESCRIPTION
+       This option is used to control the behaviour of sglib read.
+
+       If this option is not specified then cachedir <cwd>/spyglass_cache is
+       taken as the default cache directory.
+
+       Xsglib_read_optionX would take following values:
+
+             Xno_lib_accessX  = Stopping searching the .libs at the paths stored inside the .sglib.
+             Xallow_lib_accessX = Current behavior and will be set as default
+
+       If this option is not specified then "allow_lib_access" will set as
+       default.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29              sglib_read_option(1)

@@ -1,0 +1,169 @@
+filter_messages(1)      sg_shell commands documentation     filter_messages(1)
+
+
+
+NAME
+       filter_messages
+           returns a collection of message objects that are filtered on the
+       basis of given criteria
+
+SCOPE
+       PROJECT
+
+USAGE
+       filter_messages < message_collection | -of_rules rule_collection >
+       [-on_condition <user_proc_name arguments>] [-object_filter
+       <expression>] [-regexp]
+
+SYNOPSIS
+   Invocations
+           filter_messages command can be used in the following ways:
+
+           1. filter_messages [get_messages]
+               o Filters the whole messages collection passed to it.
+
+           2. filter_messages [get_messages -of_rule [get_rules LPSVM08A]] -object_filter { STRATEGY == ISO3 }]
+               o Filters all the messages of rule LPSVM08A where strategy is 'ISO3'
+
+           3. filter_messages [get_messages] -on_condition { proc_name argument }
+               o Filters all the messages for which the TCL proc specified in -on_condition returns 1
+
+           4. filter_messages [get_messages -of_rule [get_rules LPSVM08A]] -object_filter { SOURCE IN_HIER top.U0 }]
+               o Filters all the messages where SOURCE lies in top.U0 hierarchy.
+
+           5. filter_messages -of_rules [get_rules LPSVM08A]
+               o Filters messages of rule LPSV08A
+
+           6. filter_messages -of_rules [get_rules LPSVM08A] -object_filter { STRATEGY == ISO3 }
+               o Filters messages of rule LPSV08A where strategy is 'ISO3'
+
+DESCRIPTION
+       The "filter_messages" command returns a collection of message objects
+       that are filtered out on user's provided criteria that is all the
+       message(s) that  qualify the user given criteria via -object_filter or
+       -on_condition. The command expects an input message collection which
+       can be passed either through of_rules option or using the existing TCL
+       Spyglass complaint commands like get_messages etc.
+
+       Following inputs can be provided to this command
+
+       1. <message_collection> This will be the input message collection that
+          will be processed. This will be useful for filtering a set of
+          messages to a reduced set based on given criteria
+
+       2. <Xof_rules rule_collection> This will process all the message(s) of
+          the rule collection given as input
+
+       3. [Xon_condition <user_proc arguments>] TCL proc, whose first argument
+          would point to a message node and remaining arguments are user
+          supplied. The first argument gets provided internally by the
+          software. User needs to pass other arguments to this proc. This TCL
+          proc must return either 1 or 0. A return value of 1 would mean that
+          the message node passed to this TCL proc will be filtered out and
+          will be part of the filtered message collection returned by
+          filter_messages command
+
+       4. <-object_filter expression> This will return all messages that match
+          the filtering criteria which is an expression based on explicit and
+          implicit arguments defined on the message. This argument cannot be
+          specified together with -on_condition option
+
+          Following standard logical operators are supported:
+
+              ==            equality operator
+
+              !=            inequaity operator
+
+              >             greater-than operator
+
+              >=            greater-than-equal-to operator
+
+              <             less-than operator
+              <=            less-than-equal-to operator
+
+          Following four are newly introduced logical operators for
+          object_filter evaluation:
+
+              IN_HIER       returns true if LHS value lies in the hierarchy of RHS value,  e.g., if LHS value comes out to be top.U0.U12 and RHS is top.U0, then the expression     {LHS    IN_HIER   RHS} will return true
+
+              NOTIN_HIER    returns complement of IN_HIER
+              IN            returns true if the LHS matches with any element of the homogeneous collection
+              NOTIN         returns true if the LHS does not match with any element of the homogeneous collection
+
+          Following relational operators are supported:
+
+              ||           logical OR
+
+              &&           logical AND
+
+       5. <-regexp> This will turn on regular expression matching in
+          object_filter field. This is an optional option.
+
+          e.g.
+              sg_shell> filter_messages [get_messages] -object_filter { DEST
+          =~ top.wrapper.* } -regexp
+
+          "Note:"Atrenta strives to maintain backward compatibility for Tcl
+          commands. However, please be advised that this command and its
+          option usages are subject to change across releases, with proper
+          notification, as use-model evolves to improve productivity and
+          effectiveness. For scripting purpose, Atrenta recommends using your
+          own tcl wrappers for this command, to enable easy adoption to
+          command changes.
+
+RETURN VALUE
+       Returns a collection of messages in case of successful execution. An
+       empty collection is returned if nothing matched the filtering criteria
+
+EXAMPLES
+           sg_shell> filter_messages [get_messages] -object_filter { DEST == top.wrapper.Z }
+
+           sg_shell> filter_messages [get_messages -of_rule [get_rules LPSV]] -object_filter { DEST == top.wrapper.Z || SOURCE == top.wrapper.A }
+
+           sg_shell> filter_messages [get_messages -of_rule [get_rules LPSVM08A]] -object_filter { DEST != top.wrapper.Z || SOURCE == top.wrapper.A }
+
+           sg_shell> filter_messages -of_rules [get_rules LPSVM08A]
+
+           sg_shell> filter_messages -of_rules [get_rules] -object_filter { DEST == top.wrapper.Z }
+
+           sg_shell> filter_messages [get_messages -of_rule [get_rules LPSVM08A]] -object_filter { DEST != top.wrapper.Z &&  SOURCE == top.wrapper.A }
+
+           sg_shell> filter_messages [get_messages -of_rule [get_rules LPSVM08A]] -object_filter { SOURCE IN_HIER top.wrapper }
+
+           sg_shell> filter_messages [get_messages -of_rule [get_rules LPSVM08A]] -object_filter { SOURCE NOTIN_HIER top.wrapper }
+
+           sg_shell>
+           proc select_rule {msg_collection args} {
+               set retval 0
+               ## This loop is going to run only once,
+               ## since msg_collection is a scalar collection
+               ## and contains only one message node
+                   foreach_in_collection m $msg_collection {
+                       set rule_name [get_attribute [get_rules -of_message $m] rule_name]
+                           if {$rule_name == [lindex $args 0]} {
+                               set retval 1
+                                   break
+                           } else {
+                               set retval 0
+                                   break
+                           }
+                   }
+               return $retval
+           }
+           sg_shell> filter_messages [get_messages] -on_condition {select_rule LPSVM08A}
+
+           sg_shell> set msg_to_waive filter_messages -of_rules [get_rules] -object_filter { DEST == top.wrapper.Z }
+           sg_shell> waive $msg_to_waive -comment "Object based waiver"
+
+           sg_shell> set var [get_pins]
+           sg_shell> set fil_msg [filter_messages [get_messages -of_rule [get_rules LPSVM08B]] -object_filter { SIGNAL IN $var }]
+
+           sg_shell> set var [get_pins]
+           sg_shell> set fil_msg [filter_messages [get_messages -of_rule [get_rules LPSVM08B]] -object_filter { SIGNAL NOTIN $var }]
+
+       "Note:" Please also refer to TCL procs and examples provided in the
+       SPYGLASS_HOME/examples/sg_shell/message_query
+
+
+
+sg_shell 5.6                      2025-05-29                filter_messages(1)

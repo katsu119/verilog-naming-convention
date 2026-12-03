@@ -1,0 +1,26 @@
+disable_html_report(1)  sg_shell options documentation  disable_html_report(1)
+
+
+
+NAME
+       disable_html_report    -    Disables html report generation
+
+
+       SGCL_STR
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option disable_html_report { <report_type_list> }
+
+DESCRIPTION Please set this option to disable automatic report generation of
+       the following reports.
+       1. Datasheet 2. Dashboard 3. HTML
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            disable_html_report(1)

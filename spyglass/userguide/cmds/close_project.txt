@@ -1,0 +1,61 @@
+close_project(1)        sg_shell commands documentation       close_project(1)
+
+
+
+NAME
+       close_project
+           Closes the active project
+
+SCOPE
+       PROJECT
+
+USAGE
+       close_project [-force]
+
+SYNOPSIS
+   Invocations
+           1. close_project
+
+           2. close_project -force
+
+   Return Values
+           None
+
+DESCRIPTION
+       The "close_project" command is used to close an active project. If
+       there are any unsaved changes in the currently active project, then
+       "close_project" would prompt to save it before closing the project.
+       Further, if there are any goals which were run but not saved, then
+       those are informed at the time of closing the project. User can decide
+       to save the project using "save_project" command, or forcefully close
+       the project without saving using -force option.
+
+OPTIONS
+       -force      closes the project forcefully even if it is not saved. If a
+                   project is closed forcefully, any settings done after last
+                   save would be lost. If some goals have been run but not
+                   saved, run results and settings for such goals might not
+                   match on opening the project next time.
+
+EXAMPLES
+           sg_shell> new_project new
+           sg_shell> current_methodology $::env(SPYGLASS_HOME)/GuideWare/New_RTL
+           sg_shell> read_file test.v
+           sg_shell> current_goal initial_rtl/lint/connectivity -top test
+           sg_shell> run_goal
+           sg_shell> close_project
+           close_project: warning: project still unsaved
+                          Following goals were run but have not been saved
+                           - initial_rtl/lint/connectivity (Top: test, Methodology: .)
+                          Run results and settings for these goals might not match on opening the project next time
+                          if you still want to close project,
+                          specify close_project -force, or save the project first
+
+           sg_shell> close_project -force
+
+SEE ALSO
+       new_project(1), open_project(1), save_project(1), current_project(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  close_project(1)

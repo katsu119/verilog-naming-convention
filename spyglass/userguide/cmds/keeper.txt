@@ -1,0 +1,24 @@
+keeper(1)               sg_shell commands documentation              keeper(1)
+
+
+
+NAME
+       keeper
+           specifies keeper constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The keeper constraint is used to specify buskeeper design units so that
+         various rules can take appropriate action.
+
+         Used by : Scan_21, Tristate_06, Tristate_09
+         Example : keeper -name <du-name> -pin <pin-name> -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                         keeper(1)

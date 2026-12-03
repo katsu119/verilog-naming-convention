@@ -1,0 +1,30 @@
+skip_sanity_on_blocks_nosg_shelltoptions skip_sanity_on_blocks_nonhier_nets(1)
+
+
+
+NAME
+       skip_sanity_on_blocks_nonhier_nets    -    Option to skip sanity checks
+       on constraint(s) specified for abstract block's non hier nets
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option skip_sanity_on_blocks_nonhier_nets 1
+
+DESCRIPTION
+       This option when specified skips sanity checks on constraint(s)
+       specified for abstract block's non hier nets. For a top-level
+       constraint specified for abstract block's nonhier nets, which turns out
+       to be non-existant after performing abstraction, SpyGlass marks such
+       constaints as deleted when this option is specified.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05skip_sanity_on_blocks_nonhier_nets(1)

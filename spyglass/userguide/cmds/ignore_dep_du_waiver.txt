@@ -1,0 +1,23 @@
+ignore_dep_du_waiver(1) sg_shell options documentation ignore_dep_du_waiver(1)
+
+
+
+NAME
+       ignore_dep_du_waiver    -    for decompiling sgdc in DesignWaiver.sgdc
+       files using string buffer.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       ignore_dep_du_waiver    -    for decompiling sgdc in DesignWaiver.sgdc
+       files using string buffer.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           ignore_dep_du_waiver(1)

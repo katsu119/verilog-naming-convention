@@ -1,0 +1,46 @@
+non_pd_inputcells(1)    sg_shell commands documentation   non_pd_inputcells(1)
+
+
+
+NAME
+       non_pd_inputcells
+           specifies non_pd_inputcells constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       non_pd_inputcells constraint is used to specify the cells that should
+       not be present at the input stage of the power domain
+
+Policy
+       Low Power
+
+Syntax
+       non_pd_inputcells -names <cell-name-list>      [ -pd <pd-name> ]
+
+Arguments
+       -names
+           Use this argument to specify a space separated list of cell names.
+           You can use wildcard characters while specifying cell names using
+           the -names argument.
+
+       -pd Use this argument to specify the name of the always-on domain/power
+           domain for which the specified cells are to be checked.  If you do
+           not specify this argument, SpyGlass assumes that the specified
+           cells are to be checked for all specified power/voltage domains.
+
+Rules
+       LPSVM50
+
+Example
+       1)  The non_pd_inputcells constraint can be used as follows:
+
+             non_pd_inputcells -names  <name_list>  -pd <pdname>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              non_pd_inputcells(1)

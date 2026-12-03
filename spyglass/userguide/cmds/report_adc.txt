@@ -1,0 +1,152 @@
+report_adc(1)           sg_shell commands documentation          report_adc(1)
+
+
+
+NAME
+       report_adc
+           reports user specified adc command(s)
+
+SCOPE
+       PROJECT
+
+USAGE
+       report_adc [<pattern>] [-verbose] [-hide_id] [-exact]
+
+DESCRIPTION
+       The "report_adc" command is used to display user specified adc
+       command(s).
+
+       Following option(s) can be provided with this command. None of them is
+       mandatory. -
+
+       1.  [<pattern>] Either output of get_adc command can be specified which
+           means it will report user specified adc command(s) which are
+           filtered through get_adc command criteria or constraint name can be
+           specified which can be exact name or wildcard pattern. If both are
+           not specified then it will report all user specified adc
+           command(s).  NOTE: report_adc will show only the commands specified
+           in the adc file or the ones which are directly given on shell. It
+           will not report the commands specified in SGDC file.  See examples
+           below.
+
+       2.  [-verbose] Displays verbose connection information. If specified
+           report_adc will show following columns-
+               ID File Line CurrentDesign Editable Command
+               ID               -      adc command id which is unique per
+           command
+               File             -      file name of waiver command
+               Line             -      line number of waiver command
+               CurrentDesign    -      current design name
+               Editable         -      yes means command can be edited, no
+           means command cann't be edited (no will be reported in case of
+           pragma2Constraint.sgdc                            which is formed
+           due to constraint command(s) specified in RTL files through
+           comments.
+               Command          -      command string in Tcl format
+
+       3.  3.  [-hide_id]  This will disable listing of ID field i.e. adc
+           command ids
+
+       4.  4.  [-exact] If -exact is specified then wildcards are considered
+           as plain characters for constraint name o.w. treated as wildcard
+           characters.
+
+       5.  5.  [-sdc] If -sdc is specified than 17 sdc equivalent commands
+           like create_clock etc are reported. These sdc equivalent commands
+           will not be reported without this switch
+
+   Return Values
+       Returns empty string if the command is successfully executed and
+       nothing in case of any error.
+
+EXAMPLES
+           Example 1-- case : -hide_id and  -verbose not specified
+
+           sg_shell> report_adc
+
+
+           *************************************************
+           Report : ADC command(s) for goal Design_Read
+           *************************************************
+
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           ID     Command
+           ===============================================================================
+           0      test_mode -name {upper.clk} -value { 011 }
+           4      test_mode -name {upper.tm} -value { 1 }
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+           Example 2-- case : -hide_id specified and  -verbose not specified (useful when user wants to redirect reported commmands directly to some file)
+
+           test_mode -name {upper.clk} -value { 011 }
+           test_mode -name {upper.tm} -value { 1 }
+
+           Example 3-- case : -hide_id not specified and  -verbose specified
+           sg_shell> report_adc -verbose
+
+
+           *************************************************
+           Report : ADC command(s) for goal Design_Read
+           *************************************************
+
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           ID     File             Line   CurrentDesign  Editable  Command
+           ===============================================================================
+           0      s1.sgdc          2      upper          yes       test_mode -name {upper.clk} -value { 011 }
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+           Example 4-- case : -hide_id and  -verbose specified
+           sg_shell> report_adc -verbose -hide_id
+
+
+           *************************************************
+           Report : ADC command(s) for goal Design_Read
+           *************************************************
+
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           File             Line   CurrentDesign  Editable  Command
+           ===============================================================================
+           s1.sgdc          2      upper          yes       test_mode -name {upper.clk} -value { 011 }
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+           Example 5-- case : using get_adc command
+           sg_shell> report_adc [get_adc -filter current_design==upper]
+
+
+           *************************************************
+           Report : ADC command(s) for goal Design_Read
+           *************************************************
+
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           ID     Command
+           ===============================================================================
+           0      test_mode -name {upper.clk} -value { 011 }
+           4      test_mode -name {upper.tm} -value { 1 }
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+           Example 6-- case : using get_adc command output in two passes
+
+           sg_shell> get_adc -filter current_design==upper
+           _sggrp2
+           sg_shell> report_adc _sggrp2
+
+
+           *************************************************
+           Report : ADC command(s) for goal Design_Read
+           *************************************************
+
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           ID     Command
+           ===============================================================================
+           0      test_mode -name {upper.clk} -value { 011 }
+           4      test_mode -name {upper.tm} -value { 1 }
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+SEE ALSO
+       get_adc(1),remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     report_adc(1)

@@ -1,0 +1,64 @@
+C-PRIMITIVE NAME     :  vhNoInoutPort
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Report violation, if inout port is used in the design
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  inout port
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks the modes of each interface ports of the
+    each design entity.If any port's type is inout it gives violation. 
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the port of type inout.
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which port is defined. 
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for any inout port in the design.
+       
+            $msg = "Inout port %s used in the design";
+            spyRegisterRule(
+                     "vhdl", "NoInoutPort", "",  "", 
+                     "vhNoInoutPort", "Guideline", $msg, 2, 
+                     "", 1);
+
+ 
+        For following VHDL code the rule violates:
+
+            entity e is
+             port(
+                  a: bit;
+                  b:inout bit
+                 );
+            end entity;
+
+
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

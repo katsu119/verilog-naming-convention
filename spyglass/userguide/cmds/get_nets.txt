@@ -1,0 +1,113 @@
+get_nets(1)             sg_shell commands documentation            get_nets(1)
+
+
+
+NAME
+       get_nets
+           creates a list of nets in the current design that match certain
+       criteria
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_nets [-filter expression] [-regexp | -exact ]  < patterns |
+       -of_objects objects > [ -boundary_type btype ]
+
+DESCRIPTION
+       The "get_nets" command creates a collection of nets in the current
+       design/instance that match certain criteria. The command returns a
+       collection if any nets match the patterns or -of_objects specification
+       and also pass the filtering criteria (if specified). If no objects
+       match the criteria, the empty string is returned
+
+       Following inputs can be provided to this command
+
+       1. < patterns > Matches net names against patterns. Patterns can
+          include the wildcard characters "*" and "?" or regular expressions,
+          based on the -regexp option. Patterns can also include collection of
+          net type. patterns and -of_objects are mutually exclusive
+
+       2. <-of_objects objects> Create collection of nets connected to
+          specified objects. Object specified could be pin names, collection
+          of pins, port names or collection of ports.
+
+       3. [-regexp | -exact] If '-regexp' switch is given then patterns are
+          seen as real regular expressions rather than simple wildcard
+          patterns. If '-exact' switch is given then simple pattern matching
+          is disabled. This is used when searching for objects that contain
+          the * and ? wildcard characters. '-exact' and '-regexp' are mutually
+          exclusive.You can use only one at a time.
+
+       4. [ -filter expression ] Filter collection with expression. For any
+          nets that match patterns (or objects),  the expression is evaluated
+          based on the netXs attributes. If the expression evaluates to true,
+          the net is included in the result
+
+       5. [ -boundary_type btype] Specifies what to do when getting nets of
+          hierarchical pins. This option requires the -of_objects option.
+          Allowed values are lower, upper, and both, meaning the net inside
+          the hierarchical block, outside the hierarchical block, or both nets
+          respectively. The option has no meaning for non-hierarchical pins.
+          The default value is upper.
+
+RETURN VALUE
+       Returns an empty string or a collection of nets in case of successful
+       execution. The empty string is returned if nothing matched the
+       filtering criterion. In case of unsuccessful execution an error is
+       returned which can be trapped using catch command.
+
+EXAMPLES
+           sg_shell> set_pref dq_design_view_type du
+           du
+           sg_shell> get_nets
+           {XN1X, XN2X, XN3X, XN4X}
+           sg_shell> get_nets *
+           {XN1X, XN2X, XN3X, XN4X}
+           sg_shell> get_nets Xregexp {N[0-2].*}
+           {XN1X, XN2X}
+           sg_shell> get_nets Xof_objects [get_ports]
+           {XN1X, XN2X, XN3X, XN4X}
+
+           sg_shell> set_pref dq_design_view_type flat
+           flat
+           sg_shell> get_nets -of_objects [get_pins -of_objects {{top.u_ctrl.U_CT.\cstate_r_reg[0] }}]
+           {"top.u_ctrl.U_CT.\cstate_r[0] ", "top.u_ctrl.U_CT.n9", "top.u_ctrl.U_CT.N3", "top.clk_1"}
+
+           sg_shell> foreach_in_collection i [get_nets -of_objects [get_pins -of_objects {{top.u_ctrl.U_CT.\cstate_r_reg[0] }}]] {
+                         puts "net_name = [get_attribute $i full_name] (file: [get_attribute $i file_name],   line: [get_attribute $i line_num])"
+                     }
+           net_name = {top.u_ctrl.U_CT.\cstate_r[0] } (file: netlist.v,   line: 47)
+           net_name = top.u_ctrl.U_CT.n9 (file: netlist.v,   line: 47)
+           net_name = top.u_ctrl.U_CT.N3 (file: netlist.v,   line: 52)
+           net_name = top.clk_1 (file: netlist.v,   line: 1)
+
+           sg_shell> set_pref dq_design_view_type hier_flat
+           hier_flat
+           sg_shell> set n [get_nets -filter {direction == output}]
+           {"SISO.DATA_OUT"}
+           sg_shell> set p [get_pins -of_objects $n]
+           {"SISO.sf_inst_2.Q"}
+           sg_shell> get_nets -of_objects $p
+           {"SISO.DATA_OUT"}
+           sg_shell> get_nets -of_objects $p -boundary_type upper
+           {"SISO.DATA_OUT"}
+           sg_shell> get_nets -of_objects $p -boundary_type lower
+           {"SISO.sf_inst_2.Q"}
+           sg_shell> get_nets -of_objects $p -boundary_type both
+           {"SISO.DATA_OUT", "SISO.sf_inst_2.Q"}
+           sg_shell> current_instance sf_inst_1
+           {"SISO.sf_inst_1"}
+           sg_shell> get_nets
+           {"SISO.sf_inst_1.D", "SISO.sf_inst_1.SI", "SISO.sf_inst_1.SE", "SISO.sf_inst_1.CLK", "SISO.sf_inst_1.Q", "SISO.sf_inst_1.mux_out"}
+           sg_shell> current_instance mux_inst_sf
+           {"SISO.sf_inst_1.mux_inst_sf"}
+           sg_shell> get_nets
+           {"SISO.sf_inst_1.mux_inst_sf.A", "SISO.sf_inst_1.mux_inst_sf.B", "SISO.sf_inst_1.mux_inst_sf.S", "SISO.sf_inst_1.mux_inst_sf.Z"}
+
+SEE ALSO
+       get_pins(1), get_ports(1), current_instance(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       get_nets(1)

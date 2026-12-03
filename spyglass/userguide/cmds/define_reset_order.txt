@@ -1,0 +1,139 @@
+define_reset_order(1)   sg_shell commands documentation  define_reset_order(1)
+
+
+
+NAME
+       define_reset_order
+           specifies define_reset_order constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the reset order, which determines the flow of data from one
+       reset to another reset.
+
+Policy
+       Clock-Reset
+
+Syntax
+       The syntax to specify the define_reset_order constraint is as follows:
+
+       current_design <du-name>
+
+       define_reset_order -from <from-rst-list> -to <to-rst-list>
+
+Arguments
+       <from-rst-list>
+           Specifies the name of the source resets in the reset ordering. You
+           can specify a space-separated list of hierarchical reset net names
+           in this argument.  This argument supports wildcard characters.
+
+       <to-rst-list>
+           Specifies the name of the destination resets in the reset ordering.
+           You can specify a space-separated list of hierarchical reset net
+           names in this argument.  This argument supports wildcard
+           characters.
+
+           NOTE: The resets specified in the above arguments should match with
+           one of the asynchronous reset specified in the reset constraint or
+           inferred through the use_inferred_resets parameter.  NOTE: Set the
+           hier_wild_card parameter to no to specify wildcard for each
+           hierarchy. For example, by default, the top.*.rst1 expression is
+           matched with the hierarchies, top.u1.rst1 and top.u1.u2.rst1.
+           However, if this parameter is set to no, the define_reset_order
+           constraint matches only top.u1.rst1.
+
+           Setting the value of the hier_wild_card parameter to no improves
+           runtime performance of the define_reset_order constraint.
+
+Example
+         Consider the following examples:
+
+         Example1
+
+         define_reset_order -from R1 -to R2
+
+         define_reset_order -from R1 -to R3
+
+         The above example defines the flow of data from R1 to R2 and from R1
+         to R3. However, the flow of data is invalid in the opposite
+         direction, that is, from R2 to R1 and from R3 to R1.
+
+         Example2
+
+         define_reset_order -from RST1 -to RST2
+
+         define_reset_order -from RST2 -to RST1
+
+         In the above example, the constraints are conflicting. Therefore,
+         SpyGlass reports a warning in this case, and does not apply this
+         check.
+
+         Example3
+
+         Consider an example in which the f1 flip-flop has the R1 reset pin,
+         and the f2 flop has the R2 reset pin. Also, consider that R1 comes
+         from primary resets, r1, r2, and r3, and R2 comes from r1, r2, r4,
+         and r5. In this case, the design is fine if every reset that exists
+         in fan-in of R1 but not R2 (R1-R2) happens before (through a
+         define_reset_order constraint) every reset in the fan-in of R2.
+
+         This guarantees that asynchronously resetting flop, f1, does not
+         cause metastability on flop, f2. If the specified condition is not
+         met, a violation will be reported. For example, the reset ordering is
+         fine in the following case:
+
+         define_reset_order -from r3 -to r1
+
+         define_reset_order -from r3 -to r2
+
+         define_reset_order -from r3 -to r4
+
+         define_reset_order -from r3 -to r5
+
+         NOTE: A violation is reported if the first flop has preset/clear pins
+         and the second flop does not have any of them.
+
+         Example4
+
+         The following example specifies a reset crossing from top.RST1 to
+         top.RST2:
+
+         define_reset_order -from top.RST1 -to top.RST2
+
+         Example5
+
+         The following example specifies reset ordering from top.RST1 to
+         top.RST2 and top.RST3:
+
+         define_reset_order -from top.RST1 -to top.RST2 top.RST3
+
+         Example6
+
+         The following example specifies a reset ordering between flops where
+         source receives RST1 and RST2 and destination receives RST3 and RST4:
+
+         define_reset_order -from RST1 -to RST3 RST4
+
+         define_reset_order -from RST2 -to RST3 RST4
+
+         Example7
+
+         The following example specifies a reset ordering between flops where
+         source receives RST1 and RST2 and destination receives RST2 and RST3:
+
+         define_reset_order -from RST1 -to RST2 RST3
+
+         define_reset_order -from RST2 -to RST3
+
+Rules
+       The define_reset_order constraint is used by Ac_resetcross01 rule of
+       the Clock-Reset policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29             define_reset_order(1)

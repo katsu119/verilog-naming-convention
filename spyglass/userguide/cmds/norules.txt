@@ -1,0 +1,35 @@
+norules(1)              sg_shell options documentation              norules(1)
+
+
+
+NAME
+       norules     -    Suppresses rule checking.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       GOAL
+
+SYNOPSIS
+       sg_shell> set_goal_option norules 1
+
+DESCRIPTION
+       This option suppresses rule checking; the design is analyzed for syntax
+       errors or warnings only.
+
+       You can run SpyGlass on your design without rule-checking to check the
+       design for HDL syntax and structure integrity.
+
+       It is often useful to check that the design environment (files,
+       libraries, include files, macro definition files) are all present and
+       correctly defined before any rules are checked. Also, VHDL libraries
+       must be pre-compiled and checked for HDL syntax errors before you do a
+       rules check. To keep SpyGlass from checking any rules, use the norules
+       option.
+
+       SpyGlass generates only RTL description-level built-in messages if a
+       corresponding problem is encountered.
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29                        norules(1)

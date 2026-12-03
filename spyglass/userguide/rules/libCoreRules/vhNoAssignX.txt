@@ -1,0 +1,57 @@
+
+C-PRIMITIVE NAME     :  vhNoAssignX
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Report violation, if signal is assigned top 'X'
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  X assignment
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks  all the signal assignments of 
+    design. If any signal assigned to 'X', it flags violation.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+     Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the Signal which is assigned to 'X'.
+ 
+OUTPUT MESSAGE LOCATION:
+     Line on which signal is assigned to 'X' 
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for any signal assigned   
+        to 'X'.
+        
+           $msg = "Signal %s is assigned to 'X'";
+           spyRegisterRule(
+                    "vhdl", "NoAssignX", "",  "", "vhNoAssignX",
+                    "Guideline", $msg, 2, "", 1);
+
+        For following VHDL code the rule violates:
+
+            s3 <= 'X';
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

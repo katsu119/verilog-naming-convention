@@ -1,0 +1,79 @@
+clock_buffer(1)         sg_shell commands documentation        clock_buffer(1)
+
+
+
+NAME
+       clock_buffer
+           specifies clock_buffer constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the buffer library cell that should be used in the clock
+       lines while estimating the clock tree.
+
+       If you do not specify any buffer using the clock_buffer constraint, the
+       related rules heuristically infer the best buffer cell to be used.
+
+Policy
+       Power Estimation
+
+Syntax
+       The syntax to specify the clock_buffer constraint is as follows:
+
+       clock_buffer -cellname <cell-name>
+           [ -libname <lib-name> ]
+           [ -maxfanout <num> ]
+
+Arguments
+       <cell-name>
+           Name of the buffer cell of library <lib-name>.
+
+       <lib-name>
+           Specify a library name using the optional -libname argument only
+           when a cell with the same name is available in more than one
+           library.
+
+           NOTE: The -libname argument is optional.
+
+           NOTE: If you do not use the -libname argument, then the library
+           that contains the specified cell name will be taken.
+
+       <num>
+           <num> is the maximum allowed fan-out for the specified buffer cell.
+
+           Then, SpyGlass creates cascade of sets of buffer cell instances,
+           each set having the specified number of buffer cell instances, to
+           create the required buffering. If you do not specify the -maxfanout
+           argument, SpyGlass creates the required buffering based on the
+           max_capacitance attribute value for the buffer cell.
+
+Example
+       Consider the following example, the clock_buffer constraint is
+       specified for a net having a fan-out of 500:
+
+           sg_shell> clock_buffer -cellname BUFX4 -maxfanout 16
+
+       Then SpyGlass will assume 500/16 = 31.25 ~ 32 (rounded off) buffers at
+       the first stage.
+
+       At the second stage, it will assume 32/16 = 2 buffers.
+
+       At the 3rd stage, it will assume 1 root buffer. So a total of 32 + 2 +
+       1=35 buffers will be assumed.
+
+Rules
+       The clock_buffer constraint is used by the following rules of the Power
+       Estimation policy:
+
+           PEPWR01 PEPWR02 PEPWR03 PEPWR04
+           PEPWR05 PEPWR13 PEPWR14 PEPWR15
+           PEPWR16 PEPWR17 poweraudit
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   clock_buffer(1)

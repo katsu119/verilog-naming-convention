@@ -1,0 +1,65 @@
+tie_x(1)                sg_shell commands documentation               tie_x(1)
+
+
+
+NAME
+       tie_x
+           specifies tie_x constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The tie_x constraint specifies the X-generator design unit (blackbox)
+       names. Then, all instances of these design units in the design are
+       assumed to be X-generator instances. The tie_x constraint support
+       wildcards.
+
+       NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was
+       TIE_X.
+
+Policy
+       DFT
+
+Syntax
+       The syntax of the tie_x constraint is as follows:
+
+       tie_x -name <bb-name>
+           -xpin <xpin-name-list>
+
+       NOTE: The tie_x constraint supports wildcard characters.
+
+Arguments
+           The tie_x constraint has the following arguments:
+
+           <bb-name>
+
+           The X-generator design unit (blackbox) name.
+
+           The design unit must be a blackbox that is, its definition must not
+           exist in the design or in the specified libraries, if any.  The
+           design unit name <du-name> can be specified as module name (for
+           Verilog designs) or as entity name (for VHDL designs). For VHDL
+           designs, all architectures of the specified entity are treated as
+           Xgenerator design units.
+
+           You can specify a single design unit name or a space-separated list
+           of design unit names.
+
+           <xpin-name-list>
+
+           The space-separated name list of X-generator design unit (blackbox)
+           output pins that are X-generator pins.
+
+       Note : More than one tie_x constraint may be necessary. If more than
+       one tie_x constraint is used, they all will be processed in parallel.
+
+Rules
+       BIST_05
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                          tie_x(1)

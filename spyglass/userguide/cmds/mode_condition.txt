@@ -1,0 +1,47 @@
+mode_condition(1)       sg_shell commands documentation      mode_condition(1)
+
+
+
+NAME
+       mode_condition
+           specifies mode_condition constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+           The mode_condition constraint is used to specify conditions in which a mode of the
+           specified mode set should be active.
+
+Policy
+           Power Estimation
+
+Syntax
+           The syntax of the mode_condition constraint is as follows:
+
+           mode_condition -name <mode_set_name>
+               -value <mode_name>
+               -on_condition <condition>
+
+Arguments
+       mode_set_name
+               Specifies the name of a mode set.
+
+       mode_name
+               Specifies the name of the mode for which conditions are being defined.
+
+       condition
+               Specifies mode conditions in which the specified mode should be active.
+
+               You can specify mode condition by creating a logical expression of
+               valid nets in a design.
+
+Rules
+       PESAE08
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 mode_condition(1)

@@ -1,0 +1,80 @@
+instance_trace(1)       sg_shell commands documentation      instance_trace(1)
+
+
+
+NAME
+       instance_trace
+
+           specifies instance_trace constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+           Specifies the instances or design units for which the PESAE04 and
+           PESAE06 rules generate the activity trace or PEPWR01 and PEPWR02
+           with n-cycles generate the power trace.
+           By default, if the instance_trace constraint is not specified, the
+           respective rules dump the activity/power trace for the top design in the
+           activity/power browser.
+           You should use the instance_trace constraint to specify
+           additional hierarchies ( using the -instname or -meminst
+           argument) for which the activity/power trace needs to be created.
+
+           NOTE: A design hierarchy specified with -meminst argument is only used
+           to create a power trace.
+
+           NOTE: Prior to SpyGlass 4.3.0 release, the name of this constraint was
+           set_instance_for_activity_trace.
+
+Syntax
+           The syntax of the instance_trace constraint is as follows:
+               current_design <top-du-name>
+               instance_trace
+               -name <tag-name>
+               [-instname <inst-name>]
+               [-meminst <mem-inst-list>]
+               [-clock <clk-name>]
+
+Arguments
+       top-du-name
+               Module name (for Verilog designs) or design unit name in <entity-
+               name>.<arch-name> format (for VHDL designs).
+
+               The Power Activity Policy works only with designs having a single
+               top-level design unit (checked by the PECHECK05 rule). You must
+               specify the name of the top-level design unit.
+               NOTE: The power/activity trace for the top-level design unit is always
+               generated.
+
+       tag-name
+               Symbolic name for activity/power trace to be generated. The <tag-
+               name> is a symbolic alphanumeric string used as the activity trace
+               label in the SpyGlass Activity/Power Browser.
+               See Viewing Activity Results / Viewing Power
+               Estimation Results sections of the SpyGlass Power Product
+               Family Rules Reference for more details.
+
+       inst-name
+              Name of the instance for which you want the activity/power trace.
+              NOTE: If you do not specify the -instname argument, respective rules
+              generate the activity/power trace for the top-level design unit only.
+
+       mem-inst-list
+             Memory instances or design hierarchies, for which you want the power
+             trace. For the design hierarchies, the trace is done for all the memories
+             instantiated under the specified hierarchy.
+             You can also use wildcards for specifying the memory instances.
+             In case of multiple instances, a power trace is done for all memory
+             instances in a single graph.
+
+       clk-name
+             List of root clocks of the specified instance for which the graph will be
+             populated by PESAE06 rule.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 instance_trace(1)

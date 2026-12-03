@@ -1,0 +1,61 @@
+
+C-PRIMITIVE NAME     :  vhOnePortLine
+
+SUPPORT              :  Production      
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function reports violation if more than one port
+                        definition occurs on the same line. 
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  one port per line 
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None  
+
+DETAILED DESCRIPTION :
+    No more than one port should be declared per line. Declaring one port
+    per line makes it possible to provide a comment on each port.
+
+C-PRIMITIVE ARGUMENTS :
+    None 
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None   
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which more than one port was defined.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates that more than one port should not be declared
+        per line.
+        
+        $OnePortLine_msg = "Multiple ports declared in one line";
+        spyRegisterRule(
+              "vhdl", "OnePortLine", "(OpenMORE 5.2.10.2)",
+              "vhOnePortLine_Init", "vhOnePortLine",
+              "Guideline", $OnePortLine_msg, 2, "", 1);
+
+        The following VHDL code will give violation in this case:
+            entity test is
+             port(
+                  in1, in2 : in integer; 
+                  out1, out2 : out integer
+                 );
+            end;
+                     
+                      
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+  

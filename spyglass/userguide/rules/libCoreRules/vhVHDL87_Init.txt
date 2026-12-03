@@ -1,0 +1,58 @@
+  
+C-PRIMITIVE NAME     :  vhVHDL87_Init
+   
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function to check for IEEE 1076-87 VHDL compliance 
+                        Associated Rule: I.1
+
+DESIGN VIEW          :  SETUP
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  IEEE 1076-87 VHDL compliance
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This primitive checks for IEEE 1076-87 VHDL compliance.
+    Associated Rule is I.1 If the user registers a message,
+    which is not an empty string, in its perl rule, then its 
+    message will be reported whenever violation occurs.
+    Otherwise, an internally generated message will be reported 
+    which will be more informative.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        None
+        
+    Argument Description:
+        Not Applicable
+       
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+
+OUTPUT MESSAGE ARGUMENTS:
+    None
+
+OUTPUT MESSAGE LOCATION:
+    At the line on which violation is found.
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for IEEE 1076-87 VHDL 
+        compliance.
+        spyRegisterRule( 
+               "VHDL", "VhdlComp",  "",
+               "vhVHDL87_Init","","Info",
+               "", 2, "", 1);
+
+REVISION HISTORY :
+    Jan-31-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+ 

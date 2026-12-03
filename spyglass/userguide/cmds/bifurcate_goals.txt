@@ -1,0 +1,25 @@
+bifurcate_goals(1)      sg_shell options documentation      bifurcate_goals(1)
+
+
+
+NAME
+       gen_nglint_tcl    -    bifurcate_goals option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option bifurcate_goals 1
+
+DESCRIPTION
+       Enable goals bifurcation
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                bifurcate_goals(1)

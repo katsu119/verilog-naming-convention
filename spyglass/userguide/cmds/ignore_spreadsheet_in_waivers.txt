@@ -1,0 +1,26 @@
+ignore_spreadsheet_in_wasg_shell options documignore_spreadsheet_in_waivers(1)
+
+
+
+NAME
+       ignore_spreadsheet_in_waivers    -    ignore_spreadsheet_in_waivers
+       option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option ignore_spreadsheet_in_waivers 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29  ignore_spreadsheet_in_waivers(1)

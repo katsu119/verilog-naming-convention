@@ -1,0 +1,28 @@
+enablePackaging(1)      sg_shell options documentation      enablePackaging(1)
+
+
+
+NAME
+       enablePackaging    -    Enables abstract model packaging flow
+
+TYPE
+       BOOL
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enablePackaging  <yes|no>
+
+DESCRIPTION
+       In SoC flow specify this option to enable packaging of block SGDC files
+       along with abstract models.
+
+       Example set_option enablePackaging yes
+
+SEE ALSO
+       abstract_searchpath
+
+
+
+sg_shell 5.6                      2025-05-29                enablePackaging(1)

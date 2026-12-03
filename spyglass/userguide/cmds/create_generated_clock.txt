@@ -1,0 +1,59 @@
+create_generated_clock(1sg_shell commands documentaticreate_generated_clock(1)
+
+
+
+NAME
+       create_generated_clock
+           specifies create_generated_clock constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The create_generated_clock command creates a generated clock object in
+       the current design. This command defines a list of objects as generated
+       clock sources in the current design. You can specify a pin or a port as
+       a generated clock object. This command also specifies the clock source
+       from which it is generated. This ADC command corresponds to the clock
+       SGDC command.
+
+Policy
+       Auto-Verify, Constraints, DFT, DFT_DSM, Power Estimation, ERC, Low
+       Power, and Clock-Reset
+
+Syntax
+       create_generated_clock [-name clock_name] -source
+           master_pin [-divide_by divide_factor | -multiply_by multiply_factor
+       | -edges edge_list ]
+           [-combinational] [-duty_cycle percent] [-invert] [-edge_shift
+       edge_shift_list]
+           [-add] [-master_clock clock] [-pll_output output_pin]
+           [-pll_feedback feedback_pin] port_pin_list
+
+Arguments
+       -name
+           Use this argument to specify the clock name. This argument
+           corresponds to the -tag field in the clock SGDC command.
+
+       -source
+           Use this argument to specify the master clock source from which the
+           clock waive form needs to be derived.
+
+       -edges
+           Use this argument to specify a list of integers. These integers
+           represent the edges from the source clock that form the edges of
+           the generated clock.
+
+       port_pin_list
+           Use this argument to specify a list of ports and pins on which the
+           clock needs to be set.
+
+       NOTE:
+           Currently, sg_shell ignores other arguments of this command.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29         create_generated_clock(1)

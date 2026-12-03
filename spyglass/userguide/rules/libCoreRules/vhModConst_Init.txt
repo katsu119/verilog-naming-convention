@@ -1,0 +1,60 @@
+
+C-PRIMITIVE NAME     :  vhModConst_Init
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is vhModConst.    
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function reports violation, if explicit constants are
+                        modified inside the code.
+
+DESIGN VIEW          :  SETUP
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :   
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None  
+
+DETAILED DESCRIPTION :
+    Disallow modification of constants. Modification of constants hinders
+    possible future translation of the design to Verilog. Doesnot perform check
+    in the list of library names supplied by the argument.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format :
+        <type-list>
+    
+    Argument Description :
+        <type-list> - can be a space-separated list of library names.
+            e.g. "IEEE STD"
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s): Name of the constant
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the constant is being modified.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check that constant is not modified.
+        
+        $ModConst_msg = "Constant parameter '%s' in subprogram is being modified";
+        @ModConst_arg_list = ("std_developerskit");
+        spyRegisterRule(
+              "vhdl", "ModConst", "(OpenMORE 5.3.7.3)",
+              "vhModConst_Init", "", "Guideline",
+              $ModConst_msg, 2, "@ModConst_arg_list", 1);
+                  
+                        
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+  

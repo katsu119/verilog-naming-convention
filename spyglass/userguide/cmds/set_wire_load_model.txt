@@ -1,0 +1,58 @@
+set_wire_load_model(1)  sg_shell commands documentation set_wire_load_model(1)
+
+
+
+NAME
+       set_wire_load_model
+                     Set the wire_load_attach_name attribute on designs,
+       ports, hier-
+                     archical cells of current design, or the  specified
+       cluster  of
+                     the  current  design,  for selecting a wire load model to
+       use in
+                     calculating wire capacitance.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Sets  the  wire_load_attach_name  attribute on the specified cluster in
+       the current design, or on the ports, designs, and/or cells specified in
+       the  object  list,  or on the current design, for selecting a wire load
+       model to use in calculating  wire  capacitance.
+
+Syntax
+       int set_wire_load_model
+                     -name model_name [-library lib]  [-cluster cluster_name]
+                     [-min] [-max] [object_list]
+
+Arguments
+       -name model_name
+           Specifies the name of the wire load model to be used.
+
+       -library lib
+           Specifies the library that contains the desired wire load model.
+
+       -cluster cluster_name
+           Specifies the cluster name to be used for wire load model.
+
+       -min
+           Indicates that the wire load model or selection group is  to  be
+           used  for  minimum  delay analysis only.
+
+       -max
+           Indicates that the wire load model or selection group is  to  be
+           used  for maximum delay analysis only.
+
+       object_list
+           Specifies a list of ports, designs, and/or cells, to which  this
+           wire  load model is to be assigned.  If you use this option, the
+           -cluster option is ignored.  If neither -cluster nor object_list is
+           specified, current design is assigned the wire load model.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29            set_wire_load_model(1)

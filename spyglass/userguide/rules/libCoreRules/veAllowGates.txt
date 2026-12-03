@@ -1,0 +1,111 @@
+C-PRIMITIVE NAME     :  veAllowGates
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog 
+ 
+PURPOSE              :  Allow or disallow use of specified gates in the design.
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  allow disallow gates
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive allows or disallows instantiation of specified gates in the
+    design depending upon the arguments passed to the primitive.
+    For example, (Refer section: C-PRIMITIVE ARGUMENTS)
+    case 1. If option passed to C-Primitive is "allow nottop and bb AN2" 
+        It allows 'and' (a primitive gate), 'bb' (a black-box) and 'AN2'
+        (a technology mapped gate)at all levels but the top-level
+        
+    case 2.  If option passed to C-Primitive is "allow top" 
+        Since <allow_disallow_list> is blank so it will report all instances 
+        of a primitive gate, black-box and a technology mapped gate at the 
+        top-level module.
+        
+    case 3. If option passed to C-Primitive is "disallow top and bb AN2" 
+        It disallows only 'and' (a primitive gate), 'bb' (a black-box) and 
+        'AN2'(a technology mapped gate)at top levels i.e if 'and', 'bb' or 
+        'AN2' is used at top level module violation will be reported.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <allow-type> <location> [designware] <allow_disallow_list> [-limitvioldesign (all/<num>)] [-limitviolmod (all/<num>)]
+ 
+    Argument Description:
+        <allow-type> : This argument can have either of the two values-
+        allow  
+            The list supplied by argument <allow_disallow_list>
+            will be interpreted as a list of allowed gates.
+        disallow
+            The list supplied by argument <allow_disallow_list>
+            will be interpreted as a list of disallowed gates.
+
+        <location>   : This argument can have either of the three values-
+        top
+            Rule checking will be done only on top-level module
+        nottop  
+            Rule checking will be done on all modules other than the 
+            top-level modules
+        anywhere    
+            Rule checking will be done on all modules
+
+        alllibCells  : This is an optional argument. All design units belonging to 
+            gateslib/sglib, precompile lib and celldefine would be taken as lib cells
+            belonging to cell. [STDC policy - BB_DES125]
+        
+        designware   : This is an optional argument. If this argument is passed
+            then it will ignore all DesignWare instantiations. All instantiation 
+            which starts with 'DW' and are in uppercase will be treated as 
+            DesignWare.
+
+        -limitvioldesign 
+             Limits the number of violations for a rule flagged
+             in the whole design.
+                 -limitvioldesign all
+                     - No limit on violations flagged for the whole design.
+                 -limitvioldesign <num>
+                     - Limits total number of violations in the design to <num>
+        -limitviolmod 
+             Limits the number of violations flagged per module.
+                 -limitviolmod all
+                     - No limit on violations flagged per module.
+                 -limitviolmod <num>
+                     - Limits the total number of violations per module for a 
+                       rule to <num>.
+ 
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the disallowed gate 
+ 
+OUTPUT MESSAGE LOCATION :
+    At the instantiation of the gate. 
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for gates instantiated at the
+        top level of the design
+        $NoTopGates_msg = "Gate '%s' instantiated at top of design";
+        spyRegisterRule("Verilog", "NoTopGates",  "",   "", "veAllowGates",
+                        "Guideline", $NoTopGates_msg, 5, 
+                        "allow top designware $topgates", 1);        
+   
+    (b) Refer Atrenta policy : openmore, rule NoTopGates
+ 
+    (c) Refer Atrenta policy : openmore, rule NoGates
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+    Oct-09-2003/SPYSO 3.4.1/Spyglass 3.4 :
+                Violation count limit added

@@ -1,0 +1,39 @@
+generate_hang_traces(1) sg_shell options documentation generate_hang_traces(1)
+
+
+
+NAME
+       generate_hang_traces - Enable a seperate thread running parallel to
+       SpyGlass Goal run. This extra thread will capture the stack traces of
+       main process starting after the given time. This option accepts
+       following values as a list.  1. Time in which the stack trace should
+       start since begining (time in hours). This is a mandatory value 2. Time
+       interval the stack traces should be captured in seconds. default is 1
+       seconds.  3. Path to gstack or pstack. Default is pstack
+
+       File name where stack traces are getting dumped is
+       spyglass_spysch/pid_stacktraces.txt
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option generate_hang_traces {1 2.5 gstack}
+
+DESCRIPTION
+       Enable a seperate thread running parallel to SpyGlass Goal run. This
+       extra thread will capture the stack traces of main process starting
+       after the given time. This option accepts following values as a list.
+       1. Time in which the stack trace should start since begining (time in
+       hours). This is a mandatory value 2. Time interval the stack traces
+       should be captured in seconds. default is 1 seconds.  3. Path to gstack
+       or pstack. Default is pstack
+
+       File name where stack traces are getting dumped is
+       spyglass_spysch/pid_stacktraces.txt
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29           generate_hang_traces(1)

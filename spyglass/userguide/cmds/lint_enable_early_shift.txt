@@ -1,0 +1,23 @@
+lint_enable_early_shift(sg_shell options documentatilint_enable_early_shift(1)
+
+
+
+NAME
+       lint_enable_early_shift
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option lint_enable_early_shift yes
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29        lint_enable_early_shift(1)

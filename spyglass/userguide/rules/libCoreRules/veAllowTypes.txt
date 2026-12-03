@@ -1,0 +1,61 @@
+
+C-PRIMITIVE NAME     :  veAllowTypes
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to report a violation if a net, variable or 
+                        parameter is not in the list of allowed types.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  allowed data type
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION : 
+    This primitive checks what type is a net (reg_net, wire_net, tri_net,
+    unset_net), a variable (real, time, event, memory, unset) and parameter
+    (set or unset). Primitive reports a violation if the net, variable or
+    parameter is not of allowed type. 
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format: 
+        <type-list>
+
+    Argument Description:
+        <type-list> : List of allowed types. 
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the net, variable or parameter not allowed.
+
+OUTPUT MESSAGE LOCATION :
+    At the place where the net, variable or parameter is defined.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates how to check that a net, variable or
+        parameter is of allowed type.
+
+        $msg = "Object '%s' is not of allowed type";
+        spyRegisterRule(
+              "Verilog", "AllowType", "", "veAllowTypes_Init",
+              "veAllowTypes", "Rule", $msg, 10, "event time memory", 1);   
+
+        The following verilog code will give violation in this case:
+          real abc = 0;
+
+
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+

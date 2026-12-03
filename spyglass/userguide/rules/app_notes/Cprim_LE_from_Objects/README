@@ -1,0 +1,48 @@
+******************************************************************************
+* Copyright (c) Atrenta, Inc.
+* Any information contained in this file and any of the files in the current
+* directory is proprietery to Atrenta Inc.
+******************************************************************************
+
+Purpose:
+=======
+
+  This directory contains example files to demonstrate development of LE C-API
+  C-primitives for earlier LE Objects-based rules
+
+List of Files:
+=============
+1. test.v                     --  Example Verilog Design File
+2. test.vhd                   --  Example VHDL Design File
+3. CAPI_LE.c                  --  Example Rule-Primitive
+4. Makefile                   --  Makefile to compile the example Rule-Primitive
+                                  (GNU-make 3.79 or above should be used)
+5. CAPI_LE-policy.pl          --  Example policy file for LE C-API Rule-Primitive
+6. Objects_LE-policy.pl       --  Example policy file for LE Objects-based rules
+7. CAPI_LE.toc                --  LE C-API Rule-Primitive toc file
+8. output.txt                 --  SpyGlass output with LE C-API C-primitive &
+                                  earlier LE Objects-based rules
+
+Build/Run Instructions:
+=======================
+
+1. to compile   : > 32bit platforms :  make
+                  > 64bit platforms :  make 64bit=yes
+
+2. to run       :
+
+Verilog Runs
+------------
+LE Objects-based -> spyglass -batch -policies=Objects_LE -I ./ -verilog test.v
+LE C-primitive   -> spyglass -batch -policies=CAPI_LE -I ./ -verilog test.v
+
+VHDL Runs
+---------
+LE Objects-based -> spyglass -batch -policies=Objects_LE -I ./ -vhdl test.vhd
+LE C-primitive   -> spyglass -batch -policies=CAPI_LE -I ./ -vhdl test.vhd
+
+3. to recompile : > 32bit platforms :make clean; make
+                  > 64bit platforms : make clean 64bit=yes; make 64bit=yes
+
+Please refer to secion "Migration Example" of "SPYGLASS_HOME/docs/LE.pdf"
+for further details.

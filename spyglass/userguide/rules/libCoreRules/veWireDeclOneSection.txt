@@ -1,0 +1,92 @@
+
+C-PRIMITIVE NAME     :  veWireDeclOneSection
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General Purpose Function to check whether all
+                        non-port wires are declared after port wires and
+                        before any structure or behavior.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  non-port signal declaration 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    By default, this primitive requires that all non-port wires be 
+    declared after port wires and before any structure or behavior.
+    If not then it reports a violation indicating the name of the
+    last-defined port wire and also the line at which the last port
+    or port wire was declared. By default, it will report a violation
+    if a non-port wire is declared before the data type declaration 
+    for a port wire. 
+    When C-Primitive Argument "wirebound" is specified, it will not 
+    report a violation if a non-port wire is declared before the data
+    type declaration for a port wire. When "wirebound" is passed, the
+    primitive requires that all non-port wires be declared after 
+    input/inout/output declaration statements for port wires and before 
+    any structure or behavior and therefore, data type declarations for
+    port wires may be made before or after the declaration of non-port 
+    wires.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        ["wirebound"] 
+      
+    Argument Description:
+        wirebound:
+            When this argument is specified, the primitive requires 
+            that all non-port wires be declared after input/inout/output
+            declaration statements for port wires and before any structure 
+            or behavior. Data type for port wires may be declared before
+            or after the declaration of non-port wires.
+        
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the last-defined port wire
+    (%d) Last line at which a port or port-wire was declared
+    (%d) First line at which any structure or behavior occurs, applicable 
+         only when C-Primitive Argument "wirebound" is specified
+    
+OUTPUT MESSAGE LOCATION :
+    At the line at which the wire is declared
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to ensure that all non-port
+        wires are declared after input/inout/output declaration
+        statements for port wires and before any structure 
+        or behavior.
+
+        $msg = "Define all non-ports after the declaration of port '%s' at line number '%d' and before structure/behavior at line number '%d'";
+        spyRegisterRule(
+                "Verilog", "WireDeclOneSection", "",
+                "veWireDeclOneSectionInit","veWireDeclOneSection", 
+                "Guideline", $msg, 2, "wirebound", 1);
+        
+        The following Verilog code will give violation in this case:
+        
+        module my_mod(i1,i2,o1);
+        input i1, i2;
+        wire p;
+        output o1;
+        
+        assign p = i1;
+        endmodule
+        
+REVISION HISTORY :
+    Jan-24-2003/SPYSO 3.3/Spyglass 3.3 :
+             Initial Draft
+    Mar-13-2003/SPYSO 3.3/Spyglass 3.3 :
+          Added a new C-Primitive argument 'wirebound'
+   

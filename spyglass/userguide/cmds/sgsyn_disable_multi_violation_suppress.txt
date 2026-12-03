@@ -1,0 +1,23 @@
+sgsyn_disable_multi_violsg_shellpoptisgsyn_disable_multi_violation_suppress(1)
+
+
+
+NAME
+       sgsyn_disable_multi_violation_suppress    -    for disabling suppress
+       of multiple violations in case multi process is enabled for synthesis
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       sgsyn_disable_multi_violation_suppress    -    for disabling suppress
+       of multiple violations in case multi process is enabled for synthesis
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      202sgsyn_disable_multi_violation_suppress(1)

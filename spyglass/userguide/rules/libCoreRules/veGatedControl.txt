@@ -1,0 +1,62 @@
+C-PRIMITIVE NAME     :  veGatedControl
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive depends on argument passed:
+                        For "clock"  - vnClockAsInput
+                        For "areset" - vnResetAsInput
+                        For "sreset" - vnResetAsInput
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Performs a hierarchical check for gated control signals
+
+DESIGN VIEW          :  ALLVIEWS
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  : 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive reports on gated signals which are used for control
+    purposes (like clock or reset). Signals are considered gated if they are
+    not connected directly to a port.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <sig_type>
+    
+    Argument Description :
+        sig_type :
+            This is a string which specifies the type of control signal to be
+            checked by the C-primitive. If <sig_type> is "clock", the check is
+            made on clocks. If it is "areset" or "sreset", check is made on 
+            asynchronous or synchronous resets respectively.
+       
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the gated control signal
+    (%s) Name of the top-level port, or module where generated
+
+OUTPUT MESSAGE LOCATION :
+    At the first location where the gated control signal is referenced
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check for the gated clocks in a design.
+        $msg = "Clock '%s' is a gated signal generated at '%s'";
+        spyRegisterRule(
+            "Verilog", "gatedClk", "",
+            "veGatedControl_Init", "veGatedControl",
+            "Guideline",$msg, 2, "clock", 1);
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

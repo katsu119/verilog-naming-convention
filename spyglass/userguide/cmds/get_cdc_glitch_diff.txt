@@ -1,0 +1,128 @@
+get_cdc_glitch_diff(1)  sg_shell commands documentation get_cdc_glitch_diff(1)
+
+
+
+NAME
+       get_cdc_glitch_diff
+           returns a collection of glitch related crossings after applying
+       filters as specified
+
+SCOPE
+       GOAL
+
+USAGE
+       get_cdc_glitch_diff [-of_objects <objs> | -csv <filepath>] [-filter
+       <expr> ]
+
+DESCRIPTION
+       The "get_cdc_glitch_diff" command creates a collection of clock domain
+       crossings in the current design/instance that may have glitch and match
+       certain criteria. The command returns a collection if a glitchy
+       crossing matches the various input specifications and also pass the
+       filtering criteria (if specified). If no objects match the criteria,
+       the empty string is returned
+
+       Following inputs can be provided to this command
+
+       1. [-of_objects ] Collection of cdc glitch crossing returned by
+          get_cdc_glitch_diff
+
+       2. [-csv ] Master CSV file or Collection of cdc glitch crossing from a
+          file dumped by report_cdc_glitch_diff
+
+       3. [-filter ] Specify filter expression on named attributes of crossing
+          as described below
+
+List of filter attributes
+       1.  SRC_NETLIST - (String) Source name of the crossing in netlist
+
+       2.  DST_NETLIST - (String) Destination of the crossing in netlist
+
+       3.  IS_RECONVERGING_NETLIST - (String) Yes if the source reaches
+           destination through multiple paths that in netlist
+
+       4.  IS_BLOCKED_NETLIST - (String) Yes if the glitch is blocked in
+           netlist
+
+       5.  HAS_MULTI_DOMAIN_SOURCES_NETLIST - (String) Yes if the destination
+           receives from multi source domain in netlist
+
+       6.  GLITCH_REASON_NETLIST - (String) reason for glitch if present in
+           netlist
+
+       7.  IS_SYNCHRONIZED_NETLIST - (string) Yes if the crossing is
+           synchronized in netlist
+
+       8.  SYNC_UNSYNC_REASON_NETLIST - (string) reason string  if
+           synchronized or unsynchronized in netlist
+
+       9.  IS_RTL_MAPPED - (string) Yes if both source and destination are
+           mapped to RTL
+
+       10. SRC_RTL - (string) source name of the crossing in RTL
+
+       11. DST_RTL - (string) Destination name of the crossing in RTL
+
+       12. SRC_BUS_RTL - (string) source bus name of the crossing in RTL (if
+           not a bus, then same as src_name_rtl)
+
+       13. DST_BUS_RTL - (string) destination bus name of the crossing in RTL
+           (if not a bus, then same as dest_name_rtl)
+
+       14. SRC_MODULE_RTL - (string) source module name of the crossing in RTL
+
+       15. DST_MODULE_RTL - (string) destination module name of the crossing
+           in RTL
+
+       16. IS_RECONVERGING_RTL - (string) Yes if the source reaches
+           destination through multiple paths that are unate/binate  in RTL
+
+       17. IS_BLOCKED_RTL - (string) Yes if the glitch is blocked in RTL
+
+       18. HAS_MULTI_DOMAIN_SOURCES_RTL - (string) Yes if destination receives
+           from multi source domain in RTL
+
+       19. GLITCH_REASON_RTL - (string) reason for glitch if present in RTL
+
+       20. IS_SYNCHRONIZED_RTL - (string) Yes if the crossing is synchronized
+           in RTL
+
+       21. SYNC_UNSYNC_REASON_RTL - (string) reason string if synchronized or
+           unsynchronized in RTL
+
+       22. WAIVER_TAG_RTL - (string) RTL waiver tag
+
+       23. GLITCH_RISK_SCORE - (string) Glitch risk score
+
+RETURN VALUE
+       Returns an empty string or a collection of clock domain crossing
+       objects in case of successful execution. The empty string is returned
+       if nothing matched the filtering criterion. In case of unsuccessful
+       execution an error is returned which can be trapped using catch
+       command.
+
+       get_cdc_glitch_diff command fails in case of following situations if
+           -No data is included from the csv file
+
+EXAMPLES
+               sg_shell> get_cdc_glitch_diff -csv sample.csv              //returns collection of glitchy crossings with all inputs from csv file
+
+               10 crossings read from the csv
+
+               sg_shell> get_cdc_glitch_diff -filter SRC_NETLIST==test.a1  //returns collection of those glitchy crossings which have the source netlist as test.a1
+
+               Before filter: 10 crossings
+           After filter: 1 crossings
+
+               sg_shell> get_cdc_glitch_diff -of_objects [get_cdc_glitch_diff -csv sample.csv] -filter SRC_NETLIST==test.a1    //return collection of crossing having the source netlist as test.a1 from the object returned by the same command after reading from the csv file
+
+               10 crossings read from the csv
+           Before filter: 10 crossings
+           After filter: 1 crossings
+
+SEE ALSO
+       report_cdc_glitch_diff(1), set_cdc_glitch_diff_attribute(1)
+
+
+
+sg_shell 5.6                      2025-05-29            get_cdc_glitch_diff(1)

@@ -1,0 +1,41 @@
+antenna_cell(1)         sg_shell commands documentation        antenna_cell(1)
+
+
+
+NAME
+       antenna_cell
+           specifies antenna_cell constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This constraint is used to specify the antennae protection cells (diode
+       cells) that should be ignored. This ADC command corresponds to the
+       'antenna_cell' SGDC command.
+
+Policy
+       Low Power
+
+Syntax
+       antenna_cell -name <cell-name-list>>
+
+Arguments
+       -name
+           Use this argument to specify the space separated list of cell
+           names. Wildcard is also supported. This argument is mandatory.
+
+Rules
+       LPSVM04A, LPSVM04B, LPSVM04C, LPSVM04D, LPSVM08, LPSVM09, LPSVM10
+
+Examples
+       1)  The antenna_cell command can be used as follows:
+
+              sg_shell> antenna_cell -name AN2
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   antenna_cell(1)

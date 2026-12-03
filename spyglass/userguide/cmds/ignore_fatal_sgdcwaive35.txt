@@ -1,0 +1,23 @@
+ignore_fatal_sgdcwaive35sg_shell options documentatignore_fatal_sgdcwaive35(1)
+
+
+
+NAME
+       ignore_fatal_sgdcwaive35    -    ignore_fatal_sgdcwaive35 option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option ignore_fatal_sgdcwaive35 1
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29       ignore_fatal_sgdcwaive35(1)

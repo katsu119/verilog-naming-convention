@@ -1,0 +1,33 @@
+disable_auto_migrate_waisg_shell options documendisable_auto_migrate_waiver(1)
+
+
+
+NAME
+       disable_auto_migrate_waiver    -     Disables the auto migration of
+       waivers.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option disable_auto_migrate_waiver
+       <true|false|on|off|yes|no|1|0>
+
+       sg_shell> set_goal_option disable_auto_migrate_waiver true
+
+DESCRIPTION
+       Disables auto migration of waivers.
+
+       If you specify this option, SpyGlass will internally disable the
+       automatic migration of old release waivers to new and use the waiver
+       file without updating its msg field.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29    disable_auto_migrate_waiver(1)

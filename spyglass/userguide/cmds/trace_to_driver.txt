@@ -1,0 +1,39 @@
+trace_to_driver(1)      sg_shell commands documentation     trace_to_driver(1)
+
+
+
+NAME
+       trace_to_driver
+           finds the driver of the input pin specified as argument
+
+SCOPE
+       PROJECT
+
+USAGE
+       trace_to_driver {input_pin}
+
+DESCRIPTION
+       The "trace_to_driver" proc creates a collection containing the
+       driver(s) pin/port of the input_pin. If no objects match the criteria,
+       the empty collection is returned. This proc is available for
+       dq_design_view_type 'flat'
+
+       Following inputs can be provided to this command
+
+       1. < input_pin > scalar pin or bit-select of vector pin. This could be
+          a named object or a collection of pins.
+
+RETURN VALUE
+       Returns an empty collection in case driver is not found else returns a
+       collection containing driver pins.
+
+EXAMPLES
+           sg_shell> set_pref dq_design_view_type flat
+           flat
+           sg_shell> trace_to_driver top.inst_mid.inst_bottom.A
+           Xtop.rtlc_I24.ZX
+           sg_shell> trace_to_driver [get_pins top.inst_mid.inst_bottom.A]
+           Xtop.rtlc_I24.ZX
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29                trace_to_driver(1)

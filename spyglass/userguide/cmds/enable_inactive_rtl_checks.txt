@@ -1,0 +1,28 @@
+enable_inactive_rtl_checsg_shell options documentenable_inactive_rtl_checks(1)
+
+
+
+NAME
+       enable_inactive_rtl_checks    -    Enables semantic checking capability
+       in SpyGlass.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option enable_inactive_rtl_checks true
+
+       sg_shell> set_goal_option enable_inactive_rtl_checks  yes
+
+DESCRIPTION
+       This option is used to enable semantic checking capability in SpyGlass.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29     enable_inactive_rtl_checks(1)

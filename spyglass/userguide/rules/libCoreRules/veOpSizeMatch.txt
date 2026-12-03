@@ -1,0 +1,113 @@
+    
+C-PRIMITIVE NAME     :  veOpSizeMatch
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to check for bit-width or operand size
+                        mismatch in expressions and assignments as per
+                        the "C-PRIMITIVE ARGUMENTS" specified.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  operand size mismatch  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks for bit-width or operand size mismatch in
+    expressions and assignments as per the "C-PRIMITIVE ARGUMENTS"
+    specified. If "extendintegers" is specified, then it checks for 
+    bit-width mismatch in expressions considering  natural width for
+    integers rather than default width of 32. If "checklhs" is specified,
+    then it checks for operand size match in expressions and assignments.
+    In expressions, it checks combination of operands with different sizes 
+    (eg a+b,c==d, etc). In assignments, it checks the maximum width of the 
+    right-hand-size expression against the width of the left-hand-size 
+    object.
+    
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        <type_list>
+        
+    Argument Description:
+        <type_list> : One or more of the following:
+        extendintegers:
+            If specified, then if one operand is a constant and the width 
+            of that constant matches the width of the other operand then
+            no violation will be reported. Else, widths of two operands
+            must be identical, if not, violation will be reported.  In 
+            this case integers will have their "natural" width (it would be
+            log2(<number>) + 1), rather than default width of 32. In case
+            of arithmetic operation '+', if width of that constant less than 
+            or equal to the width of the other operand then no violation will
+            be reported.
+                             
+        checklhs :
+            Compare width of lhs and rhs in expression and assignments.
+            In expressions, check combination of operands with different
+            sizes (eg a+b, c==d, etc). 
+            In assignments, check the maximum width of the right-hand-size
+            expression against the width of the left-hand-size object.
+
+            If there is width mismatch between operands then it will report
+            violation and will continue for next statement, without checking
+            for width mismatch between assignment.
+            
+            If there is no width mismatch between expressions then it will
+            check for width mismatch between assignments.
+
+        checkcondexpr:
+            Detect a width mismatch in case of conditional expressions and 
+            report violation.
+
+    NOTE :  In case of expression if any operand evaluates to numeric value
+            zero '0' then that expression will not' be checked for rule
+            checking. e.g.
+               wire [3:0]b;
+               .
+               .
+               data = (b == 3'b000); // no violation for expression.
+            
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%d) width of left-hand argument
+    (%d) width of right-hand argument
+    (%s) (sub-)expression containing mismatched arguments
+    
+OUTPUT MESSAGE LOCATION :
+    At the line at which the mismatch was detected
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for bit-width mismatch in
+        expressions 
+        $msg = "Left operand width '%d' should match right operand width '%d' in expression '%s'";
+        spyRegisterRule(
+              "Verilog", "opsizematch", "",
+              "veOpSizeMatchInit", "veOpSizeMatch",
+              "Warning",$msg, 2, "extendintegers", 1);
+        
+        The following Verilog code will give violation in this case:
+
+        module test(in, out);
+        input [3:0] in;
+        output [3:0] out;
+        
+        assign  out = in - 1;
+        endmodule
+
+REVISION HISTORY :
+    Jan-21-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+    Nov-05-2003/SPYSO 3.3/Spyglass 3.3 :
+            Added a new C-primitive argument "checkcondexpr"
+

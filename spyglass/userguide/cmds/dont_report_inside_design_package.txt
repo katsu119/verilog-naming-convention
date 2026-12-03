@@ -1,0 +1,23 @@
+dont_report_inside_desigsg_shelleoptions ddont_report_inside_design_package(1)
+
+
+
+NAME
+       dont_report_inside_design_package    -    violations from inside design
+       packages will not be reported.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       dont_report_inside_design_package    -    violations from inside design
+       packages will not be reported.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-dont_report_inside_design_package(1)

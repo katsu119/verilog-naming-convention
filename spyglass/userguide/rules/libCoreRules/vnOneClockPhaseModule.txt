@@ -1,0 +1,64 @@
+
+C-PRIMITIVE NAME     :  vnOneClockPhaseModule
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Function to detect modules which use both edges of a
+                        clock source within the same module.
+
+DESIGN VIEW          :  FLATDU2_WL (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  clock with both edges  
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This function reports violations on modules which use both edges of a
+    clock source within the same module.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        None
+        
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the violating module.In case of VHDL it will be name of
+         the entity corresponding to offending architecture
+         "<entity>(<architecture>)".
+    (%s) Full path name of the clock source which is used with both edges
+    (%s) Name of the first flipflop output net
+    (%s) Name of the second flipflop output net which uses a different phase
+         of the clock
+      
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the the first place the output net
+    of second edge flipflop is set.
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check whether a design unit uses
+        both edges of a clock
+        $msg = "Design unit '%1' uses both edges of clock '%2' (1st at flop '%4', 2nd at flop '%3')";
+        spyRegisterRule(
+                 "Verilog+Vhdl", "clockphase", "",
+                 "vnOneClockPhaseModuleInit", "vnOneClockPhaseModule",
+                 "Warning", $msg, 5, "", 1);
+
+    2.  Refer Atrenta Policy : lint, rule W391
+
+REVISION HISTORY :
+    Jan-29-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+

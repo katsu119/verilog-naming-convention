@@ -1,0 +1,37 @@
+cell_library(1)         sg_shell options documentation         cell_library(1)
+
+
+
+NAME
+       cell_library    -    Skip rule-checking on design units loaded from
+       precompiled libraries.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option cell_library <lib_name>
+
+       sg_shell> set_goal_option cell_library <lib_name>
+
+DESCRIPTION
+       Causes SpyGlass to skip rule-checking on design units that are loaded
+       from the precompiled libraries specified by this option. However, such
+       units are synthesized by SpyGlass.
+
+       For example, consider that you have four precompliled libraries, L1,
+       L2, L3, and L4, and suppose that you want to skip rule-checking on
+       design units loaded from the libraries, L2 and L4. To do so, specify
+       the following command:
+
+       sg_shell> set_option cell_library { "L2"  "L4" }
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                   cell_library(1)

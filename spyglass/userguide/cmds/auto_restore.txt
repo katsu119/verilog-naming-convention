@@ -1,0 +1,35 @@
+auto_restore(1)         sg_shell options documentation         auto_restore(1)
+
+
+
+NAME
+       auto_restore    -    Enables restore of design query data as part of
+       current_goal/open_project commands
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option auto_restore [yes|no]
+
+DESCRIPTION
+       This option is used to enable restore of design query data as part of
+       'current_goal' and 'open_project' commands. This option only enables
+       restore of design database, and product attributes are not restored as
+       part of these commands. The product attributes are restored on need
+       basis as and when user queries for a specific attribute.
+
+       Apart from using this option, there is another way to restore design
+       query data for a specific goal. User can specify 'restore_goal' command
+       to restore this data for the currently active goal.
+
+SEE ALSO
+       auto_save(1), save_goal(1), restore_goal(1), current_goal(1),
+       open_project(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   auto_restore(1)

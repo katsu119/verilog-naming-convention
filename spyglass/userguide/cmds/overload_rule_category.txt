@@ -1,0 +1,33 @@
+overload_rule_category(1sg_shell options documentatiooverload_rule_category(1)
+
+
+
+NAME
+       overload_rule_category   -   overload current rule category to custom
+       given rule category
+
+TYPE
+       STR
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_goal_option overload_rule_category
+       <ruleName>+rulecategory=<ruleCategory>
+
+DESCRIPTION
+       reads user given rule name and custom rule category.
+
+       sg_shell> set_option overload_rule_category
+       <ruleName>+rulecategory=<ruleCategory>
+
+       NOTE:  you must set "set_option enable_rule_category_in_moresimple yes
+       " also to use this feature.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         overload_rule_category(1)

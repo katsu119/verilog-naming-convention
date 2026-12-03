@@ -1,0 +1,63 @@
+get_option(1)           sg_shell commands documentation          get_option(1)
+
+
+
+NAME
+       get_option
+           Used to get value(s) set in project for the specified option
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_option  <option_name>
+
+SYNOPSIS
+   Mutually Exclusive Invocations
+           get_option command can be used in the following two ways:
+
+           1. get_option
+
+              o Returns list of option/value pairs
+
+           2. get_option  <option_name>
+
+              o Returns value set for the <option_name> specified.
+
+
+           <option_name>                        string specifying option whose value is to be fetched
+
+   Return Values
+           Invocation #1                        returns list of option/value pairs
+           Invocation #2                        returns value set for the <option_name> specified
+
+DESCRIPTION
+       The "get_option" command is used to get the option value(s) set for the
+       <option_name> specified. In case option name is not given, then it
+       returns list of option-value pairs set in the project scope, otherwise
+       it returns the option value of the specified option.
+
+       In case the option value is not set by using "set_option" command, it
+       would return the default value, if present, for the option specified.
+       If there is no default, an information message is printed on the screen
+       telling the user that the option has not been set and control comes
+       back to sg_shell prompt. The same happens if wrong <option_name> is
+       specified.
+
+EXAMPLES
+       To get values of report option set:
+
+           sg_shell> set_option report { "simple" "drag" }
+           sg_shell> puts [ get_option report ]
+           simple drag
+           sg_shell> set_option report { inline }
+           sg_shell> puts [ get_option report ]
+           simple drag inline
+
+SEE ALSO
+       set_option(1), set_goal_option(1), get_goal_option(1),
+       get_run_option(1), remove_option(1), remove_goal_option(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     get_option(1)

@@ -1,0 +1,55 @@
+
+C-PRIMITIVE NAME     :  veBuiltInInit
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General purpose function to activate a set of built-in
+                        rules.
+
+DESIGN VIEW          :  SETUP (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  built-in rules
+
+DETAILED DESCRIPTION   :
+    This primitive activates a set of built-in rules depenending on the integer
+    value passed to it. The details about the set of rules, and their usage is
+    present in the document "BuiltInMessages.pdf".
+
+C-PRIMITIVE ARGUMENTS  :
+     Argument Format:
+        <list of space separated numbers>
+
+    Argument Description:
+        <list of space separated numbers>:
+            A different built-in rule is activated for each number in the list
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    Rule dependent
+
+OUTPUT MESSAGE LOCATION:
+   Rule dependent
+
+OUTPUT SCHEMATIC:
+    None
+
+EXAMPLES :
+    1.  This example illustrates how to check for nested event controls.
+        $msg = "Nested event controls present";
+        spyRegisterRule(
+            "Verilog", "NestedEvent", "",
+            "veBuiltInInit", "",
+            "Guideline",$msg, 2, "141", 1);
+
+    2.  Refer Atrenta Policy : lint, rules W112, W143, W295, W326, etc
+
+REVISION HISTORY :
+    Jan-21-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

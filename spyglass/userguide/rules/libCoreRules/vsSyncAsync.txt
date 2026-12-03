@@ -1,0 +1,94 @@
+C-PRIMITIVE NAME     :  vsSyncAsync
+ 
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  The primitive flags checks if synchronous and asynchronous 
+                        blocks are present in the same module
+			
+DESIGN VIEW          :  VSDU (Hierarchical netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  synchronous
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+
+    For any flop, we will detect the clock signal. The clock signal will
+    be that signal of the sensitivity list that is not used in any
+    "if" statement in that always block.
+
+
+    for example:
+
+    always @( negedge rst1 or negedge clk1 or posedge prst)
+    if (~rst1 )
+       out1 = 1'b0;
+    else
+    if (prst)
+       out1 = 1'b1;
+
+    else 
+       out1 = inp1; 
+
+    In the above example, there are 3 signals in the sensitivity list,
+    out of the 3 signals, "clk1" is not used in any "if" statement. So
+    the signal "clk1" is a candidate for the clock.
+
+    Synchnous or asynchronous f/f will be decided by the naming covention
+    of the clock signal. If the clock signal follows a pre-defined naming
+    convention, it will be a synchronoyus flop, else it will be an asynchronous
+    flop. The type of set/reset will NOT decide whether the flop is
+    synchronous/asynchronous in this case.
+
+    The naming convention of the synchronous signals will be specified in
+    the perl script ( policy file), so the user will have the flexibility
+    of modifying the naming convention of the synchronous clock signal.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format :
+        <perl-func>
+
+    Argument Description:
+        <perl-fn>   : A user-defined Perl callback. Name of perl call-back
+            sub-routine. (see section 'PERL CALLBACK SUBROUTINE CUSTOMIZATION'
+            for more detail)
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Arguments passed to perl callback:
+        1. Name of the function
+
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+    
+OUTPUT MESSAGE LOCATION :
+    The violation is flagged at the "always" construct of the latch
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+   
+    1. Refer Policy : srs_3.1 Rule R7.6.12
+ 
+   sub checkname {
+   my $name=shift;
+   return 1 if $name =~ /clk/ ;
+   return 1 if $name =~ /^.+_clk/ ;
+   return 0;
+   }
+
+   $msg = "Synchronous and Asynchronous blocks in the same module ( Synchronously used at Line no(s): %s and Asynchronously at line no(s): %s )";
+   spyRegisterRule("Verilog", "PartAsynch", "G7.6.12", "", "vsSyncAsync",
+                "Guideline", $msg, 10, "checkname", 1);
+
+       
+REVISION HISTORY :
+    March 1-2004/SPYSO 3.4/Spyglass 3.4 : 
+                Initial Draft
+

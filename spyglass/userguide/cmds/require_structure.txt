@@ -1,0 +1,27 @@
+require_structure(1)    sg_shell commands documentation   require_structure(1)
+
+
+
+NAME
+       require_structure
+           specifies require_structure constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The require_structure constraint is used to define a structure check for
+         all
+         paths from pins specified with the -from argument to pin specified with
+         the -to argument. The structure type is controlled by -structure argument
+
+         Used by : Soc_07, Soc_07_Info
+         Example : require_structure -from <fromPinList> -to <toPin> -structure
+         <structure>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              require_structure(1)

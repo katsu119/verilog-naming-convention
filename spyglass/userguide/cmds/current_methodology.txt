@@ -1,0 +1,57 @@
+current_methodology(1)  sg_shell commands documentation current_methodology(1)
+
+
+
+NAME
+       current_methodology
+           Selects a methodology
+
+SCOPE
+       PROJECT
+
+USAGE
+       current_methodology <methodology>
+
+SYNOPSIS
+   Invocations
+           1. current_methodology <methodology>
+
+           <methodology>                        string specifying methodology to be selected
+
+           2. current_methodology
+
+   Return Values
+           Invocation #1                        returns nothing
+           Invocation #2                        returns current selected methodology name
+
+DESCRIPTION
+       The "current_methodology" command tells methodology to be selected.
+       When executed without specifying a methodology name, currently selected
+       methodology name is returned. The <methodology> specified should be
+       complete path till the top-level directory where various goals are
+       present. sg_shell automatically selects a default methodology whenever
+       you start a project. This command can be used to change it.
+
+       "help -methodology" command provides list of available methodology, and
+       "help -methodology <methodology_name>" provides help for the specified
+       methodology.  User can get the list of available goals inside the
+       currently selected methodology by "help -goals" command. To get help
+       for specific goal, use "help -goals <goal_name>" command.
+       Alternatively, "write_report goal_summary" provides summary information
+       about goals in the currently selected methodology.
+
+EXAMPLES
+           sg_shell> new_project new
+           sg_shell> current_methodology $::env(SPYGLASS_HOME)/GuideWare/IP_netlist
+           current_methodology: info: methodology is now `SPYGLASS_HOME/GuideWare/IP_netlist'
+
+           sg_shell> set curr_meth [ current_methodology ]
+           sg_shell> puts $curr_meth
+           SPYGLASS_HOME/GuideWare/IP_netlist
+
+SEE ALSO
+       current_goal(1)
+
+
+
+sg_shell 5.6                      2025-05-29            current_methodology(1)

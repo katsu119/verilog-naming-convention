@@ -1,0 +1,31 @@
+enable_precompile_vlog(1sg_shell options documentatioenable_precompile_vlog(1)
+
+
+
+NAME
+       enable_precompile_vlog    -    Enables the Precompiled Verilog library
+       feature.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_precompile_vlog true
+
+DESCRIPTION
+       This option is used to enable Precompiled Verilog library feature,
+       which precompiles and dumps the design under specified working
+       directory with 'work' option so that it can be used for further
+       analysis.
+
+       By default, the Precompiled Verilog library feature is not enabled.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         enable_precompile_vlog(1)

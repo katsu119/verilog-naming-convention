@@ -1,0 +1,47 @@
+libhdlfiles(1)          sg_shell options documentation          libhdlfiles(1)
+
+
+
+NAME
+       libhdlfiles    -    Specify mapping between specified logical library
+       and HDL files for precompiled library use.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option libhdlfiles <logical_library_name> "<file1 file2
+       ...>"
+
+DESCRIPTION
+       To compile multiple HDL libraries in a single SpyGlass run, you can use
+       the libhdlfiles option. The libhdlfiles option enables you to specify a
+       mapping between the logical library and its HDL files.
+
+       This option needs to be specified in the order of dependency of the
+       libraries being compiled.
+
+       In Single Step Precompilation, elaboration is turned off by default. To
+       enable elaboration, you need to specify the elab_precompile switch. For
+       example :
+
+        sg_shell> set_option libhdlfiles L1 "rtl_1.v rtl_2.v"
+        sg_shell> set_option libhdlfiles L2 "rtl_3.vhd rtl_4.v"
+        sg_shell> set_option libhdlfiles L3 "rtl_dir/*"
+        sg_shell> set_option lib L1 lib1
+        sg_shell> set_option lib L2 lib2
+        sg_shell> set_option lib L3 lib3
+        sg_shell> set_option elab_precompile true
+
+       The above set of commands will get executed in a single sg_shell goal-
+       run.
+
+SEE ALSO
+        enable_precompile_vlog, elab_precompile, libhdlf
+
+
+
+sg_shell 5.6                      2025-05-29                    libhdlfiles(1)

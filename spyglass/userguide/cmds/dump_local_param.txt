@@ -1,0 +1,23 @@
+dump_local_param(1)     sg_shell options documentation     dump_local_param(1)
+
+
+
+NAME
+       dump_local_param    -    for dumping local parameters in abstract
+       interface.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       dump_local_param    -    for dumping local parameters in abstract
+       interface.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29               dump_local_param(1)

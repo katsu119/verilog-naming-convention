@@ -1,0 +1,29 @@
+handlememory(1)         sg_shell options documentation         handlememory(1)
+
+
+
+NAME
+       handlememory    -    Specified to process memories in an optimized
+       manner.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option  handlememory yes
+
+DESCRIPTION
+       This option is specified to process memories in an optimized manner.
+
+       NOTE: The handlememory option is ignored (for individual memories
+       only), if the memory size is less than the specified mthresh value.
+
+SEE ALSO
+       mthresh
+
+
+
+sg_shell 5.6                      2025-05-29                   handlememory(1)

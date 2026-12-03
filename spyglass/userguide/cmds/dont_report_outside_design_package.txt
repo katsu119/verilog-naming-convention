@@ -1,0 +1,23 @@
+dont_report_outside_desisg_shellgoptions dont_report_outside_design_package(1)
+
+
+
+NAME
+       dont_report_outside_design_package    -    violations on outside design
+       packages will not be reported.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       dont_report_outside_design_package    -    violations on outside design
+       packages will not be reported.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05dont_report_outside_design_package(1)

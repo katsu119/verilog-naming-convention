@@ -1,0 +1,25 @@
+disable_turbo_rules(1)  sg_shell options documentation  disable_turbo_rules(1)
+
+
+
+NAME
+       disable_turbo_rules -    disable_turbo_rules option
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option disable_turbo_rules Rule1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            disable_turbo_rules(1)

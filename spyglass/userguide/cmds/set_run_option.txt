@@ -1,0 +1,98 @@
+set_run_option(1)       sg_shell commands documentation      set_run_option(1)
+
+
+
+NAME
+       set_run_option
+           Used to set specified option/parameter to specified value
+
+SCOPE
+       PROJECT
+
+USAGE
+       set_run_option <option_name> <value(s)> | <option_name> -default
+
+SYNOPSIS
+   Invocations
+           1. set_run_option <option_name> <option_value>
+
+           <option_name>                         string specifying option/parameter to be set
+           <option_value>                        value of option/parameter
+
+           2. set_run_option <parameter> -default
+
+   Return Values
+           returns value being set
+
+DESCRIPTION
+       The "set_run_option" command is  will get translated into set_option if
+       used in global scope, it will get translated into set_goal_option if
+       used in goal scope, into set_parameter if the argument is a parameter.
+
+       This command is used to internally call
+       set_option/set_goal_option/set_parameter depending upon the option
+       specified by the user.
+          1. if argument is a parameter it gets converted to get_parameter
+          2. if argument is a option used in global scope it gets converted to
+       get_option
+          1. if argument is a option used in goal it gets converted to
+       get_goal_option
+          1. if -default is specified, it gets converted to set_parameter if
+       used in goal scope
+
+       Following sanity checks are performed on value(s) passed before an
+       option is set :
+
+           1. Option name is not specified
+           2. Option value is not specified if -default is not given
+           3. if -default is specified , then option should be a parameter used in goal_scope
+          Above checks can be either of Error or Warning severity. If check is flagged with error severity, current "set_run_option" is ignored, else option would be set as per values passed in the command.
+
+       Remaining sanity checks as that are performed in SpyGlass as of today
+       would be performed at the time of run_goal. If set_option is successful
+       then it will return the value being set.
+
+EXAMPLES sg_shell> set_run_option verbosity 1 current_methodology: info:
+       methodology is now
+       `/remote/atr_kernel2/ruchikam/views/dev520/kernel/source/SPYGLASS_HOME/GuideWare2.0/block/rtl_handoff'
+       set_run_option: info: using default project `spyglass-15.prj'
+       set_run_option: info: using `set_optionX to set option `verbosityX in
+       project scope 1 sg_shell> set_run_option strict 1 set_run_option: info:
+       using `set_parameterX to set parameter `strictX in methodology scope 1
+           sg_shell> set_run_option stict 1
+           set_run_option: info: using `set_parameterX to set parameter `stictX in methodology scope
+           set_parameter: error: parameter `stict' is not registered
+
+           sg_shell> current_goal lint/lint_rtl -alltop
+           current_goal: info: loading goal `lint/lint_rtl' (in progress)
+           current_goal: info: finished loading goal `lint/lint_rtl' (ok)
+
+           sg_shell> set_run_option verbosity 1
+           set_run_option: info: using `set_goal_optionX to set option `verbosityX in goal scope
+           option `verbosity' is not a goal specific option, please set it by set_option
+           sg_shell> set_run_option strict 1
+           set_run_option: info: using `set_parameterX to set parameter `strictX in goal scope
+           1
+
+           sg_shell> set_run_option strict -default
+           set_run_option: info: using `set_parameterX to set parameter `strictX in goal scope
+           W342,W343
+
+           sg_shell> set_run_option strit -default
+           set_run_option: info: using `set_parameterX to set parameter `stritX in goal scope
+           set_parameter: error: parameter `strit' is not registered
+
+           sg_shell> set_run_option set_parameter rme_active 1
+           set_run_option: info: using `set_parameterX to set parameter `set_parameterX in goal scope
+           set_parameter: error: parameter `set_parameter' is not registered
+
+           sg_shell> set_run_option rme_active 1
+           set_run_option: info: using `set_parameterX to set parameter `rme_activeX in goal scope
+           1
+       =head1 SEE ALSO
+
+       set_goal_option(1), set_option(1), get_run_option(1), set_parameter(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 set_run_option(1)

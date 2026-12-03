@@ -1,0 +1,29 @@
+faster_obs_eval_min_net_sg_shellooptionfaster_obs_eval_min_net_fanout_count(1)
+
+
+
+NAME
+       faster_obs_eval_min_net_fanout_count    -    Sets minimum net fanout
+       count (default = 10) when option enable_faster_obs_eval is turned-on.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option faster_obs_eval_min_net_fanout_count 5
+
+DESCRIPTION
+       This option set the minimum net fanout count for which faster_obs_eval
+       related optimization will work.
+
+       By default, faster_obs_eval_min_net_fanout_count is set to 10.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-faster_obs_eval_min_net_fanout_count(1)

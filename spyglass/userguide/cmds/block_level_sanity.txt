@@ -1,0 +1,18 @@
+block_level_sanity(1)   sg_shell options documentation   block_level_sanity(1)
+
+
+
+NAME
+       block_level_sanity    -    If this option is given and if value
+       specified in fields of block level constraints does not exist in the
+       design then tool will give warning of rule SGDC_BlockConstr_Existence.
+
+TYPE
+       BOOLEAN
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29             block_level_sanity(1)

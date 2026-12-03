@@ -1,0 +1,26 @@
+enable_lint_multidim_bussg_shell options documenable_lint_multidim_busmerge(1)
+
+
+
+NAME
+       enable_lint_multidim_busmerge    -    enable_lint_multidim_busmerge
+       option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_lint_multidim_busmerge 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29  enable_lint_multidim_busmerge(1)

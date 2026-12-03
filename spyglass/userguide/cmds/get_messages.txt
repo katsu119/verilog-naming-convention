@@ -1,0 +1,90 @@
+get_messages(1)         sg_shell commands documentation        get_messages(1)
+
+
+
+NAME
+       get_messages
+           returns a collection of message objects that have been reported for
+       the goal run
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_messages [message_collection] [-of_rule rule_collection] [-of_du
+       du_name] [-of_waivers waiver collection] [-msg message_pattern]
+       [-invert] [-include_waived] [-regexp | -exact] [-filter <filter
+       expression>]
+
+DESCRIPTION
+       The "get_messages" command returns a collection of message objects that
+       have been reported for the goal run. The command returns a collection
+       of messages if any message matches either one of message_collection,
+       rule_collection or ip_name/du_name. patterns can be matched from
+       pattern using -msg option. This collection can further be filtered
+       using -filter and various attributes defined on the message object. If
+       no messages are found and empty collection is returned.
+
+       Following inputs can be provided to this command
+
+       1. <message collection> This will return all messages which are part of
+          the input collection. This will be useful while filtering already
+          reduced set of messages.
+
+       2. <Xof_rule rule_collection> This will return all messages of argument
+          rule(s) that are flagged for the current run.
+
+       3. [Xof_du du_name] [Xmsg message_pattern] [-invert] [-regexp | -exact]
+          This will return all messages flagged based on conditions and
+          combinations of arguments. Note that -msg, invert and regexp/exact
+          options are only valid if -of_du or -msg options are provided.
+
+       4. [-of_waivers waiver collection] This will return all the messages
+          waived by given waiver.  Note that only -invert option can be given
+          with -of_waivers option.
+
+       5. <-filter filter expression> This will return all messages that match
+          the filtering criteria which is a boolean expression based on
+          attributes defined on the message. This argument can be given along
+          with -of_rule
+
+RETURN VALUE
+       Returns an empty collection or collection of messages in case of
+       successful execution. The empty string is returned if nothing matched
+       the filtering criterion.
+
+EXAMPLES
+           sg_shell> get_messages
+
+           sg_shell> get_messages -of_rule [get_rules]
+
+           sg_shell> get_messages -msg <pattern> -regexp
+
+           sg_shell> get_messages -msg <pattern> -exact
+
+           sg_shell> get_messages -msg <pattern> -regexp -invert
+
+           sg_shell>  get_messages  -of_du $du , where $du is the list of du names
+
+           sg_shell>  get_messages  -of_waivers $waiver_collection
+
+           sg_shell> get_messages -msg "Design Unit 'mid' has empty definition" -exact
+
+           sg_shell>
+           set rules_to_check "rule1 rule2 rule3 .."
+
+           foreach rule  "$rules_to_check" {
+               puts "++++ $rule +++++++"
+
+               set rule_col [get_rules $rule ]
+               set msg_col [get_messages -include_waived -of_rule $rule_col]
+               foreach_in_collection m $msg_col {
+                   puts "Rule Messages : [ get_attribute $m msg ]"
+                   puts "Msg Static part : [ get_attribute $m static_message "
+                   puts "$msg is waived = [get_attribute $m  is_waived]"
+                   }
+           }
+
+
+
+sg_shell 5.6                      2025-05-29                   get_messages(1)

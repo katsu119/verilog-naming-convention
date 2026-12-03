@@ -1,0 +1,23 @@
+use_vcs_lca_features(1) sg_shell options documentation use_vcs_lca_features(1)
+
+
+
+NAME
+       use_vcs_lca_features
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option use_vcs_lca_features yes
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           use_vcs_lca_features(1)

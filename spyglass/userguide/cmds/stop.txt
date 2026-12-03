@@ -1,0 +1,135 @@
+stop(1)                 sg_shell options documentation                 stop(1)
+
+
+
+NAME
+       stop    -    Skips rule-checking on the specified VHDL design unit or
+       Verilog Module.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option stop <du_name>
+
+DESCRIPTION
+       Skips rule-checking on the specified VHDL design unit or Verilog
+       Module.  The design unit names can be specified in any of the following
+       formats:
+
+       VHDL
+                   <entity-name>           Skip rule-checking on specified
+                                           entity and all its architectures
+                                           (in all logical libraries)
+
+                   <entity-name>.<arch-name>
+                                           Skip rule-checking on the specified
+                                           architecture of the specified
+                                           entity (in all logical libraries)
+
+                   <lib-name>.<ent-name>   Skip rule-checking on specified
+                                           entity and all its architectures
+                                           (for the specified logical library)
+
+                   <lib-name>.<ent-name>.<arch.name>
+                                           Skip rule-checking on the specified
+                                           architecture of the specified
+                                           entity in the specified logical
+                                           library
+
+                   <lib-name>              Skip rule-checking on all design
+                                           units in the specified logical
+                                           library
+
+                   ALL                     Skip rule-checking for all design
+                                           units in all logical libraries
+
+                   ALL.<arch-name>         Skip rule-checking on all
+                                           architectures with name <archname>
+                                           in all logical libraries
+
+       VERILOG
+                   <module-udp-name>       Skip rule-checking of the specified
+                                           module or UDP
+
+                   <lib-name>.<module-udp-name>
+                                           Skip rule-checking of the specified
+                                           module or UDP from the specified
+                                           logical library
+
+       Some design units may be placeholders for information to be added
+       later, for blocks being worked on by another member of the project, or
+       for pre-designed code or Intellectual Property yet to be provided.
+       Since no information is available yet to do detail internal checking
+       with SpyGlass, you need to stop SpyGlass from processing these design
+       units. You can do so using the stop option and listing the unit(s) you
+       want SpyGlass to skip.  The design units specified with the stop option
+       are assumed to be blackboxes for the purpose of SpyGlass analysis.
+
+       NOTE: SpyGlass also supports the stopmodule option in order to re-use
+       of scripts created for running other Verilog tools. Unless script
+       compatibility is an issue, it is recommended that stop option is used.
+
+   To skip analysis of a single design unit
+       To specify the name of a single design unit you want SpyGlass to skip,
+       enter the stop option followed by the unit name, the language option,
+       the policy, your design file name and any other SpyGlass options you
+       require.
+
+       For example, to skip the VHDL module alu, enter:
+
+       sg_shell> set_option stop alu
+
+       To skip the Verilog module block1, enter:
+
+       sg_shell> set_option stop block1
+
+   To skip analysis of more than one module
+       To specify the names of two or more design units you want to skip,
+       specify the stop option followed by the list of design unit names in
+       quotes and separated by spaces, followed by the unit name, the language
+       option, the policy, your design file name and any other SpyGlass
+       options you require.
+
+       For example, to skip the Verilog modules alu and control, enter:
+
+       sg_shell> set_option stop 'alu control'
+
+       To skip the Verilog modules block1 and block2, enter:
+
+       sg_shell> set_option stop 'block1 block2'
+
+       NOTE: You can specify the stop option with the stopdir and the stopfile
+       options.
+
+   Wildcard and Regular Expression Support
+       You can specify the design unit names with the stop option using
+       SpyGlass Pattern Matching Support. For example:
+
+       stop        "lib1.*"           Stop all the design units picked from
+       logical library lib1
+
+       stop        "e.*"              Stop all architectures of entity e
+
+       stop        "*.e"              Stop all entities named e from any
+       library
+
+       NOTE: It is mandatory to escape the wildcard characters when present in
+       an escaped name. For example, \a123* should be specified as
+       stop="\a123\*". Otherwise, unexpected matches may occur. Also, the
+       following examples have different meanings (first example matches a11,
+       a12, and a13 while the second example matches \a1* with literal
+       meaning.
+
+         sg_shell> set_option stop {a1*}
+         sg_shell> set_option stop {\a1\*}
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                           stop(1)

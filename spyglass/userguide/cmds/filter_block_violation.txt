@@ -1,0 +1,29 @@
+filter_block_violation(1sg_shell options documentatiofilter_block_violation(1)
+
+
+
+NAME
+       filter_block_violation    -    In SoC flow specify this option to
+       filter reporting info of violations came during block sgdc generation.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option filter_block_violation {
+       errors|warnings|waived_errors|waived_warnings|builtin_errors|builtin_warnings|
+       builtin_errors_waived| builtin_warnings_waived }
+
+DESCRIPTION
+       Example set_option filter_block_violation { errors warnings
+       builtin_errors builtin_warnings builtin_errors_waived waived_errors }
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         filter_block_violation(1)

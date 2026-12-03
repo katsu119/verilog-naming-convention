@@ -1,0 +1,51 @@
+C-PRIMITIVE NAME     :  vhUseDefine
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL 
+ 
+PURPOSE              :  Report violation, if enumerated type are not used to 
+                        code the states of state machine 
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  FSM, state machine state, enumerated   
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive flags a violation if the states of the FSM are not of 
+    enumerated type. Use of enumerated type instead of hardcoding the 
+    states leads to better optimization.    
+  
+C-PRIMITIVE ARGUMENTS :
+    None  
+  
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the case statement for state machine was used 
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check that FSM states are coded
+        as enumerated type 
+        $UseDefine_msg = "State Machine should be enumerated data type";
+        spyRegisterRule("vhdl", "UseDefine",  "",
+                        "", "vhUseDefine", "Guideline", 
+                        $UseDefine_msg, 5, "", 1);
+ 
+    (b) Refer Atrenta Policy : openmore, rule UseDefine
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

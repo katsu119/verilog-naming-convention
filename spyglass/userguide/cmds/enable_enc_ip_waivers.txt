@@ -1,0 +1,26 @@
+enable_enc_ip_waivers(1)sg_shell options documentationenable_enc_ip_waivers(1)
+
+
+
+NAME
+       turbo    -    enable_enc_ip_waivers option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_enc_ip_waivers 1
+
+DESCRIPTION
+       Under the option waive violations within encrypted ips instead of
+       deleting them.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          enable_enc_ip_waivers(1)

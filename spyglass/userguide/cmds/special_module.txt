@@ -1,0 +1,75 @@
+special_module(1)       sg_shell commands documentation      special_module(1)
+
+
+
+NAME
+       special_module
+           specifies special_module constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The special_module command is used to define property and constraint
+       modules. All OVL modules are supposed to be specified as special
+       modules. If not, these modules are treated as regular design modules.
+
+Policy
+       Auto-Verify
+
+Syntax
+       special_module -type ASSERTION|CONSTRAINT|PATTERN
+           -name <name>
+           [-regexp]
+
+Arguments
+       -type
+           can have one of three possible values:
+
+           ASSERTION
+               The module is of type assertion. Formal check is done on this
+               module as per the Accelerra standards.
+
+           CONSTRAINT
+               The module if of type constraint. This is handled as per
+               Accelerra standards.
+
+           PATTERN
+               This constraint is used to specify names of synchronizer
+               pattern design units.
+
+       <name>
+           Name of the module. It can be a simple name or a regular
+           expression.
+
+       [-regexp]
+           Optional argument, required if <name> is a regular expression.
+
+Examples
+       The following command in a Auto-Verify Design Constraints file will
+       treat all modules whose name starts with Xassert_X as assertion or
+       constraint modules.
+
+           sg_shell> special_module Xtype ASSERTION Xname "assert_*" -regexp
+
+       In the presence of OVL modules, this constraint is a requirement to run
+       Auto-Verify (otherwise the OVL checks are not performed). It is
+       included as a constraint in the template for Auto-Verify. Hence the
+       user need not specify this, unless an OVL assertion is written which
+       does not start with the keyword XassertX.
+
+       If the user defines new OVL assertions, all starting with the prefix
+       Xuser1XX, then the following command should be given in the Auto-Verify
+       Design Constraints file:
+           sg_shell> special_module Xtype ASSERTION Xname "user1_*" -regexp
+
+Rules
+       The special_module constraint is used by the Av_ovl01 rule of the Auto-
+       Verify policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 special_module(1)

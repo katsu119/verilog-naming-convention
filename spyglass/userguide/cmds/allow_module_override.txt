@@ -1,0 +1,32 @@
+allow_module_override(1)sg_shell options documentationallow_module_override(1)
+
+
+
+NAME
+       allow_module_override    -    Allows duplicate module/UDP definitions.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option allow_module_override yes
+
+DESCRIPTION
+       This option allows duplicate module/UDP definitions. Only the last
+       found module/UDP definition is processed; earlier definitions with the
+       same name are ignored.
+
+       By default, duplicate module definitions result in STX_VE_589 syntax
+       error. For duplicate udp definitions STX_VE_590 is flagged. When the
+       allow_module_override option is specified, SpyGlass generates the
+       INFO_1007 message.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          allow_module_override(1)

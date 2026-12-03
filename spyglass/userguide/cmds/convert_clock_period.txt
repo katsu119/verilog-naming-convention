@@ -1,0 +1,27 @@
+convert_clock_period(1) sg_shell options documentation convert_clock_period(1)
+
+
+
+NAME
+       convert_clock_period    -    (Optional)
+
+TYPE
+       BOOL
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option convert_clock_period yes
+
+       sg_shell> set_goal_option convert_clock_period yes
+
+DESCRIPTION
+       NOTE:
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           convert_clock_period(1)

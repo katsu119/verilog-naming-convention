@@ -1,0 +1,23 @@
+multi_var_unique_if_misssg_shell(options domulti_var_unique_if_missing_else(1)
+
+
+
+NAME
+       multi_var_unique_if_missing_else    -    for triggering warning in case
+       of missing else
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       multi_var_unique_if_missing_else    -    for triggering warning in case
+       of missing else
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-2multi_var_unique_if_missing_else(1)

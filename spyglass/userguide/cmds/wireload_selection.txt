@@ -1,0 +1,21 @@
+wireload_selection(1)   sg_shell commands documentation  wireload_selection(1)
+
+
+
+NAME
+       wireload_selection
+           specifies wireload_selection constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         Specifies the default wireload selection table to be used for power
+         estimation. Normally, the default_wire_load_selection library attribute
+         defines the default wireload selection table to be used. You can
+         overwrite this default value or specify the value if not available in the
+         library using the wireload_selection constraint.
+
+
+
+sg_shell 5.6                      2025-05-29             wireload_selection(1)

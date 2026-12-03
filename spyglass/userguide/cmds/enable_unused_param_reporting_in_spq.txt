@@ -1,0 +1,27 @@
+enable_unused_param_reposg_shell_optionenable_unused_param_reporting_in_spq(1)
+
+
+
+NAME
+       enable_save_restore    -    Enables the reporting of unused parameter
+       which are mentioned in methodology.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enable_unused_param_reporting_in_spq yes
+
+DESCRIPTION
+       This option enables the reporting of unused parameter which are
+       mentioned in methodology.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-enable_unused_param_reporting_in_spq(1)

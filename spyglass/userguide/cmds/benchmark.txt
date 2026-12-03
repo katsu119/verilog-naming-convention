@@ -1,0 +1,102 @@
+benchmark(1)            sg_shell commands documentation           benchmark(1)
+
+
+
+NAME
+       benchmark
+           Used for inspecting run-time and memory usage between two
+       designated
+           check points in sg_shell
+
+SCOPE
+       ANY
+
+USAGE
+       benchmark  [-start <check_point_name>] | [-show <data_object>]
+
+SYNOPSIS
+   Mutually Exclusive Invocations
+           1. benchmark -start <check_point_name>
+
+           2. benchmark -show <data_object>
+
+           <check_point_name>                   string
+           <data_object>                        object returned by a call to "benchmark -start ...."
+
+   Return Values
+           "benchmark -start ...."              returns a data object
+           "benchmark -show ...."               returns nothing
+
+DESCRIPTION
+       The "benchmark" command is used to monitor runtime and memory usage at
+       various stages. The benchmark data shown is calculated with respect to
+       some previous check points as marked by the "benchmark -start" command.
+       So, we first determine a check point by using "benchmark -start
+       point-1" and store the result in some variable. Then at a later time,
+       whenever we wish to see the memory usage, run-time etc. with respect to
+       the check-point "point-1", we use "benchmark -show $data".
+
+       The invocation "benchmark -start point-1" returns a list containing
+       some data. The contents are like:
+
+       { malloc'ed-memory heap-memory user-time system-time cpu-time elapsed-
+       time check-point-name }
+
+       The data in the above list denote the absolute figures at the time of
+       fetching this list. This list should be stored in some variable, say
+       "check_point_start_data". This variable should be used to see the
+       incremental statistics at any later stage, using command invocation as
+       "benchmark -show $check_point_start_data".
+
+OPTIONS
+       -h          prints memory figures in human readable units (e.g., KB,
+                   MB)
+
+       -show <data_object>
+                   shows the information for <data_object>
+
+       -start <check_point_name>
+                   marks a start check point for benchmarking
+
+EXAMPLES
+           sg_shell> set lnk_dsg_data [benchmark -start link_design_start]
+           mmem 11008308 hmem 88879104 usr_tm 0.11 sys_tm 0.11 cpu_tm 0.22 elapsed_tm 1252041322.090611 name link_design_start
+
+           sg_shell> link_design
+           .
+           .
+           .
+           sg_shell> benchmark -show $lnk_dsg_data
+           Benchmark (memory/time related) information
+           -------------------------------------------
+           check-point: link_design_start
+
+             malloc'ed memory =  35426708 bytes (  24418400 bytes )
+             heap size        = 118157312 bytes (  29278208 bytes )
+
+             user time        =    2.480 sec ( 2.370 sec)
+             system time      =    1.060 sec ( 0.950 sec)
+             cpu time         =    3.540 sec ( 3.320 sec)
+
+           Note: figures in the parentheses show incremental data wrt
+                 the nearest check-point named 'link_design_start'
+
+           (Use `-h' for human readable units)
+
+           sg_shell> benchmark -show $lnk_dsg_data -h
+           Benchmark (memory/time related) information
+           -------------------------------------------
+           check-point: link_design_start
+
+             malloc'ed memory =  33.79 MB    (  23.29 MB    )
+             heap size        = 112.68 MB    (  27.92 MB    )
+
+             user time        =    2.480 sec ( 2.370 sec)
+             system time      =    1.060 sec ( 0.950 sec)
+             cpu time         =    3.540 sec ( 3.320 sec)
+
+           Note: figures in the parentheses show incremental data wrt
+                 the nearest check-point named 'link_design_start'
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29                      benchmark(1)

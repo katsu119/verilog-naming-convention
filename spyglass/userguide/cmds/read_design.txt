@@ -1,0 +1,81 @@
+read_design(1)          sg_shell commands documentation         read_design(1)
+
+
+
+NAME
+       read_design
+           Simplified usemodel to read design files for analysis
+
+SCOPE
+       sg_shell
+
+USAGE
+       read_design [-top <design_name>] [-type <sourcelist | verilog | vhdl |
+       lib | sglib | sdc | sgdc | upf | cpf | vcd | fsdb | saif >] <file_list>
+
+SYNOPSIS
+   Invocations
+           read_design <file_list>
+
+           <file_list>                          list of files to be read
+
+   Return Values
+           return 0 on success 1 if sanity checks fails
+
+DESCRIPTION
+       The "read_design" command is used to read design files of various types
+       in sg_shell. Currently all files are validated for existence and stored
+       internally for proper processing till the design top is identified.
+
+       The file types are automatically inferred based on the file extension.
+       However, the option -type <type> can be used to override the default
+       inferred type of the file.
+
+       The sourcelist files are expected to contain a simple list of file
+       names (one file per line).
+
+       Following sanity checks are performed on files specified in
+       "read_design" command:
+           1. File should exist
+           2. File should have read permissions for current user
+
+       In case any of the above checks fails, an error would be flagged and
+       current file would be ignored.
+
+       Following is the list of all file types that are supported under
+       "read_file" command:
+
+OPTIONS
+       -type <file_type>
+                   specifies type of file to be read. This option is optional,
+                   if not specified file type is assumed to be hdl
+
+       -top <design_top>
+                   Identify the design top to be processed. Using this option,
+                   triggers design compilation for analysis.
+
+       -setup <script>
+                   Identifies " ; " separated list of Tcl commands using which
+                   other spyglass specific options can be provided.
+
+EXAMPLES
+           sg_shell> read_design test.v mid.v bot.v
+           0
+           sg_shell> read_design -top test
+           Creating new project test1.prj...
+           current_methodology: info: methodology is now `.../SPYGLASS_HOME/GuideWare2.0/block/rtl_handoff'
+           ....
+           Compiling design test...
+           Compilation completed with status 0 {Rule-checking completed with errors}
+           *** See log file test.log for details
+
+           0
+           sg_shell> read_design -top test -setup {set_option enableSV true ; set_option dw true}
+           ....
+
+SEE ALSO
+       precompile_design(1), run_lint(1), run_cdc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    read_design(1)

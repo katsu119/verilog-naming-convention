@@ -1,0 +1,34 @@
+sgdc_check_severity(1)  sg_shell options documentation  sgdc_check_severity(1)
+
+
+
+NAME
+       sgdc_check_severity - Use this option to customize the severity control
+       mechanism of SGDC object existence checks wherein Spyglass can both
+       increase and reduce the severity of the messages related to design
+       object existence check specified in SGDC.
+
+       The following values are allowed: 1.  compat      - 2.  default     -
+       3.  fatal       - 4.  error       - 5.  warning     - 6.  ignore      -
+       =head1 TYPE
+
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option sgdc_severity_check <preference>
+
+DESCRIPTION
+       Use this option to customize the severity control mechanism of SGDC
+       object existence checks wherein Spyglass can both increase and reduce
+       the severity of the messages related to design object existence check
+       specified in SGDC.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            sgdc_check_severity(1)

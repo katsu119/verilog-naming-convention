@@ -1,0 +1,98 @@
+*
+
+C-PRIMITIVE NAME     :  vhBothEdges
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This is a function for checking if both positive and 
+                        negative edges of a clock are used in this design.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  both edges in process
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks if flip flops depending on two different 
+    clock edges are used in the same design or unit or a clock drives two 
+    different edges.
+    
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        ["design"|"unit"|""|"sameedge"]
+      
+    Argument Description:
+        ["design"]  : If string 'design' is passed  rule is checked over an 
+                      heirarchical design.Violation can be reported even if it 
+                      is across units.  Violation will occur if two different 
+                      clock edges are found in a unit or across units.
+
+        ["unit"]    : Rule will be checked only for single entity-architecture
+                      pair and not considered for heirarchical design. Violation
+                      will be reported only if it is in the same architecture.
+                      It reports violation if two different clock edges are 
+                      found in an architecture.
+
+        [""]        : Violation is thrown if a clock is driving a process on two
+                      different Edges.
+
+        ["sameedge"]: Violation is thrown if a clock is driving a process on 
+                      same edge more than once.
+        
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+     Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the Clock Signal
+    (%s) Name of Process where signal is used
+    (%s) "design"|"unit" - Optional(Not used for third argument type)
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which the clock was found.
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for both edges of clock in the 
+        design.
+        
+        Suppose we want to catch the situation where both positive and negative 
+        edge clocks are used in the same module
+
+        $msg = "Edge of Clock '%s' (in process %s) mismatches with other clocks in the architecture. Separate Clock into a different module";
+ 
+        spyRegisterRule(
+               "vhdl", "SeparateClock",  "", "vhBothEdges_Init",
+               "vhBothEdges", "Guideline", $msg, 2, "unit", 1);
+
+        Following code will violate in this rule,
+
+              process( ck1 )
+              begin
+                 if( ck1'event and ck1 = '1' ) then
+                    output1 <= d1;
+                 end if;
+              end process;
+ 
+              process( ck1 )
+              begin
+                  if( ck1'event and ck1 = '0' ) then
+                      output2 <= d2;
+                  end if;
+              end process;
+ 
+               
+    2.Refer Atrenta Policy : openmore, rule BothPhase
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft 
+

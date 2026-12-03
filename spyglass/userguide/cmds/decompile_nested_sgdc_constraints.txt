@@ -1,0 +1,24 @@
+decompile_nested_sgdc_cosg_shellsoptions ddecompile_nested_sgdc_constraints(1)
+
+
+
+NAME
+       decompile_nested_sgdc_constraints -  This is a boolean switch and
+       requires no argument.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+        To decompile the "sgdc" constraints specified by the user for lower level blocks in the abstract file for top module.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-decompile_nested_sgdc_constraints(1)

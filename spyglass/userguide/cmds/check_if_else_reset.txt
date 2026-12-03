@@ -1,0 +1,29 @@
+check_if_else_reset(1)  sg_shell options documentation  check_if_else_reset(1)
+
+
+
+NAME
+       check_if_else_reset    -    Detecting "sync preset" if "sync clear" is
+       already present in always block or vice-versa
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option check_if_else_reset yes/no
+
+DESCRIPTION
+       This option is used to enable the switch "-check_if_else_reset" for
+       detecting "sync preset" if "sync clear" is already present in always
+       block or vice-versa. By default these cases are not detected to reduce
+       noise.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            check_if_else_reset(1)

@@ -1,0 +1,72 @@
+    
+C-PRIMITIVE NAME     :  vnPortDefOrder
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Function to report violation if the ports of a module
+                        are not defined in the order specified in the perl 
+                        argument.
+
+DESIGN VIEW          :  ALLVIEWS
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  ports order
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This primitive will report violation if the ports of a module
+    are not defined in the order specified in the perl argument.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        <order-of-ports>
+        
+    Argument Description:
+        <order-of-ports>:
+            Allowed values are "clocks resets others"
+       
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the port
+    (%s) Correct Port Order - the C-Primitive argument
+
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the line on which the port was defined
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check if ports are not defined in the 
+        order specified by the argument
+        $msg = "Port '%s' not defined in correct order. Correct order is '%s'";
+        spyRegisterRule( 
+               "Verilog+VHDL", "portdeforder",  "",
+               "vnPortDefOrderInit","vnPortDefOrder",
+               "Info", $msg, 2, "clocks resets others", 1);
+        
+        The following Verilog code will give violation in this case:
+        
+        module top(clk, in1, rst, out1); // violation for 'rst'
+        input clk;
+        input in1;
+        input rst; 
+        output out1;
+        reg out1;
+
+        always @ (posedge clk or negedge rst) // seq block
+        if (!rst)     out1 <= 1'b0;
+        else        out1 <= in1;
+        endmodule
+
+REVISION HISTORY :
+    Jan-29-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+        

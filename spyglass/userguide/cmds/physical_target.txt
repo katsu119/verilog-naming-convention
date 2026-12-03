@@ -1,0 +1,38 @@
+physical_target(1)      sg_shell options documentation      physical_target(1)
+
+
+
+NAME
+       physical_target    -    Specifies list of library targets for library
+       preparation for SpyGlass Physical through physical library compilation
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option physical_target {target1 target2 target3}
+
+DESCRIPTION
+       This option is used to specify list of library targets needed for
+       library preparation for SpyGlass Physical through physical library
+       compilation feature.
+
+       This option is meaningful only when physical library compilation
+       feature is turned on through "set_option physical true" and automatic
+       compilation of gateslib is also turned on.
+
+       An alternative way to specify list of library targets is to specify the
+       list in the SpyGlass Physical config file, which can be given as input
+       through 'physical_lib_config_file' option. For more details on the
+       semantics of this config file, please refer to relevant sections in
+       SpyGlass Physical documentation.
+
+SEE ALSO
+        physical, physical_lib_config_file
+
+
+
+sg_shell 5.6                      2025-05-29                physical_target(1)

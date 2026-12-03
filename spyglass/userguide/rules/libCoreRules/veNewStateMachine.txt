@@ -1,0 +1,96 @@
+
+C-PRIMITIVE NAME     :  veNewStateMachine
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to check various properties of finite state
+                        machines as specified by the "C-PRIMITIVE ARGUMENTS"
+                        
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  finite state machines
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks various properties of finite state machines as 
+    specified by the "C-PRIMITIVE ARGUMENTS". FSMs are automatically recognized 
+    by the following algorithm:
+    (1) Find all case statements, 
+    (2) Find subset in which a signal ("next-state" candidate) is
+        consistently set to case-label values for that case statement,
+    (3) Find subset in which either 
+        (a) the case selector is set to the next-state candidate or
+        (b) the next-state candidate is set to a constant value inside
+            an edge-triggered block.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        <type> 
+    Argument Description:
+        <type>  : any one of the following names:
+            paramencoding 
+                report a violation if states are not encoded as parameters
+            macroencoding 
+                report a violation if states are not encoded as macros
+            basednumbencode
+                report a violation if states are not encoded as based-number
+            integerencoding
+                report a violation if states are not encoded as integer
+            sepseqcomb    
+                report a violation if combinational and sequential parts of
+                FSM are not separated
+            nomixedlogic  
+                report a violation if module contains both FSM and non-FSM 
+                logic
+            noofstates 
+                checks for minimum/maximum allowed number of states. This
+                requires two additional arguments:
+                    1. '>' or '<' 
+                    2. integer value greater than 0.
+                   
+                e.g. 'noofstates > 10' implies no. of FSM states should be
+                greater than '10' otherwise its a violation. While,
+                'noofstates < 40' implies no. of FSM states should be less
+                than '40' otherwise it is a violation.
+        
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%d) Actual number of states, in case of C-PRIMITIVE ARGUMENT "noofstates"
+    (%s) Line number where FSM is inferred, in case of C-PRIMITIVE ARGUMENT 
+         "nomixedlogic"
+    (%s) Name of the module containing both FSM and non-FSM logic, in case
+         of C-PRIMITIVE ARGUMENT "nomixedlogic"
+
+OUTPUT MESSAGE LOCATION :
+    i    On the line where the case statement begins, in case of C-PRIMITIVE 
+         ARGUMENTS "paramencoding", "macroencoding", "basednumbencode", 
+         "integerencoding", "sepseqcomb" and "noofstates"
+    ii   On the first non-FSM statement in the module, in case of C-PRIMITIVE
+         ARGUMENT "nomixedlogic"
+    
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check if FSM contains more than
+        a specified number of states
+        $msg = "Number of FSM states '%d' is less than '10'";
+        spyRegisterRule(
+                "Verilog", "NoOfFSMStates", "",
+                "veNewStateMachine_Init","veNewStateMachine","Guideline",
+                $msg, 5, "noofstates > 10", 1);
+
+    2.  Refer Atrenta Policy : openmore, rule UseDefine
+
+REVISION HISTORY :
+    Jan-24-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft    
+   

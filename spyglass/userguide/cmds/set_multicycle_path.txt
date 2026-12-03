@@ -1,0 +1,112 @@
+set_multicycle_path(1)  sg_shell commands documentation set_multicycle_path(1)
+
+
+
+NAME
+       integer set_multicycle_path
+                                  Modifies  the  single-cycle timing
+       relationship of a constrained path.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The  set_multicycle_path command specifies that designated timing paths
+       in the current design have nondefault setup or hold relations.
+
+Syntax
+       integer set_multicycle_path
+                     path_multiplier
+                     [-rise | -fall]
+                     [-setup | -hold]
+                     [-start | -end]
+                     [-from from_list
+                       | -rise_from rise_from_list
+                       | -fall_from fall_from_list]
+                     [-through through_list]
+                     [-rise_through rise_through_list]
+                     [-fall_through fall_through_list]
+                     [-to to_list
+                       | -rise_to rise_to_list
+                       | -fall_to fall_to_list]
+                     [-reset_path]
+
+Arguments
+       path_multiplier
+           Specifies the number of cycles that the data path must have  for
+           setup  or  hold  relative  to  the  startpoint or endpoint clock
+           before data is required at the endpoint.
+
+       -rise
+           Specifies  that  rising  path delays are affected by path_multi
+           plier.The default is that both rising and falling  delays  are
+           affected.
+
+       -fall
+           Specifies  that  falling path delays are affected by
+           path_multiplier.  The default is that both rising and falling
+           delays  are  affected.
+
+       -setup
+           Specifies that path_multiplier is used for setup calculations.
+
+       -hold
+           Specifies that path_multiplier is used for hold calculations.
+
+       -start | -end
+           Specifies whether the multicycle information is relative to  the
+           period  of  the start clock or the end clock.
+
+       -from from_list
+           Lists the names of clocks, ports, pins, or cells to use to  find
+           path  startpoints
+
+       -rise_from rise_from_list
+           Same as the -from option, except that the path  must  rise  from
+           the  objects  specified.
+
+       -fall_from fall_from_list
+           Same as the -from option, except that the path  must  fall  from
+           the  objects  specified.
+
+       -through through_list
+           Lists the path throughpoints (port, pin, or leaf cell names)  of
+           the  current  design.
+
+       -rise_through rise_through_list
+           Same  as  the  -through option, but applies only to paths with a
+           rising transition at the specified  objects
+
+       -fall_through fall_through_list
+           Same as the -through option, but applies only to  paths  with  a
+           falling  transition  at  the specified objects.
+
+       -to to_list
+           Lists  the  names of clocks, ports, pins or cells to use to find
+           path endpoints.
+
+       -rise_to rise_to_list
+           Same  as the -to option, but applies only to paths rising at the
+           endpoint.
+
+       -fall_to fall_to_list
+           Same as the -to option, but applies only to paths falling at the
+           endpoint.
+
+       -reset_path
+           Removes  existing  point-to-point  exception  information on the
+           specified paths.
+
+Examples
+       The  following  example sets all paths between latch1b and latch2d to 2
+       cycle paths for setup.  Hold is measured at the previous  edge  of  the
+       clock at latch2d.
+
+                sg_shell> set_multicycle_path 2 -from {latch1b} -to {latch2d}
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29            set_multicycle_path(1)

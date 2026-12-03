@@ -1,0 +1,58 @@
+
+C-PRIMITIVE NAME     :  veResetConsistentSynch
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is vnOneResetModule
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks that reset is used only as synchronous or only
+                        as asynchronous reset in a module
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive checks that a reset is used either as synchronous reset or
+    as asynchronous reset within a module. It flags violation for cases where
+    the same signal is used as reset in both synchronous and asynchronous reset
+    in the same module.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+        
+    Argument Description:
+        None
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the reset being used with different polarites
+
+OUTPUT MESSAGE LOCATION :
+    At the line where the second polarity is detected
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check for the usage of synchronous
+        and asynchronous use of a reset in a module.
+        $msg = "Reset '%s' used as synchronous and asynchronous reset in the same module";
+        spyRegisterRule(
+            "Verilog", "checkResSynch", "",
+            "", "veResetConsistentSynch",
+            "Guideline",$msg, 2, "", 1);
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

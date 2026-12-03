@@ -1,0 +1,57 @@
+
+C-PRIMITIVE NAME     :  vhOneModule
+
+SUPPORT              :  Obsolete 
+                        New alternative Primitive is vhNames
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function reports violation if there is more than one
+                        design unit per file.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  multiple design units  
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION :  
+    Function checks if there is more than one design unit per file. Exception 
+    is a single file may contains entity, architecture and configuration for
+    a design unit.   
+ 
+C-PRIMITIVE ARGUMENTS : 
+    None 
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Type of design unit - entity, architecture or package.
+    (%s) Name of design unit.
+    (%s) Name of the file.
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which design unit was defined.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+   (1) This example illustrates how to check there is one design unit
+       per file.
+
+       $msg = "File '%s' has more than one design unit '%s' of type '%s'";
+       spyRegisterRule(
+              "vhdl", "OneModule", "", "",
+              "vhOneModule", "Rule", $msg,
+              10, "", 1);   
+                       
+                                          
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+   

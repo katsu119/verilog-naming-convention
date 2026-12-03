@@ -1,0 +1,33 @@
+enable_event_mgr(1)     sg_shell options documentation     enable_event_mgr(1)
+
+
+
+NAME
+       enable_event_mgr    -    enables event memory manager during flat
+       engine execution
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option enable_event_mgr yes
+
+DESCRIPTION
+       This option enables use of memory manager to store events generated
+       during flat engines execution. There are huge number of events
+       generated during logic evaluation etc., and these are not stored by
+       default on a memory manager.
+
+       This option is provided to store these events on a memory manager for
+       faster execution. However, in some cases we have observed degradation
+       with event memory manager, so it is turned off by default.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29               enable_event_mgr(1)

@@ -1,0 +1,37 @@
+noreport(1)             sg_shell options documentation             noreport(1)
+
+
+
+NAME
+       noreport    -    Suppresses report generation.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option noreport 1
+
+       sg_shell> set_goal_option noreport 1
+
+DESCRIPTION
+       This option is used to suppress report generation.
+
+       Use this option if you want to analyze the results separately (for
+       example in the SpyGlass Design Environment).
+
+       If you do not specify a report format, SpyGlass uses the moresimple
+       report, which is the default SpyGlass report. At times you might not
+       need any extensive report. For example, you might want only a quick
+       status check of your design to make sure no errors remain, or you might
+       prefer to analyze the errors using the SpyGlass Design Environment. In
+       such a case, you can tell SpyGlass to turn off all reporting.
+
+SEE ALSO
+       nosch
+
+
+
+sg_shell 5.6                      2025-05-29                       noreport(1)

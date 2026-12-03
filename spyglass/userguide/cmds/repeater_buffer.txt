@@ -1,0 +1,100 @@
+repeater_buffer(1)      sg_shell commands documentation     repeater_buffer(1)
+
+
+
+NAME
+       repeater_buffer
+
+       A design may contain some very long nets that may or may not have a
+       very high fan-out. After placement of such designs, repeater buffers
+       can be inserted on such lengthy nets to ensure that the high
+       capacitance of these nets can be switched properly.
+
+       Repeater buffers are inserted to improve the driving capacity of the
+       nets.  and it is specified  by repeater_buffer constraint.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The repeater_buffer constraint is used specify information of such
+       repeater buffers that can be inserted on a lengthy net.  Repeater
+       buffers are inserted in series on a net
+
+       Please note the following points:
+
+          1. This constraint is considered independent of the value of the
+                pe_infer_clock_net_bufs and
+                pe_infer_high_fanout_bufs parameters.
+
+          2. When the pe_infer_clock_net_bufs and/or
+             pe_infer_high_fanout_bufs parameters is set to yes, only
+             the repeater_buffer constraint information is used for the nets
+             for which it is provided.
+
+             For the nets for which the repeater_buffer constraint
+             information is not provided, the default virtual buffer algorithm is
+             used.
+
+          3. This constraint honors the mix_vt_constraint and set_dont_use commands.
+
+          4. Power of such lengthy nets is reported in the same hierarchy as it happens for nets with virtual buffers.
+
+          5. Capacitance of additional nets is calculated based on wireload. So
+             even if the capacitance of the original net is set using SPEF or SDC
+             (set_load), repeater_buffer constraints will be applied.
+             Note that this is a different behavior with respect to virtual buffers.
+
+          6. Power of nets with virtual buffers is proportionately distributed in
+             the hierarchies where the fan-out elements of that net is present. This
+             is because the assumption there is that a buffer tree is getting
+             created. Therefore, a majority of buffers are in the side where the
+             fan-out elements are present. However, in case of a
+             repeater_buffer structure, power of repeater buffers will be
+             assigned and the nets in the hierarchy which completely encloses
+             that net. Such nets will not honour the
+             pe_report_virtual_power_at_driving_instance parameter.
+
+Policy
+       SpyGlass Power product family
+
+Syntax
+       The syntax to specify the repeater_buffer constraint is as follows:
+             repeater_buffer
+             -name <net-name-list>
+             -cell <cell-name>
+             [ -lib <library-name> ]
+             -count <count>
+
+Arguments
+       net-name-list
+              Specifies a space-separated list of nets in the design which for which
+              repeater buffers should be considered.
+
+       cell-name
+              Specifies a cell name that should be repeated on a net.
+
+       library-name
+              Specifies the library from which the cell should be picked.
+
+       count
+              Specifies the number of buffers that should be considered.
+
+Examples
+       The following command specifies two buffers of type BUF1 that should be
+       used as repeater buffers, each on NET1 and NET2:
+
+           repeater_buffer -name "NET1 NET2" -cell BUF1 -count 2
+
+       You can specify the same information separately for each net, as shown
+       in the following example:
+
+           repeater_buffer -name NET2 -cell BUF1 -count 2
+           repeater_buffer -name NET1-cell BUF1 -count 2
+
+SEE ALSO
+       report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                repeater_buffer(1)

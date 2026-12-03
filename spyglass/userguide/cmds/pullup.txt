@@ -1,0 +1,24 @@
+pullup(1)               sg_shell commands documentation              pullup(1)
+
+
+
+NAME
+       pullup
+           specifies pullup constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The pullup constraint is used to specify the pulldown design units so
+         that various rules can take appropriate actions.
+
+         Used by : Scan_21, Tristate_09, Topology_12
+         Example : pullup -name <du-name> -pin <pin-name> -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                         pullup(1)

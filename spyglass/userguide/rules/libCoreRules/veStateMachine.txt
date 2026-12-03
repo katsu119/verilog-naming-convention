@@ -1,0 +1,101 @@
+   
+C-PRIMITIVE NAME     :  veStateMachine
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to check various properties of finite state 
+                        machines as specified by the "C-PRIMITIVE ARGUMENTS"
+                        
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  finite state machines finite state machines    
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks various properties of finite state machines as 
+    specified by the "C-PRIMITIVE ARGUMENTS". FSMs are automatically recognized
+    by the following algorithm:
+    (1) Find all case statements, 
+    (2) Find subset in which a signal ("next-state" candidate) is consistently
+        set to case-label values for that case statement,
+    (3) Find subset in which either 
+        (a) the case selector is set to the next-state candidate or
+        (b) the next-state candidate is set to a constant value inside an edge-
+            triggered block.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        <type> 
+    Argument Description:
+        <type>  : any one of the following names:
+            paramencoding 
+                report a violation if states are not encoded as parameters
+            macroencoding 
+                report a violation if states are not encoded as macros
+            fileconsistentencoding 
+                report a violation if encoding type is not consistent across 
+                a file
+            designconsistentencoding 
+                report a violation if encoding type is not consistent across 
+                the design
+            sepcombseq    
+                report a violation if combinational and sequential parts of FSM
+                are not separated
+            onepermodule  
+                report a violation if module contains more than one FSM
+            nomixedlogic  
+                report a violation if module contains both FSM and non-FSM 
+                logic
+            requiredefault  
+                report a violation if case statement does not have a default
+                clause
+        
+        Note:  This C-Primitive expects only one argument, except for 
+               "paramencoding" and "macroencoding" which can be passed in pair
+               to report a violation if states are not encoded as parameters 
+               or macros.
+        
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Type of encoding (macro or parameter) first seen, in case of 
+         C-PRIMITIVE ARGUMENTS "fileconsistentencoding" and 
+         "designconsistentencoding"
+
+OUTPUT MESSAGE LOCATION :
+    i    On the case-statement line containing the offending label, in case of
+         C-PRIMITIVE ARGUMENTS "paramencoding", "macroencoding", 
+         "fileconsistentencoding", "designconsistentencoding" and 
+         "requiredefault"
+    ii   On the "always" line containing both components, in case of 
+         C-PRIMITIVE ARGUMENT "sepcombseq" 
+    iii  On the second FSM in the module, in case of C-PRIMITIVE ARGUMENT 
+         "onepermodule"
+    iv   On the first non-FSM statement in the module, in case of C-PRIMITIVE
+         ARGUMENT "nomixedlogic"
+    
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check if module contains both FSM and 
+        non-FSM logic
+        $msg = "NonFSM and FSM logic should not appear in the same module";
+        spyRegisterRule(
+                "Verilog", "NoMixedLogic", "",
+                "veStateMachineInit","veStateMachine",
+                "Guideline", $msg, 5, "nomixedlogic", 1);
+
+    2.  Refer Atrenta Policy : openmore, rule SepStateMachine
+
+REVISION HISTORY :
+    Jan-23-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft    
+   

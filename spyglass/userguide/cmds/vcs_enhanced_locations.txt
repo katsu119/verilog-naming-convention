@@ -1,0 +1,23 @@
+vcs_enhanced_locations(1sg_shell options documentatiovcs_enhanced_locations(1)
+
+
+
+NAME
+       vcs_enhanced_locations
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option vcs_enhanced_locations yes
+
+DESCRIPTION
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         vcs_enhanced_locations(1)

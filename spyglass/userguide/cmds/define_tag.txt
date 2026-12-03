@@ -1,0 +1,351 @@
+define_tag(1)           sg_shell commands documentation          define_tag(1)
+
+
+
+NAME
+       define_tag
+           specifies define_tag constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       The define_tag constraint is used to define a named condition for
+       application of certain stimulus at the top port or an internal node.
+       The connectivity checks are made by applying one or more of the
+       userdefined conditions such that circuit can be simulated into the
+       desired mode. The user can also merge more than one conditions
+       specified with different tags.
+
+Policy
+       Auto-Verify, Clock-Reset, DFT
+
+For Auto-Verify, and Clock-Reset Policy
+       The define_tag constraint is used to define a named condition for
+       application of certain stimulus at the top port or an internal node.
+       The connectivity checks are made by applying one or more of the
+       userdefined conditions such that circuit can be simulated into the
+       desired mode.
+
+        The define_tag constraint can be used in the following different ways:
+           1. Provide initial state of a design To provide an initial state
+           for a design, each register needs to be initialized using the
+           define_tag constraint. The following example initializes a register
+           foo of design unit top to the value 0:
+               sg_shell> define_tag -tag initState -name top.foo -value 0
+               The following example initializes a vector register foo1[7:0]
+           of design unit top to the value haa:
+               sg_shell> define_tag -tag initState -name top.foo1[7:0] -value
+           {h aa}
+
+           2. Provide an initialization vector A simulation vector that would
+           initialize registers of a design. The following example initializes
+           registers by applying three different vectors on three inputs of a
+           design:
+               sg_shell> define_tag -tag initSeq -name top.reset1 -value 1 1 1
+           x x x
+               sg_shell> define_tag -tag initSeq -name top.reset2 -value x x x
+           1 1 1
+               sg_shell> define_tag -tag initSeq -name top.d -value 0 0 0 0 0
+           0
+
+           In this example, reset1 is asserted for three cycles to initialize
+           some set of registers, then reset2 is asserted to initialize
+           another set of registers while some other registers are initialized
+           by providing 0 on a data line "d" for six cycles. Note that reset1
+           and reset2 can be asserted simultaneously if they can reset
+           registers independently.
+
+           The value can be 0, 1, or x (case-insensitive). Note that each
+           value is separated by a blank.
+
+           Vectors can also be initialized as in the following example:
+               sg_shell> define_tag -tag initSeq -name top.foo[0:3] -value {h
+           0 6}
+               The above specification indicates that the vector top.foo would
+           be assigned 0 (in Hex) or 0000 (in binary) in the first cycle and 6
+           (in Hex) or 0110 (in binary) in the second cycle.
+               NOTE: When you specify an initial sequence using the define_tag
+           constraint, other initial values specified with the reset
+           constraints are ignored.
+
+           3. Specifying the bit-stuck values for nets
+               NOTE: The define_tag constraint is used for specifying the bit-
+           stuck values only for Auto-Verify policy. This feature is not used
+           by Clock-Reset policy.
+
+           Bit-stuck values for nets are checked by the Av_bitstuck01 rule of
+           the Auto-Verify policy.
+               The Av_bitstuck01 rule of the Auto-Verify policy checks only
+           those nets that are specified with the -name argument of a
+           define_tag constraint defining a tag named netBitStuck as in the
+           following example:
+               sg_shell> define_tag -tag netBitStuck -name top.var[0] -value 0
+               Then, the Av_bitstuck01 rule checks the stuck-at condition
+           based on the value of the -value argument. If the -value argument
+           is not provided, both stuck-at 0 and stuck-at 1 conditions are
+           checked.
+
+           Using Wildcards
+
+           You can use wildcards with the -value argument while specifying the
+           define_tag constraints.
+
+           You can specify the sequences of ones, zeros, and x's using the *
+           wildcard character that indicates the number of times the
+           particular value on its left is to be applied.
+
+           Consider the following define_tag specification:
+               sg_shell> define_tag -tag initSeq -name top.rst1 -value 0 0 1 1
+               The above specification can be rewritten using the wildcard
+           character as follows:
+               sg_shell> define_tag -tag initSeq -name top.rst1 -value <2*0>
+           <2*1>
+
+           Please note the following:
+
+           •   You must enclose the values containing wildcards in <>.
+
+           •   The format to use the wildcard is <N*V> (no spaces) where V is
+               the value to be applied and N is the number of times the value
+               is to be repeated. The value V can be 0,1, x, or X and N can be
+               any non-zero positive integer number and cannot be zero).
+
+           •   The one set of operation with the wildcard character must be
+               separated by a blank space with the next operation. For
+               example:
+                            -value <3*1> 000 <50*x> 101
+                   Here, the sequence applied will be three 1's, three 0's,
+               fifty x's, then sequence 101.  =back
+
+   Syntax
+       The syntax of the define_tag constraint is as follows:
+           sg_shell> current_design <du-name>
+           sg_shell> define_tag
+                    -tag initState | initSeq | netBitStuck
+                    -name <flop-name> | <net-name>
+                    -value <value> | <value-list>
+
+           NOTE: netBitStuck is used for the -tag argument only for the Auto-Verify policy. This feature is not used by the Clock-Reset policy.
+
+   Arguments
+        -tag
+         The -tag argument accepts only a predefined list of values
+         (casesensitive).
+
+        -name
+         The -name argument accepts a hierarchical net name (scalar or
+         vector).
+
+        -value
+         The -value argument accepts values as follows:
+                       ______________________________________________________________________
+                       Value of -tag
+                       argument          Signal Type         Allowed value of
+         -value argument
+                       ______________________________________________________________________
+                       initState,        Scalar              1, 0, or x
+                       netBitStuck(a)    Vector              Binary or
+         hexadecimal number
+
+                       initSeq           Scalar              Sequence of 1,0, and x
+                                         Vector              Binary or hexadecimal number
+                       ______________________________________________________________________
+                       a. This row is only applicable for Auto-Verify policy. This feature is not used by Clock-Reset policy.
+
+   Rules
+       The define_tag is used by the following rules of the Clock-Reset
+       policy:
+
+       Ac_cdc01a Ac_cdc01b Ac_cdc01c Ac_cdc04a Ac_cdc04b Ac_cdc08 Ac_fifo01
+       Ac_handshake01 Ac_handshake02 Clock_sync03a Ac_conv02
+
+       The define_tag constraint is used by the Av_initstate01, and
+       Av_bitstuck01 rules of the Auto-Verify policy.
+
+For DFT Policy
+       The define_tag constraint is used to define a named condition for
+       application of certain stimulus at the top port or an internal node.
+       The Value of connectivity checks are made by applying one or more of
+       the userdefined conditions such that circuit can be simulated into the
+       desired mode.
+
+        This condition is defined in one of the following methods
+             1. Application of logic value on a specified node This method is
+             used to define a named condition under which given value is
+             applied to specified node (top module port or internal node) for
+             one or more LE simulation cycles. For example:
+                 sg_shell> define_tag -tag s1 -name top.EN -value 0101
+
+             This statement defines a condition by name s1 to mean that logic
+             value (or sequence) 0101 be applied on pin top.EN. The semantics
+             of the define_tag constraint is similar to the test_mode
+             constraint.
+
+             Multiple pin-value pairs can be associated under the same
+             condition name. For example,
+                 sg_shell> define_tag -tag s1 -name top.EN1 -value 0101
+                 sg_shell> define_tag -tag s1 -name top.EN2 -value 0100
+                 However, please note these should not be mutually conflicting
+             as shown below.
+                 sg_shell> define_tag -tag s1 -name top.EN1 -value 0101
+                 sg_shell> define_tag -tag s1 -name top.EN1 -value 0100
+
+             Also, there is no precedence between various pin-value
+             specifications under the same condition name and all of these are
+             simulated in parallel by SpyGlass LE engine.  Name can be a top-
+             module port, any internal net name, or terminal name. It may also
+             be bit-select or part-select.
+
+             You can specify repeat sequences for the define_tag constraint.
+
+             For fields that require repeat sequence, you can specify the
+             values as <I*S>. Here, S is any string that does not contain the
+             <, >, and * characters. However, S can contain another <I*S>
+             expression. I is an integer that is always interpreted as a
+             decimal value. The expression <I*S> means that the sequence S
+             will be repeated I number of times.
+                 NOTE: Tagging for nestings is not allowed. For example, the
+             following define_tag statements are not allowed:
+                 sg_shell> define_tag -name sub_seq -value <5*01>
+                 sg_shell> define_tag -name main_seq -value <100*sub_seq>
+
+             However, you can achieve the same result by using the setvar
+             command.
+
+             2. Group various conditions together to create a new condition
+             name
+
+             This method is used to group one or more previously defined
+             conditions under a new condition name. The semantics of this
+             method are equivalent to creating a new condition name to
+             represent all pin-value specifications defined under the
+             conditions being merged. For example:
+                 sg_shell> define_tag -tag smode100 -merge
+             <list-of-previously-defined-conditions>
+
+             This statement defines a condition by name smode100 to mean the
+             grouping of all individual pin-value specifications as specified
+             after the -merge argument. It should be noted that condition
+             names require a -define before use' model and hence, use of any
+             undefined condition name will report a syntax error in reading
+             SGDC file.
+
+             The affect of merging multiple condition name into a single
+             condition is same as defining multiple pin-value specification
+             under the same condition name. As previously described, these
+             should not be mutually conflicting. Also, there is no precedence
+             between various pin-value specifications coming from the same or
+             different condition names, and all of these are simulated in
+             parallel by SpyGlass LE engine.  The above two methods of
+             defining a condition can not be used simultaneously. Either a
+             condition can be defined by pin-value specification, or by merge
+             specification. A condition created by merge method can be defined
+             only once.
+
+             Further, a condition cannot be modified (or appended to with
+             additional pin-value specification) after it has been used. This
+             limitation has been defined in order to avoid any ambiguity in
+             SGDC specification, and ensure WYSIWYG advantage for end-user.
+
+             The condition creation by the merge method can be used for
+             aliasing purpose also by specifying only one condition name after
+             the -merge argument. This is a very useful feature because now
+             all subsequent connectivity check commands can use the aliased
+             name and the aliased name can be changed to point to different
+             condition group(s) by a very simple edit at one location only.
+
+             Now, you can run SpyGlass analysis under a different condition
+             group by making just one small change in the SpyGlass Design
+             Constraints file.
+                 NOTE: The scope of a condition is restricted to the
+             current_design specification only.
+
+             You can also specify the define_tag constraint for a bus signal
+             as shown below.
+                 sg_shell> define_tag -tag T1 -name top.in[2:0] -value {b 001}
+                 Where in is the 2:0 vector net.
+
+                 NOTE: When to use define_tag constraint:
+
+             You should use define_tag constraint for the connectivity
+             specific (Soc_xx rules) and scanchain specific rules only. The
+             idea is that if different parts of a circuit operate under
+             different set of simulation conditions, you can do the
+             connectivity checks under different simulation condition in a
+             single run of SpyGlass analysis.
+
+             You should also use define_tag constraint when the test
+             initialization sequence is complex (such as, a TAP controller
+             controlling the scan chains). In such cases, setting up proper
+             testmode may take multi runs of SpyGlass analysis. Thus,
+             define_tag constraint enables you to try out different
+             initialization sequence using different define_tag statements. So
+             that you can evaluate and infer which initialization sequence is
+             appropriate in a single run of SpyGlass using the require_value
+             constraint.
+
+             You should use test_mode constraint to define the final set of
+             simulation condition under which chip is tested. The constraint
+             is used by all rules except the Soc rules (unless the Soc rules
+             use -useTestMode modifier in require_value,or require_path
+             constraints).
+
+   Syntax
+       The syntax of the define_tag constraint is as follows:
+           define_tag
+           -tag <any-string-name>
+           -name <net-name>
+           -value <value> | <value-list>
+           -merge <tag> | <tag-list>
+
+   Arguments
+        -tag
+           The -tag argument accepts any string name.
+
+        -name
+           The -name argument accepts a hierarchical net name| port |
+           hierarchical terminal name (scalar or vector).
+
+        -value
+           The -value argument accepts values any string constituted using 1,
+           0, X, Z.
+
+        -merge
+           The -merge argument accepts tag name or a list of tag names. Please
+           note that tags specified as a value to -merge field must be defined
+           using define_tag.
+
+   Examples
+       Consider the following examples:
+
+           Example1
+           sg_shell> define_tag -name abc -value "<5*10>"
+           The above example will be expanded as follows:
+           sg_shell> define_tag -name abc -value 1010101010
+
+           Example2
+           sg_shell> define_tag -name abc -value "11<5*10>010"
+           The above example will be expanded as follows:
+           sg_shell> define_tag -name abc -value 111010101010010
+
+           Example3
+           sg_shell> define_tag -name abc -value "<50*11<5*10>>010"
+           The above example will be expanded as follows:
+           sg_shell> define_tag -name abc -value 111010101010...(repeated 50 times followed by 010)
+
+   Rules
+       The define_tag constraint is used by the following rules of the DFT
+       policy:
+
+           Info_scanchain Scan_22 Scan_24 Scan_25 Scan_26 Scan_29 Soc_01 Soc_02 Soc_04 Soc_01_info Soc_02_info Diagnose_ScanChain
+
+       The define_tag constraint is used by the all rules of the Auto-Verify
+       policy.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     define_tag(1)

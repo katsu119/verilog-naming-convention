@@ -1,0 +1,73 @@
+report_clocks(1)        sg_shell commands documentation       report_clocks(1)
+
+
+
+NAME
+       report_clocks
+           reports properties of user specified clocks in current design
+
+SCOPE
+       PROJECT
+
+USAGE
+       report_clocks [<clocks>] [-verbose]
+
+DESCRIPTION
+       The "report_clocks" command is used to report properties of user
+       specified clocks in current design.
+
+       Following options are supported with this command, none of which is
+       mandatory -
+
+       1. [<clocks>] Collection of clocks returned from command get_clocks.
+          This command reports properties of clocks in tabular format.
+
+       2. [-verbose] Displays verbose information about clocks. If specified
+          it will report following properties of clocks.
+
+              Clock Name
+              Domain Name
+              Period (if defined)
+              Edgelist of clock (if defined)
+              Backref of clock
+              Tag associated with clock(if defined)
+              List of flip flops being driven by positive edge of clock(if at least one exists)
+              List of flip flops being driven by negative edge of clock(if at least one exists)
+              List of latches being driven by clock(if at least one exists)
+
+          It is mandatory to run command 'propagate_clocks' before
+          reports_clocks, so that flops/latches driven by clocks are reported.
+
+          If -verbose is not specified then below properties related to clocks
+          would be reported -
+
+              Clock Name
+              Domain Name
+              Period (if defined)
+              Edgelist of clock (if defined)
+              Backref of clock
+              Tag associated with clock(if defined)
+
+RETURN VALUE
+       None.
+
+       report_clocks command fails in case of following situations if
+           -Design query view type selected is not flat.
+           -Flattened design view is not present.
+           -An improper collection (a collection which is not of clocks as
+       returned by get_clocks) of objects has been provided as input to
+       report_clocks.
+
+EXAMPLES
+           sg_shell> report_clocks              # reports properties of all user defined clocks in current design
+
+           sg_shell> report_clocks [get_clocks tagName]  -verbose # reports verbose properties of clocks in current design for which clock tag is defined as tagName
+
+           sg_shell> report_clocks [get_clocks -of_objects [get_cells top.I1.I2.bot]]  -verbose # reports verbose properties of clocks in current design which are driving flat cell top.I1.I2.bot.
+
+SEE ALSO
+       get_clocks(1),propagate_clocks(1),get_domain(1),report_domains(1),get_registers(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  report_clocks(1)

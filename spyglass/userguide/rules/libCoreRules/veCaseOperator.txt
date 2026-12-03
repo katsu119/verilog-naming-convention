@@ -1,0 +1,68 @@
+
+C-PRIMITIVE NAME     :  veCaseOperator
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog
+
+PURPOSE              :  It checks for the presence of Case equal operator (===) 
+                        and case not equal (!==) operators as they may not be 
+                        synthesizable
+
+DESIGN VIEW          :  RTLDU (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  Case equal operator (===) and case not equal (!==)
+                        operators 
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+   The case-equal operators compare non-physical values (X) as well as real 
+   values,and are frequently used in simulation to check for unknown states.
+   However, they have no physical counterpart and synthesis tools will typically 
+   reduce them to their non-case equivalents (eg === becomes ==). This may lead 
+   to mismatches between pre and post synthesis behavior.Thus, the rule checks
+   the code for the presence of Case equal operator (===) and case not equal 
+   (!==) operators as they may not be synthesizable.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None
+
+    Argument Description:
+        Not Applicable
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+    
+OUTPUT MESSAGE LOCATION :
+    Location where offending operator is found.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check for Case equal operator (===)
+        and case not equal (!==) operators 
+       $msg = "Operators '===' and '!==' should be avoided in synthesis logic";
+       spyRegisterRule("Verilog","W339a", "","","veCaseOperator",
+                       ,"Warning", $msg, 10, "", 1);
+            
+        The following piece of code will report violations :
+
+            if(in !== 2'b11) 
+               out = in;
+            while(in === 2'b10)
+               out=in;
+
+REVISION HISTORY :
+    December-09-2003/SPYSO 3.4/Spyglass 3.4 :
+                Initial Draft 
+
+

@@ -1,0 +1,40 @@
+sizeof_collection(1)    sg_shell commands documentation   sizeof_collection(1)
+
+
+
+NAME
+       sizeof_collection
+           Used to determine the number of objects in a collection.
+
+SCOPE
+       PROJECT
+
+USAGE
+       sizeof_collection  <collection>
+
+DESCRIPTION
+       The "sizeof_collection" command is used to determine the number of
+       objects in a collection.
+
+       Following input can be provided to this command
+
+       1. <collection>  Specifies the collection for which the number of
+          objects is to be fetched
+
+RETURN VALUE
+       returns the size of the given collection if the collection exists. In
+       case of an unsuccessful execution an error is returned which can be
+       trapped using the catch command.
+
+EXAMPLES
+           sg_shell> set X [get_lib_cells mylib_20c.OR*]
+           {"mylib_20c.OR2", "mylib_20c.OR3", "mylib_20c.OR2P", "mylib_20c.OR3P", "mylib_20c.OR4", "mylib_20c.OR4P"}
+           sg_shell> sizeof_collection $X
+           6
+
+SEE ALSO
+       foreach_in_collection(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29              sizeof_collection(1)

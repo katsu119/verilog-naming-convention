@@ -1,0 +1,54 @@
+collection_display_limsg_shell preferences documentcollection_display_limit(1)
+
+
+
+NAME
+       collection_display_limit - Specifies the maximum number of objects that
+       can be displayed by any command that returns a displayable
+                                  collection
+
+TYPE
+       INTEGER
+
+SCOPE
+       ANY
+
+SYNOPSIS
+       sg_shell> set_pref collection_display_limit 10
+
+DESCRIPTION
+       This preference variable is used to control the maximum number of
+       objects that can be displayed by any command that returns a displayable
+       collection. The default value of collection_display_limit is 100.
+
+       When a command, such as get_cells, is issued at the command prompt, the
+       result is implicitly  queried. If the collection contains displayable
+       objects, their full names are displayed. You can limit the number of
+       objects displayed by setting this preference variable
+       collection_display_limit to an appropriate integer. A value of 0
+       displays the string representation of the collection handle instead of
+       the object names in the collection.
+
+       To determine the current value of this preference variable, you can
+       query [get_pref collection_display_limit].
+
+           e.g.
+
+           ...
+           sg_shell> get_pref collection_display_limit
+           100
+           sg_shell> set_pref collection_display_limit 5
+           5
+           sg_shell> get_cells
+           {"U0","U1","U2","U3","U4",...}
+           sg_shell> set_pref collection_display_limit 0
+           0
+           sg_shell> get_cells
+           _sggrp4
+
+SEE ALSO
+       set_pref(1), get_pref(1), help(1)
+
+
+
+sg_shell 5.6                      2025-05-29       collection_display_limit(1)

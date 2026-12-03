@@ -1,0 +1,29 @@
+parallel_run_options(1) sg_shell options documentation parallel_run_options(1)
+
+
+
+NAME
+       parallel_run_options    -    Specifies mode in which parallel run
+       design read is performed.
+
+TYPE
+       STRING
+
+SCOPE
+       GLOBAL
+
+SYNOPSIS
+       sg_shell> set_option parallel_run_options separate_design_read
+
+DESCRIPTION
+       Using this option, you can specify the mode in which parallel run
+       design read is performed. Presently, separate_design_read value is
+       supported for this option. If this option is set with value
+       separate_design_read, separate design read would be performed and NOM
+       DB would be saved during design read. Goals would then we run in
+       parallel in NOM restore mode. Presently, separate design read would be
+       done for gaols which use classic view of synthesis. For goals which
+       need techmapped or optimized synthesis, this would not be done.
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29           parallel_run_options(1)

@@ -1,0 +1,33 @@
+balanced_clock(1)       sg_shell commands documentation      balanced_clock(1)
+
+
+
+NAME
+       balanced_clock
+           specifies balanced_clock constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The balanced clock constraint specifies points within the clock
+         distribution
+         system where all the clocks fed from that point are to be considered in the
+
+         same clock domain. The pin name can be a primary pin or internal pin. The
+         user
+         can specify single hierarchical pin name or space separated list.
+         When the user specify a clock pin list, all flipflops triggered by these
+         clock pins
+         are assumed to be in the same clock domain by the rules that check for
+         clock domains.
+
+         Used by : Clock_03, Clock_13, Clock_16, Info_atSpeedCoverage
+         Example : balanced_clock clkD -domain big
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 balanced_clock(1)

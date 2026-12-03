@@ -1,0 +1,25 @@
+get_constraints(1)      sg_shell commands documentation     get_constraints(1)
+
+
+
+NAME
+       get_constraints
+           reports user specified constraints
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_constraints <collection_of_objects >
+
+DESCRIPTION
+       The "get_constraints" command fetches constraints specified on flat
+       pins/ports/nets/cells and dumps them is csv compatible format in
+       spyglass_reports/design_query_constraints.rpt.
+
+SEE ALSO
+       get_nets(1), get_ports(1), get_cells(1), get_pins(1)
+
+
+
+sg_shell 5.6                      2025-05-29                get_constraints(1)

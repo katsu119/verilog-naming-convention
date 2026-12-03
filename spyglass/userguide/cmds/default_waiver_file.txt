@@ -1,0 +1,25 @@
+default_waiver_file(1)  sg_shell options documentation  default_waiver_file(1)
+
+
+
+NAME
+       default_waiver_file    -    Specifies the default waiver file for
+       saving interactive waive commands.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option default_waiver_file <file_name>
+
+DESCRIPTION
+       This option is used to specify the waiver file for saving interactive
+       waive commands. If this option is not set then
+       '<projwdir>/default_waiver_file.awl' file is taken as default waiver
+       file.
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29            default_waiver_file(1)

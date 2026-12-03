@@ -1,0 +1,23 @@
+handle_incorrect_struct_sg_shell options documhandle_incorrect_struct_names(1)
+
+
+
+NAME
+       handle_incorrect_struct_names -    for giving existence check error for
+       incorrect struct names in sgdc.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       handle_incorrect_struct_names -    for giving existence check error for
+       incorrect struct names in sgdc.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29  handle_incorrect_struct_names(1)

@@ -1,0 +1,27 @@
+abstract_instance(1)    sg_shell commands documentation   abstract_instance(1)
+
+
+
+NAME
+       abstract_instance
+           specifies abstract_instance constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         This constraint is used to specify instances of abstract class.
+         Syntax:
+          abstract_instance -instance <> -class <>
+
+         where:
+
+         -instance      : Specifies the instance name and is mandatory.
+         -class               : Specifies the class name and is mandatory.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29              abstract_instance(1)

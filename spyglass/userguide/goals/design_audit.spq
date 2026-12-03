@@ -1,0 +1,126 @@
+// ----------------------------------------------------------------------------
+// SpyGlass GuideWare2.0 Goal File
+// 
+// Goal Name :  design_audit
+// Version: 2.0.0
+// 
+// Revision History:
+// Ver      Date			SG Ver  Comments
+// 1.0.0     18-Feb-2013	5.0		Initial version
+// 1.1.0     31-May-2013    5.1		Removed Following Rules:
+//										Audit2Stats2
+// 							 		Added following Rules:
+//										Audit2Stats3
+// 2.0.0     30-May-2014	5.3     Guidware 2.0 Content Consistency
+// 
+// Copyright Atrenta Inc, 2015.  All rights reserved.
+// ----------------------------------------------------------------------------
+
+=template+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+lint/design_audit
+*
+Reports informational data related to design
+
+*
+This goal helps in profiling the block, as well as gathering some useful
+statistics for the design. It may not be needed when RTL is still being actively
+coded. However, when RTL is somewhat complete, this information is useful to get
+an overall profile of the design.
+In later stages of RTL development, a sudden change in design characteristics
+(say, number of FFs) may point to unintended or non-optimal bug-fix. This
+goal should be run once per week.
+
+=cut+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+//------------------------------------------------
+// Policy Registration
+//------------------------------------------------
+
+-policy=Audits,area,erc,clock-reset,spyglass,starc,lint,morelint
+
+//------------------------------------------------
+// General Setup commands
+//------------------------------------------------
+
+-sel_case_analysis_mode="direct"
+
+//------------------------------------------------
+// Policy Specific Parameter Setting
+//------------------------------------------------
+
+
+//------------------------------------------------
+// Rule Registration
+//------------------------------------------------
+
+-rules Audit2Stats7a // Gives the libraries that are declared but not used in the design unit
+-overloadrules Audit2Stats7a+severity=Info 
+
+-rules Audit2ID // Gathers stats for design. Do not select this rule directly
+-overloadrules Audit2ID+severity=Data 
+
+-rules Audit2Stats // Evaluates the number of input, output and inout ports in a module
+-overloadrules Audit2Stats+severity=Data 
+
+-rules Audit2Stats3 // Evaluates the sum total of each of one-dimensional and multi-dimensionalbuses used in a design on rtl level
+-overloadrules Audit2Stats3+severity=Data 
+
+-rules Audit2Stats4 // Dumps the generic used per entity.
+-overloadrules Audit2Stats4+severity=Info 
+
+-rules Audit2Stats7b // Gives all the libraries declared for entity and architecture. 
+-overloadrules Audit2Stats7b+severity=Info 
+
+-rules Audit2Stats8 // Evaluates the number of times each blackbox is instantiated.
+-overloadrules Audit2Stats8+severity=Info 
+
+-rules Audit4ID // Gathers stats for design. Do not select this rule directly
+-overloadrules Audit4ID+severity=Data 
+
+-rules DirectiveCheck-ML // Rule dumps information about ifdef, undef and include directives used in design
+-overloadrules DirectiveCheck-ML+severity=Data 
+
+-rules PragmaComments-ML // Pragma Comments have been detected.
+-overloadrules PragmaComments-ML+severity=Data 
+
+-rules STARC-1.6.6.3 // Do not directly instantiate cells in the design
+-overloadrules STARC-1.6.6.3+severity=Info 
+
+-rules Audit2Stats5 // Dumps the data regarding line of codes, lines of comment, per architecture.
+-overloadrules Audit2Stats5+severity=Data 
+
+-rules Audit2Stats6 // Dumps the data regarding line of codes, lines of comment, for entire design
+-overloadrules Audit2Stats6+severity=Data 
+
+-rules Audit2FileNameDump // Dumps the information regarding which module is defined in which file.
+-overloadrules Audit2FileNameDump+severity=Data 
+
+-rules ReportPortInfo-ML // Generate a report of all ports of top level block and black-box instances.
+-overloadrules ReportPortInfo-ML+severity=Data 
+
+-rules RegInputOutput-ML // Module output and input port should be registered
+-overloadrules RegInputOutput-ML+severity=Data 
+-chkTopModule="yes" // Rule checkign will be done only for top module
+
+-rules W438 // Tri-state used below top-level of design
+-overloadrules W438+severity=Info 
+
+-rules GateCount // Reports Gate count and Instance Count for the complete hierarchy of design
+-overloadrules GateCount+severity=Data 
+-rptallmodulegatecount="yes" // This parameter helps user to dump gate count of all modules in vdb file.
+
+-rules Audit4Dump // Dumps the information regarding number of flip-flops, latches and tristates(evaluated in rule Audit4count) on stdout.
+-overloadrules Audit4Dump+severity=Data 
+
+-rules AuditReportCell // Dumps the information regarding library cells
+
+-rules listTristateBuses // List all tristate busses used in the design.
+
+-rules Clock_info01 // Reports likely clock signals
+
+-rules Reset_info01 // Reports likely asynchronous and synchronous preset and clear signals
+
+-rules Setup_clock01 // Generates information needed for Clock Setup
+
+-rules Audit4Count // Evaluates the number of Flip-flops, latches and tristates in a moduleThis is done on flat level netlist
+-overloadrules Audit4Count+severity=Data 

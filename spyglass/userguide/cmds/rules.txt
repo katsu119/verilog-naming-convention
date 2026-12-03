@@ -1,0 +1,90 @@
+rules(1)                sg_shell options documentation                rules(1)
+
+
+
+NAME
+       rules    -    List of rules or rule group names for which rule checking
+       should be done.
+
+TYPE
+       LIST
+
+SCOPE
+       GOAL
+
+SYNOPSIS
+       sg_shell> set_goal_option rules <rule_names>
+
+DESCRIPTION
+       Specifies the space-separated list of rules or rule group names to be
+       performed on the design files.
+
+       If you do not specify this option, all smart rules of the policies
+       specified by the policies option will be run on the design files.
+
+       If you have also specified to ignore some rules using the ignorerules
+       option, then these rules will be ignored even if they have been
+       specified by the Xrules option.
+
+       At times, you may want to run checks using particular rules, rather
+       than applying every rule that is in a policy. A quick way to include
+       only certain rules is to use the rules option.
+
+       Alternatively, you can use both the rules option (to specify a rule
+       group) and the ignorerules option (to exclude one or two rules from the
+       specified rule group) to exclude one or two rules from a particular
+       rule group in a policy.
+
+       The rules option overrides all policy rule parameter that enable or
+       disable specific rules. For example, the W546 rule of the Lint policy
+       is controlled by the verilint_compat rule parameter.  However, the W546
+       rule will run when it is specified with the rules option (directly or
+       indirectly) irrespective of the verilint_compat rule parameter (whether
+       specified or not). Such rule parameters are effective only when you run
+       a complete policy without using the rules option.
+
+       NOTE: Use of rule parameters may affect the functional behavior of some
+       rules and may also determine if those rules should be run or not run.
+       Refer to the corresponding Policy documentation for details on the rule
+       parameters and the effect of the parameters on some rules.
+
+   To include only a particular rule
+       To include only a particular rule, use rules option as follows:
+
+       sg_shell> set_goal_option rules <rule_names>
+
+       Where <rule-name> is the name (as specified in the corresponding policy
+       file) of the rule to be included.
+
+       NOTE: The rule names are case sensitive; make sure you enter them
+       correctly. To check the correct spelling of rule names or to see what
+       rules are in a policy, use the printrules option.
+
+       If you try to specify a rule that is not included in the policy you
+       specified, SpyGlass issues a Xrule not registeredX error at runtime.
+
+   To include a number of rules
+       To include more than one rule, either use a separate rules option for
+       each rule or use a single rules option with a space-separated list of
+       the names of the rules enclosed in quotes.
+
+       For example, to include the SigName and InstName rules of OpenMORE
+       policy when checking your VHDL file, use the following command:
+
+       sg_shell> set_goal_option rules { "SigName" "InstName"}
+
+   To include a rule group
+       To include all rules of a rule group, use a rules option for the rule
+       group name. To specify multiple rule groups either use a separate rules
+       option for each rule group or use a single rules option with a space-
+       separated list of the names of the rule groups enclosed in quotes.
+
+       When you specify to run a rule group, all rules of that group are run
+       irrespective of their operating conditions.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                          rules(1)

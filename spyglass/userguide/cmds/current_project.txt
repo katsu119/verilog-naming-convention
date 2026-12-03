@@ -1,0 +1,43 @@
+current_project(1)      sg_shell commands documentation     current_project(1)
+
+
+
+NAME
+       current_project
+           Shows data of current_project
+
+SCOPE
+       PROJECT
+
+USAGE
+       current_project
+
+SYNOPSIS
+   Invocations
+           current_project
+
+   Return Values
+           returns "<project name>" "<project directory>" strings in array
+
+DESCRIPTION
+       The "current_project" command tells currently loaded project and
+       project work directory.
+
+EXAMPLES
+           sg_shell> open_project myProject.prj -projectwdir new_dir
+           sg_shell> set prj [ current_project ]
+           myProject.prj new_dir
+           sg_shell> set prj_name [ lindex $prj 0 ]
+           myProject.prj
+           sg_shell> set prj_dir [ lindex $prj 1 ]
+           new_dir
+           sg_shell> puts "Project Name       : $prj_name\nProject Directory : $prj_dir"
+           Project Name      : myProject.prj
+           Project Directory : new_dir
+
+SEE ALSO
+       new_project(1), open_project(1), save_project(1), close_project(1)
+
+
+
+sg_shell 5.6                      2025-05-29                current_project(1)

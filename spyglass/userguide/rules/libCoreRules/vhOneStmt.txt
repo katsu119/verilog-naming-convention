@@ -1,0 +1,67 @@
+   
+C-PRIMITIVE NAME     :  vhOneStmt
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function checks that only one statement is specified
+                        per line and that port and generic lists have only one
+                        entry per line.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  one statement per line  
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None 
+
+DETAILED DESCRIPTION : 
+    Function detects more than one statement on a line. A second statement on a
+    line can easily be overlooked and can lead to problems while debugging. By
+    default this rule will not check for signal/variable declaration for VHDL.
+    But with strict parameter set, it will check for these.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+         <arglist>
+            
+    Argument Description:
+         <arglist> : This is can be one or both or none of the following
+             ignoredecl : This ignores all the signal/variable declarations 
+                          from rule checking
+             ignorefunc : This will ignore function declaration from rule
+                          checking. STDC rule BB_FIL170 requirement.
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None          
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which more than one statement is found.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates that use a separate line for each HDL
+        statement. 
+        
+        $OneStmtLine_msg = "Use a separate line for each HDL statement";
+        spyRegisterRule(
+              "vhdl", "OneStmtLine", "(OpenMORE 5.2.6.1)",
+              "", "vhOneStmt", "Rule", $OneStmtLine_msg, 5,
+              $OneStmtArgs, 1);  
+        
+        The following VHDL code will give violation in this case:
+           c <= a ; d := b; e := a; f:=b; g := f;
+
+  
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+   

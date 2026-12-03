@@ -1,0 +1,38 @@
+report_max_size(1)      sg_shell options documentation      report_max_size(1)
+
+
+
+NAME
+       report_max_size    -    Specifies the maximum number of messages for
+       sorted reports.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option report_max_size value
+
+       sg_shell> set_goal_option report_max_size value
+
+DESCRIPTION
+       This option is used to specify the maximum number of messages for
+       sorted reports (simple, moresimple, and waiver reports).
+
+       By default, the sorted report files may contain an unlimited number of
+       messages. SpyGlass reads the messages from the Violation Database file
+       and creates the selected sorted report.
+
+       To change the maximum number of messages sorted in a sorted report (say
+       to 60,000 messages), specify the report_max_size option as follows:
+
+       sg_shell> set_option report_max_size 60000
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                report_max_size(1)

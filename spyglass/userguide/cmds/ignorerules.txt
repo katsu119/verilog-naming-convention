@@ -1,0 +1,106 @@
+ignorerules(1)          sg_shell options documentation          ignorerules(1)
+
+
+
+NAME
+       ignorerules    -    Specifies the rule names or rule group names to be
+       ignored in rule checking.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option ignorerules <rule_name>
+
+       sg_shell> set_goal_option ignorerules <rule_name>
+
+DESCRIPTION
+       Specifies the rule names or rule group names to be ignored in rule
+       checking. You can specify multiple rule names, rule group names, or a
+       combination of both.
+
+       NOTE: You can ignore all types of rules except the built-in rules of
+       severity classes FATAL and ERROR as these rules are mandatory checks.
+
+       NOTE: The semantic checks on SpyGlass options and SGDC commands are now
+       ignorable, even though these are mandatory checks.  Some examples of
+       these checks are CMD_define_severity03, checkCMD_wildcardMatch03,
+       SGDC_clock01, checkSGDC_existence etc. and for command options. Please
+       note that it is recommended not to ignore these rules unless you
+       encounter any problems with these checks.
+
+       You may want to run all rules in a policy except for one or two. To do
+       this, you use the ignorerules option. SpyGlass then checks all rules
+       except those that you specify using the ignorerules option.
+
+       When you exclude rules, they are only turned off for the duration of
+       the current SpyGlass run.
+
+   To exclude one or more rules in a policy
+       Sometimes, particular rules are not relevant for the design file you
+       are checking. Then, you can turn off those rules during the current
+       SpyGlass run.
+
+       To exclude a specific rule in a policy, use the ignorerules option as
+       follows:
+
+       sg_shell> set_option ignorerules <rule-name>
+
+       Where <rule-name> is the name (as specified in the corresponding policy
+       file) of the rule to be excluded.
+
+       NOTE: The rule names are case sensitive; make sure you enter them
+       correctly. To check the correct spelling of rule names or to see what
+       rules are in a policy, use the printrules option.
+
+       For example, to exclude the rule SigName of the OpenMORE policy when
+       checking a Verilog design file, use the following command:
+
+       sg_shell> set_option ignorerules SigName ...
+
+       If you want to exclude more than one rule, use a separate ignorerules
+       option for each rule or use a single ignorerules option with a space-
+       separated list of the names of the rules enclosed in single quotes.
+
+       For example, to exclude the rules W323 and W415 from the Lint policy,
+       enter:
+
+       sg_shell> set_option ignorerules "W323 W415 ..."
+
+       To exclude one or more rules in a rules group To run the rules of a
+       rule group but exclude one or more specific rules, use the rules option
+       (to specify a rule group) and the ignorerules option (to exclude one or
+       two rules from the specified rule group) as follows:
+
+       sg_shell> set_option rules <rule-group-name>
+
+       sg_shell> set_option ignorerules <rule-name-list>
+
+       Where <rule-group-name> is the name (as specified in the corresponding
+       policy file) of the rule group to be run and <rulename- list> is the
+       names (as specified in the corresponding policy file) of the rules of
+       the specified rule group to be excluded.
+
+       NOTE: The rule names and rule group names are case sensitive; make sure
+       you enter them correctly. To check the correct spelling of rule names
+       or to see what rules are in a policy, use the printrules option. To
+       check the correct spelling of pre-defined rule group names or to see
+       what rule groups are in a policy, use the printrulegroups option.
+
+       For example, to check only the OpenMORE rules group called
+       General_Naming_Conventions and exclude the rule SigName from this group
+       when checking your VHDL design file, enter:
+
+       sg_shell> set_option rules General_Naming_Conventions
+
+       sg_shell> set_option ignorerules SigName
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                    ignorerules(1)

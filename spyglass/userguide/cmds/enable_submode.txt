@@ -1,0 +1,56 @@
+enable_submode(1)       sg_shell options documentation       enable_submode(1)
+
+
+
+NAME
+       enable_submode    -    Forces rules of given sub-mode type to be
+       enabled in a given run
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_goal_option enable_submode <sub-mode value>
+
+DESCRIPTION
+       SpyGlass supports 4 different synthesis flavors namely unoptimized,
+       optimized, macro-synthesized and techmapped netlist. These different
+       synthesis flavors are designated by CLASSIC, ESYNTH, MSYNTH and EST run
+       mode respectively. In each of these different run modes, there are
+       submodes which have the same synthesis flavor except that there are
+       differences in the synthesis options. For e.g. In CLASSIC mode, there
+       are sub-modes - "classic0", "classic1" and "classic2".
+
+       In a given run, we can run rules of a single sub-mode only. In case
+       there are rules of multiple sub-modes selected in a given run, then the
+       run aborts with information about rules of different sub-modes enabled
+       in the given run. User can choose one of the following options in this
+       case -
+
+       1.  Disable rules of different sub-modes except for one sub-mode which
+           user intends to run
+
+       2.  Specify this option with the appropriate sub-mode value, and then
+           rules of only that sub-mode would be enabled in the subsequent run
+
+       3.  Specify this option with the value like "classic0", "esynth0",
+           "msynth0" or "est0" i.e. specify "0th" sub-mode value. This sub-
+           mode is basically a union sub-mode of all other sub-modes in that
+           category. So, "classic0" is a union of "classic1" and "classic2"
+           sub-modes etc. If this value is specified, then none of the
+           selected rules are disabled, and all the rules run with this union
+           sub-mode value.
+
+
+
+
+
+
+
+
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29                 enable_submode(1)

@@ -1,0 +1,70 @@
+signal_map(1)           sg_shell commands documentation          signal_map(1)
+
+
+
+NAME
+       signal_map
+           specifies signal_map constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       In complex designs, you may want to associate the reset signal on the
+       bist collar with the functional clock in the design. The tool reads the
+       design SDC, propagates the clocks to the memories, and automates the
+       clock connection on the bist collar. With the help of a SpyGlass SGDC
+       constraint, you can associate each clock with a reset.
+
+Policy
+       MBIST-DFT
+
+Syntax
+       signal_map -clock <logical_Name> -reset
+           <reset_signal> [-create]
+
+Arguments
+       <logical_Name>
+           This is the logical name of the clock and must match with the
+           create_clock and create_generated_clock constraints of the design
+           SDC.
+
+       <reset_signal>
+           This is the reset associated with the clock. The reset can be an
+           input port in the design or can be the ouput pin of a hierarchical
+           instance. The hierachical_instance.output_pin can either be an
+           existing instance in the design or can be a new instance being
+           inserted by SpyGlass in the current run.
+
+       [-create]
+           This is an optional field. By default, if <reset_signal> is a port,
+           the tool assumes that the port exists in the design. For the
+           creation of a new port, you must use the Xcreate option.
+
+Example
+       current_design <top_design_Name>
+           signal_map Xclock CLK1 -reset I1.I2.reset
+
+       The reset pin on the bist collar is identified with the spyParameter
+       -bist_reset_pin. Hence, the tool can automate the connection of the
+       reset signal on the bist collar and link the reset to the functional
+       clock in the design. The reset of all bist collars, clocked by the same
+       functional clock can be tied together and driven by a common reset
+       signal. The tool writes out the connection of the reset pin in the
+       WireUp_spyglass.rpt for your review. You can change the reported
+       connections, if needed.
+
+       The signal_map constraint should be provided in the first step of the
+       Mbist-flow (you can provide the constraint atmost in the Step-3 of the
+       flow that is before the generation of the WireUp_spyglass.rpt report).
+
+       Sanity checks on the signal_map constraint are covered by the
+       MBist_SC_05 rule. Any violation is reported with FATAL severity and
+       must be fixed for the flow to proceed.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     signal_map(1)

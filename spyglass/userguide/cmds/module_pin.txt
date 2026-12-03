@@ -1,0 +1,27 @@
+module_pin(1)           sg_shell commands documentation          module_pin(1)
+
+
+
+NAME
+       module_pin
+           specifies module_pin constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         This is used to define the set of pins for which hierarchy of all
+         instantiations are to be generated.
+
+         This is applicable for Soc checks where user needs to create constraints
+         like 'require_value', 'require_path' etc. that can apply to endpoints
+         that are pins of some instances in the design. It is thus useful to be
+         able to find the hierarchical names of instances of a user-specified
+         module.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     module_pin(1)

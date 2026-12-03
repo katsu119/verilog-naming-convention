@@ -1,0 +1,30 @@
+gensys_compatible_dump(1sg_shell options documentatiogensys_compatible_dump(1)
+
+
+
+NAME
+       gensys_compatible_dump    -    Specifies the precompile dump required
+       by Atrenta GenSys Platform
+
+TYPE
+       BOOL
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option gensys_compatible_dump 1
+
+DESCRIPTION
+       This option captures some extra information in the precompile dump
+       which is required by Atrenta GenSys platform.
+
+       ##; Revision History ##; ---------------- ##; Rel No.   DATE
+       Description of Change ##; 3.4.1     01-Nov-2003  Initial Draft ##;
+       ======================================================================
+       ## ##; TEST AND REVIEW ##; --------------- ##; Review, Sanjeeva,
+       01-Nov-2003 ##; ##; ATRENTA R&D INTERNAL NOTES (BELOW till EOF)
+
+
+
+sg_shell 5.6                      2025-05-29         gensys_compatible_dump(1)

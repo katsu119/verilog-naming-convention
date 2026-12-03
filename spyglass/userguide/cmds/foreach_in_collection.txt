@@ -1,0 +1,48 @@
+foreach_in_collection(1)sg_shell commands documentatioforeach_in_collection(1)
+
+
+
+NAME
+       foreach_in_collection
+           Used to iterate over the objects of a collection.
+
+SCOPE
+       PROJECT
+
+USAGE
+       foreach_in_collection  <varname> <collection> <body>
+
+DESCRIPTION
+       The "foreach_in_collection" command is used to iterate over the objects
+       of a collection. The provided sg_shell script is applied on each
+       object. The iterator variable holds the object and it is of type
+       collection. So, those commands which accept collection as argument can
+       accept the iterator variable.  The foreach command of Tcl cannot be
+       used for collections as foreach command needs a list and collection is
+       an internal structure only understood by sg_shell.
+
+       Following inputs can be provided to this command
+
+       1. <varname>  Name of the iterator variable.
+
+       2. <collection>  Collection or list of collections.
+
+       3. <body>  sg_shell script which needs to executed for each element
+
+EXAMPLES
+           sg_shell> foreach_in_collection i [get_lib_cells mylib_20c.OR*] {
+               puts "[get_attribute $i base_name]"
+           }
+           OR2
+           OR3
+           OR2P
+           OR3P
+           OR4
+           OR4P
+
+SEE ALSO
+       sizeof_collection(1), filter_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29          foreach_in_collection(1)

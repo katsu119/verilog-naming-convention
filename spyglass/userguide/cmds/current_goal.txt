@@ -1,0 +1,176 @@
+current_goal(1)         sg_shell commands documentation        current_goal(1)
+
+
+
+NAME
+       current_goal
+           Used to select a goal
+
+SCOPE
+       METHODOLOGY
+
+USAGE
+        current_goal <goal_name> [-top <top_name> | -alltop] [-scenario <scenario_name>]
+        current_goal Group_Run [-group_name <group_name>] -goal <goal_list> [-top <top_name> | -alltop]
+        current_goal none
+
+SYNOPSIS
+   Mutually Exclusive Invocations
+           1. current_goal <goal_name> [-top <top_name> | -alltop] [-scenario <scenario_name>]
+
+           <goal_name>                          string specifying goal to be selected
+           <top_name>                           string specifying top with which goal needs to be run
+           <scenario_name>                      string specifying scenario of goal to be selected
+
+           2. current_goal Group_Run [-group_name <group_name>] -goal <goal_list> [-top <top_name> | -alltop]
+
+           <goal_list>                          string specifying comma separated goals to be run as part of Group_Run
+           <top_name>                           string specifying top with which goal needs to be run
+           <group_name>                         string specifying name of group run
+
+           3. current_goal none
+
+           4. current_goal
+
+   Return Values
+           Invocation #1                        returns nothing
+           Invocation #2                        returns nothing
+           Invocation #3                        returns nothing
+           Invocation #4                        returns array of selected goals
+
+DESCRIPTION
+       The "current_goal" command selects a goal to be run by consequent
+       "run_goal" command. The selected goal should be part of the currently
+       active methodology (methodology currently selected by
+       "current_methodology" command or default methodology in setup file in
+       case not set explicitly). The <goal_name> provided with currrent_goal
+       command in #1 is not treated like a path, it should be provided as
+       listed by 'help -goals' command. For ex. any modifications to
+       <goal_name> like -
+
+           * starting with dot as ./initial_rtl/lint/simulation,
+           * using .. as in initial_rtl/lint/../lint/simulation, or
+           * using double slash as in initial_rtl/lint//simulation etc.
+
+       are not allowed, and it should be specified exactly as
+       initial_rtl/lint/simulation. The path modifiers are not supported in
+       <goal_name>, and if used, would cause the current_goal to fail. You can
+       get help for goals in the currently selected methodology using "help
+       -goals <goal_name>" command.
+
+       If you specify substring for the complete goal name, then a list of
+       matching goals would be display from which one can be chosen. Any
+       previously selected goal is deselected when this command is issued.  If
+       you select a goal which has been already run, then its message database
+       is loaded, and you can create/view its report containing messages as
+       reported while running this goal.
+
+       Goals can have multiple scenarios, and each scenario can have different
+       setting for that particular goal. For running different scenarios of
+       goals defined in project file, '-scenario <scenario_name>' can be
+       specified with 'current_goal' command. Please refer
+       SpyGlass_Console_userguide for further reference about scenarios.
+
+       There are quite a few flavors of "current_goal" specification for
+       different purposes as -
+
+       1.   current_goal with specific goal name - allows to run specified
+            goal
+
+       2.   current_goal with specific goal name and scenario name - allows to
+            run specified scenario of the goal.
+
+       3.   current_goal with Group_Run - allows to run multiple goals in
+            single run_goal command
+
+       4.   current_goal with <none> - allows to switch to no goal selected
+            mode, it is useful if you want to set parameter/sgdc applicable
+            for all goals, or run "link_design" command
+
+       5.   current_goal without any argument - returns currently selected
+            goals in array
+
+       current_goal command fails in case none of -top or -alltop options are
+       specified as well as no session top is set by 'set_option top
+       <top_name>' command. If user has specified option -alltop, top set by
+       "set_option top <top_name>" command would be ignored, and goal would be
+       run with all tops in the design. In case top is specified with -top
+       option, that top is used for running the goal. Top specification given
+       with current_goal command (-alltop or -top) would overrride current
+       session top.
+
+       User can get information about rules & their dependent parameters
+       inside the currently selected goal by "write_report goal_setup"
+       command. It dumps a table comprising of rules, their dependent
+       parameters, current and default value for each parameter.
+
+       If the selected goal has been already run in a previous session, and
+       there is a mismatch between its saved results vs. the setup information
+       saved in the project, then a message is flagged while loading this
+       goal. It is recommended to re-run it using "run_goal" command, to
+       ensure that results are consistent with its saved setup information.
+
+OPTIONS
+       -goal <goal_list>
+                   specifies a list of goals to be run as part of Group_Run.
+
+       -top <top_name>
+                   specifies top design unit with which goal needs to be run.
+
+       -alltop     specifies that goal should be run with all tops in the
+                   design. This option is specifically helpful if there is
+                   already a top set for the current session using "set_option
+                   top <top_name>" command, and you want to run the given goal
+                   with all tops in the design. Options -top and -alltop can't
+                   be specified together.
+
+EXAMPLES
+           # test1.v has top test1 and test2.v has top test2
+           sg_shell> read_file test1.v test2.v
+
+           # run with top test1
+           sg_shell> current_goal initial_rtl/lint/connectivity -top test1
+           sg_shell> run_goal
+
+           # run with both top test1 and test2
+           sg_shell> current_goal initial_rtl/lint/connectivity -alltop
+           sg_shell> run_goal
+
+           # session top overriden by -alltop, no session top selected so current_goal would fail
+           sg_shell> current_goal initial_rtl/lint/connectivity
+
+           # set test2 as top for current_goal specified without -top/-alltop
+           sg_shell> set_option top test2
+
+           # run with top test2 and scenario scenario1 of goal 'connectivity'
+           sg_shell> current_goal initial_rtl/lint/connectivity -scenario scenario1
+           sg_shell> run_goal
+
+           # inform currently active goal
+           sg_shell> set goal_sel [ current_goal ]
+           sg_shell> puts $goal_sel
+           initial_rtl/lint/connectivity
+
+           # run goals initial_rtl/lint/synthesis and initial_rtl/lint/simulation with top test2
+           sg_shell> current_goal Group_Run -goal {initial_rtl/lint/synthesis initial_rtl/lint/simulation} -group_name group1
+           sg_shell> run_goal
+
+           # inform currently active goal
+           sg_shell> current_goal
+           initial_rtl/lint/synthesis initial_rtl/lint/simulation
+
+           # deselect currently selected goal and switch to methodology scope
+           sg_shell> current_goal none
+       current_goal: info: removed current goals (sg_shell is now back to methodology scope)
+                           (selected methodology is `/u/release/spyglass/SPYGLASS_HOME/GuideWare/New_RTL')
+
+           # inform currently active goal i.e. none
+           sg_shell> current_goal
+           current_goal: info: no goal is currently selected
+
+SEE ALSO
+       run_goal(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   current_goal(1)

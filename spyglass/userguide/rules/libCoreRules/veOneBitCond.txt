@@ -1,0 +1,65 @@
+    
+C-PRIMITIVE NAME     :  veOneBitCond
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks that if and while statement conditions are 
+                        single bit expressions
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  single-bit condition, if-statement, while statement
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks that all conditions in if statements are single
+    bit expressions. It checks on the if and also the else parts, and flags a
+    violation if the condition expression is a multi-bit expression.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        None
+
+    Argument Description:
+        Not Applicable
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+
+OUTPUT MESSAGE LOCATION :
+    At the line where the multi-bit condition is checked 
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for the usage of single-bit 
+        expressions as conditions in if or while statements.
+        $msg = "Multi-bit expression used as condition";
+        spyRegisterRule(
+            "Verilog", "multibitCond", "",
+            "veOneBitCondInit", "veOneBitCond",
+            "Guideline",$msg, 2, "", 1);
+
+        The following Verilog code shall flag a violation:
+        
+        wire [2:0] in1, sel;
+        always@(in1 or sel)
+        if(sel)              -----> VIOLATION
+          out1 <= in1[0];
+        else
+          out1 <= in1[1];
+    
+REVISION HISTORY :
+    Jan-28-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

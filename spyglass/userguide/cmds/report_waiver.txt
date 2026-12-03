@@ -1,0 +1,148 @@
+report_waiver(1)        sg_shell commands documentation       report_waiver(1)
+
+
+
+NAME
+       report_waiver
+           reports user specified waiver command(s)
+
+SCOPE
+       PROJECT
+
+USAGE
+       report_waiver [<collection>] [-verbose] [-hide_id]
+
+DESCRIPTION
+       The "report_waiver" command is used to display user specified waiver
+       command(s).  It will display the waiver commands that are provided in
+       'awl' type  files or specified on sg_shell. It will not report the
+       waiver commands specified in the 'swl' files
+
+       Following option(s) can be provided with this command. None of them is
+       mandatory. -
+
+       1. [<collection>]  Collection used in report_waiver is the set of waive
+          command(s) which are get from get_waiver command. get_waiver command
+          returns a collection name which internally contains set of waive
+          command(s) on the basis of filtering criteria (if specified). In
+          case no filtering criteria is being specified,then collection
+          contains set of all user defined waive command(s). Collection can be
+          supplied in different ways - either through command nesting or
+          storing value in a variable from get_waiver and then using it in the
+          next step for report_waiver.
+
+       2. [-verbose] Displays verbose connection information. If specified
+          report_waiver will show following columns-
+              ID File Line Editable Command
+              ID         -      waiver command id which is unique per command
+              File       -      file name of waiver command
+              Line       -      line number of waiver command
+              Editable   -      yes means command can be edited, no means
+          command cann't be edited (no will be reported in case of
+          pragma2Constraint.sgdc
+                                which are formed due to waiver command(s)
+          specified in RTL files through comments.
+              Command     -     waiver command in Tcl format
+
+       3. 3.  [-hide_id]  This will disable listing of ID field i.e. waiver
+          command ids
+
+   Return Values
+       Returns empty string if the command is successfully executed and
+       nothing in case of any error.
+
+EXAMPLES
+           Example 1-- case : -hide_id and  -verbose not specified
+
+           sg_shell> report_waiver
+           *************************************************
+           Report : waive command(s) - user defined only
+           *************************************************
+
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           ID     Command
+           ===============================================================================
+           0      waive -rule { Reset_check07 }
+           1      waive -msg {msg}
+           2      waive -rule { R }
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+           Example 2-- case : -hide_id specified and  -verbose not specified (useful when user wants to redirect reported commmands directly to some file)
+
+           sg_shell> report_waiver -hide_id
+           waive -rule { Reset_check07 }
+           waive -msg {msg}
+           waive -rule { R }
+
+           Example 3-- case : -hide_id not specified and  -verbose specified
+           sg_shell> report_waiver -verbose
+
+
+           *************************************************
+           Report : waive command(s) - user defined only
+           *************************************************
+
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           ID     File             Line   Editable  Command
+           ===============================================================================
+           0      waiver1.awl      1      yes       waive -rule { Reset_check07 }
+           1      waiver1.awl      2      yes       waive -msg {msg}
+           2      waiver2.awl      1      yes       waive -rule { R }
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+           Example 4-- case : -hide_id and  -verbose specified
+           sg_shell> report_waiver -verbose -hide_id
+
+
+           *************************************************
+           Report : waive command(s) - user defined only
+           *************************************************
+
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           File             Line   Editable  Command
+           ===============================================================================
+           waiver1.awl      1      yes       waive -rule { Reset_check07 }
+           waiver1.awl      2      yes       waive -msg {msg}
+           waiver2.awl      1      yes       waive -rule { R }
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+           Example 5-- case : using get_waiver command (command nesting)
+           sg_shell> report_waiver [get_waiver -filter file_name==waiver1.awl]
+
+
+           *************************************************
+           Report : waive command(s) - user defined only
+           *************************************************
+
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           ID     Command
+           ===============================================================================
+           0      waive -rule { Reset_check07 }
+           1      waive -msg {msg}
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+           Example 6-- case : using get_waiver command output in two passes (storing collection name in some variable and then using it)
+           sg_shell> set x [get_waiver -filter file_name==waiver1.awl]
+           _sggrp4
+           sg_shell> report_waiver $x
+
+
+           *************************************************
+           Report : waive command(s) - user defined only
+           *************************************************
+
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+           ID     Command
+           ===============================================================================
+           0      waive -rule { Reset_check07 }
+           1      waive -msg {msg}
+           +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+SEE ALSO
+       get_waiver(1),waive(1),remove_waiver(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  report_waiver(1)

@@ -1,0 +1,5 @@
+CPRIM tcCreateClockWithMultPortExec T=VSDU IF=tcCreateClockWithMultPortInit EF=tcCreateClockWithMultPortExec
+CPRIM coincidentConstr_Exec T=VSDU IF=coincidentConstr_Init EF=coincidentConstr_Exec 
+CPRIM DelayConnected_Exec  T=FLATBLOCKDU IF=DelayConnected_Init  EF=DelayConnected_Exec
+CPRIM uncertOnSameClockLineExec  T=FLATBLOCKDU IF=uncertOnSameClockLineInit  EF=uncertOnSameClockLineExec RM=sdcschema
+

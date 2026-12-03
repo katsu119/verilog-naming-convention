@@ -1,0 +1,15 @@
+debug_comments(1)       sg_shell options documentation       debug_comments(1)
+
+
+
+NAME
+TYPE
+       LIST
+
+SCOPE
+       GOAL
+
+SYNOPSIS
+DESCRIPTION
+SEE ALSO
+sg_shell 5.6                      2025-05-29                 debug_comments(1)

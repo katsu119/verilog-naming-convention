@@ -1,0 +1,79 @@
+filter_collection(1)    sg_shell commands documentation   filter_collection(1)
+
+
+
+NAME
+       filter_collection
+           Used to filter a given base_collection with some specific criteria.
+
+SCOPE
+       PROJECT
+
+USAGE
+       filter_collection  base_collection  expression  [-regexp]
+
+DESCRIPTION
+       The "filter_collection" command filters a given base_collection with
+       some specific criteria. After filtering a new collection is returned
+       and the base_collection remains unchanged. The filter_collection
+       command is most useful if you plan to filter the same large collection
+       many times using different criteria. One can give more than one
+       conditions joined together with AND or OR operator. Parentheses () are
+       also supported.
+
+       Following inputs can be provided to this command
+
+       1. base_collection   Specifies the base collection to be filtered.
+          Objects from this collection are copied to the result collection in
+          accordance with the given condition. The given conditional
+          expression is evaluated on the attribute of the objects and those
+          passing (i.e. returning true) the condition are copied to the
+          resulting collection.
+
+       2. expression   Specifies an expression with which to filter
+          base_collection.
+
+       3. [-regexp]  Specifies that the =~ and !~ filter operators will use
+          real regular expressions. By default, the =~ and !~ filter operators
+          use simple wildcand pattern matching with the * and ? wildcards.
+
+           The relational operators which can be used are:-
+              ==  Equal
+              !=  Not equal
+              >   Greater than
+              <   Less than
+              >=  Greater than or equal to
+              <=  Less than or equal to
+              =~  Matches pattern
+              !~  Does not match pattern
+           The existence operators are:-
+              defined
+              undefined
+
+RETURN VALUE
+       Returns a collection with matched objects according to the expression
+       or an empty collection when no match was found according to the
+       expression. In case of an unsuccessful execution an error is returned
+       which can be trapped using the catch command.
+
+EXAMPLES
+           sg_shell> define_user_attribute -class lib_cell -type string srtattr
+           define_user_attribute: info: defining new attribute `srtattr' of type `string'
+           sg_shell> set_user_attribute [get_lib_cells mylib_20c.AN*] srtattr a
+           sg_shell> set_user_attribute [get_lib_cells mylib_20c.FD*] srtattr h
+           sg_shell> set_user_attribute [get_lib_cells mylib_20c.FJK*] srtattr x
+           sg_shell> set A [get_lib_cells -of_objects [get_libs mylib_20c]]
+           sg_shell> filter_collection -regexp $A {srtattr=~[a-m]}
+           {"mylib_20c.AN2", "mylib_20c.OR2", "mylib_20c.AN3", "mylib_20c.OR3", "mylib_20c.AN2P", "mylib_20c.AN3P", "mylib_20c.AN4", "mylib_20c.AN4P", "mylib_20c.OR2P", "mylib_20c.OR3P", "mylib_20c.OR4", "mylib_20c.OR4P", "mylib_20c.FD1", "mylib_20c.FD1P", "mylib_20c.FD1S", "mylib_20c.FD1SP", "mylib_20c.FD2", "mylib_20c.FD2P", "mylib_20c.FD2S", "mylib_20c.FD2SP", "mylib_20c.FD3", "mylib_20c.FD3P", "mylib_20c.FD3S", "mylib_20c.FD3SP", "mylib_20c.FD4", "mylib_20c.FD4P", "mylib_20c.FD4S", "mylib_20c.FD4SP", "mylib_20c.FDS2", "mylib_20c.FDS2L", "mylib_20c.FDS2LP", "mylib_20c.FDS2P", "mylib_20c.FD2TS", "mylib_20c.FD2TSP"}
+           sg_shell> filter_collection -regexp $A {srtattr==x}
+           {"mylib_20c.FJK1", "mylib_20c.FJK1P", "mylib_20c.FJK1S", "mylib_20c.FJK1SP", "mylib_20c.FJK2", "mylib_20c.FJK2P", "mylib_20c.FJK2S", "mylib_20c.FJK2SP", "mylib_20c.FJK3", "mylib_20c.FJK3P", "mylib_20c.FJK3S", "mylib_20c.FJK3SP"}
+           sg_shell> filter_collection $A {is_combinational==true && area > 2}
+           {"mylib_20c.AN2", "mylib_20c.OR2", "mylib_20c.AN3", "mylib_20c.OR3", "mylib_20c.AN4", "mylib_20c.AN4P", "mylib_20c.OR3P", "mylib_20c.OR4", "mylib_20c.OR4P"}
+
+SEE ALSO
+       get_attribute(1), set_user_attribute(1), define_user_attribute(1),
+       remove_user_attribute(1), list_attributes(1)
+
+
+
+sg_shell 5.6                      2025-05-29              filter_collection(1)

@@ -1,0 +1,62 @@
+    
+C-PRIMITIVE NAME     :  veNoDefine
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General Purpose Function to check for the presence of
+                        macro definitions in a file.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  disallow macro 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive checks for the presence of macro definitions in a file. 
+    It disallows macro definitions in files containing module definitions. 
+    Macros should be defined in separate files which may be included in the 
+    main design files. This improves reuse of definitions and minimizes the 
+    chance of mismatches between files. One should preferably consolidate all 
+    macro definitions in a set of standard header files.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        None 
+      
+    Argument Description:
+        Not Applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the macro
+
+OUTPUT MESSAGE LOCATION :
+    At the line containing the macro definition
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check for the presence of macro
+        definitions in a file.
+        $msg = "Macro '%s' should be defined in a separate file";
+        spyRegisterRule(
+              "Verilog", "nodefine", "",
+              "veNoDefineInit", "veNoDefine",
+              "Guideline",$msg, 2, "", 1);
+        
+    2.  Refer Atrenta Policy : openmore, rule NoDefine
+
+
+REVISION HISTORY :
+    Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

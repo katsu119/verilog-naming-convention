@@ -1,0 +1,23 @@
+dump_encrypted_filelist(sg_shell options documentatidump_encrypted_filelist(1)
+
+
+
+NAME
+       dump_encrypted_filelist    -    for dumping the encrypted file list in
+       some side file.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       dump_encrypted_filelist    -    for dumping the encrypted file list in
+       some side file.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29        dump_encrypted_filelist(1)

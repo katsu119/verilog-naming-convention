@@ -1,0 +1,68 @@
+C-PRIMITIVE NAME     :  vhTopPortType
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL
+ 
+PURPOSE              :  Report violation, if scalar port at top level is not of
+                        type or subtype std_logic
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  scalar top level port, std_logic
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    By default, this primitive flags a violation if the scalar port at top level 
+    is not a type or subtype of std_logic. The top level can be specified using the
+    spyglass command line option -top. However, if argument "check_std_logic" is
+    passed then the check of types would be limited to std_logic only.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        [check_std_logic]
+
+    Argument Description:
+        check_std_logic
+            When this argument is passed the check of types would be limited 
+            to std_logic only. By default, the primitive checks for both std_logic
+            and std_ulogic. But when this argument is specified it will check
+            only for std_logic type and will report violation even when 
+            std_ulogic is used for top level ports.
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the Port 
+ 
+OUTPUT MESSAGE LOCATION :
+    Line on which the port was defined
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check top level ports which are not 
+        type or subtype of std_logic.
+        $msg = "Top level scalar port %s is not type or subtype of std_logic";
+        spyRegisterRule(
+              "vhdl", "TopPortType", "",
+              "","vhTopPortType",
+              "Guideline", $msg, 10, "", 1);
+ 
+        The following VHDL code will give violation in this case:
+        entity andgate is
+           port(a,b : in bit;                --violation
+                c :out bit);
+        end andgate;
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+              Initial Draft
+    Aug-26-2003/SPYSO 3.4/Spyglass 3.4 :
+              Added argument check_std_logic to limit the check to std_logic only.

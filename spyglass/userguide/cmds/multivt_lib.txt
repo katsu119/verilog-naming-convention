@@ -1,0 +1,45 @@
+multivt_lib(1)          sg_shell commands documentation         multivt_lib(1)
+
+
+
+NAME
+       multivt_lib
+           specifies multivt_lib constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This constraint is used to specify the VT library groups and their
+       member libraries. This ADC command corresponds to the 'multivt_lib'
+       SGDC command.
+
+Policy
+       Low Power
+
+Syntax
+       multivt_lib -type <lib-group-name> -names <lib-name-list>
+
+Arguments
+       -type
+           Use this argument to specify the identifier for the VT library
+           group. This argument is mandatory.
+
+       -names
+           Use this argument to specify the space separated list of member
+           library names. This argument is mandatory.
+
+Rules
+       LPSVM29, LPSVM33, LPSVM33A, LPSVM34, LPSVM35, LPSVM36
+
+Examples
+       1)  The multivt_lib command can be used as follows:
+
+              sg_shell> multivt_lib -type highvt -names CORE9GPHS1 CORE9GPHS2
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                    multivt_lib(1)

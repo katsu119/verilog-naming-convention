@@ -1,0 +1,80 @@
+lvpr(1)                 sg_shell options documentation                 lvpr(1)
+
+
+
+NAME
+       lvpr    -    Specifies the maximum number of messages to report.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option lvpr <value>
+
+       sg_shell> set_goal_option lvpr <value>
+
+DESCRIPTION
+       Specifies the maximum number of messages per rule for all rules in the
+       ruledeck or the maximum number of messages for the specified rule.
+       SpyGlass lets you limit the number of messages that are saved in the
+       Violation Database for each rule using the lvpr (limit messages per
+       rule) option. This feature is helpful when errors are difficult to
+       identify because one or more rules are producing many of the same error
+       messages (for example, a name that is used frequently in a design that
+       violates the defined naming convention). The lvpr option lets you limit
+       the number of repetitions of an individual rule message, which makes it
+       easier to see the other errors.
+
+       You can also specify the maximum number of messages you want to have
+       recorded for any rule.
+
+   To limit recorded messages for a rule
+       To limit the number of messages recorded in the database for a specific
+       rule, use the following command:
+
+       sg_shell> set_option lvpr <rule-name>=<num> ...
+
+       Where <rule-name> is the name of the rule for which you want to limit
+       the number of messages and <num> is the maximum number of messages to
+       be recorded.
+
+       For example, to limit the number of messages recorded for the some rule
+       of policy of current goal to 20, but keep an infinite limit for all
+       other rules checked in your Verilog design file, use the following
+       command:
+
+       sg_shell> set_goal_option lvpr rule1=20
+
+   To limit recorded messages for all rules To limit the number of messages
+       recorded for all rules, enter the policy, the lvpr option followed by
+       the limit on the number of messages recorded, the language and the name
+       of your design file. For example, to limit the number of messages
+       reported for any policy rule selected in current goal to 20 in design,
+       use the following command:
+       sg_shell> set_goal_option lvpr 20
+
+       NOTE: In this case, the equal (=) sign is not required.
+
+   To define more than one limit at a time
+       You can enter more than one instance of the lvpr option to combine rule
+       limits.
+
+       For example, to set the maximum number of messages reported on any rule
+       to 20 and limit the messages recorded on the perticular rule say
+       'Signame' policy to 10 in a design, use the following command:
+
+       sg_shell> set_goal_option lvpr 20 sg_shell> set_goal_option lvpr
+       SigName=30 ...
+
+       NOTE: The maximum limit per rule (lvpr SigName=30) overrides the
+       overall limit set (using lvpr 20).
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                           lvpr(1)

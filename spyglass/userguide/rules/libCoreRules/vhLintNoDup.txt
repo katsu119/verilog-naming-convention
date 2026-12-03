@@ -1,0 +1,127 @@
+C-PRIMITIVE NAME     :  vhLintNoDup
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This rule checks whether there is any duplicacy of named
+                        objects in a scope.This C-Primitive has two different 
+                        methods of checking name duplicacy in the design.Which
+                        will be described in detail from 'C-PRIMITIVE ARGUMENTS'
+                        header onward.
+                        
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  duplicate name 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    There is a concept of scopes in VHDL. There are certain scopes defined    
+    in VHDL. Now, a named Object declared in a certain scope should not have  
+    any other named Object with the same name declared in the same scope or  
+    in the outer scope. i.e. There should be no duplicacy of named objects    
+    in a scope. 
+ 
+
+
+Method 1:
+
+
+C-PRIMITIVE ARGUMENTS  :
+Argument Format:
+    "nodup" 
+    
+    Argument Description:
+        "nodup"  :
+            Report violation, if same name for signals, variables and entities
+            or any named object is used.
+            A violation is reported for a named Object, if any other named
+            Object with the same name is previously declared in the same scope
+            or the outer scopes. 
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the Object
+    (%d) Violation String in following formats:
+         "at line <line number> ('<file name>')"  - If the prvious object found in the same library
+          OR
+         "in library '<library name>'"  - If the previous occurance was in some other library.
+
+OUTPUT MESSAGE LOCATION:
+    At the place where the object is used
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+  
+EXAMPLES :
+    1.  This example illustrate how to check the situation where same name for 
+        signals, variables and entities or any named object is used.
+        $NoDup_msg = "Use unique names. Object named '%s' exists at line %d('%s')";
+        spyRegisterRule(
+                   "vhdl", "NoDup", "(OpenMORE 5.2.15.5)",
+                   "", "vhLintNoDup", "Rule",
+                   $NoDup_msg, 5, "nodup", 1);
+
+    2.  Refer Atrenta Policy : openmore, rule NoDup
+
+
+
+Method 2:
+
+
+C-PRIMITIVE ARGUMENTS  :
+Argument Format:
+    "uniqnchar [N]"
+
+    Argument Description:
+        "uniqnchar [N]" :
+             Checks for uniqueness of first 'N' characters, where
+             'N' is integer and if not specified, default is 8.
+
+             Report violation if names of two different named Objects are not
+             distinct in first 'N' characters.
+             A violation is reported for a named Object, if any other named
+             Object with the same first 'N' characters is previously declared in
+             the same scope or the outer scopes.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%d) Number of leading characters checked for uniqueness
+    (%s) Name of the word in violation
+    (%s) Name of the word against with comparison was done.
+    (%s) File Location of the word against which comparison was done
+    (%d) Line number of the word against which comparison was done 
+
+OUTPUT MESSAGE LOCATION:
+    At the place where the object is used 
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+  
+EXAMPLES :
+    1.  This example illustrate how to check uniqueness of first 'N' characters
+        of various named object.
+        $msg = "The first %d character of the named object %s and %s are unique.File=%s, Line Number%d ";
+        spyRegisterRule(
+                   "vhdl", "UniqueNChar", "",
+                   "", "vhLintNoDup", "Rule",
+                   $msg, 5, "uniqnchar 5", 1);
+
+        The following VHDL code will flag for the above rule,
+   
+          architecture a of e is
+             constant CONSTA:bit:='1';
+             constant CONST_A:bit:='1';
+          begin
+
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 : 
+               Initial Draft

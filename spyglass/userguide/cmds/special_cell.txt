@@ -1,0 +1,48 @@
+special_cell(1)         sg_shell commands documentation        special_cell(1)
+
+
+
+NAME
+       special_cell
+           specifies special_cell constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       special_cell constraint is used to specify special cells.
+
+Policy
+       Low Power
+
+Syntax
+       special_cell -name <cell-name-list>
+        [ -regions <inst-name-list> ] [ -supplies <supply-name-list> ]
+
+Arguments
+       -name
+           Use this argument to specify a space separated list of special cell
+           names. Wildcard characters while specifying cells can be used.
+
+       -regions
+           Use this argument to specify a list of hierarchical instances
+           indicating the regions to be checked as used by LPSVM37 rule.
+
+       -supplies
+           Use this argument to specify a space separated list of supply names
+           as used by the LPPLIB13 rule.
+
+Rules
+       LPSVM37 LPPLIB13
+
+Example
+       1)  The special_cell constraint can be used as follows:
+
+                   special_cell -name <name> -regions <inst-name-list>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   special_cell(1)

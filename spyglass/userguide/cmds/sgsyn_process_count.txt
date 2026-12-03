@@ -1,0 +1,27 @@
+sgsyn_process_count(1)  sg_shell options documentation  sgsyn_process_count(1)
+
+
+
+NAME
+       sgsyn_process_count    -     Infer maximum core count for multi process
+       synthesis.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option  sgsyn_process_count 1
+
+DESCRIPTION
+       This cmdline option is used to infer maximum core count for multi-
+       process synthesis.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            sgsyn_process_count(1)

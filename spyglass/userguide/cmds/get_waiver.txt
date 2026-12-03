@@ -1,0 +1,90 @@
+get_waiver(1)           sg_shell commands documentation          get_waiver(1)
+
+
+
+NAME
+       get_waiver
+           Used to get list of waiver command(s) on the basis of filtering
+       criteria if specified
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_waiver [-filter expression] [-of_messages]
+
+DESCRIPTION
+       The "get_waiver" command is used to get list of user specified waiver
+       command(s) on the basis of filtering criteria if specified. The command
+       returns a collection if any waive command passes the filtering criteria
+       (if specified). If no match is found then empty string is returned.
+
+       Following input can be provided to this command
+
+       1.
+        [ -filter expression ] Filters group with expression. Supported
+        criteria in filter for this command is file_name e.g. -filter
+        file_name==waiver.awl
+
+       2.
+        [ -of_messages ] Message collection for which waivers are to be
+        returned. Supported for message collection having only 'one' message
+
+RETURN VALUE
+       Returns an empty string or a collection of waive commands in case of
+       successful execution. The empty string is returned if nothing matched
+       the filtering criterion. In case of unsuccessful execution an error is
+       returned which can be trapped using catch command.
+
+EXAMPLES
+                    Example 1) without -filter
+                    sg_shell> get_waiver
+                    _sggrp1
+
+                    Example 2) with -filter
+                    sg_shell> get_waiver  -filter file_name==waiver1.awl
+                    _sggrp2
+
+                    Example 3) with -of_messages
+                    sg_shell> get_waiver  -of_messages $message_collection
+                    _sggrp3
+
+                    Example 4) get_waiver usage in report_waiver
+                    sg_shell> report_waiver [get_waiver  -filter file_name==waiver1.awl] -verbose
+
+
+                    *************************************************
+                    Report : waive command(s) - user defined only
+                    *************************************************
+
+                    +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                    ID     File             Line   Editable  Command
+                    ===============================================================================
+                    0      waiver1.awl      1      yes       waive -rule { Reset_check07 }
+                    1      waiver1.awl      2      yes       waive -msg {msg}
+                    +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+                    Example 5) get_waiver usage in report_waiver
+                    sg_shell> set x [get_waiver  -filter file_name==waiver1.awl]
+                    _sggrp5
+                    sg_shell> report_waiver $x -verbose
+
+
+                    *************************************************
+                    Report : waive command(s) - user defined only
+                    *************************************************
+
+                    +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+                    ID     File             Line   Editable  Command
+                    ===============================================================================
+                    0      waiver1.awl      1      yes       waive -rule { Reset_check07 }
+                    1      waiver1.awl      2      yes       waive -msg {msg}
+                    +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+SEE ALSO
+       waive(1), report_waiver(1), remove_waiver(1), report_adc(1), get_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                     get_waiver(1)

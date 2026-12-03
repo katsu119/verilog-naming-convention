@@ -1,0 +1,119 @@
+
+C-PRIMITIVE NAME     :  veCommentLD
+ 
+SUPPORT              :  Production
+ 
+LANGUAGE             :  Verilog
+ 
+PURPOSE              :  Checks that various constructs are properly commented.
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+ 
+SEARCH KEYWORD LIST  :  comment
+ 
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+ 
+DETAILED DESCRIPTION :
+    Checks for a comment on the same line as, or immediately preceeding the 
+    specified construct. The construct on which the rule checking is done will
+    depend on the argument passed.
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <perl-fn> <type> <n>
+ 
+    Argument Description:
+        <perl-fn> : A user-defined Perl callback. Name of perl call-back
+            sub-routine. (see the next section for more detail)
+ 
+        <type> : This argument specifies the construct on which the rule
+            checking will be done and can be one of the following:
+        always
+            Require a comment on (or preceeding) an always block
+        initial
+            Require a comment on (or preceeding) an initial block
+        inst
+            Require a comment on (or preceeding) an instance with no defined
+            parent
+        allinst
+            Require a comment on (or preceeding) an instance. It reports for
+            all instances including black-box instance.
+        end
+            Require a comment on (or preceeding) an end statement
+        endmodule
+            Require a comment on (or preceeding) an endmodule statement
+        port
+            Require a comment on (or preceeding) a port
+        portdecl
+            Require a comment on (or preceeding) a port declaration (input
+            statement, etc)
+        signal
+            Require a comment on (or preceeding) a net (non-port) declaration
+        variable
+            Require a comment on (or preceeding) a variable declaration
+        genvar
+            Require a comment on (or preceeding) a generate variable declaration
+        generate 
+            Require a comment on (or preceeding) a generate block
+        parameter
+            Require a comment on (or preceeding) a parameter declaration
+        srlatch
+            Require a comment on (or preceeding) an SR-latch
+        dcscript
+            Require a comment on (or preceeding) a DC-script comment
+        <compiler_directives>:
+            Require a comment on (or preceeding) a compiler_directives.
+            It checks for following compiler directive:
+               ifdef,  else,  endif, ifndef, elsif, undef, timescale, define, include
+ 
+        <n> : If n = 0, require the comment on the same line. If n > 0, require
+            the comment on the same line or immediately preceding line.
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Arguments passed to perl callback:
+    i   the comment (if any)
+    ii  the specified type
+    iii the name of the module
+ 
+    The Perl function should return 0 for violation and 1 for no violation.
+    The global variable $fail_reason can be set to a string value to indicate
+    the reason for a mismatch. This reason will be passed as the first argument
+    of the message.
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) value of $fail_reason, if set
+ 
+OUTPUT MESSAGE LOCATION :
+    On the same line as the specified construct
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check that each instantiation has a
+        comment on the same or preceding line.
+        sub commentExists {
+          my @lines = split("\n",shift);
+          return 0 if !defined $lines[0] ;
+          return 1 if $lines[0] =~ m@/@;
+          return 0;
+        }
+        $msg = "Each instance listing should have a comment on same or preceding line";
+        spyRegisterRule("Verilog", "AllInstComment", "",  
+                        "", "veCommentLD", "Rule", $msg, 10,
+                        "commentExists allinst 1", 1);
+
+        The following Verilog code will give violation in this case:
+        ...
+        an2 U1(input1,input2,out1);
+        or2 U2(input1,input2,out2);
+        ...
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+    Dec-26-2003/SPYSO 3.4.2/Spyglass 3.4.2 :
+                Added V2K Support

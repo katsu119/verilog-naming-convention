@@ -1,0 +1,135 @@
+quickstart(1)           sg_shell commands documentation          quickstart(1)
+
+
+
+NAME
+       TCL Quick start guide
+           A quick guide to using the TCL shell.
+
+Before Setup X How to Use the Help
+   If you know nothing
+           help -help                  # display list of options for help
+           help                        # display all categories of commands
+           help -methodology           # displays list of available methodologies
+           help -goals                 # displays list all goals
+           help -rules                 # displays list of available rules; help for specified rule(s)
+           help -options               # displays list of `set_option' options
+           help -params                # displays list of available parameters; help for specified parameter(s)
+           help -preferences           # displays list of `set_pref' preference variables
+           help -list                  # when used with these options returns as Tcl list
+
+           By simply using "help" command on TCL shell lists down available categories of commands. To further get list of all the commands present under a specific command category, please use:
+
+           help <command_category_name>
+
+   If you roughly know the command
+           help current*               # displays help for commands that begin with "current"
+
+   If you know the command
+           new_project Xhelp           # display usage for the command
+           man new_project             # man page for the command with details
+
+Using An Existing Console Setup
+   Opening  the project
+           open_project ${project}.prj                             # Open the existing project
+
+   Run the Goal
+           run_goal
+
+   Change the methodology to use
+           current_methodology                                     # Returns the current methodology
+           current_methodology $SPYGLASS_HOME/GuideWare/New_RTL    # Sets Methodology
+
+   Change the goal
+           current_goal                                            # Returns the current goal
+           current_goal initial_rtl/lint/simulation                # Sets the current goal
+
+   Write Reports
+           write_report <report_name>                              # Write standard report like moresimple etc. to stdout
+
+   Analyze Results in GUI
+           gui_start                                               # Start the GUI
+
+Design and Project Setup
+   Opening  a new project
+           new_project ${project}.prj                              # Open a new project
+           new_project -force ${project}.prj                       # Force a new project, if already exists
+
+   Collect the design, constraints and waiver files
+           read_file -type sourcelist sources.f                    # Read a .f file or file list
+           read_file -type sgdc src/constraints.sgdc               # Read a SGDC file
+           read_file -type waiver waiver.swl                       # Read a waiver file
+
+           read_file [-type <hdl | verilog | vhdl | def| gateslib | sglib | lef | plib |  adc| awl | sgdc | waiver | sourcelist>] <file>
+
+   Set Design Options
+           set_option handlememory true
+           set_option top top                                      # Recommended always
+
+   Read in the design; Equivalent to Design Read in Console
+           link_design -alltop
+           link_design
+
+   Compiling the design; Equivalent to Design Read with Synthesis. Will also
+       enable flattening
+           compile_design -alltop
+           compile_design
+           set_option designread_disable_flatten true              # Disable flattening
+
+Goal Setup
+   Define the methodology to use
+           current_methodology $SPYGLASS_HOME/GuideWare/New_RTL    # Sets Methodology
+           current_methodology                                     # Returns the current methodology
+
+   Define the goal to run
+           current_goal initial_rtl/lint/simulation                # Sets the current goal
+           current_goal Group_Run -goal {initial_rtl/lint/synthesis
+           initial_rtl/lint/simulation} -group_name grp1           # Goals in grouped mode
+           current_goal                                            # Returns the current goal
+
+   Configure the parameters for the goal
+           set_parameter simplesense yes                           # Sets the parameter
+           set_parameter simplesense Xdefault                      # Sets the parameter to the default value
+           get_parameter simplesense                               # Returns the current value set
+
+   Run the goal
+           run_goal
+
+   Sample Setup Flow
+           current_methodology $env(SPYGLASS_HOME)/GuideWare/New_RTL
+           set_option top <design_top>
+           set allgoals [help -list -goals]
+           foreach goal [lsearch -all -inline -glob $allgoals */dft_readiness/*] {
+               ? current_goal $goal
+               ? set_parameter <param_name> <value>
+               ? run_goal
+           }
+
+Analysis and Report Generation
+   Write Reports
+           write_report <report_name>                  # Write standard report like moresimple etc. to stdout
+           write_report <custom_report>                # Write custom report
+
+   Analyze Results in GUI
+           gui_start                                   # Start the GUI
+
+   Creating Custom Report
+           define_filter -name filter_by_rule -rules [lsearch -all -inline -glob [help -list -rules] Clk*]
+                                                       #Filter message by rules, which begin with Clk*
+
+           define_view -name myview1 -filter filter_by_rule -header "Clock Violations" -display "rule file line message"
+                                                       # Create a customized report view which include, rule name, file name, lineno and message
+
+           define_report -name custom_report -view "myview1 XXXX
+                                                       # Define a custom report and include all views that you need in that
+
+   Tcl Playback
+           All of your session is stored in sg_shell_command.log
+           For playback simply source the file in sg_shell or invoke sg_shell Xtcl <playback_file>
+
+SEE ALSO
+           For more help please refer to the SpyGlass_TclShellInterface_UserGuide.pdf. Please refer to Synopsys Documentation for details on how to use SpyGlass products.
+
+
+
+sg_shell 5.6                      2025-05-29                     quickstart(1)

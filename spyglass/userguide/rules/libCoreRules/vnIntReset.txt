@@ -1,0 +1,53 @@
+    
+C-PRIMITIVE NAME     :  vnIntReset
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Function to detect all the internally generated 
+                        async set/reset sources
+
+DESIGN VIEW          :  FLATDU2_WL (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  Internally generated reset
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This primitive detects all the buffered and internally generated 
+    async set/reset sources. If async set/reset source is a sequential 
+    element then it is an internally generated.  
+
+C-PRIMITIVE ARGUMENTS  :
+    None
+       
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Nature of internally generated signal (values: set/reset)
+    (%s) Name of the buffered/internal/flop generated async set/reset 
+         signal.
+    (%s) Name of one flop triggered by the above signal.
+    
+      
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the first place the internal async set/reset 
+    signal is assigned.
+   
+OUTPUT SCHEMATIC:
+    In schematic path from the buffered/internal/flop generated async reset 
+    to one of the flop clock pin which is triggered by the reset signal 
+    will be highlighted.
+   
+EXAMPLES :
+    1.  Refer Atrenta Policy : openmore, rule IntReset
+    
+REVISION HISTORY :
+    May-9-2008/SPYSO 4.1/Spyglass 4.1 : 
+                Initial Draft
+

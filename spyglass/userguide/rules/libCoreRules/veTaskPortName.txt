@@ -1,0 +1,70 @@
+
+C-PRIMITIVE NAME     :  veTaskPortName
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is veNamesLD
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks if names of ports in tasks follow naming
+                        convention
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive  performs general purpose check on the names of ports of 
+    tasks in the design. It checks the naming conventions by calling a perl
+    subroutine and flags a violation, depending upon the return value of perl
+    callback.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format :
+        <perl-func>
+     
+    Argument Description:
+        <perl-fn>   : A user-defined Perl callback. Name of perl call-back
+            sub-routine. (see section 'PERL CALLBACK SUBROUTINE CUSTOMIZATION'
+            for more detail)
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Arguments passed to perl callback:
+        1. Name of the task port
+        2. "taskport" 
+        3. Integer specifying if module is `celldefined
+
+   The Perl subroutine should return 0 for violation , 1 for no violation.
+    
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the violating gate instance
+
+OUTPUT MESSAGE LOCATION :
+    At the line containing the gate instance
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check for the name of task ports.
+        $msg = "Task port '%s' does not follow naming convention";
+        sub taskPortName_check {
+            my $name = shift;
+            return 1 if ($name = "");
+            return 0 if ($name !~ /_tport$/i);
+            return 1;
+        }
+        spyRegisterRule(
+            "Verilog", "TaskPortName", "",
+            "", "veTaskPortName",
+            "Guideline",$msg, 2, "taskPortName_check", 1);
+
+REVISION HISTORY :
+    Jan-23-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

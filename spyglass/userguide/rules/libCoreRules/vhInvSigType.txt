@@ -1,0 +1,62 @@
+C-PRIMITIVE NAME     :  vhInvSigType
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This function reports violation if signal are of type 
+                        bit or bit_vector
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  bit bit_vector signal type
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks all the signal types present in the design.
+    If any signal type is bit or bit_vector this rule flags violation for that
+    signal and suggest to use std_logic or std_logic_vector if possible.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the signal 
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which the signal was defined  
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1   This example illustrate how to detect whether signal type in the design
+        are bit or bit_vector:
+        
+   
+          $InvSigType_msg = "Type of signal '%s' is bit or bit_vector. Use IEEE
+                             Standard Types";
+          spyRegisterRule(
+                  "vhdl", "InvSigType",  "(OpenMORE 5.3.1.4)",  "",
+                  "vhInvSigType",
+                  "Guideline", $InvSigType_msg, 2, "ignore_top", 1);
+
+
+    2.  Refer Atrenta Policy : openmore, rule InvSigType
+
+       
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

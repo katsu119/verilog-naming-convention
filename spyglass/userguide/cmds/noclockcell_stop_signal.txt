@@ -1,0 +1,63 @@
+noclockcell_stop_signal(sg_shell commands documentatnoclockcell_stop_signal(1)
+
+
+
+NAME
+       noclockcell_stop_signal
+           specifies noclockcell_stop_signal constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the design points (ports, pins, or nets) where the
+       NoClockCell rule should stop further traversal along the clock tree.
+
+Policy
+       Clock-Reset
+
+Syntax
+       The syntax for specifying the noclockcell_stop_signal constraint is as
+       follows:
+
+               current_design <du-name>
+               noclockcell_stop_signal -name <sig-name>
+
+Arguments
+       <du-name>
+           The module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs) under which you
+           are specifying the stop point.
+
+       <sig-name>
+           The hierarchical name of the end point port/pin/net.  You can
+           specify multiple stop points using multiple noclockcell_stop_signal
+           constraints.
+
+Example
+       The following example specifies pin d1 of instance I1 in design unit
+       top as the stop point:
+
+               current_design top
+               noclockcell_stop_signal -name top.I1.d1
+
+       Here, the NoClockCell rule stops further traversal along the clock tree
+       when the pin top.I1.d1 is hit.
+
+       The clock traversal automatically stops at the design points (ports,
+       pins, or nets) that belong to instances of a stopped design unit
+       (stopped using the set_option stop <du-name> command in the project
+       file or the equivalent option in Atrenta Console GUI). Therefore, you
+       need not specify such design points with the noclockcell_stop_signal
+       constraint.
+
+Rules
+       The noclockcell_stop_signal constraint is used by the NoClockCell rule
+       of the SpyGlass CDC product.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29        noclockcell_stop_signal(1)

@@ -1,0 +1,68 @@
+    
+C-PRIMITIVE NAME     :  veUndefModuleDefines
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General Purpose Function to check whether all the
+                        macros defined are undefined at the end of module   
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  macro definition 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive requires that all macros defined in a module be
+    undefined before the end of that module. If not then, it reports
+    a violation.
+
+C-PRIMITIVE ARGUMENTS : 
+    Argument Format:
+        None 
+      
+    Argument Description:
+        Not Applicable
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the macro
+    
+OUTPUT MESSAGE LOCATION :
+    At the line at which the macro is defined
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to ensure that all the macros
+        defined are undefined at the end of module   
+
+        $msg = "Macro '%s' defined but not undefined before the end of the module";
+        spyRegisterRule(
+                "Verilog", "UndefMacro", "",
+                "veUndefModuleDefinesInit","veUndefModuleDefines", 
+                "Guideline", $msg, 2, "", 1);
+        
+        The following Verilog code will give violation in this case:
+        
+        module mod2(i1,i2,o1);
+        input i1, i2;
+        output o1;
+        
+        `define TRUE 1
+        `define FALSE 0
+  
+        endmodule
+        
+REVISION HISTORY :
+    Jan-24-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

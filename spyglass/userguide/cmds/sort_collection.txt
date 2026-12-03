@@ -1,0 +1,73 @@
+sort_collection(1)      sg_shell commands documentation     sort_collection(1)
+
+
+
+NAME
+       sort_collection
+           Create a sorted copy of the collection
+
+SCOPE
+       PROJECT
+
+USAGE
+       sort_collection  [-descending] [-dictionary] <collection> <criteria>
+
+DESCRIPTION
+       You can use the "sort_collection" command to order the objects in a
+       collection based on one or more attributes. For example, to get a
+       collection of leaf cells increasing alphabetically, followed by
+       hierarchical cells increasing alphabetically, sort the collection of
+       cells using the is_hierarchical and full_name attributes as criteria.
+
+       The criteria can specify an attribute on another object. The other
+       object must be available as an attribute on this object. For example,
+       if you had a collection of net shapes, you can sort the objects by net
+       using owner_net.name for instance
+
+       In an ascending sort, Boolean attributes are sorted with those objects
+       first that have the attribute set to false, followed by the objects
+       that have the attribute set to true. In the case of a sparse attribute,
+       objects that have the attribute come first, followed by the objects
+       that do not have the attribute.
+
+       Sorts are ascending by default. The -descending option reverses the
+       order of the objects.
+
+OPTIONS
+       -descending Indicates that the collection is to be sorted in reverse
+                   order. By default, the sort proceeds in ascending order
+
+       -dictionary Sorts in dictionary order
+
+       collection  Specifies the collection to be sorted
+
+       criteria    Specifies a list of one or more application or user-defined
+                   attributes to use as sort keys
+
+EXAMPLES
+       The following example sorts a collection of cells based on hierarchy,
+       and adds a second key to list them alphabetically.  In this example,
+       cells i1, i2 and i10 are hierarchical, and o1 and o2 are leaf cells.
+       Because the is_hierarchical attribute is a Boolean attribute, those
+       objects with the attribute set to false are listed first in the sorted
+       collection.
+
+           sg_shell> set_pref dq_design_view_type du
+           du
+
+           sg_shell> set zc [get_cells {o2 i2 o1 i1 i10}]
+           {"o2", "i2", "o1", "i1", "i10"}
+
+           sg_shell> set zsort [sort_collection $zc {is_hierarchical full_name}]
+           {"o1", "o2", "i1", "i10", "i2"}
+
+           sg_shell> set zsort [sort_collection -dictionary $zc {is_hierarchical full_name}]
+           {"o1", "o2", "i1", "i2", "i10"}
+
+SEE ALSO
+       add_to_collection(1), append_to_collection(1), copy_collection(1),
+       compare_collection(1)
+
+
+
+sg_shell 5.6                      2025-05-29                sort_collection(1)

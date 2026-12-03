@@ -1,0 +1,38 @@
+disable_event_mgr(1)    sg_shell options documentation    disable_event_mgr(1)
+
+
+
+NAME
+       disable_event_mgr    -    disables event memory manager during flat
+       engine execution
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option disable_event_mgr yes
+
+DESCRIPTION
+       This option is not required now, as the behavior dictated by it has
+       been made default for now. The earlier intention of this option was as
+       follows:
+
+       This option disables use of memory manager to store events generated
+       during flat engines execution. There are huge number of events
+       generated during logic evaluation etc., and these are stored by default
+       on a memory manager for faster execution.
+
+       This option was provided for backward compatibility to
+       allocate/de-allocate events directly from system instead of the events
+       memory manager. However, since it is a default now, so we don't require
+       this backward compatibility switch.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29              disable_event_mgr(1)

@@ -1,0 +1,26 @@
+enable_hier_signals(1)  sg_shell options documentation  enable_hier_signals(1)
+
+
+
+NAME
+       enable_hier_signals    -    Enables hierarchical signals to be
+       connected to instances
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option enable_hier_signals yes
+
+DESCRIPTION
+       This option is used to enanble hierarchical net connections in design
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29            enable_hier_signals(1)

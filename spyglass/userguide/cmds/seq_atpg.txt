@@ -1,0 +1,35 @@
+seq_atpg(1)             sg_shell commands documentation            seq_atpg(1)
+
+
+
+NAME
+       seq_atpg
+           specifies seq_atpg constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The seq_atpg constraint is used when sequential ATPG tools are planned.
+         Sequential ATPG will not require all flip-flops to be scanned. Instead, the
+
+         state of non-scan flip-flops are controlled by properly controlling their
+         next state function as well as their clocks. Repeated actions of this type,
+
+         which will results in multi vector tests, allow various states to be loaded
+
+         into the non-scan flip-flops. The default condition for SpyGlass DFT is
+         combinational ATPG. When the seq_atpg constraint is set to sequential mode,
+
+         the state of non-scan flip-flops is controllable only if their data pins
+         are controllable.
+
+         Used by : All DFT Rules
+         Example : seq_atpg -value 1
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       seq_atpg(1)

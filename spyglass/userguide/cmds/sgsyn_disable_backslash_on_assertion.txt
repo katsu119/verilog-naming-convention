@@ -1,0 +1,23 @@
+sgsyn_disable_backslash_sg_shelltoptionsgsyn_disable_backslash_on_assertion(1)
+
+
+
+NAME
+       sgsyn_disable_backslash_on_assertion    -    for disable backslash on
+       assertion
+
+TYPE
+       BOOLEAN
+
+SCOPE
+SYNOPSIS
+DESCRIPTION
+       sgsyn_disable_backslash_on_assertion   -    for disable backslash on
+       assertion
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-sgsyn_disable_backslash_on_assertion(1)

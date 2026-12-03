@@ -1,0 +1,25 @@
+num_objects_sca_audit(1)sg_shell options documentationnum_objects_sca_audit(1)
+
+
+
+NAME
+       num_objects_sca_audit    -    Specifies the number of unique objects
+       allowed in SCA audit check.
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+       This option specifies the count of allowed number of unique objects in
+       SCA audit check. Maximum number of objects can be 64.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29          num_objects_sca_audit(1)

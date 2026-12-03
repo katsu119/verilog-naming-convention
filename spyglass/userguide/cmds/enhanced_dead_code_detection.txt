@@ -1,0 +1,25 @@
+enhanced_dead_code_detecsg_shell options documeenhanced_dead_code_detection(1)
+
+
+
+NAME
+       enhanced_dead_code_detection    -    enhanced_dead_code_detection
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option enhanced_dead_code_detection 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29   enhanced_dead_code_detection(1)

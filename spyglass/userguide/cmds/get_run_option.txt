@@ -1,0 +1,82 @@
+get_run_option(1)       sg_shell commands documentation      get_run_option(1)
+
+
+
+NAME
+       get_run_option
+           Used to get value(s) for the current run
+
+SCOPE
+       PROJECT GOAL
+
+USAGE
+       get_run_option  <option_name>
+
+SYNOPSIS
+   Mutually Exclusive Invocations
+           get_run_option command can be used in the following two ways:
+           1. get_run_option
+
+              o Returns parameter in tabular format
+              o Returns list of option/value pairs
+
+           2. get_run_option  <option_name>
+
+              o Returns value set for the <option_name> specified.
+
+
+           <option_name>                         string
+
+   Return Values
+           Invocation #1                        returns list of option/value pairs and parameter table
+           Invocation #2                        returns value picked for the option_name specified
+
+DESCRIPTION
+       The "get_run_option" command is used to get the option value(s) that
+       would be used in the current run for the specified <option_name>. When
+       the <option_name> is not specified, it returns all the options in
+       option/value pair format and parameters in tabular format that sg_shell
+       would use for the current run, otherwise it returns the value(s) for
+       the specified option only.
+
+       In case you need to get the  the value of a particular parameter, then
+       use "get_parameter" command.
+
+       In case the option value is not set by either "set_option" or
+       "set_goal_option" command, it would return the default value, if
+       present, for the option specified. If there is no default, then nothing
+       is printed on the screen, and control comes back to sg_shell prompt.
+       The same happens if wrong <option_name> is specified, as there is no
+       sanity check done on <option_name>.
+
+       The "get_run_option" command combines the results of "get_option" ,
+       "get_goal_option" and "report_parameter" commands . If an option can be
+       set with "set_option/set_goal_option" only, then the result of this
+       command is identical to that of "get_option/get_goal_option"
+       respectively.
+
+EXAMPLES
+           sg_shell> get_option mthresh           # returns value set by "set_option" command, since
+           {}                                     # nothing is set so far, so empty string is returned
+
+           sg_shell> get_run_option mthresh       # returns value as going to be used during run, since
+           4096                                   # default for 'mthresh' is 4096, so it is printed
+
+           sg_shell> set_option report { inline }
+           sg_shell> set_goal_option report { drag }
+           sg_shell> puts [get_option report]
+           inline
+           sg_shell> puts [get_goal_option report]
+           drag
+           sg_shell> set x [get_run_option report]
+           inline drag
+           sg_shell> puts $x
+           inline drag
+
+SEE ALSO
+       set_option(1), set_goal_option(1), get_option(1), get_goal_option(1),
+       remove_option(1), remove_goal_option(1),set_run_option(1)
+
+
+
+sg_shell 5.6                      2025-05-29                 get_run_option(1)

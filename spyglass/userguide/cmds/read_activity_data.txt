@@ -1,0 +1,70 @@
+read_activity_data(1)   sg_shell commands documentation  read_activity_data(1)
+
+
+
+NAME
+       read_activity_data
+           Used for providing activity data files i.e fsdb, vcd or saif files
+
+SCOPE
+       PROJECT
+
+USAGE
+       read_activity_data <-type <fsdb | saif | vcd >> <-top <top_name> >
+       [-starttime <starttime_value>] [-endtime <endtime_value>] [-instname
+       <instance_name>] <file_list>
+
+SYNOPSIS
+   Invocations
+           read_activity_data -type <type> <-top <top_name> > -starttime <starttime_value> -endtime <endtime_value> -instname <instance_name> <file_list>
+
+           <type>                               Add type of activity file to be read
+           <top>                                Specify name of the top module in the simulation file
+           <starttime>                          Specify start time for simulation file with a time unit
+           <endtime>                            Specify end time for simulation file with a time unit
+           <instname>                           Specify name of the hierarchical instance for which the simulation file is applicable
+           <file_list>                          files to be read
+
+   Return Values
+           Boolean
+
+DESCRIPTION
+       The "read_activity_data" command is used to provide activity data files
+       to be read by sg_shell. These files are read when user runs some goal.
+       The command supports three types of formats : fsdb, saif and vcd
+
+       If "read_activity_data" is specified after "current_goal" command, then
+       the given activity file is added to the currently selected goal only,
+       and not to other goals. On the other hand, "read_activity_data" command
+       specified outside "current_goal" command adds sdc files to the complete
+       project, and these sdc files would be applicable to any goal in the
+       current project.
+
+       The file path in <file> can be relative or absolute. In case these are
+       relative, then the current sg_shell working directory should match with
+       the project current working directory at the time of opening the
+       project. The idea is - all relative paths should be relative to a
+       single base working directory which is the project current working
+       directory.
+
+       Following sanity checks are performed on files specified in
+       "read_activity_data" command:
+           1. File should exist
+           2. -top is a mandatory field, it associates
+           3. Validation of top specified in the command
+
+       In case any of the above checks fails, an error would be flagged.
+
+       Spyglass internally generates SGDC commands for these TCL commands.
+
+EXAMPLES
+          sg_shell> read_activity_data -type fsd example.fsdb -starttime 1s -endtime 2s -sim_topname TOP -instname TOP.MID.I
+          sg_shell> read_activity_data -type vcd example.vcd -starttime 1s -endtime 2s -sim_topname TOP -instname TOP.MID.I
+          sg_shell> read_activity_data -type saif example.saif -sim_topname TOP -instname TOP.MID.I
+
+SEE ALSO
+       read_sdc_data(1), read_power_data(1)
+
+
+
+sg_shell 5.6                      2025-05-29             read_activity_data(1)

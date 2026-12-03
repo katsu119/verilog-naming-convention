@@ -1,0 +1,126 @@
+param(1)                sg_shell options documentation                param(1)
+
+
+
+NAME
+       param    -    Sets the new user-specified values of the VHDL generics
+       and Verilog parameters.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option param <val_list>
+
+DESCRIPTION
+       Sets the new user-specified values of the VHDL generics and Verilog
+       parameters.
+
+       If there are more than one generic or parameter with the specified
+       name, the values of all such generics or parameters are set to the
+       specified value.
+
+       You can specify the key name in entity-name.generic-name format for
+       VHDL or in module-name.parameter-name format for Verilog. The names are
+       case-insensitive for VHDL generics and case-sensitive for Verilog
+       parameters.
+
+       In a normal design hierarchy, it is possible to define parameterizable
+       design units, where the value of the parameter (in Verilog) or generic
+       (in VHDL) is defined when the design unit is instantiated in the
+       hierarchy. If you then choose to run SpyGlass from the top of the
+       parameterizable design unit, this value is obviously not visible to
+       SpyGlass. In order to be able to define a value for each parameter or
+       generic, you can use the param option. This option can also be used to
+       override a value defined at the point of instantiation in order to try
+       what-if analysis.
+
+   To define a value for a generic/parameter
+       To set a value for a parameter, you must specify the instance of the
+       parameter you wish to define together with the value you wish to set.
+       In VHDL, this means the entity_name.generic_name, while in Verilog it
+       means the module_name.parameter_name.
+
+       For example, to set the VHDL generic width in entity control to 8,
+       enter the following as part of the SpyGlass invocation:
+
+       sg_shell> set_option param "control.width=8"
+
+       To set the Verilog parameter limit in module block1 to 4, enter the
+       following as part of the SpyGlass invocation:
+
+       sg_shell> set_option param "block1.limit=4"
+
+       Overriding Generics in VHDL
+
+       In VHDL, you can override the following type of values:
+
+       •   Integer, positive, or a natural value, as shown in the following
+           examples:
+
+               Integer value       set_option param { entity_name.generic_name=20 }
+               Binary value        set_option param { entity_name.generic_name=2#10# }
+               Octal value         set_option param { param entity_name.generic_name=8#76# }
+               Decimal value       set_option param { entity_name.generic_name=10#93# }
+               Hexadecimal value   set_option param { entity_name.generic_name=16#AF# }
+
+       •   Boolean/enum value, as shown in the following examples:
+
+               Boolean value       set_option param { entity_name.generic_name true }
+               Enum value          set_option param { entity_name.generic_name red }
+
+       •   Bits, as shown in the following examples:
+
+               Bit value           set_option param { entity_name.generic_name="0" }
+                Note that if single quotes around "0" are not present, the value is considered as the decimal value 0.
+               bit_vector value    set_option param { entity_name.generic_name="0000" }
+
+       •   std_logic, as shown in the following examples:
+
+               std_logic           set_option param { entity_name.generic_name="1" }
+                Note that if single quotes around "1" are not present, the value is considered as the decimal value 1.
+               std_logic_vector    set_option param { entity_name.generic_name="0000" }
+
+       •   String value, as shown in the following example:
+
+                                   set_option param { entity_name.generic_name=ABC }
+
+       Overriding Parameters in Verilog
+
+       In Verilog, you can override parameter values with the following type
+       of values:
+
+       •   Integer
+
+           When you override a parameter value with an integer value or a
+           value in a valid based number format, it is considered as
+           overriding the parameter value with an integer value.  Following
+           are some examples:
+
+               Integer         set_option param { module_name.parameter_name=123 }
+               Binary          set_option param { module_name.parameter_name=16'b10101010 }
+               Octal           set_option param { module_name.parameter_name=32'o657 }
+               Decimal         set_option param { module_name.parameter_name=16'd94 }
+               Hexadecimal     set_option param { module_name.parameter_name=32'hAB4 }
+
+               NOTE: If you pass a value in an invalid based number format, SpyGlass reports a violation.
+
+       •   String
+
+           When you override a parameter with a value containing alphabets
+           and/or special characters (with or without numerical values), it is
+           considered as overriding with a string value.  Following are some
+           examples:
+
+                               set_option param { module_name.parameter_name=12ab3 }
+                               set_option param { module_name.parameter_name=abc }
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                          param(1)

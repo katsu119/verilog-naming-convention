@@ -1,0 +1,28 @@
+top(1)                  sg_shell options documentation                  top(1)
+
+
+
+NAME
+       top -   Specifies top of the design for sg_shell
+
+TYPE
+       STRING
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option top A
+
+DESCRIPTION
+       Provides top of the design to be associated with commands
+       "current_goal" and "link_design" in case no top is specified with these
+       commands. Please see only one top can be specified by "set_option top"
+       command
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                            top(1)

@@ -1,0 +1,124 @@
+
+C-PRIMITIVE NAME     :  veDisallowStatements
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  General purpose function for disallowing the use of the 
+                        specified construct
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  disallow verilog construct 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive flags violation on disallowed statements. Type of statement
+    or construct disallowed is specified as an argument to the C-Primitive.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+           <disallowed-type-list> [-limitvioldesign (all/<num>)] [-limitviolmod (all/<num>)]
+ 
+   Argument Description:
+        <disallowed-type-list> : A list of one or more of the following names:
+            wait 
+                disallow wait statements
+            delay 
+                disallow use of delays
+            casex 
+                disallow casex statements
+            casez 
+                disallow casez statements
+            initial 
+                disallow initial statements
+            force 
+                disallow force statements
+            release 
+                disallow release statements
+            qassign 
+                disallow quasi-continuous statements
+            deassign 
+                disallow deassign statements
+            repeat 
+                disallow repeat statements
+            systask 
+                disallow system tasks
+            sysfunc 
+                disallow system functions
+            fork 
+                disallow fork/join
+            disable 
+                disallow disable statements
+            timingcheck
+                used in stdc:
+                - disallow timing check functions     
+                - handle assignment statements
+            report_for_listed_systask
+                can be used only in assocition with stdc::task_and_function(perl call back function)
+                can not be used alone
+                -give violations for only those system task/functions/timingchecks which are listed
+                in task_and_function_list parameter in the rule.
+                
+
+            -limitvioldesign 
+             Limits the number of violations for a rule flagged
+             in the whole design.
+                 -limitvioldesign all
+                     - No limit on violations flagged for the whole design.
+                 -limitvioldesign <num>
+                     - Limits total number of violations in the design to <num>
+            -limitviolmod 
+             Limits the number of violations flagged per module.
+                 -limitviolmod all
+                     - No limit on violations flagged per module.
+                 -limitviolmod <num>
+                     - Limits the total number of violations per module for a 
+                       rule to <num>.
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+   Arguments passed to perl callback:
+     - Name of the object
+
+    The Perl function should return 1 if name is present in task_and_function_list
+    else 0
+    
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) The disallowed construct type
+ 
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the statement in which the construct occurred.
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to disallow deassign statements
+        if ($setAllViolFlag) {
+         $violdesign_args = "all";
+         $violmod_args = "all";
+        }
+        else {
+         $violdesign_args = 500;
+         $violmod_args = 20;
+        }
+
+       $msg = "Delays will be ignored in synthesis";
+       spyRegisterRule("Verilog", "W257", "",  "", "veDisallowStatements",
+                       "Warning",$msg, 5, "delay -limitvioldesign  $violdesign_args
+                       -limitviolmod $violmod_args", 1);
+
+
+      
+    2.  Refer Atrenta Policy : lint, rule W20
+
+REVISION HISTORY :
+    Jan-13-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft
+        

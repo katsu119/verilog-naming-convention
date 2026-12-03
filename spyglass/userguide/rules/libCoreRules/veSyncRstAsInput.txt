@@ -1,0 +1,65 @@
+
+C-PRIMITIVE NAME     :  veSyncRstAsInput
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Function to check if a synchronous reset signal is
+                        not an input to a module.
+
+DESIGN VIEW          :  RTLDU (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  internal synchronous reset
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This primitive reports a violation if a synchronous reset signal is
+    not an input to a module. A signal that appears to be used as a 
+    synchronous reset, and is generated inside the same module can cause 
+    difficulties in verification where it may be desirable to start all
+    logic in a reset state.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        None 
+      
+    Argument Description:
+        Not Applicable
+      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    None
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Name of the offending module
+    (%s) Full path name of the reset source
+
+OUTPUT MESSAGE LOCATION :
+    At the first place the output net of the flipflop is set.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check if a synchronous reset 
+        signal is not an input to a module.
+        $msg = "Reset '%s' is gated or internally generated (in module %s)";
+        spyRegisterRule(
+              "Verilog", "syncrstasinp", "",
+              "veSyncRstAsInputInit", "veSyncRstAsInput", 
+              "Warning",$msg, 5, "", 1);
+
+    2.  Refer Atrenta Policy : lint, rule W402a
+
+
+REVISION HISTORY :
+    May-12-2003/SPYSO 3.3.2/Spyglass 3.3.2 :
+                No violation is flagged for sync reset nets which are connected to
+                input port through any number of buffers or inverters.
+    Jan-23-2003/SPYSO 3.3/Spyglass 3.3 : 
+                Initial Draft        
+                

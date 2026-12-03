@@ -1,0 +1,121 @@
+save_project(1)         sg_shell commands documentation        save_project(1)
+
+
+
+NAME
+       save_project
+           Saves the active project
+
+SCOPE
+       PROJECT
+
+USAGE
+       save_project [<destination_project_file_name>] [-force]
+
+SYNOPSIS
+   Invocations
+           1. save_project
+
+           2. save_project <destination_project_file_name>
+
+           3. save_project -force
+
+           4. save_project -force <destination_project_file_name>
+
+   Return Values
+           None
+
+DESCRIPTION
+       The "save_project" command is used to save an active project.
+       "save_project" fails in case project file does not have write
+       permission. Optionally, user can specify a destination project file
+       name by which current project will be saved else it would be saved with
+       same name as current project name. "save_project
+       <destination_project_file_name>" would fail in case the leaf level
+       directory of the destination project file provided does not exist or
+       does not have write permission.
+
+       In case the project is a default project , "save_project" does not save
+       the project and informs user that there is no project to save. In case
+       user wants to save the default project , he can specify "save_project
+       -force <project_name.prj>" to save the project as  <project_name>.prj.
+       Here the <prjoect_name> is an optional argument.
+
+       In case the project is a read_only project ,  "save_project" does not
+       save the project and informs user that there is no project to save. In
+       case user wants to save the read_only, save_project -force
+       <project_name.prj> should save the  project as <project_name>.prj
+       (irrespective of whether <project_name>.prj is same as the original
+       project. There is no backup of the original project.
+
+       In case the project is not a read_only project, "save_project" saves
+       the project and backup of the original project is created. In case user
+       wants to save the project with different file name , he can use the
+       option "save_project -force <project_name.prj>". In this case backup of
+       the original project would not be created. If user does not specify
+       <project_name.prj> and uses option "save_project -force", original
+       project is saved without any backup.
+
+       In case project is saved to a different project file, current project
+       is considered as saved only when project file with which project was
+       opened does not have write permissions, else project is considered as
+       unsaved. User is prompted to save the project when he attempts to close
+       the project or exit the shell without saving the project.
+
+OPTIONS
+       -force      saves current_project
+
+       prjname     saves current_project as prjname.prj
+
+EXAMPLES
+           sg_shell> read_file -type hdl test.v
+           sg_shell> save_project
+           save_project: error: no project to save
+           sg_shell> save_project -force abc.prj
+
+           sg_shell> new_project new
+           sg_shell> current_methodology $::env(SPYGLASS_HOME)/GuideWare/New_RTL
+           sg_shell> read_file test.v
+           sg_shell> current_goal initial_rtl/lint/structure -top test
+           sg_shell> run_goal
+           sg_shell> close_project
+           close_project: warning: project still unsaved
+                          Following goals were run but have not been saved
+                           - initial_rtl/lint/structure (Top: test, Methodology: .)
+                          Run results and settings for these goals might not match on opening the project next time
+                          if you still want to close project,
+                          specify close_project -force, or save the project first
+
+           sg_shell> save_project project_copy          # save this project with name as project_copy.prj
+           sg_shell> close_project
+           close_project: warning: project still unsaved
+                          Following goals were run but have not been saved
+                           - initial_rtl/lint/structure (Top: test, Methodology: .)
+                          Run results and settings for these goals might not match on opening the project next time
+                          if you still want to close project,
+                          specify close_project -force, or save the project first
+
+           sg_shell> save_project
+           sg_shell> close_project
+
+           sg_shell> open_project new.prj
+           sg_shell> set_option abc 1
+           sg_shell> save_project
+           save_project: info: sg_shell is going to save current project `abc.prj'. Some of the original content
+                               might be lost or reformatted. The original project file is saved as -
+                                                       abc_27Nov13_12.05.prj
+
+           sg_shell> open_project new.prj
+           sg_shell> set_option abc 1
+           sg_shell> save_project -force
+
+           sg_shell> open_project new.prj
+           sg_shell> set_option abc 1
+           sg_shell> save_project -force b1.prj
+
+SEE ALSO
+       new_project(1), open_project(1), close_project(1), current_project(1)
+
+
+
+sg_shell 5.6                      2025-05-29                   save_project(1)

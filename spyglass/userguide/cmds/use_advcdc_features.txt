@@ -1,0 +1,22 @@
+use_advcdc_features(1)  sg_shell options documentation  use_advcdc_features(1)
+
+
+
+NAME
+       use_advcdc_features     -    Use to run advanced cdc rules in restore
+       mode.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       GOAL
+
+SYNOPSIS
+       sg_shell> set_goal_option use_advcdc_features 1
+
+DESCRIPTION
+       This option is used to run Advanced CDC Rules in restore mode.
+
+SEE ALSO
+sg_shell 5.6                      2025-05-29            use_advcdc_features(1)

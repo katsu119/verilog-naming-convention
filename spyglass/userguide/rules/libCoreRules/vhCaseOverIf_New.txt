@@ -1,0 +1,66 @@
+
+C-PRIMITIVE NAME     :  vhCaseOverIf_New
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive flags the nested if-elsif if level of
+                        if-nesting exceeds the allowed limit and recommend
+                        use of case statement
+
+DESIGN VIEW          :  RTLDULIST
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  nested if-elsif, case over if
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks the level of if-nesting of the
+    if-statement. User can change the default limit of if-nesting by
+    passing integer argument. Otherwise default limit of if-nesting
+    is 4.
+
+ 
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        <N (integer)>
+
+    Argument Description:
+        <N>         : Level of if nesting level(default value=4)
+
+                      
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Control expression that is being used more than nesting level times
+    (%d) Nesting level specified by the user.
+    
+OUTPUT MESSAGE LOCATION:
+    Location where the control expression is used in if-elsif command for the 
+    first time. 
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1. This example illustrates how to check level of if-nesting of the
+        design.
+
+        $CaseOverIf_msg = "Case Statement preferred instead of if-then-else.
+                           Condition Clause Variable '%s' is being used %d
+                           times";
+
+        spyRegisterRule(
+                "vhdl", "CaseOverIf",  "(OpenMORE 5.5.7.1)",  "",
+                "vhCaseOverIf_New", "Guideline", $CaseOverIf_msg, 5, "4",
+                1);
+
+    2. Refer Atrenta Policy : openmore, rule CaseOverIf
+
+REVISION HISTORY :
+    May-12-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

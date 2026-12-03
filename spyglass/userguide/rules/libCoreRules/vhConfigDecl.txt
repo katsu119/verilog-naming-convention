@@ -1,0 +1,69 @@
+C-PRIMITIVE NAME     :  vhConfigDecl
+
+SUPPORT              :  Obsolete 
+                        New alternative Primitive is vhNames
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive reports violation if configuration 
+                        declaration doesn't appear in a separate file.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  configuration declaration
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive performs checks if configuration declaration doesn't appear
+    in a separate file.If configuration declaration are in the same file with
+    corresponding entity declaration, then it flags violation.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        None
+      
+    Argument Description:
+        Not applicable
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    None
+ 
+OUTPUT MESSAGE LOCATION:
+    Line on which configuration declaration is used
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.This example illustrates how to check whether configuration declaration 
+      are in the separate file .
+      $msg = "configuration declaration should be in different file ";
+      spyRegisterRule(
+              "vhdl", "ConfigSepFile", "",
+              "", "vhConfigDecl",  "Rule",
+              $msg, 10, "", 1);
+
+      The following vhdl code will give violation in this case:
+              
+               entity A is
+               end entity;
+ 
+               architecture str_A of A is
+               begin
+               end str_A;
+ 
+               configuration con_A of A is
+               for str_A
+               end for;
+               end con_A;
+              
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

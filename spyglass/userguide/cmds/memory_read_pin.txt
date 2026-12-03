@@ -1,0 +1,26 @@
+memory_read_pin(1)      sg_shell commands documentation     memory_read_pin(1)
+
+
+
+NAME
+       memory_read_pin
+           specifies memory_read_pin constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         The memory_read_pin constraint is used to specify the read pin port name on
+
+         a memory and the inactive value on that port.
+
+         Used by : RAM_06
+         Example : memory_read_pin -memname <mem-name> -readport <read-pinlist>
+         -value <value>
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29                memory_read_pin(1)

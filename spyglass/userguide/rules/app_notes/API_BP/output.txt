@@ -1,0 +1,51 @@
+SpyGlass(R) Predictive Analyzer - Version 4.x.y
+Last compiled on Jan 28 2008
+
+All Rights Reserved. Use, disclosure or duplication
+without prior written permission of Atrenta Inc. is prohibited.
+Technical support: email support@atrenta.com.
+ Flattening mytop ....
+ Flattening completed
+
+
+-- Printing the test_mode values --
+         NETNAME                        VALUE
+        mytop.sel                      1
+        mytop.b                        0
+
+.... Processing port 'clk'
+Terminal - mytop.q_reg.CP is not blocked
+
+.... Processing port 'sel'
+Terminal - mytop.rtlc_I10.sel_0 is not blocked
+Terminal - mytop.q_reg.D is not blocked
+
+.... Processing port 'c'
+Terminal - mytop.rtlc_I10.in_1 is not blocked
+
+.... Processing port 'b'
+Terminal - mytop.rtlc_I5.in2 is not blocked
+Terminal - mytop.rtlc_I10.in_0 is blocked
+
+.... Processing port 'a'
+Terminal - mytop.rtlc_I5.in1 is blocked
+
+
+SpyGlass Rule Checking Complete.
+
+---------------------------------------------------------------------------------------------
+Results Summary:
+---------------------------------------------------------------------------------------------
+   Command-line read  :      0 error,      0 warning,      0 information message 
+   Design Read        :      0 error,      0 warning,      1 information message 
+      Found 1 top module:
+         mytop   (file: bp_example.v)
+
+   Blackbox Resolution:      0 error,      0 warning,      0 information message 
+   SGDC Checks        :      0 error,      0 warning,      0 information message 
+   -------------------------------------------------------------------------------------
+   Total              :      0 error,      0 warning,      1 information message 
+
+---------------------------------------------------------------------------------------------
+
+

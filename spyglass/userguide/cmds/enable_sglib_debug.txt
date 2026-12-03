@@ -1,0 +1,49 @@
+enable_sglib_debug(1)   sg_shell options documentation   enable_sglib_debug(1)
+
+
+
+NAME
+       enable_sglib_debug    -    Provides SpyGlass Library Compiler debug
+       Information.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option enable_sglib_debug yes
+
+       sg_shell> set_goal_option enable_sglib_debug yes
+
+DESCRIPTION
+       Causes the SpyGlass Library Compiler to generate reports named
+       debug_sglib and sglib_version_summary. The debug_sglib report contains
+       the inferred functionality for each gate that was successfully
+       synthesized by the SpyGlass Library Compiler.
+
+       The sglib_version_summary report lists the enhancements made in the
+       subsequent SpyGlass library compiler releases starting from the oldest
+       version of the library files used in the current SpyGlass run. If all
+       the used library files were compiled using the current version, then
+       this report will not be generated.
+
+       To generate the report, specify the enable_sglib_debug option.
+
+       NOTE: The debug_sglib report is only available in the batch mode; it
+       cannot be generated from the SpyGlass Design Environment. However, in
+       SDE you can add this option in the Other Tab of the Options window and
+       invoke the SpyGlass run. On completion of the run, you can view the
+       generated report by double-clicking the message of the rule
+       ReportSglibSummary.
+
+       NOTE: You must recompile your gates library files with SpyGlass 3.8.2
+       or higher to generate the debug_sglib report.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29             enable_sglib_debug(1)

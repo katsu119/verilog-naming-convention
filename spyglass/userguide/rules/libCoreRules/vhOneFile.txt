@@ -1,0 +1,76 @@
+
+C-PRIMITIVE NAME     :  vhOneFile
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  Function reports violation if the design units
+                        specified by the arguments are not in the same file. 
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  design units in a file  
+
+SPYGLASS CONSTRAINT INFORMATION :
+    None
+
+DETAILED DESCRIPTION : 
+    According to the valid arguments, design units should be in the same file.
+    The order of the design units in the combinations should not be altered.                                    
+C-PRIMITIVE ARGUMENTS :
+
+    Argument Format:
+        <constant><constant>
+
+    Argument Description:
+        entity arch : Report violation if entity and its architectures are not
+                      in the same file.
+               
+        entity arch config : Entity, its architectures and all its 
+                             configurations should be in the same file.
+
+        entity config : Checks for entity and its configurations to be are in
+                        the same file.
+
+        arch config : Checks if the configuration and its corresponding
+                      architecture are in the same file.
+
+        package packagebody : Checks if package body and the package to which
+                              it belongs to are not in the same file.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    (%s) Entity Name
+    (%s) Architecture Name
+    (%s) Configuration Name
+    (%s) Package Name
+    (%s) Package Body Name
+    
+OUTPUT MESSAGE LOCATION :
+    Line on which design unit was defined.
+   
+OUTPUT SCHEMATIC :
+    Not Applicable
+   
+EXAMPLES :
+    (1) This example illustrates that design units specified by the arguments
+        are in the same file.
+
+        OneFile_msg = "Entity('%s'), Architecture('%s'), Configuration('%s'), Package('%s') and Package Body('%s') should be in the same source file";
+        spyRegisterRule(
+              "vhdl", "OneFile", "(OpenMORE 5.2.12.1)", "",
+              "vhOneFile", "Guideline", $OneFile_msg, 2,
+              "entity arch config", 1);
+                         
+                                           
+REVISION HISTORY :
+   Jan-20-2003/SPYSO 3.3/Spyglass 3.3 :
+               Initial Draft
+
+
+ 

@@ -1,0 +1,57 @@
+ignorefile(1)           sg_shell options documentation           ignorefile(1)
+
+
+
+NAME
+       ignorefile    -    Ignores specified design file at design read stage.
+
+TYPE
+       LIST
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option ignorefile <file_name>
+
+DESCRIPTION
+       Ignores specified design file at design read (parsing) stage.
+
+       The design units described in the source files specified with the
+       ignorefile option are assumed to be blackboxes for the purpose of
+       SpyGlass analysis.
+
+       For example, to ignore design file myaddlfile.v, enter:
+
+       sg_shell> set_option ignorefile {myaddlfile.v}
+
+       NOTE: If your filename includes wildcard characters (*, or ?), the name
+       should be enclosed in curly braces, and the wildcard characters should
+       be preceded by a backslash (\) to treate them as literal. For example,
+       if your filename is "abc*d", you need to refer to it as {{abc\*d}}.
+       However, if you want to refer to two files, for example "abc1d" and
+       "abc2d", you can specify them using SpyGlass pattern matching support,
+       that is, you can specify {{abc*d}} in this case.
+
+       NOTE: You can specify the ignorefile option with the ignoredu options.
+
+   Wildcard Support
+       You can specify the filenames with the ignorefile option using SpyGlass
+       Pattern Matching Support. For example:
+
+       ignorefile        "a*"       ignore all files in the current directory
+       whose names match the wildcard expression
+                                    a* (for example, a1, aa1, abc, etc.)
+
+       ignorefile        "dir1/*"   ignore all files in directory dir1
+
+       ignorefile        "dir?/*"   ignore all files in directories which
+       match the wildcard expression dir?
+                                    (for example, dir1, dir2 etc.)
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29                     ignorefile(1)

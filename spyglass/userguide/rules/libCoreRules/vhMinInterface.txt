@@ -1,0 +1,78 @@
+C-PRIMITIVE NAME     :  vhMinInterface
+
+SUPPORT              :  Production
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This function reports violation , if number of ports of 
+                        the design exceed the maximum number of interface 
+                        signals
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  number of interface signals
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive checks number of ports of each design entity in the design.
+    User can specify maximum number of interface signals by argument. If number 
+    of ports of any entity exceed the maximum number of interface signals, this
+    rule flags
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format:
+        (N) 
+      
+    Argument Description:
+        (N) :  maximum number of interface signal
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Name of the design unit
+    (%d) Number of ports
+    (%d) Maximum number of interface signal allowed 
+
+OUTPUT MESSAGE LOCATION:
+    At the place where the design unit is defined  
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1   This example illustrates how to detect if number of ports of the design,
+        exceed the maximum number of interface signals.
+        
+   
+          $msg = "Entity %s has number of ports %d which exceed the maximum number (%d) of interface signals";
+
+          spyRegisterRule(
+                    "vhdl", "MinInterface", "",
+                    "", "vhMinInterface", "Rule",
+                    $msg, 5, "7", 1);
+        
+        The following VHDL code will violate for the above rule.
+
+           entity ent is
+           port (
+                a: bit;
+                b: bit;
+                c: bit;
+                d: bit;
+                e: bit;
+                f: bit;
+                g: bit;
+                h: bit
+               );
+           end ent;
+
+       
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

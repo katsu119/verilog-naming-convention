@@ -1,0 +1,25 @@
+ignore_line_waiver_pragmsg_shell options documentaignore_line_waiver_pragma(1)
+
+
+
+NAME
+       ignore_line_waiver_pragma    -    ignore_line_waiver_pragma option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option ignore_line_waiver_pragma 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29      ignore_line_waiver_pragma(1)

@@ -1,0 +1,63 @@
+
+C-PRIMITIVE NAME     :  veLineLength_Init
+
+SUPPORT              :  Obsolete
+                        New alternative Primitive is velexCheckLine
+
+LANGUAGE             :  verilog
+
+PURPOSE              :  Checks that length of each line in the RTL should not
+                        exceed allowed limits
+
+DESIGN VIEW          :  SETUP (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  : 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-primitive reports lines in RTL, which are of length larger than the
+    specified limits. The number of violations can be limited to each file in 
+    the design, or all violations can be reported, depending on the user-
+    defined arguments.
+
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <n> <type>
+    
+    Argument Description:
+        n     :
+            <n> is an integer, specifying the maximum allowed line-length
+        type  :
+            <type> specifies the number of violations to be reported. If type 
+            is "all", all violations in each file are reported. if type is 
+            "once", only one violation is reported for each file in the design.
+
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+
+OUTPUT MESSAGE ARGUMENTS :
+    None
+
+OUTPUT MESSAGE LOCATION :
+    At the line, which exceeds allowed length limits
+
+OUTPUT SCHEMATIC :
+    Not Applicable
+
+EXAMPLES :
+    1.  This example illustrates how to check for the lines whose length 
+        exceeds allowed limits.
+        $msg = "Line length exceeds allowed limits";
+        spyRegisterRule(
+            "Verilog", "linelen", "",
+            "veLineLength_Init", "",
+            "Guideline",$msg, 2, "", 1);
+
+REVISION HISTORY :
+    Jan-21-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft
+

@@ -1,0 +1,88 @@
+get_file(1)             sg_shell commands documentation            get_file(1)
+
+
+
+NAME
+       get_file
+           Used for showing various types of files added
+
+SCOPE
+       PROJECT, GOAL
+
+USAGE
+       get_file -type <type>
+
+SYNOPSIS
+   Invocations
+           1. get_file -type <file_type>
+
+           <file_type>                          string specifying file type to be shown
+
+   Return Values
+           An array of strings specifying list of files of given type
+
+DESCRIPTION
+       The "get_file" command is used to show various type of files that have
+       been added by "read_file" command. "get_file" for any file type other
+       than type 'sgdc' and 'adc' shows all the files of given type as present
+       in the project, and is not context sensitive. "get_file -type sgdc/adc"
+       when specified after selecting a goal, shows sgdc/adc files that are
+       valid for selected goal only, and when specified outside a goal, it
+       shows all global sgdc/adc files present in the project. Following is
+       the complete list of file types that can be specified in "get_file"
+       command :
+
+       o hdl           shows all hdl files (verilog/vhdl/def)
+
+       o gateslib      shows gateslib files
+
+       o sglib         shows sglib files
+
+       o lef           shows lef files
+
+       o plib          shows plib files
+
+       o sgdc          shows sgdc files in given scope (project or goal)
+
+       o adc           shows adc files in given scope (project or goal)
+
+       o waiver        shows waiver files
+
+       o awl           shows awl files
+
+OPTIONS
+       -type <file_type>
+                   specifies type of file to be shown. This option is
+                   mandatory.
+
+EXAMPLE
+           sg_shell> read_file test.v
+           sg_shell> read_file test1.v
+           sg_shell> set x [get_file -type hdl]
+           test.v test1.v
+           sg_shell> puts $x
+           test.v test1.v
+           sg_shell> set y [lindex $x 0]
+           test.v
+           sg_shell> puts $y
+           test.v
+
+           sg_shell> read_file -type sgdc g1.sgdc   # global sgdc file
+           sg_shell> read_file -type sgdc g2.sgdc   # global sgdc file
+
+           sg_shell> current_goal initial_rtl/lint/simulation
+           sg_shell> read_file -type sgdc a.sgdc    # local sgdc file
+           sg_shell> read_file -type sgdc b.sgdc    # local sgdc file
+           sg_shell> get_file -type sgdc
+           g1.sgdc g2.sgdc a.sgdc b.sgdc
+
+           sg_shell> remove_file -type sgdc g1.sgdc b.sgdc   # remove global and local sgdc files
+           sg_shell> get_file -type sgdc
+           g2.sgdc a.sgdc
+
+SEE ALSO
+       read_file(1), remove_file(1)
+
+
+
+sg_shell 5.6                      2025-05-29                       get_file(1)

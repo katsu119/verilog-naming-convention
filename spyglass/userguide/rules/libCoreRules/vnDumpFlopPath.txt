@@ -1,0 +1,56 @@
+   
+C-PRIMITIVE NAME     :  vnDumpFlopPath
+
+SUPPORT              :  Production
+
+LANGUAGE             :  verilog+vhdl
+
+PURPOSE              :  Dump all flops inferred in  the design. 
+
+DESIGN VIEW          :  FLATDU (flattened netlist)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  flip-flop 
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION   :
+    This C-Primitive dump all flops inferred in  the design. C-Primitive will dump 
+    hierarchical instqance name of each flop.
+    This Primitive was develop for a customer so that they can get list of all
+    flops and create their side files like sgdc etc.
+
+C-PRIMITIVE ARGUMENTS  :
+    Argument Format: 
+        [none]
+    
+    Argument Description:
+        [N.A.]
+     
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    None
+    
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) Hierarchical Instance Name of Flop
+      
+OUTPUT MESSAGE LOCATION:
+    Violation is reported at the place where the flop is inferred.
+   
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check whether a registered signal
+        is resettable or not
+        $msg = "Flop Name '%1'";
+        spyRegisterRule(
+                "Verilog+VHDL","FullFlopName", "",
+                "", "vnDumpFlopPath","Warning", $msg, 2, "", 1);
+
+
+REVISION HISTORY :
+    Jan-20-2014/SPYSO 3.3/Spyglass 5.2.1 : 
+                Initial Draft
+

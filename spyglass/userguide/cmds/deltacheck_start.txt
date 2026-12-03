@@ -1,0 +1,79 @@
+deltacheck_start(1)     sg_shell commands documentation    deltacheck_start(1)
+
+
+
+NAME
+       deltacheck_start
+           specifies deltacheck_start constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       Specifies the start points (clock ports, clock pins, or clock nets) for
+       checking by the DeltaDelay01 rule.
+
+Policy
+       Clock-Reset
+
+Syntax
+               current_design <du-name>
+               deltacheck_start -name <sig-name>
+               [ -value <value> ]
+
+Arguments
+       <du-name>
+           Module name (for Verilog designs) or the design unit name in
+           <entity-name>.<arch-name> format (for VHDL designs) under which you
+           are specifying the start point clock port/pin/net.
+
+       <<sig-name>
+           Hierarchical name of a clock port/pin/net.
+
+       <value>
+           Expected delta delay value at all flip-flops/latches triggered by
+           the clock port/pin/net specified with the -name argument.
+
+           You can specify multiple start point signals using multiple
+           deltacheck_start constraints.
+
+Example
+       The following example specifies net clk1 of design unit top as the
+       start point:
+
+               current_design top
+               deltacheck_start -name top.clk1
+
+       If you do not specify any deltacheck_start constraints, the
+       DeltaDelay01 rule infers all clock source ports/nets/pins and uses them
+       as the start points.
+
+       The -value argument is an optional argument used for clock pin
+       balancing. When you do not specify the -value argument, the
+       DeltaDelay01 rule expects the delta delay value for all
+       flip-flops/latches triggered by the specified clock to be the same.
+       When you specify the -value argument, the DeltaDelay01 rule expects the
+       delta delay value for all flip-flops/latches triggered by the specified
+       clock to be the same and equal to the specified value.
+
+       The following example specifies net clk1 of design unit top as the
+       start point and expects all flip-flops/latches to have a delta delay
+       value of 1:
+
+               current_design top
+               deltacheck_start -name top.clk1 -value 1
+
+       When you want all flip-flops/latches in the design to have the same
+       delta delay value, specify the (same) expected value with the -value
+       argument for all specified clocks.
+
+Rules
+       The deltacheck_start constraint is used by the DeltaDelay01 rule of the
+       SpyGlass CDC product.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29               deltacheck_start(1)

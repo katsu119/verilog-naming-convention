@@ -1,0 +1,27 @@
+ignore_spq_parameter_witsg_shell1options docignore_spq_parameter_with_turbo(1)
+
+
+
+NAME
+       ignore_spq_parameter_with_turbo    -    To disable reading of
+       parameters from spq files in turbo mode. By default, we can read
+       parameters from spq files in turbo mode.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option ignore_spq_parameter_with_turbo yes
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29ignore_spq_parameter_with_turbo(1)

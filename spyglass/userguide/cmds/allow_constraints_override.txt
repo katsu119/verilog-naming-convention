@@ -1,0 +1,27 @@
+allow_constraints_overrisg_shell options documentallow_constraints_override(1)
+
+
+
+NAME
+       allow_constraints_override    -    Allowing constraints override based
+       on -override field specified with constraints
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       set_option allow_constraints_override yes/no
+
+DESCRIPTION
+       This option is used to allow constraints override based on "-override"
+       tag on any following constraint having same object.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29     allow_constraints_override(1)

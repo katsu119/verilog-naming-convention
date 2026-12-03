@@ -1,0 +1,53 @@
+nosch(1)                sg_shell options documentation                nosch(1)
+
+
+
+NAME
+       nosch    -    Suppresses the generation of schematic data by rules.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT, GOAL
+
+SYNOPSIS
+       sg_shell> set_option nosch 1
+
+       sg_shell> set_goal_option nosch 1
+
+DESCRIPTION
+       Suppresses the generation of schematic data by rules, so there is no
+       schematic highlighting available in the SpyGlass GUI.  Please note that
+       module schematic is still available, and only schematic highlighting by
+       rules is turned off by this option.
+
+       The SpyGlass GUI requires certain information to support the debug
+       environment. This information is automatically generated in the
+       <vdbfilename>_spysch directory during SpyGlass run. If you do not want
+       the rules to generate the schematic highlighting data, you can use the
+       nosch option
+
+       Following are some cases where specifying the nosch option can be
+       useful:
+
+       X When the schematic data is larger than the available disk space
+
+       X When the generation of schematic data is consuming a lot of time
+
+       X When you do not want to use the SpyGlass GUI for debugging
+
+       In general, schematic highlighting is a strong aid in debugging
+       messages, and with some improvements done in 4.2.0, it takes less disk
+       space and runtime. Therefore, it is not recommended to use this option,
+       unless schematic generation is becoming a bottleneck in your run.  You
+       can use the schematic to debug combinational loops, clock domain
+       synchronization issues and so on, which typically cross module
+       boundaries.
+
+SEE ALSO
+       noispy
+
+
+
+sg_shell 5.6                      2025-05-29                          nosch(1)

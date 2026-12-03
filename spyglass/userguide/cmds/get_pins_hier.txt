@@ -1,0 +1,58 @@
+get_pins_hier(1)        sg_shell commands documentation       get_pins_hier(1)
+
+
+
+NAME
+       get_pins_hier
+           creates a list of pins in the current hierarchical flattened design
+       that match certain criteria
+
+SCOPE
+       PROJECT
+
+USAGE
+       get_pins_hier <patterns>
+
+DESCRIPTION
+       The "get_pins_hier" command creates a collection of pins in the current
+       design/instance that match certain criteria. The command returns a
+       collection if any of the pins matches the patterns. If no objects match
+       the criteria, the empty string is returned.
+
+       This design query command can only be used on hierarchically flattened
+       netlist.
+
+       Following inputs can be provided to this command
+
+       1. < patterns > Matches pin names against patterns. Patterns can
+          include the wildcard characters "*" and "?" or regular expressions.
+          Patterns can also include collection of pin type.
+
+RETURN VALUE
+       Returns an empty string or a collection of pins in case of successful
+       execution. The empty string is returned if nothing matched the pattern.
+       In case of unsuccessful execution an error is returned which can be
+       trapped using catch command.
+
+EXAMPLES
+           sg_shell> get_pins_hier
+           current_instance: error: dq_design_view_type is not set to `hier_flat'; this command works only on hierarchically flattened netlist.
+           sg_shell> set_pref dq_design_view_type hier_flat
+           preparing appropriate flattened view for design query
+           hier_flat
+           sg_shell> get_pins_hier *.in2
+           {"top.r1.rtlc_I2.in2", "top.m1.rtlc_I3.in2", "top.m1.b1.rtlc_I5.in2", "top.m1.b1.r3.rtlc_I2.in2", "top.m1.b1.r2.rtlc_I2.in2",
+           "top.m1.b1.r1.rtlc_I2.in2"}
+           sg_shell> get_pins_hier {top.*.* *.y}
+           {"top.rtlc_I5.Z", "top.rtlc_I5.A", "top.rtlc_I3.Z", "top.rtlc_I3.in1", "top.rtlc_I3.in2", "top.d1.data", "top.d1.en", "top.d1.reset",
+           "top.d1.q", "top.r1.a", "top.r1.b", "top.r1.y", "top.m1.reset", "top.m1.a", "top.m1.b", "top.m1.y", "top.m1.b1.r3.y", "top.m1.b1.r2.y",
+           "top.m1.b1.r1.y"}
+           sg_shell> get_pins_hier *.m?.*
+           {"top.m1.reset", "top.m1.a", "top.m1.b", "top.m1.y"}
+
+SEE ALSO
+       get_pins(1), get_cells_hier(1), get_nets_hier(1)
+
+
+
+sg_shell 5.6                      2025-05-29                  get_pins_hier(1)

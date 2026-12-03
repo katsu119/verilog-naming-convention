@@ -1,0 +1,66 @@
+C-PRIMITIVE NAME     :  vhPortGroups
+
+SUPPORT              :  Production
+ 
+LANGUAGE             :  VHDL 
+ 
+PURPOSE              :  Function to check number of blank lines between the
+                        input and output ports.
+ 
+DESIGN VIEW          :  RTLDULIST (RTL)
+ 
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  port group
+
+SPYGLASS CONSTRAINT INFORMATION : 
+    None
+ 
+DETAILED DESCRIPTION :
+    This primitive checks the number of blank lines between the input and
+    output ports. It reports violation if there is no blank or comment line
+    between input and output ports in :
+        - entity port declaration
+        - port map in instantiation
+        - port in block statement
+        - component port declaration
+ 
+ 
+C-PRIMITIVE ARGUMENTS :
+    Argument Format:
+        <integer_value>
+ 
+    Argument Description:
+        <integer_value> : Number of blank lines required between the input and
+                          output ports.
+ 
+PERL CALLBACK SUBROUTINE CUSTOMIZATION :
+    Not Applicable
+ 
+OUTPUT MESSAGE ARGUMENTS :
+    None 
+ 
+OUTPUT MESSAGE LOCATION :
+    At the line where the blank line is missing.
+ 
+OUTPUT SCHEMATIC :
+    Not Applicable
+ 
+EXAMPLES :
+    (a) This example illustrates how to check blank line between connections
+        to input ports and output ports.
+        $msg = "Atleast %d blank line(s) required between input and output ports";
+        spyRegisterRule(
+              "vhdl", "PortGroups", "",
+              "vhPortGroups_Init","vhPortGroups",
+              "Guideline", $msg, 10, "1", 1);
+ 
+        The following VHDL code will give violation in this case:
+        entity andgate is
+           port(a,b : in bit;                --violation
+                c :out bit);
+        end andgate;
+ 
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

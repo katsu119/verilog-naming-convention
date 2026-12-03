@@ -1,0 +1,113 @@
+set_driving_cell(1)     sg_shell commands documentation    set_driving_cell(1)
+
+
+
+NAME
+       set_driving_cell
+           Sets  attributes  on input or inout ports of the current design,
+       specifying that a library cell or output pin of a library  cell drives
+       specified ports.
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+       This  command  sets attributes on the specified input or inout ports in
+       the current design to associate  an  external  driving  cell  with  the
+       ports.
+
+Syntax
+       int set_driving_cell
+                     [-lib_cell lib_cell_name]
+                     [-library lib]
+                     [-rise]
+                     [-fall]
+                     [-min]
+                     [-max]
+                     [-pin pin_name]
+                     [-from_pin from_pin_name]
+                     [-dont_scale]
+                     [-no_design_rule]
+                     [-none]
+                     [-input_transition_rise rtran]
+                     [-input_transition_fall ftran]
+                     [-multiply_by factor]
+                     port_list
+                     [-cell obsolete_-_please_use_-lib_cell_instead]
+
+Arguments
+       -lib_cell lib_cell_name
+           Specifies  the  name  of the library cell to use to drive
+           ports.When you use this option, you must also use  the  -dont_scale
+           and -multiply_by options.
+
+       -library lib
+           Specifies the library name or a collection of libraries in which to
+           find the name of the library cell to use to drive ports.
+
+       -rise
+           Specifies that the lib_cell_name, lib, pin_name,andfrom_pin_name
+           correspond to the rising case. You can use this option with the
+           -fall option to specify both the rising and falling cases.
+
+       -fall
+           Specifies that the lib_cell_name,lib,pin_name,and from_pin_name
+           correspond to the falling case. You can use this option with -rise
+           to specify both the rising and falling cases.
+
+       -min
+           Sets driving cell information for analysis at the minimum
+           operating condition only.
+
+       -max
+           Sets  driving cell information for analysis at the maximum
+           operating condition only.
+
+       -pin pin_name
+           Specifies the output pin on the driving cell that is to drive the
+           ports.
+
+       -from_pin from_pin_name
+           Specifies  the input pin on the driving cell to use when finding  a
+           timing arc.
+
+       -dont scale
+           Specifies that the timing analyzer is not  to  scale  the  drive
+           capability  of the ports according to the current operating
+           conditions.You can use this option only with the -lib_cell option.
+
+       -no design rule
+           Indicates that the design rules associated with the driving cell
+           are not to be applied to the driven port
+
+       -none
+           Removes previous driving cell information
+
+       -input_transition_rise rtran
+           Specifies  the  input  rise  transition time associated with them
+           -from_pin   option.
+
+       -input_transition_fall ftran
+           Specifies the input fall transition  time  associated  with  the
+           -from_pin option.The default value is 0.
+
+       -multiply_by factor
+           Specifies  a  factor by which to multiply the delay characteristics
+           of the ports.You can use  this  option  only  with  the -lib_cell
+           option.
+
+       -port_list
+           Specifies a list of names of input or inout ports in the current
+           design  on  which  the driving cell attributes are to be placed.
+
+Examples
+       The following  example  associates  the  drive  capability of the AND2
+       library cell with the IN1 port.
+            sg_shell> set_driving_cell -lib_cell AND2 {IN1}
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05-29               set_driving_cell(1)

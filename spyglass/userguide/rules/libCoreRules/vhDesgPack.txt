@@ -1,0 +1,57 @@
+
+C-PRIMITIVE NAME     :  vhDesgPack
+
+SUPPORT              :  Production 
+
+LANGUAGE             :  vhdl
+
+PURPOSE              :  This primitive checks if constants, functions are
+                        defined in a design or in a separate package.
+
+DESIGN VIEW          :  RTLDULIST (RTL)
+
+LIBRARY NAME         :  libCoreRules
+
+SEARCH KEYWORD LIST  :  constants functions defined within a design
+
+SPYGLASS CONSTRAINT INFORMATION  :
+    None
+
+DETAILED DESCRIPTION :
+    This C-Primitive checks if all the constants and functions present in the
+    design are within a package or not. If they are defined within the design
+    instead of a separate package this rule flags violation.
+
+C-PRIMITIVE ARGUMENTS:
+    Argument Format:
+        None 
+      
+    Argument Description:
+        Not applicable
+        
+PERL CALLBACK SUBROUTINE CUSTOMIZATION:
+    Not applicable
+
+OUTPUT MESSAGE ARGUMENTS:
+    (%s) "SubProgram" | "Constant"
+    (%s) Name of the constant or function 
+
+OUTPUT MESSAGE LOCATION:
+    Line on which the constant or function was defined 
+
+OUTPUT SCHEMATIC:
+    Not Applicable
+   
+EXAMPLES :
+    1.  This example illustrates how to check if constants or functions are
+        defined in the design instead of separate package.
+        $msg = "%s '%s' should be defined in a separate package";
+        spyRegisterRule(
+                "vhdl", "DesgPack",  "(OpenMORE 5.3.3.1)", 
+                "", "vhDesgPack","Guideline", $msg, 2, "", 1);
+
+    2. Refer Atrenta Policy : openmore, rule DesgPack 
+
+REVISION HISTORY :
+    Jan-27-2003/SPYSO 3.3/Spyglass 3.3 :
+                Initial Draft

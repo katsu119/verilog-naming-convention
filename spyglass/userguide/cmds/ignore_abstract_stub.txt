@@ -1,0 +1,27 @@
+ignore_abstract_stub(1) sg_shell options documentation ignore_abstract_stub(1)
+
+
+
+NAME
+       ignore_abstract_stub    -    to give priority to abstract module
+       definition which is generated from interface present in abstract model
+       instead of module definition given by user.
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+DESCRIPTION
+       ignore_abstract_stub  - to give priority to abstract module definition
+       which is generated from interface present in abstract model instead of
+       module definition given by user.
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29           ignore_abstract_stub(1)

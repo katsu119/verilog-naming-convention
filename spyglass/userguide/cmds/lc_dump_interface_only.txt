@@ -1,0 +1,25 @@
+lc_dump_interface_only(1sg_shell options documentatiolc_dump_interface_only(1)
+
+
+
+NAME
+       lc_dump_interface_only    -    lc_dump_interface_only option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option lc_dump_interface_only 1
+
+DESCRIPTION
+       Enable RTL Schematic
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-29         lc_dump_interface_only(1)

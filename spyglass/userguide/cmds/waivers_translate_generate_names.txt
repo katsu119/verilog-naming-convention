@@ -1,0 +1,27 @@
+waivers_translate_generasg_shell(options dowaivers_translate_generate_names(1)
+
+
+
+NAME
+       waivers_translate_generate_names    -
+       waivers_translate_generate_names option
+
+TYPE
+       BOOLEAN
+
+SCOPE
+       PROJECT
+
+SYNOPSIS
+       sg_shell> set_option waivers_translate_generate_names yes
+
+DESCRIPTION
+       Enables support of non escaped generate block and instance array name
+       in waive commands
+
+SEE ALSO
+       L<>
+
+
+
+sg_shell 5.6                      2025-05-2waivers_translate_generate_names(1)

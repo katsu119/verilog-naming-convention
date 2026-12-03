@@ -1,0 +1,6 @@
+CPRIM vsInferFFOneWay T=VSDU  EF=vsInferFFOneWay 
+CPRIM vsInferFFWithOneWayBusMerge T=VSDU  EF=vsInferFFWithOneWayBusMerge 
+CPRIM vsInferFFTwoWay T=VSDU  EF=vsInferFFTwoWay 
+CPRIM vsInferFFWithTwoWayBusMerge T=VSDU  EF=vsInferFFWithTwoWayBusMerge 
+
+

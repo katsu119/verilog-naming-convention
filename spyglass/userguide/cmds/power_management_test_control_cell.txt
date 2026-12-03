@@ -1,0 +1,25 @@
+power_management_test_cosg_shelllcommandspower_management_test_control_cell(1)
+
+
+
+NAME
+       power_management_test_control_cell
+           specifies power_management_test_control_cell constraint
+
+SCOPE
+       PROJECT, GOAL
+
+DESCRIPTION
+         A power_management_test_control_cell is used to specify PMUWRs in the
+         design.
+
+         A module must be declared as a power_management_test_control_cell for
+         proper
+         functioning in this way.
+
+SEE ALSO
+        report_adc(1), get_adc(1), remove_adc(1)
+
+
+
+sg_shell 5.6                      2025-05power_management_test_control_cell(1)
